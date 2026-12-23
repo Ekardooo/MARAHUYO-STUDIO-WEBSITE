@@ -1,0 +1,29 @@
+{%- doc -%}
+  "Pahina Booklet Slides" row: the three slide add-ons as buyable cards. Renders nothing until at least one exists.
+
+  @param {string} [uid] - Unique suffix for element ids.
+{%- enddoc -%}
+{%- liquid
+  assign handles = 'pahina-photo-slide-only,pahina-photo-slide-regular-photo,pahina-photo-slide-webar-photo' | split: ','
+  assign found = 0
+  for h in handles
+    if all_products[h] != blank
+      assign found = found | plus: 1
+    endif
+  endfor
+-%}
+{%- if found > 0 -%}
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col items-center gap-2 text-center">
+      <p class="m-0 text-xs font-medium uppercase tracking-[0.18em] text-accent">{{ 'mh.slides.eyebrow' | t }}</p>
+      <h2 class="m-0 font-heading text-4xl leading-tight text-balance">{{ 'mh.slides.heading' | t }}</h2>
+      <p class="m-0 max-w-xl text-on-surface-secondary">{{ 'mh.slides.sub' | t }}</p>
+    </div>
+    <ul role="list" class="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for h in handles -%}
+        {%- assign p = all_products[h] -%}
+        {%- if p != blank -%}<li class="flex">{% render 'mh-pahina-slide-card', product: p, uid: uid %}</li>{%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

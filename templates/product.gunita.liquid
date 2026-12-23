@@ -1,0 +1,190 @@
+{%- liquid
+  assign g_src = all_products['gunita-photo-magnets'] | default: product
+  assign studio_url = g_src.url | append: '?view=gunita-studio'
+  assign is_prints = false
+
+  comment
+    Lowest price per edition from Gunita: Living Memories, so the showcase always shows live Admin prices.
+  endcomment
+  assign min_diwa = 0
+  assign min_hiraya = 0
+  for v in g_src.variants
+    if v.title contains 'Normal'
+      continue
+    endif
+    if v.option1 contains 'Diwa'
+      if min_diwa == 0 or v.price < min_diwa
+        assign min_diwa = v.price
+      endif
+    elsif v.option1 contains 'Hiraya'
+      if min_hiraya == 0 or v.price < min_hiraya
+        assign min_hiraya = v.price
+      endif
+    endif
+  endfor
+  assign from_price = min_diwa
+  if min_hiraya > 0 and min_hiraya < from_price or from_price == 0
+    assign from_price = min_hiraya
+  endif
+  assign price_from = from_price | default: product.price | money_without_trailing_zeros
+
+  assign img_magnets = images['marahuyo-gunita-living-magnets.png']
+  assign img_prints = images['marahuyo-addon-polaroid-ar.png']
+  assign img_scan = images['marahuyo-gunita-phone-scan.png']
+  assign alt_magnets = 'mh.gshow.alt_magnets' | t
+  assign alt_prints = 'mh.gshow.alt_prints' | t
+-%}
+{%- comment -%}
+  Gunita showcase (product template suffix "gunita"): a scrollable story page for Gunita: Living Memories
+  (Diwa glossy prints, Hiraya rigid magnets). ?edition=diwa|hiraya preselects the edition and hero format.
+  Shoppers can try small previews here: switch magnets or prints, scan a photo to see it play, and compare
+  the Diwa and Hiraya editions. There is no Add to Cart here; every Customize My Order button opens the
+  Gunita customization studio (?view=gunita-studio), where the order is personalized and added to the cart.
+{%- endcomment -%}
+
+{%- comment -%} 1. Hero: title, live from-price, Customize My Order, and the scan-to-play stage. {%- endcomment -%}
+{% block 'container', class: 'scheme-night relative isolate overflow-hidden', padding: 'pt-6 pb-10 md:pt-8 md:pb-12 lg:pt-4 lg:pb-8', attributes: 'aria-labelledby="gshow-heading"' %}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<div class="mh-kp-grid relative mx-auto w-full max-w-page px-margin" data-gshow data-format="{% if is_prints %}print{% else %}magnet{% endif %}" data-playing="0">
+  <p class="mh-kp-watermark" aria-hidden="true">{{ 'mh.gshow.watermark' | t }}</p>
+
+  <div class="mh-kp-copy">
+    {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{ 'mh.gshow.eyebrow' | t }}{% endblock %}
+    {% block 'heading', tag: 'h1', variant: 'xl', class: 'mh-kp-title text-gilt text-balance', attributes: 'id="gshow-heading"' %}{{ 'mh.gshow.title' | t }}{% endblock %}
+    {% block 'heading', tag: 'p', variant: 'md', class: 'mh-kp-tagline' %}{{ 'mh.gshow.tagline' | t }}{% endblock %}
+    {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{ 'mh.gshow.intro' | t }}{% endblock %}
+    <p class="mh-kp-price" data-price>
+      {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.gshow.from' | t: price: price_from }}{% endblock %}
+      <span class="text-gilt" aria-hidden="true">•</span>
+      {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{ 'mh.common.free_shipping' | t }}{% endblock %}
+    </p>
+    <div class="mh-kp-ctas">
+      {% block 'button', url: studio_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}{{- 'mh.gshow.cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+      {% block 'button', url: '#mh-editions', attributes: 'data-cmp-go="hiraya"', variant: 'button-outline', class: 'mh-kp-cta' %}{{- 'mh.sticky.explore' | t -}}{% endblock %}
+    </div>
+    <ul role="list" class="mh-kp-checks">
+      <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.gshow.check_1' | t }}{% endblock %}</li>
+      <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.gshow.check_2' | t }}{% endblock %}</li>
+      <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.gshow.check_3' | t }}{% endblock %}</li>
+    </ul>
+  </div>
+
+  {%- comment -%} Stage: switch magnets or prints, then Scan to see the photo come alive on the phone. {%- endcomment -%}
+  <div class="mh-kp-visual">
+    <div class="mh-gs-stage mh-kp-stage">
+      <div class="mh-gs-shot" data-shot="magnet">
+        {% block 'image', image: img_magnets, alt: alt_magnets, sizes: '(min-width: 1024px) 55vw, 100vw', class: 'size-full object-cover', attributes: 'loading="eager" fetchpriority="high"' %}{% endblock %}
+      </div>
+      <div class="mh-gs-shot" data-shot="print">
+        {% block 'image', image: img_prints, alt: alt_prints, sizes: '(min-width: 1024px) 55vw, 100vw', class: 'size-full object-cover' %}{% endblock %}
+      </div>
+      <span class="mh-gs-sweep" aria-hidden="true"></span>
+      <div class="mh-gs-phone" aria-hidden="true">
+        <div class="mh-gs-phone__screen">
+          {% block 'image', image: img_scan, alt: '', sizes: '200px', class: 'size-full object-cover' %}{% endblock %}
+          <span class="mh-gs-phone__play">▶</span>
+          <span class="mh-gs-phone__wave"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="absolute inset-x-0 top-0 flex flex-wrap items-center justify-between gap-2 p-3">
+        <div class="flex gap-1 rounded-full border border-[rgba(200,162,82,0.35)] bg-[rgba(31,21,15,0.75)] p-1 backdrop-blur" role="group" aria-label="{{ 'mh.gshow.format_label' | t | escape }}">
+          <button type="button" class="mh-gs-pill" data-gs-format="magnet" aria-pressed="{% unless is_prints %}true{% else %}false{% endunless %}">{{ 'mh.gshow.magnets' | t }}</button>
+          <button type="button" class="mh-gs-pill" data-gs-format="print" aria-pressed="{% if is_prints %}true{% else %}false{% endif %}">{{ 'mh.gshow.prints' | t }}</button>
+        </div>
+      </div>
+      <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-3">
+        <p class="m-0 rounded-full bg-[rgba(31,21,15,0.75)] px-3 py-1.5 text-xs text-on-night backdrop-blur" aria-live="polite" data-gs-status>{{ 'mh.gshow.scan_hint' | t }}</p>
+        <button type="button" class="mh-gs-scan inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#C5A059] px-5 text-sm font-semibold text-[#2B1E16] hover:bg-[#D4B36E]" data-gs-scan aria-pressed="false">
+          <span aria-hidden="true">◎</span>{{ 'mh.gshow.scan' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <template data-gs-strings>{"hint":{{ 'mh.gshow.scan_hint' | t | json }},"playing":{{ 'mh.gun.playing' | t | json }}}</template>
+</div>
+</s-view-event>
+{% endblock %}
+
+{%- comment -%} 2–7. Shared landing flow: ordering & delivery, Diwa vs Hiraya, details, reviews, more like this, add-ons (snippets/mh-pdp-flow). {%- endcomment -%}
+{% render 'mh-pdp-flow', product: g_src, key: 'gun', studio: studio_url %}
+
+{%- comment -%} 6. Closing call to customize, plus a sticky Customize bar on phones. {%- endcomment -%}
+{% block 'container', class: 'scheme-night', padding: 'py-16 md:py-20', attributes: 'aria-labelledby="gshow-close"' %}
+<div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-margin text-center">
+  {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-4xl leading-tight text-balance text-gilt md:text-5xl', attributes: 'id="gshow-close"' %}{{ 'mh.gshow.close_heading' | t }}{% endblock %}
+  {% block 'text', class: 'leading-relaxed text-on-night-secondary' %}{{ 'mh.gshow.close_body' | t }}{% endblock %}
+  {% block 'button', url: studio_url, variant: 'button-primary', class: 'inline-flex h-13 items-center gap-2 rounded-full px-8 text-sm font-semibold' %}{{- 'mh.gshow.cta' | t -}} <span aria-hidden="true">→</span>{% endblock %}
+</div>
+{% render 'mh-sticky-cta', name: g_src.title, price: price_from, url: studio_url %}
+{% endblock %}
+
+<style>
+  [data-gshow] .mh-gs-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease, transform .6s ease; transform: scale(1.03); }
+  [data-gshow][data-format="magnet"] [data-shot="magnet"], [data-gshow][data-format="print"] [data-shot="print"] { opacity: 1; transform: none; }
+  [data-gshow] .mh-gs-pill { min-height: 2.25rem; padding: 0 1rem; border-radius: 999px; font-size: .8rem; color: #F5EFE6; }
+  [data-gshow] .mh-gs-pill[aria-pressed="true"] { background: #C5A059; color: #2B1E16; font-weight: 600; }
+  [data-gshow] .mh-gs-sweep { position: absolute; inset-inline: 0; top: -20%; height: 18%; background: linear-gradient(180deg, transparent, rgba(212,179,110,.55), transparent); opacity: 0; pointer-events: none; }
+  [data-gshow][data-playing="1"] .mh-gs-sweep { animation: mh-gs-sweep 1.1s ease-out 1; }
+  @keyframes mh-gs-sweep { 0% { top: -20%; opacity: 1; } 100% { top: 105%; opacity: 0; } }
+  [data-gshow] .mh-gs-phone { position: absolute; inset-inline-end: 5%; bottom: 16%; width: 26%; max-width: 170px; aspect-ratio: 9 / 18; border-radius: 22px; border: 3px solid #2B1E16; background: #2B1E16; box-shadow: 0 18px 40px rgba(0,0,0,.5); transform: translateY(14%) rotate(6deg); opacity: .0; transition: all .6s cubic-bezier(.2,.8,.2,1); }
+  [data-gshow][data-playing="1"] .mh-gs-phone { opacity: 1; transform: translateY(0) rotate(-3deg); }
+  [data-gshow] .mh-gs-phone__screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 18px; }
+  [data-gshow] .mh-gs-phone__play { position: absolute; inset: 0; display: grid; place-items: center; color: #F8F4EE; font-size: 1.6rem; text-shadow: 0 2px 8px rgba(0,0,0,.6); transition: opacity .3s ease .5s; }
+  [data-gshow][data-playing="1"] .mh-gs-phone__play { opacity: 0; }
+  [data-gshow] .mh-gs-phone__wave { position: absolute; inset-inline: 0; bottom: 8%; display: flex; justify-content: center; gap: 3px; opacity: 0; transition: opacity .3s ease .7s; }
+  [data-gshow][data-playing="1"] .mh-gs-phone__wave { opacity: 1; }
+  [data-gshow] .mh-gs-phone__wave i { width: 3px; height: 14px; border-radius: 2px; background: #D4B36E; animation: mh-gs-wave .9s ease-in-out infinite alternate; }
+  [data-gshow] .mh-gs-phone__wave i:nth-child(2) { animation-delay: .15s; } [data-gshow] .mh-gs-phone__wave i:nth-child(3) { animation-delay: .3s; }
+  [data-gshow] .mh-gs-phone__wave i:nth-child(4) { animation-delay: .45s; } [data-gshow] .mh-gs-phone__wave i:nth-child(5) { animation-delay: .6s; }
+  @keyframes mh-gs-wave { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  [data-gs-editions] .mh-gs-seg { min-height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; font-size: .875rem; display: inline-flex; align-items: center; }
+  [data-gs-editions] .mh-gs-seg[aria-pressed="true"] { background: #2B1E16; color: #D4B36E; }
+  [data-gs-editions] .mh-gs-ed { display: none; }
+  [data-gs-editions][data-edition="diwa"] [data-ed="diwa"], [data-gs-editions][data-edition="hiraya"] [data-ed="hiraya"] { display: block; animation: mh-gs-fade .4s ease; }
+  @keyframes mh-gs-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 767px) { body:has([data-gshow]) footer { padding-bottom: 4.5rem; } }
+  @media (prefers-reduced-motion: reduce) { [data-gshow] *, [data-gs-editions] * { animation: none !important; transition: none !important; } }
+</style>
+<script>
+  (() => {
+    const root = document.querySelector('[data-gshow]');
+    if (root) {
+      const tpl = root.querySelector('[data-gs-strings]');
+      const str = tpl ? JSON.parse(tpl.innerHTML) : {};
+      const status = root.querySelector('[data-gs-status]');
+      const scan = root.querySelector('[data-gs-scan]');
+      root.querySelectorAll('[data-gs-format]').forEach((b) => b.addEventListener('click', () => {
+        root.dataset.format = b.dataset.gsFormat;
+        root.querySelectorAll('[data-gs-format]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      }));
+      scan.addEventListener('click', () => {
+        const on = root.dataset.playing !== '1';
+        root.dataset.playing = on ? '1' : '0';
+        scan.setAttribute('aria-pressed', String(on));
+        if (status) status.textContent = on ? str.playing : str.hint;
+      });
+    }
+    const ed = document.querySelector('[data-gs-editions]');
+    const setEdition = (value) => {
+      if (!ed) return;
+      ed.dataset.edition = value;
+      ed.querySelectorAll('[data-gs-edition]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.gsEdition === value)));
+    };
+    if (ed) ed.querySelectorAll('[data-gs-edition]').forEach((b) => b.addEventListener('click', () => setEdition(b.dataset.gsEdition)));
+    // ?edition=diwa|hiraya (from the menu) opens that edition: Diwa shows prints, Hiraya shows magnets.
+    const wanted = new URLSearchParams(window.location.search).get('edition');
+    if (wanted === 'diwa' || wanted === 'hiraya') {
+      setEdition(wanted);
+      const fmt = wanted === 'diwa' ? 'print' : 'magnet';
+      if (root) {
+        root.dataset.format = fmt;
+        root.querySelectorAll('[data-gs-format]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.gsFormat === fmt)));
+      }
+      document.querySelectorAll('a[href*="view=gunita-studio"]').forEach((a) => {
+        const u = new URL(a.href, window.location.origin);
+        u.searchParams.set('edition', wanted);
+        a.href = u.pathname + u.search;
+      });
+    }
+  })();
+</script>

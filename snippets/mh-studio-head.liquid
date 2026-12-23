@@ -1,0 +1,23 @@
+{%- doc -%}
+  Guided header at the top of each customization studio: the studio name, how many personalization steps
+  there are, the current step, and a progress bar. The shared studio script fills in the numbers and moves
+  the bar as each required step is completed. Tapping the step jumps to the next unfinished step.
+{%- enddoc -%}
+<div
+  class="mh-ck-head"
+  data-ck-head
+  data-count="{{ 'mh.ck.steps_count' | t: n: '__N__' | escape }}"
+  data-step="{{ 'mh.ck.step_of' | t: x: '__X__', n: '__N__' | escape }}"
+  data-done="{{ 'mh.ck.all_set' | t | escape }}"
+  data-preview="{{ 'mh.ck.preview' | t | escape }}"
+>
+  <div class="mh-ck-head__row">
+    <p class="mh-ck-head__title">
+      {{ 'mh.ck.studio_title' | t }}
+      <span class="mh-ck-head__count" data-ck-count></span>
+    </p>
+    <button type="button" class="mh-ck-head__step" data-ck-step-btn></button>
+  </div>
+  <div class="mh-ck-head__track" aria-hidden="true"><span data-ck-fill></span></div>
+  <p class="mh-ck-head__hint">{{ 'mh.ck.scroll_hint' | t }}</p>
+</div>

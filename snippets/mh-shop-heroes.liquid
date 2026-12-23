@@ -1,0 +1,89 @@
+{%- comment -%}
+  Shop page opener: the three hero keepsakes (Silahis memory lamp, Gunita photo magnets, Pahina memory booklet),
+  each with its Diwa / Hiraya starting prices and a Personalize button. Phones: compact side-by-side cards stacked;
+  tablets and up: three columns. Copy: mh.sc.*
+{%- endcomment -%}
+{%- liquid
+  assign heroes = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet' | split: ','
+-%}
+<section class="mh-sh w-full max-w-page mx-auto px-margin pt-4 pb-5 md:pt-7 md:pb-8" aria-labelledby="mh-sh-heading">
+  <div class="mb-3 text-center md:mb-5">
+    <p class="m-0 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#A8853F]">{{ 'mh.sc.eyebrow' | t }}</p>
+    <h1 id="mh-sh-heading" class="m-0 font-heading text-[1.9rem] leading-[1.05] text-[#2B1E16] md:text-[2.6rem]">{{ 'mh.sc.heading' | t }}</h1>
+  </div>
+  <ul role="list" class="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-4 lg:gap-5">
+    {%- for h in heroes -%}
+      {%- liquid
+        assign p = all_products[h]
+        if p == empty or p == nil
+          continue
+        endif
+        assign d_min = nil
+        assign t_min = nil
+        assign h_min = nil
+        for v in p.variants
+          assign vt = v.title | downcase
+          if vt contains 'tala'
+            if t_min == nil or v.price < t_min
+              assign t_min = v.price
+            endif
+          elsif vt contains 'diwa'
+            if d_min == nil or v.price < d_min
+              assign d_min = v.price
+            endif
+          elsif vt contains 'hiraya'
+            if h_min == nil or v.price < h_min
+              assign h_min = v.price
+            endif
+          endif
+        endfor
+        case h
+          when 'silahis-memory-lamp'
+            assign k = 'sil'
+            assign img = images['marahuyo-silahis-couple-lamp.png'] | default: p.featured_image
+            assign go = p.url | append: '?view=customize'
+            assign info = p.url
+          when 'gunita-photo-magnets'
+            assign k = 'gun'
+            assign img = images['marahuyo-gunita-living-magnets.png'] | default: p.featured_image
+            assign go = p.url | append: '?view=gunita-studio'
+            assign info = p.url
+          else
+            assign k = 'pah'
+            assign img = images['marahuyo-pahina-open-fan.png'] | default: p.featured_image
+            assign go = p.url
+            assign info = pages['pahina-memory-booklet'].url | default: p.url
+        endcase
+        assign kt = 'mh.sc.' | append: k | append: '_tag'
+        assign kb = 'mh.sc.' | append: k | append: '_body'
+        assign kc = 'mh.sc.' | append: k | append: '_cta'
+        if forloop.first
+          assign ld = 'eager'
+        else
+          assign ld = 'lazy'
+        endif
+      -%}
+      <li class="mh-sh-card">
+        <a href="{{ info }}" class="mh-sh-media" tabindex="-1" aria-hidden="true">
+          {%- if img -%}{{ img | image_url: width: 900 | image_tag: widths: '320,480,640,900', sizes: '(min-width: 768px) 33vw, 40vw', loading: ld, alt: '', class: 'size-full object-cover' }}{%- endif -%}
+          <span class="mh-sh-num">0{{ forloop.index }}</span>
+        </a>
+        <div class="mh-sh-body">
+          <p class="mh-sh-tag">{{ kt | t }}</p>
+          <h2 class="mh-sh-title font-heading"><a href="{{ info }}">{{ p.title | escape }}</a></h2>
+          <p class="mh-sh-text">{{ kb | t }}</p>
+          <div class="mh-sh-eds">
+            {%- if d_min -%}<span class="mh-sh-ed"><span>{{ 'mh.cat.e_diwa' | t }}</span><b>{{ d_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
+            {%- if t_min -%}<span class="mh-sh-ed is-t"><span>{{ 'mh.cat.e_tala' | t }}</span><b>{{ t_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
+            {%- if h_min -%}<span class="mh-sh-ed is-h"><span>{{ 'mh.cat.e_hiraya' | t }}{% if t_min %} · {{ 'mh.tier.best' | t }}{% endif %}</span><b>{{ h_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
+            {%- unless d_min or h_min -%}<span class="mh-sh-ed"><b>{{ p.price_min | money_without_trailing_zeros }}</b></span>{%- endunless -%}
+          </div>
+          <div class="mh-sh-acts">
+            <a href="{{ go }}" class="mh-sh-btn">{{ kc | t }} <span aria-hidden="true">→</span></a>
+            <a href="{{ info }}" class="mh-sh-more">{{ 'mh.sc.details' | t }}</a>
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>

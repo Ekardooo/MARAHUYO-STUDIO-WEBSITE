@@ -1,0 +1,77 @@
+{%- comment -%}
+  The Memory Lamp, Gunita and Memory Booklet hero pages are their showcases, not collection grids.
+  These collection addresses send shoppers straight to the matching showcase; every other collection shows as usual.
+{%- endcomment -%}
+{%- liquid
+  assign showcase_url = ''
+  case collection.handle
+    when 'silahis-memory-lamps' or 'memory-lamp'
+      assign showcase_url = all_products['silahis-memory-lamp'].url
+      assign showcase_title = all_products['silahis-memory-lamp'].title
+    when 'gunita-living-memory' or 'living-memories'
+      assign showcase_url = all_products['gunita-photo-magnets'].url
+      assign showcase_title = all_products['gunita-photo-magnets'].title
+    when 'memory-booklet' or 'pahina-memory-booklet'
+      assign showcase_url = pages['pahina-memory-booklet'].url | default: '/pages/pahina-memory-booklet'
+      assign showcase_title = pages['pahina-memory-booklet'].title | default: all_products['pahina-memory-booklet'].title
+  endcase
+-%}
+{%- if showcase_url != blank -%}
+  <script>window.location.replace({{ showcase_url | json }});</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ showcase_url }}"></noscript>
+  <div class="mx-auto flex min-h-[50vh] max-w-page flex-col items-center justify-center gap-4 px-margin py-16 text-center">
+    <a href="{{ showcase_url }}" class="inline-flex h-12 items-center rounded-full bg-[#C5A059] px-8 text-sm font-semibold text-[#2B1E16] no-underline">{{ showcase_title }} →</a>
+  </div>
+{%- else -%}
+{%- if collection.handle == 'all' -%}
+  {%- comment -%} Shop opener: the three hero keepsakes first (snippets/mh-shop-heroes); every other product follows in the grid below. {%- endcomment -%}
+  {% render 'mh-shop-heroes' %}
+{%- endif -%}
+
+{% block 'container' %}
+  <s-view-event class="block {% if collection.handle == 'all' %}pt-2 pb-12{% else %}py-12{% endif %}" view-event-trigger="connect" view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
+  <div class="max-w-page mx-auto px-margin">
+  {%- if collection.handle == 'all' -%}
+  <div class="mb-3 flex items-center gap-3 border-t border-[#E3D6C2] pt-5">
+    <h2 class="m-0 font-heading text-2xl text-[#2B1E16] md:text-[1.9rem]">{{ 'mh.sc.rest' | t }}</h2>
+    <span class="text-[12px] text-[#8A6A3D]">{{ 'mh.sc.rest_sub' | t }}</span>
+  </div>
+  {%- else -%}
+  <div class="mb-10 flex flex-col items-center gap-3 border-b border-gilt/60 pb-10 text-center">
+    {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{- 'collections.eyebrow' | t -}}{% endblock %}
+    {% block 'heading', tag: 'h1', variant: 'lg', class: 'text-5xl leading-tight text-balance md:text-6xl' %}{{ collection.title | escape }}{% endblock %}
+    {% if collection.description != blank %}
+      <div class="richtext max-w-2xl italic text-on-surface-secondary">{{ collection.description }}</div>
+    {% endif %}
+    {% render 'mh-edition-tabs', current: collection.handle, class: 'mt-3 -mx-4 w-[calc(100%+2rem)] sm:mx-0 sm:w-full' %}
+  </div>
+  {%- endif -%}
+</div>
+
+{%- comment -%} Unified Filter, Sort and Grid Density toolbar with the product grid (snippets/mh-catalog). {%- endcomment -%}
+{% paginate collection.products by 50 %}
+  <div class="w-full max-w-page mx-auto px-margin">
+    {%- if collection.products.size > 0 -%}
+      {%- liquid
+        assign cat_best = collection.url | append: '?sort_by=best-selling'
+        assign cat_heading = 'collections.products_heading' | t
+        assign cat_exclude = ''
+        if collection.handle == 'all'
+          assign cat_exclude = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet'
+        endif
+      -%}
+      {% render 'mh-catalog', items: collection.products, uid: 'col', exclude: cat_exclude, best_url: cat_best, heading: cat_heading %}
+      <div class="mt-8">{% block 'pagination', paginate: paginate %}{% endblock %}</div>
+    {%- else -%}
+      {% block 'text', variant: 'md', class: 'text-on-surface-secondary py-12 text-center' %}{{ 'collections.no_products' | t }}{% endblock %}
+    {%- endif -%}
+  </div>
+{% endpaginate %}
+</s-view-event>
+
+<script type="application/ld+json">
+  {{ collection | structured_data }}
+</script>
+{% endblock %}
+
+{%- endif -%}

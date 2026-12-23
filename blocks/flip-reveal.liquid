@@ -1,0 +1,74 @@
+{% doc %}
+  3D flip card: two panels on the front and back of one card. Shoppers turn it
+  with the label pills, the corner "turn" tab, or Enter/Space on the tab.
+  The hidden face is inert so keyboards and screen readers only reach the
+  face that shows.
+
+  The caller's body supplies exactly two direct children: the front panel
+  marked `data-panel="a"` and the back panel marked `data-panel="b"`.
+
+  @param {string} [class] - Utilities for the root element (height, rounding).
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [label_a] - Front label.
+  @param {string} [label_b] - Back label.
+  @param {string} [mobile_side] - Face shown first below 768px, "a" or "b". Default "a".
+
+  @category interactive
+  @renders mh-flip-reveal
+
+  @example
+  {% block 'flip-reveal', class: 'min-h-[36rem]' %}
+    <article data-panel="a">...</article>
+    <article data-panel="b">...</article>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign label_a = label_a | default: block.settings.label_a | default: 'Silahis'
+  assign label_b = label_b | default: block.settings.label_b | default: 'Gunita'
+  assign mobile_side = mobile_side | default: 'a'
+-%}
+<mh-flip-reveal class="mh-flip relative block {{ class }}" data-side="a" data-mobile-side="{{ mobile_side }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="mh-flip__card grid size-full min-h-[inherit] rounded-[inherit]" data-card>
+    {{ content }}
+  </div>
+
+  <div class="absolute inset-x-0 top-4 z-30 flex justify-center px-4">
+    <div class="mh-flip__pills relative inline-flex items-center gap-1 rounded-full border border-gilt/60 bg-[#1f150f]/75 p-1 text-xs font-semibold tracking-wide text-[#F8F4EE] backdrop-blur-md">
+      <span class="mh-flip__thumb pointer-events-none absolute inset-y-1 start-1 rounded-full bg-gilt" aria-hidden="true"></span>
+      <button type="button" class="relative z-10 h-9 min-w-24 rounded-full px-4 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-flip-to="a" aria-pressed="true">{{ label_a | escape }}</button>
+      <button type="button" class="relative z-10 h-9 min-w-24 rounded-full px-4 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-flip-to="b" aria-pressed="false">{{ label_b | escape }}</button>
+    </div>
+  </div>
+
+  <button type="button" class="mh-flip__corner absolute bottom-0 end-0 z-30 inline-flex h-16 items-center gap-2 rounded-ss-[22px] rounded-ee-[inherit] border-s border-t border-gilt/60 bg-[#1f150f]/80 ps-5 pe-6 text-xs font-semibold tracking-[0.14em] uppercase text-gilt-bright backdrop-blur-md transition-[padding,background-color] duration-300 hover:bg-[#1f150f] hover:pe-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-flip-toggle>
+    <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>
+    <span>{{ 'mh.reveal.flip_turn' | t }}</span>
+  </button>
+</mh-flip-reveal>
+{%- style -%}
+  .mh-flip { perspective: 2400px; }
+  .mh-flip__card { transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-flip__card > * { grid-area: 1 / 1; min-width: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .mh-flip__card > [data-panel="b"] { transform: rotateY(180deg); }
+  .mh-flip[data-side="b"] .mh-flip__card { transform: rotateY(180deg); }
+  .mh-flip[data-peek] .mh-flip__card { transform: rotateY(-7deg); }
+  .mh-flip[data-side="b"][data-peek] .mh-flip__card { transform: rotateY(187deg); }
+  .mh-flip__thumb { width: calc(50% - 0.25rem); transition: translate 0.35s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-flip[data-side="b"] .mh-flip__thumb { translate: 100% 0; }
+  .mh-flip [data-flip-to][aria-pressed="true"] { color: #1f150f; }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-flip__card { transition: none; }
+    .mh-flip__card > * { transition: opacity 0.2s; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-flip-reveal.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.flip_reveal",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.duo_settings.info" },
+    { "type": "text", "id": "label_a", "label": "t:blocks.duo_settings.label_a", "default": "Silahis" },
+    { "type": "text", "id": "label_b", "label": "t:blocks.duo_settings.label_b", "default": "Gunita" }
+  ]
+}
+{% endschema -%}

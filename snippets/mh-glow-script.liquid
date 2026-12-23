@@ -1,0 +1,35 @@
+{% doc %}
+  Shared glow preview behaviour for Silahis pages. Buttons with data-glow-btn set
+  data-glow on the nearest [data-silahis-glow-root], which retints .mh-glow-img
+  and .mh-glow-tint. When the page has a Light Color option, the matching radio
+  is selected by position so the preview and the cart stay in sync.
+{% enddoc %}
+<style>
+  [data-silahis-glow-root] .mh-glow-img { filter: none; }
+</style>
+<script>
+  (() => {
+    const root = document.currentScript.closest('[data-silahis-glow-root]') || document.querySelector('[data-silahis-glow-root]');
+    if (!root || root.dataset.glowReady) return;
+    root.dataset.glowReady = '1';
+    const order = ['sinag', 'tanglaw', 'bahaghari'];
+    const setGlow = (key, fromForm) => {
+      root.dataset.glow = key;
+      document.querySelectorAll('[data-glow-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.glowBtn === key)));
+      const active = document.querySelector('[data-glow-btn="' + key + '"] [data-glow-name]');
+      document.querySelectorAll('[data-glow-label]').forEach((l) => { if (active) l.textContent = active.textContent; });
+      if (fromForm) return;
+      const radios = [...document.querySelectorAll('input[type="radio"]')].filter((r) => /light|ilaw|glow/i.test(r.name));
+      const target = radios[order.indexOf(key)];
+      if (target && !target.checked) { target.checked = true; target.dispatchEvent(new Event('change', { bubbles: true })); }
+    };
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-glow-btn]'); if (b) setGlow(b.dataset.glowBtn); });
+    document.addEventListener('change', (e) => {
+      const r = e.target;
+      if (r.type !== 'radio' || !/light|ilaw|glow/i.test(r.name)) return;
+      const radios = [...document.querySelectorAll('input[type="radio"][name="' + CSS.escape(r.name) + '"]')];
+      const key = order[radios.indexOf(r)];
+      if (key) setGlow(key, true);
+    });
+  })();
+</script>

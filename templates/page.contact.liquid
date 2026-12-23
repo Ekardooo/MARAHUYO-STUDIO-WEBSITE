@@ -1,0 +1,155 @@
+{% block 'container', class: 'w-full max-w-page mx-auto px-margin' %}
+  {%- liquid
+    assign name_error = ''
+    assign email_error = ''
+    assign phone_error = ''
+    assign body_error = ''
+  -%}
+
+  <div class="my-12 grid grid-cols-1 overflow-hidden rounded-[28px] border border-gilt/60 md:grid-cols-5">
+    <div class="scheme-night relative flex flex-col justify-center p-8 md:col-span-2 md:p-12">
+      <div class="flex flex-col gap-4">
+        {% block 'overline', class: 'tracking-[0.15em] text-gilt' %}{{- 'contact.eyebrow' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h1', variant: 'lg', class: 'text-5xl leading-tight' %}{{ page.title | escape }}{% endblock %}
+        {%- if page.content != blank -%}
+          <div class="richtext text-on-surface-secondary">{{ page.content }}</div>
+        {%- else -%}
+          {% block 'text', variant: 'md', class: 'text-on-surface-secondary max-w-[36ch]' %}{{ 'contact.panel_body' | t }}{% endblock %}
+        {%- endif -%}
+        <ul class="mt-2 flex flex-col gap-2 text-sm">
+          <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'contact.panel_custom' | t }}{% endblock %}</li>
+          <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'contact.panel_made' | t }}{% endblock %}</li>
+          <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'contact.panel_ship' | t }}{% endblock %}</li>
+        </ul>
+        {%- if shop.email != blank -%}
+          <p class="mt-2 text-sm text-on-surface-secondary">{{ 'contact.panel_email' | t }}: <a href="mailto:{{ shop.email }}" class="text-gilt underline-offset-4 hover:underline">{{ shop.email }}</a></p>
+        {%- endif -%}
+        {%- assign contact_img = images['marahuyo-craft-hand-drawn.png'] | image_url: width: 900 -%}
+        <div class="mt-6 w-40 overflow-hidden rounded-t-full border border-[rgba(200,162,82,0.5)] md:w-48">
+          {% block 'image', fallback_src: contact_img, fallback_width: 1024, fallback_height: 1280, aspect_ratio: 'aspect-[4/5]', alt: 'Line art sketch on the studio table', sizes: '200px', class: 'size-full object-cover', attributes: 'loading="lazy"' %}{% endblock %}
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface p-8 md:col-span-3 md:p-12">
+      {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-6 text-3xl' %}{{- 'contact.card_heading' | t -}}{% endblock %}
+      {% form 'contact' %}
+        {%- if form.posted_successfully? -%}
+          <div role="status" tabindex="-1" autofocus class="mb-6 border-s-4 border-s-success bg-success/10 p-4 text-on-surface">
+            <p class="font-body text-base leading-relaxed text-pretty">{{ 'contact.success' | t }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div role="alert" tabindex="-1" autofocus class="mb-6 border-s-4 border-s-critical bg-critical/10 p-4 text-on-surface">
+            <p class="font-body text-base leading-relaxed text-pretty font-medium mb-1">{{ 'forms.form_errors_title' | t }}</p>
+            <ul class="list-disc ps-4 text-sm">
+              {% for field in form.errors %}
+                <li>{{ form.errors.translated_fields[field] | escape }} {{ form.errors.messages[field] | escape }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          {%- for field in form.errors -%}
+            {%- capture field_error_message -%}{{ form.errors.translated_fields[field] }} {{ form.errors.messages[field] }}{%- endcapture -%}
+            {%- case field -%}
+              {%- when 'name' -%}
+                {%- assign name_error = field_error_message -%}
+              {%- when 'email' -%}
+                {%- assign email_error = field_error_message -%}
+              {%- when 'phone' -%}
+                {%- assign phone_error = field_error_message -%}
+              {%- when 'body' -%}
+                {%- assign body_error = field_error_message -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        <div class="flex flex-col gap-4">
+          <div class="space-y-1.5">
+            <label for="contact-name" class="block text-sm font-medium text-on-surface">
+              {{- 'contact.name' | t -}}
+              <span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> ({{ 'forms.required' | t }})</span>
+            </label>
+            <input
+              type="text"
+              id="contact-name"
+              name="contact[name]"
+              class="border-gilt/50 bg-surface-secondary aria-invalid:border-critical"
+              value="{{ form.name | default: customer.name | escape }}"
+              autocomplete="name"
+              required
+              aria-required="true"
+              {%- if name_error != blank %} aria-invalid="true" aria-describedby="contact-name-error"{% endif %}
+            >
+            {%- if name_error != blank -%}
+              <p id="contact-name-error" class="text-sm text-critical">{{ name_error | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="contact-email" class="block text-sm font-medium text-on-surface">
+              {{- 'contact.email' | t -}}
+              <span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> ({{ 'forms.required' | t }})</span>
+            </label>
+            <input
+              type="email"
+              id="contact-email"
+              name="contact[email]"
+              class="border-gilt/50 bg-surface-secondary aria-invalid:border-critical"
+              value="{{ form.email | default: customer.email | escape }}"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="off"
+              required
+              aria-required="true"
+              {%- if email_error != blank %} aria-invalid="true" aria-describedby="contact-email-error"{% endif %}
+            >
+            {%- if email_error != blank -%}
+              <p id="contact-email-error" class="text-sm text-critical">{{ email_error | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="contact-phone" class="block text-sm font-medium text-on-surface">{{ 'contact.phone' | t }}</label>
+            <input
+              type="tel"
+              id="contact-phone"
+              name="contact[phone]"
+              class="border-gilt/50 bg-surface-secondary aria-invalid:border-critical"
+              value="{{ form.phone | escape }}"
+              autocomplete="tel"
+              {%- if phone_error != blank %} aria-invalid="true" aria-describedby="contact-phone-error"{% endif %}
+            >
+            {%- if phone_error != blank -%}
+              <p id="contact-phone-error" class="text-sm text-critical">{{ phone_error | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="contact-message" class="block text-sm font-medium text-on-surface">
+              {{- 'contact.message' | t -}}
+              <span class="text-critical ms-0.5" aria-hidden="true">*</span><span class="sr-only"> ({{ 'forms.required' | t }})</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="contact[body]"
+              class="border-gilt/50 bg-surface-secondary aria-invalid:border-critical"
+              rows="6"
+              required
+              aria-required="true"
+              {%- if body_error != blank %} aria-invalid="true" aria-describedby="contact-message-error"{% endif %}
+            >{{ form.body | escape }}</textarea>
+            {%- if body_error != blank -%}
+              <p id="contact-message-error" class="text-sm text-critical">{{ body_error | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          <div>
+            {% block 'button', type: 'submit', class: 'h-12 px-8 text-sm font-semibold rounded-button' %}{{- 'contact.submit' | t -}}{% endblock %}
+          </div>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+{% endblock %}

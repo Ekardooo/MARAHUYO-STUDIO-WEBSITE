@@ -1,0 +1,48 @@
+{% doc %}
+  Photo-slide picker for Pahina: 6 / 9 / 12 chips that update every
+  [data-sp-price="diwa"] and [data-sp-price="hiraya"] price inside the
+  surrounding <mh-slide-prices> element. Prices come from the product's
+  variants (Edition x Slides), with typed fallbacks.
+
+  @param {object} product - The Pahina product.
+  @param {string} id - Unique name for the radio group.
+  @param {string} [class] - Utilities for the root element.
+{% enddoc -%}
+{%- liquid
+  assign counts = '6,9,12' | split: ','
+  assign fb_diwa = '139900,159900,179900' | split: ','
+  assign fb_hiraya = '159900,179900,199900' | split: ','
+-%}
+<fieldset class="m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0 {{ class }}">
+  <legend class="sr-only">{{ 'mh.pstudio.step_slides' | t }}</legend>
+  <span class="me-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#7A5C27]" aria-hidden="true">{{ 'mh.pstudio.step_slides' | t }}</span>
+  {%- for c in counts -%}
+    <label class="flex h-9 cursor-pointer items-center rounded-full border border-gilt/60 bg-[#FFFDF8]/85 px-4 text-sm font-semibold text-[#2B1E16] transition-colors hover:border-gilt has-[:checked]:border-gilt has-[:checked]:bg-gilt has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+      <input type="radio" name="{{ id }}" value="{{ c }}" class="sr-only" data-sp-count {% if forloop.first %}checked{% endif %}>
+      {{- 'mh.pstudio.count_n' | t: count: c -}}
+    </label>
+  {%- endfor -%}
+</fieldset>
+<script type="application/json" data-sp-prices>
+  {
+  {%- for c in counts -%}
+    {%- liquid
+      assign i = forloop.index0
+      assign p_d = fb_diwa[i] | plus: 0
+      assign p_h = fb_hiraya[i] | plus: 0
+      for v in product.variants
+        assign n = v.option2 | split: ' ' | first
+        if n == c
+          if v.option1 contains 'Diwa'
+            assign p_d = v.price
+          elsif v.option1 contains 'Hiraya'
+            assign p_h = v.price
+          endif
+        endif
+      endfor
+    -%}
+    {{ c | json }}: {"diwa": {{ p_d | money_without_trailing_zeros | json }}, "hiraya": {{ p_h | money_without_trailing_zeros | json }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  }
+</script>
+<script type="module" src="{{ 'mh-slide-prices.js' | asset_url }}"></script>

@@ -1,0 +1,250 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Base",
+    "theme_version": "1.0.0",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:settings.colors",
+    "settings": [
+      {
+        "type": "color_palette",
+        "id": "color_palette",
+        "default": {
+          "surface": "#FFFFFF",
+          "on_surface": "#171717",
+          "surface_2": "#F5F5F5",
+          "accent": "#2563EB",
+          "interactive": "#171717"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:settings.fonts",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_primary_font",
+        "default": "manrope_n4",
+        "label": "t:typography.primary_font"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "inter_n4",
+        "label": "t:typography.secondary_font"
+      }
+    ]
+  },
+  {
+    "name": "t:settings.border_radius",
+    "settings": [
+      {
+        "type": "select",
+        "id": "border_radius_buttons",
+        "label": "t:general.buttons",
+        "default": "rounded",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "border_radius_cards",
+        "label": "t:general.cards",
+        "default": "sharp",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "border_radius_forms",
+        "label": "t:general.forms",
+        "default": "rounded",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "t:general.sharp"
+          },
+          {
+            "value": "rounded",
+            "label": "t:general.rounded"
+          },
+          {
+            "value": "pill",
+            "label": "t:general.pill"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "t:settings.marahuyo",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings.marahuyo_surfaces"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg",
+        "label": "t:settings.announcement_bg",
+        "default": "#C9A45C"
+      },
+      {
+        "type": "color",
+        "id": "announcement_text",
+        "label": "t:settings.announcement_text",
+        "default": "#170F0A"
+      },
+      {
+        "type": "color",
+        "id": "color_deep",
+        "label": "t:settings.color_deep",
+        "default": "#1F150F"
+      },
+      {
+        "type": "color",
+        "id": "color_ivory",
+        "label": "t:settings.color_ivory",
+        "default": "#FBF8F3"
+      },
+      {
+        "type": "header",
+        "content": "t:settings.marahuyo_gold"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "t:settings.color_gold",
+        "default": "#C8A252"
+      },
+      {
+        "type": "color",
+        "id": "color_gold_hover",
+        "label": "t:settings.color_gold_hover",
+        "default": "#E5C170"
+      },
+      {
+        "type": "range",
+        "id": "gold_hairline_opacity",
+        "label": "t:settings.gold_hairline_opacity",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 35
+      },
+      {
+        "type": "header",
+        "content": "t:settings.marahuyo_text"
+      },
+      {
+        "type": "color",
+        "id": "color_text_body_light",
+        "label": "t:settings.color_text_body_light",
+        "default": "#5C4A3E"
+      },
+      {
+        "type": "color",
+        "id": "color_text_heading_dark",
+        "label": "t:settings.color_text_heading_dark",
+        "default": "#F8F4EE"
+      },
+      {
+        "type": "color",
+        "id": "color_text_body_dark",
+        "label": "t:settings.color_text_body_dark",
+        "default": "#D8CFC2"
+      },
+      {
+        "type": "header",
+        "content": "t:settings.marahuyo_glow"
+      },
+      {
+        "type": "color",
+        "id": "glow_sinag",
+        "label": "t:settings.glow_sinag",
+        "default": "#FFF4DC"
+      },
+      {
+        "type": "color",
+        "id": "glow_aninag",
+        "label": "t:settings.glow_aninag",
+        "default": "#F4A950"
+      },
+      {
+        "type": "color",
+        "id": "glow_tanglaw",
+        "label": "t:settings.glow_tanglaw",
+        "default": "#F5F9FF"
+      },
+      {
+        "type": "header",
+        "content": "t:settings.marahuyo_filigree"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_filigree",
+        "label": "t:settings.show_filigree",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "filigree_size",
+        "label": "t:settings.filigree_size",
+        "default": "md",
+        "options": [
+          {
+            "value": "sm",
+            "label": "t:settings.size_sm"
+          },
+          {
+            "value": "md",
+            "label": "t:settings.size_md"
+          },
+          {
+            "value": "lg",
+            "label": "t:settings.size_lg"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "filigree_opacity",
+        "label": "t:settings.filigree_opacity",
+        "min": 0.2,
+        "max": 1,
+        "step": 0.1,
+        "default": 0.8
+      }
+    ]
+  }
+]

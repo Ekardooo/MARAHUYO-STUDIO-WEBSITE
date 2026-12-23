@@ -1,0 +1,79 @@
+{%- doc -%}
+  Add-to-cart form for a Pahina slide add-on: quantity stepper, the upload fields that slide needs, and the button.
+  Slide Only adds without leaving the page and opens the cart drawer. Regular Photo and WebAR Photo carry uploaded
+  files, so they post natively and land on the cart page with the files attached to the line.
+
+  @param {object} product - The slide add-on product.
+  @param {string} [uid] - Unique suffix for element ids on pages that show the same product twice.
+  @param {boolean} [large] - Roomier layout for the product page.
+{%- enddoc -%}
+{%- liquid
+  assign kind = 'slide'
+  if product.handle contains 'webar'
+    assign kind = 'webar'
+  elsif product.handle contains 'regular'
+    assign kind = 'regular'
+  endif
+  assign v = product.selected_or_first_available_variant
+  assign fid = 'pslide-' | append: product.id | append: uid
+  if large
+    assign btn_h = 'h-12 px-7 text-base'
+  else
+    assign btn_h = 'h-10 px-5 text-sm'
+  endif
+-%}
+{%- capture qty -%}
+  <div class="inline-flex h-10 items-center rounded-full border border-border" data-mh-qty>
+    <button type="button" class="flex size-10 items-center justify-center rounded-full text-lg hover:text-accent" data-mh-qty-step="-1" aria-label="{{ 'mh.slides.qty_minus' | t: title: product.title | escape }}">−</button>
+    <label for="{{ fid }}-qty" class="sr-only">{{ 'mh.slides.qty_label' | t }}</label>
+    <input id="{{ fid }}-qty" type="number" name="quantity" value="1" min="1" max="24" inputmode="numeric" class="h-full w-10 border-0 bg-transparent p-0 text-center text-sm tabular-nums [appearance:textfield] focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none">
+    <button type="button" class="flex size-10 items-center justify-center rounded-full text-lg hover:text-accent" data-mh-qty-step="1" aria-label="{{ 'mh.slides.qty_plus' | t: title: product.title | escape }}">+</button>
+  </div>
+{%- endcapture -%}
+{%- capture submit -%}
+  <button type="submit" name="add" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#2B1E16] font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60"{% unless v.available %} disabled{% endunless %}>
+    {%- if v.available -%}{{ 'mh.slides.add' | t }}{%- else -%}{{ 'mh.studio.unavailable' | t }}{%- endif -%}
+  </button>
+  {%- if v.available -%}
+    <button type="submit" name="return_to" value="/checkout" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#C5A059] px-4 font-semibold text-[#2B1E16] hover:bg-[#D4B36E]">{{ 'mh.ck.checkout_now' | t }}</button>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if kind == 'slide' -%}
+  <s-product-form class="block" data-product-form data-product-id="{{ product.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+    <form action="{{ routes.cart_add_url }}" method="post" class="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {{ qty }}{{ submit }}
+    </form>
+    <p data-add-to-cart-error role="alert" hidden class="mt-2 text-xs text-sale"></p>
+  </s-product-form>
+{%- else -%}
+  <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="flex flex-col gap-3" data-mh-guard novalidate>
+    <input type="hidden" name="form_type" value="product">
+    <input type="hidden" name="id" value="{{ v.id }}">
+    <div class="flex flex-col gap-1" data-mh-step>
+      <span class="text-xs font-semibold" id="{{ fid }}-photo-label" data-mh-step-head>{{ 'mh.slides.photo_label' | t }}</span>
+      <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(200,162,82,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
+        <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2B1E16] px-4 text-xs font-medium text-[#D4B36E]" aria-hidden="true">{{ 'mh.slides.choose_photo' | t }}</span>
+        <span class="min-w-0 truncate text-xs text-on-surface-secondary" data-mh-file-name data-empty="{{ 'mh.slides.no_photo' | t | escape }}">{{ 'mh.slides.no_photo' | t }}</span>
+        <input id="{{ fid }}-photo" type="file" name="properties[Slide Photo]" accept="image/jpeg,image/png,image/heic,image/webp" required aria-labelledby="{{ fid }}-photo-label" class="absolute inset-0 size-full cursor-pointer opacity-0">
+      </label>
+    </div>
+    {%- if kind == 'webar' -%}
+      <div class="flex flex-col gap-1" data-mh-step>
+        <span class="text-xs font-semibold" id="{{ fid }}-video-label" data-mh-step-head>{{ 'mh.slides.video_label' | t }}</span>
+        <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(200,162,82,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
+          <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2B1E16] px-4 text-xs font-medium text-[#D4B36E]" aria-hidden="true">{{ 'mh.slides.choose_video' | t }}</span>
+          <span class="min-w-0 truncate text-xs text-on-surface-secondary" data-mh-file-name data-empty="{{ 'mh.slides.no_video' | t | escape }}">{{ 'mh.slides.no_video' | t }}</span>
+          <input id="{{ fid }}-video" type="file" name="properties[Slide Video]" accept="video/mp4,video/quicktime,video/*" required aria-labelledby="{{ fid }}-video-label" class="absolute inset-0 size-full cursor-pointer opacity-0">
+        </label>
+      </div>
+      <p class="m-0 -mt-2 text-xs text-on-surface-secondary">{{ 'mh.slides.video_hint' | t }}</p>
+    {%- endif -%}
+    <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.slides.same_photo_hint' | t }}</p>
+    <div class="flex flex-wrap items-center gap-2">{{ qty }}{{ submit }}</div>
+  </form>
+{%- endif -%}
+<script type="module" src="{{ 'mh-qty.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>

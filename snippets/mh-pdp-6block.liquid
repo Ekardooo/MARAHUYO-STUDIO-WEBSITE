@@ -1,0 +1,528 @@
+{%- doc -%}
+  Unified 6-block system for the three keepsake menu pages (Memory Lamp, Living Memories, Memory Booklet).
+  Block 1 is each page's own hero; this snippet renders blocks 2–6 in the same order and style on every device:
+  2. Signature interactive proof: Silahis "Choose your glow" · Gunita living video vs still photo · Pahina 6/9/12 slide count
+  3. What goes into it: three anatomy cards
+  4. Compact 3-tier editions (shared Compare Editions, locked to this keepsake)
+  5. Complete your keepsake: three add-ons with Quick add
+  6. Stories, guide & FAQ: reviews, delivery estimate with rush, care tips and the FAQ accordion
+  Copy: mh.u6.*, home.glow.*, home.heart.*, mh.pdp.* · Styles: assets/marahuyo-product-unified.css · Script: assets/mh-pdp.js + inline below.
+
+  @param {object} product - The keepsake product
+  @param {string} key - sil, gun or pah
+  @param {string} [studio] - Personalize / studio URL
+  @param {string} [extra] - Markup shown inside block 2 under the proof
+  @param {string} [part] - 'proof' renders only the jump links and block 2; 'rest' renders blocks 3–6 (the Pahina page puts its slide viewer between them); blank renders everything
+{%- enddoc -%}
+{%- liquid
+  assign pp = product
+  assign k = key
+  assign go = studio | default: pp.url
+  assign uid = pp.id | default: k
+
+  case k
+    when 'sil'
+      assign kname = 'Silahis'
+      assign rv_kw = 'silahis,lamp'
+      assign add_handles = 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,5v-usb-wall-adapter-plug'
+    when 'gun'
+      assign kname = 'Gunita'
+      assign rv_kw = 'gunita,magnet,living'
+      assign add_handles = 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,gunita-living-memory-polaroid-print-upgrade'
+    else
+      assign kname = 'Pahina'
+      assign rv_kw = 'pahina,booklet'
+      assign add_handles = 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,printed-reference-photo-4r-keepsake-print'
+  endcase
+  assign rush = all_products['rush-priority-processing-24-48-hr-dispatch']
+  assign slide_min = all_products['pahina-photo-slide-only'].price | money_without_trailing_zeros
+-%}
+{{ 'marahuyo-product-unified.css' | asset_url | stylesheet_tag }}
+{%- unless part == 'rest' -%}
+<div class="mh-u6 bg-[#F8F4EE] text-[#2B1E16]" data-key="{{ k }}">
+  <nav class="mh-u6__jump" aria-label="{{ 'mh.pdp.jump' | t | escape }}">
+    <ul role="list">
+      {%- for n in (2..6) -%}
+        {%- assign nk = 'mh.u6.nav' | append: n -%}
+        <li><a href="#u6-{{ n }}-{{ uid }}"><span>0{{ n }}</span> {{ nk | t }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  {%- comment -%} ===== 2. Signature interactive proof ===== {%- endcomment -%}
+  <section id="u6-2-{{ uid }}" class="mh-band mh-band--cream mh-u6__sec" aria-labelledby="u6-2h-{{ uid }}">
+    <div class="mh-band__in">
+      {%- case k -%}
+        {%- when 'sil' -%}
+          {%- assign img_glow = images['marahuyo-glow-preview-lamp.png'] -%}
+          <div class="mh-band__head">
+            <p class="mh-u6__step"><span>02</span>{{ 'home.glow.eyebrow' | t }}</p>
+            <h2 id="u6-2h-{{ uid }}" class="mh-band__title">{{ 'home.glow.heading' | t }}</h2>
+            <p class="mh-band__sub">{{ 'home.glow.body_short' | t }}</p>
+          </div>
+          <div class="mh-proof mh-glow-scope">
+            <fieldset class="mh-proof__opts">
+              <legend class="sr-only">{{ 'home.glow.legend' | t }}</legend>
+              {%- assign glows = 'sinag,tanglaw,bahaghari' | split: ',' -%}
+              {%- for g in glows -%}
+                <label class="mh-proof__opt">
+                  <input type="radio" name="u6-glow-{{ uid }}" id="glow-{{ g }}" value="{{ g }}" class="sr-only"{% if forloop.first %} checked{% endif %}>
+                  <span class="mh-proof__sw mh-proof__sw--{{ g }}" aria-hidden="true"></span>
+                  {%- assign gk = 'home.glow.' | append: g -%}{%- assign gn = gk | append: '_note' -%}
+                  <span class="mh-proof__lbl"><b>{{ gk | t }}</b><span>{{ gn | t }}</span></span>
+                </label>
+              {%- endfor -%}
+              {%- comment -%} v5 room dimmer: dims the room around the lamp so its aura shows the way it does at night. Preview only; it changes nothing in the order. {%- endcomment -%}
+              <div class="mh-dim">
+                <label for="u6-dim-{{ uid }}" class="mh-dim__lbl"><span>{{ 'mh.v5.dim_label' | t }}</span><span class="mh-dim__ends" aria-hidden="true">{{ 'mh.v5.dim_bright' | t }} · {{ 'mh.v5.dim_dark' | t }}</span></label>
+                <input type="range" id="u6-dim-{{ uid }}" class="mh-dim__range" min="0" max="100" step="1" value="40" data-dim aria-valuetext="{{ 'mh.v5.dim_label' | t | escape }} 40%">
+              </div>
+              <p class="mh-proof__fine">{{ 'home.glow.included' | t }}</p>
+              <a href="{{ go }}" class="mh-u6__cta">{{ 'home.glow.cta_short' | t }} <span aria-hidden="true">→</span></a>
+            </fieldset>
+            <div class="mh-proof__stage mh-proof__stage--night" data-dim-stage style="--room: .4">
+              {%- if img_glow != blank -%}{{ img_glow | image_url: width: 1000 | image_tag: widths: '480,720,1000', sizes: '(min-width: 768px) 44vw, 92vw', loading: 'lazy', alt: 'Silahis lamp with a mother and son portrait, shown in the selected light' }}{%- endif -%}
+              {% render 'mh-glow-layers', base_line: '79%' %}
+              <span class="mh-dim__room" aria-hidden="true"></span>
+              <span class="mh-dim__aura" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          {%- comment -%} v5 "Make it truly yours.": artwork styles, then the order-to-proof steps. Style icons are simple drawings, never other acrylic designs. Copy: mh.v5.yours_* {%- endcomment -%}
+          <div class="mh-yours">
+            <div class="mh-band__head">
+              <p class="mh-u6__step">{{ 'mh.v5.yours_eyebrow' | t }}</p>
+              <h3 class="mh-band__title">{{ 'mh.v5.yours_heading' | t }}</h3>
+              <p class="mh-band__sub">{{ 'mh.v5.yours_body' | t }}</p>
+            </div>
+            <ul role="list" class="mh-yours__styles">
+              {%- for s in (1..3) -%}
+                {%- assign sn = 'mh.v5.style_' | append: s -%}{%- assign sd = sn | append: '_note' -%}
+                <li class="mh-yours__style">
+                  <span class="mh-yours__icon" aria-hidden="true">
+                    {%- case s -%}
+                      {%- when 1 -%}<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50c0-8 3-12 8-14-5-2-8-7-8-13 0-7 4-11 9-11s9 4 9 11c0 6-3 11-8 13 5 2 8 6 8 14"/><path d="M29 24c1 1 2 1 3 0M36 24c1 1 2 1 3 0"/><path d="M31 30c2 1.5 4 1.5 6 0"/></svg>
+                      {%- when 2 -%}<svg viewBox="0 0 64 64" fill="currentColor"><path d="M33 12c6 0 10 5 10 11 0 4-1 7-3 9l1 4 3 1c5 2 8 6 8 13H18c0-7 3-11 8-13l4-1v-3c-3-2-6-6-6-10 0-6 4-11 9-11z"/></svg>
+                      {%- else -%}<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="32" cy="24" r="9"/><path d="M18 50c2-8 8-12 14-12s12 4 14 12"/></svg>
+                    {%- endcase -%}
+                  </span>
+                  <b>{{ sn | t }}</b>
+                  <span>{{ sd | t }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+            <ol role="list" class="mh-yours__steps">
+              {%- for s in (1..3) -%}{%- assign st = 'mh.v5.yours_step_' | append: s -%}<li><span>{{ s }}</span>{{ st | t }}</li>{%- endfor -%}
+            </ol>
+            <a href="{{ go }}" class="mh-u6__cta">{{ 'mh.v5.yours_cta' | t }} <span aria-hidden="true">→</span></a>
+          </div>
+
+        {%- when 'gun' -%}
+          {%- comment -%} v5 Gunita proof (23 Dec 2026): six print styles on one family photo, a waveform toggle that shows the living video playing (no app, right in the browser) or the still print, and live "from" prices per set format. Copy: mh.v5.g_* {%- endcomment -%}
+          {%- liquid
+            assign g_styles = 'classic,mini,square,film,wallet,arch' | split: ','
+            assign g_std = nil
+            assign g_lrg = nil
+            for v in pp.variants
+              if v.option1 contains 'Large'
+                if g_lrg == nil or v.price < g_lrg
+                  assign g_lrg = v.price
+                endif
+              else
+                if g_std == nil or v.price < g_std
+                  assign g_std = v.price
+                endif
+              endif
+            endfor
+            assign g_std_m = g_std | money_without_trailing_zeros
+            assign g_lrg_m = g_lrg | money_without_trailing_zeros
+          -%}
+          <div class="mh-band__head">
+            <p class="mh-u6__step"><span>02</span>{{ 'mh.v5.g_eyebrow' | t }}</p>
+            <h2 id="u6-2h-{{ uid }}" class="mh-band__title">{{ 'mh.v5.g_heading' | t }}</h2>
+            <p class="mh-band__sub">{{ 'mh.v5.g_body' | t }}</p>
+          </div>
+          <div class="mh-proof mh-g5" data-g5 data-style="classic" data-wave="on">
+            <div class="mh-proof__opts">
+              <fieldset class="mh-g5__styles">
+                <legend class="mh-proof__ptitle">{{ 'mh.v5.g_styles_legend' | t }}</legend>
+                {%- for s in g_styles -%}
+                  {%- assign sk = 'mh.v5.g_style_' | append: s -%}
+                  <label class="mh-g5__style">
+                    <input type="radio" name="u6-gstyle-{{ uid }}" value="{{ s }}" class="sr-only" data-g5-style{% if forloop.first %} checked{% endif %}>
+                    <span class="mh-g5__mini mh-g5__mini--{{ s }}" aria-hidden="true"></span>
+                    <span class="mh-g5__name">{{ sk | t }}</span>
+                  </label>
+                {%- endfor -%}
+              </fieldset>
+              <button type="button" class="mh-g5__wave" data-g5-wave aria-pressed="true">
+                <span class="mh-g5__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="mh-g5__wave-on">{{ 'mh.v5.g_wave_on' | t }}</span><span class="mh-g5__wave-off">{{ 'mh.v5.g_wave_off' | t }}</span>
+              </button>
+              <p class="mh-proof__fine">{{ 'mh.v5.g_webar' | t }}</p>
+              <ul role="list" class="mh-proof__plist mh-g5__prices">
+                {%- if g_std -%}<li><span>{{ 'mh.v5.g_std' | t }}</span><b>{{ 'home.cards01b.from' | t: price: g_std_m }}</b></li>{%- endif -%}
+                {%- if g_lrg -%}<li><span>{{ 'mh.v5.g_lrg' | t }}</span><b>{{ 'home.cards01b.from' | t: price: g_lrg_m }}</b></li>{%- endif -%}
+              </ul>
+              <a href="{{ go }}" class="mh-u6__cta">{{ 'mh.u6.personalize' | t }} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="mh-proof__stage mh-g5__stage">
+              {%- for s in g_styles -%}
+                {%- assign fam = 'marahuyo-family-' | append: forloop.index | append: '.jpg' -%}
+                {%- assign fam_img = images[fam] | default: images['marahuyo-review-fridge-family.png'] -%}
+                {%- assign sk = 'mh.v5.g_style_' | append: s -%}
+                <figure class="mh-g5__print mh-g5__print--{{ s }}" data-g5-print="{{ s }}">
+                  <span class="mh-g5__photo">
+                    {%- if fam_img != blank -%}{%- assign fam_alt = sk | t | prepend: 'Gunita ' | append: ' print of a family photo' -%}{{ fam_img | image_url: width: 700 | image_tag: widths: '360,520,700', sizes: '(min-width: 768px) 24vw, 60vw', loading: 'lazy', alt: fam_alt }}{%- endif -%}
+                    <span class="mh-g5__play" aria-hidden="true"></span>
+                    <span class="mh-g5__vbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  </span>
+                </figure>
+              {%- endfor -%}
+              <span class="mh-g5__chip" aria-live="polite"><span class="mh-g5__wave-on">{{ 'mh.v5.g_chip_on' | t }}</span><span class="mh-g5__wave-off">{{ 'mh.v5.g_chip_off' | t }}</span></span>
+            </div>
+          </div>
+
+        {%- else -%}
+          {%- liquid
+            assign counts = '6,9,12' | split: ','
+            assign eds = 'Diwa,Tala,Hiraya' | split: ','
+          -%}
+          <div class="mh-band__head">
+            <p class="mh-u6__step"><span>02</span>{{ 'mh.u6.pah_eyebrow' | t }}</p>
+            <h2 id="u6-2h-{{ uid }}" class="mh-band__title">{{ 'mh.u6.pah_heading' | t }}</h2>
+            <p class="mh-band__sub">{{ 'mh.u6.pah_body' | t }}</p>
+          </div>
+          <div class="mh-proof mh-proof--pah" data-slide-switch>
+            <fieldset class="mh-proof__opts mh-proof__opts--row">
+              <legend class="sr-only">{{ 'mh.u6.pah_legend' | t }}</legend>
+              {%- for c in counts -%}
+                <label class="mh-proof__opt mh-proof__opt--count">
+                  <input type="radio" name="u6-slides-{{ uid }}" value="{{ c }}" class="sr-only" data-count="{{ c }}"{% if c == '12' %} checked{% endif %}>
+                  <b>{{ c }}</b><span>{{ 'mh.u6.pah_count' | t: count: c }}</span>
+                </label>
+              {%- endfor -%}
+            </fieldset>
+            {%- comment -%} v5 chapter switcher (I · II · III) and cover swatches. Each chapter lights its share of the chosen slides with a gold shimmer; the swatches recolour the cover. Preview only; choices are made in the studio. Copy: mh.v5.p_* {%- endcomment -%}
+            <div class="mh-p5" data-p5>
+              <div class="mh-p5__chapters" role="group" aria-label="{{ 'mh.v5.p_ch_label' | t | escape }}">
+                {%- for n in (1..3) -%}
+                  {%- assign roman = 'I,II,III' | split: ',' -%}
+                  <button type="button" class="mh-p5__ch" data-p5-ch="{{ n }}" aria-pressed="{% if n == 1 %}true{% else %}false{% endif %}"><span class="mh-p5__roman">{{ roman[forloop.index0] }}</span><span class="sr-only">{{ 'mh.v5.p_ch' | t: n: n }}</span></button>
+                  {%- unless forloop.last -%}<span class="mh-p5__dash" aria-hidden="true"></span>{%- endunless -%}
+                {%- endfor -%}
+              </div>
+              <p class="mh-p5__cap" aria-live="polite">
+                {%- for n in (1..3) -%}{%- assign ck = 'mh.v5.p_ch_' | append: n -%}<span data-p5-cap="{{ n }}"{% unless n == 1 %} hidden{% endunless %}>{{ ck | t }}</span>{%- endfor -%}
+              </p>
+              <div class="mh-p5__swatches" role="group" aria-label="{{ 'mh.pstudio.step_cover' | t | escape }}">
+                {%- assign covers = 'kamagong,abaca,terracotta,sage' | split: ',' -%}
+                {%- for c in covers -%}
+                  {%- assign cn = 'mh.pstudio.cover_' | append: c -%}
+                  <button type="button" class="mh-p5__sw mh-p5__sw--{{ c }}" data-p5-cover="{{ c }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span class="sr-only">{{ cn | t }}</span></button>
+                {%- endfor -%}
+                <span class="mh-p5__swname" data-p5-cover-name aria-live="polite">{{ 'mh.pstudio.cover_kamagong' | t }}</span>
+              </div>
+            </div>
+            <div class="mh-acc-strip" aria-hidden="true">
+              <span class="mh-acc-strip__cover"></span>
+              {%- for i in (1..12) -%}<span class="mh-acc-strip__f" data-i="{{ i }}"></span>{%- endfor -%}
+            </div>
+            {%- for c in counts -%}
+              <ul role="list" class="mh-proof__plist mh-proof__plist--row" data-show-count="{{ c }}">
+                {%- for e in eds -%}
+                  {%- assign vp = nil -%}{%- assign slabel = c | append: ' Slides' -%}
+                  {%- for v in pp.variants -%}{%- if v.option1 contains e and v.option2 == slabel -%}{%- assign vp = v.price -%}{%- endif -%}{%- endfor -%}
+                  {%- if vp -%}<li><span>{{ e }}</span><b>{{ vp | money_without_trailing_zeros }}</b></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endfor -%}
+            <a href="{{ go }}" class="mh-u6__cta">{{ 'mh.u6.personalize' | t }} <span aria-hidden="true">→</span></a>
+          </div>
+      {%- endcase -%}
+      {%- if extra != blank -%}<div class="mh-u6__extra">{{ extra }}</div>{%- endif -%}
+    </div>
+  </section>
+</div>
+<script>
+  (() => {
+    /* Block 2: the Pahina slide count drives the accordion strip, the price list and the page's slide viewer. */
+    document.querySelectorAll('[data-slide-switch]').forEach((box) => {
+      if (box.dataset.ready) return;
+      box.dataset.ready = '1';
+      const apply = (n) => {
+        box.dataset.count = n;
+        const viewer = document.querySelector('mh-pahina-flipper');
+        if (!viewer) return;
+        customElements.whenDefined('mh-pahina-flipper').then(() => { if (typeof viewer.setCount === 'function') viewer.setCount(Number(n)); });
+      };
+      /* v5: chapters I · II · III light their share of the chosen slides with a gold shimmer; swatches recolour the cover. */
+      let chapter = 1;
+      const paintChapter = (shimmer) => {
+        const count = Number(box.dataset.count || 12);
+        const per = count / 3;
+        box.querySelectorAll('.mh-acc-strip__f').forEach((f) => {
+          const i = Number(f.dataset.i);
+          f.classList.toggle('is-ch', i <= count && i > (chapter - 1) * per && i <= chapter * per);
+        });
+        box.querySelectorAll('[data-p5-ch]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.p5Ch) === chapter)));
+        box.querySelectorAll('[data-p5-cap]').forEach((c) => { c.hidden = Number(c.dataset.p5Cap) !== chapter; });
+        if (shimmer) { box.classList.remove('is-shim'); void box.offsetWidth; box.classList.add('is-shim'); }
+      };
+      box.addEventListener('click', (e) => {
+        const ch = e.target.closest('[data-p5-ch]');
+        if (ch) { chapter = Number(ch.dataset.p5Ch); paintChapter(true); return; }
+        const cv = e.target.closest('[data-p5-cover]');
+        if (cv) {
+          box.dataset.cover = cv.dataset.p5Cover;
+          box.querySelectorAll('[data-p5-cover]').forEach((b) => b.setAttribute('aria-pressed', String(b === cv)));
+          const nm = box.querySelector('[data-p5-cover-name]');
+          if (nm) nm.textContent = cv.textContent.trim();
+        }
+      });
+      box.addEventListener('change', (e) => { const r = e.target.closest('[data-count]'); if (r) { apply(r.value); paintChapter(true); } });
+      const first = box.querySelector('[data-count]:checked');
+      if (first) apply(first.value);
+      paintChapter(false);
+    });
+
+    /* v5 Gunita: print style and the living-video waveform toggle. */
+    document.querySelectorAll('[data-g5]').forEach((g) => {
+      g.addEventListener('change', (e) => { const r = e.target.closest('[data-g5-style]'); if (r) g.dataset.style = r.value; });
+      const w = g.querySelector('[data-g5-wave]');
+      if (w) w.addEventListener('click', () => {
+        const on = w.getAttribute('aria-pressed') !== 'true';
+        w.setAttribute('aria-pressed', String(on));
+        g.dataset.wave = on ? 'on' : 'off';
+      });
+    });
+
+    /* v5 Silahis room dimmer: darker room, stronger aura. */
+    document.querySelectorAll('[data-dim]').forEach((r) => {
+      const stage = r.closest('.mh-proof')?.querySelector('[data-dim-stage]');
+      if (!stage) return;
+      const label = r.getAttribute('aria-valuetext').replace(/\d+%$/, '');
+      const set = () => { stage.style.setProperty('--room', (r.value / 100).toFixed(2)); r.setAttribute('aria-valuetext', label + r.value + '%'); };
+      r.addEventListener('input', set);
+      set();
+    });
+  })();
+</script>
+{%- endunless -%}
+{%- unless part == 'proof' -%}
+<mh-pdp class="mh-pdp mh-u6 block bg-[#F8F4EE] text-[#2B1E16]" data-key="{{ k }}">
+
+  {%- comment -%} ===== 3. What goes into it ===== {%- endcomment -%}
+  <section id="u6-3-{{ uid }}" class="mh-band mh-band--linen mh-u6__sec" aria-labelledby="u6-3h-{{ uid }}">
+    <div class="mh-band__in">
+      {%- liquid
+        if k == 'sil'
+          assign in_eyebrow = 'home.heart.eyebrow' | t
+          assign in_heading = 'home.heart.heading' | t
+          assign in_sub = 'home.heart.subtitle' | t
+          assign ia1 = images['marahuyo-acrylic-couple-closeup.png']
+          assign ia2 = images['marahuyo-addon-wooden-base.png']
+          assign ia3 = images['marahuyo-base-baybayin-lip.png']
+        else
+          assign pfx = 'mh.u6.' | append: k | append: '_in'
+          assign in_eyebrow = pfx | append: '_eyebrow' | t
+          assign in_heading = pfx | append: '_heading' | t
+          assign in_sub = pfx | append: '_sub' | t
+          if k == 'gun'
+            assign ia1 = images['marahuyo-shop-gunita-set.png']
+            assign ia2 = images['marahuyo-gunita-living-magnets.png']
+            assign ia3 = images['marahuyo-gunita-phone-scan.png']
+          else
+            assign ia1 = images['marahuyo-pahina-hero-closed.png']
+            assign ia2 = images['marahuyo-pahina-hero-extending.png']
+            assign ia3 = images['pahina-official-slide-webar-photo.png']
+          endif
+        endif
+      -%}
+      <div class="mh-band__head">
+        <p class="mh-u6__step"><span>03</span>{{ in_eyebrow }}</p>
+        <h2 id="u6-3h-{{ uid }}" class="mh-band__title">{{ in_heading }}</h2>
+        <p class="mh-band__sub">{{ in_sub }}</p>
+      </div>
+      <ul class="mh-anat" role="list">
+        {%- for n in (1..3) -%}
+          {%- liquid
+            case n
+              when 1
+                assign im = ia1
+              when 2
+                assign im = ia2
+              else
+                assign im = ia3
+            endcase
+            if k == 'sil'
+              assign cp = 'home.heart.card_' | append: n
+              assign c_e = cp | append: '_eyebrow' | t
+              assign c_t = cp | append: '_title' | t
+              assign c_b = cp | append: '_body' | t
+              assign c_s = cp | append: '_tag' | t
+            else
+              assign cp = 'mh.u6.' | append: k | append: '_in' | append: n
+              assign c_e = cp | append: '_e' | t
+              assign c_t = cp | append: '_t' | t
+              assign c_b = cp | append: '_b' | t
+              if k == 'gun' and n == 3
+                comment
+                  Gunita no longer sells a cheaper still-photo variant (Format × Edition since 23 Dec 2026), so this card has no price note.
+                endcomment
+                assign c_s = ''
+              elsif k == 'pah' and n == 3
+                assign c_s = cp | append: '_s' | t: price: slide_min
+              else
+                assign c_s = cp | append: '_s' | t
+              endif
+            endif
+          -%}
+          <li class="mh-anat__card">
+            <div class="mh-anat__img">{%- if im != blank -%}{{ im | image_url: width: 800 | image_tag: widths: '400,600,800', sizes: '(min-width: 768px) 30vw, 92vw', loading: 'lazy', alt: c_t }}{%- endif -%}</div>
+            <div class="mh-anat__body">
+              <span class="mh-anat__e">{{ c_e }}</span>
+              <h3 class="mh-anat__t">{{ c_t }}</h3>
+              <p class="mh-anat__b">{{ c_b }}</p>
+              {%- if c_s != blank -%}<p class="mh-anat__s">{{ c_s }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} ===== 4. Compact 3-tier editions ===== {%- endcomment -%}
+  {%- assign cmp_id = 'pdp-cmp-' | append: uid -%}
+  <section id="u6-4-{{ uid }}" class="mh-u6__sec mh-u6__eds bg-[#F5EFE6]" aria-label="{{ 'mh.cmp.heading' | t | escape }}">
+    <span id="mh-editions" class="block scroll-mt-28" aria-hidden="true"></span>
+    <p class="mh-u6__step mh-u6__step--center"><span>04</span>{{ 'mh.u6.nav4' | t }}</p>
+    {% render 'mh-edition-compare', only: k, id: cmp_id %}
+  </section>
+
+  {%- comment -%} ===== 5. Complete your keepsake ===== {%- endcomment -%}
+  {%- assign add_id = 'u6-5-' | append: uid -%}
+  <div id="{{ add_id }}" class="mh-u6__sec mh-u6__add">
+    {% render 'mh-addons-strip', handles: add_handles, name: kname, id: 'u6-add', eyebrow: 'mh.u6.nav5' %}
+  </div>
+
+  {%- comment -%} ===== 6. Stories, guide & FAQ ===== {%- endcomment -%}
+  {%- liquid
+    assign all_rv = shop.metaobjects.marahuyo_review.values
+    assign kws = rv_kw | split: ','
+    assign match_ct = 0
+    for r in all_rv
+      assign rk = r.keepsake.value | downcase
+      for w in kws
+        if w != blank and rk contains w
+          assign match_ct = match_ct | plus: 1
+          break
+        endif
+      endfor
+    endfor
+    assign use_match = false
+    if match_ct > 0
+      assign use_match = true
+    endif
+    assign rv_sum = 0
+    assign rv_n = 0
+  -%}
+  {%- capture rv_cards -%}
+    {%- for r in all_rv -%}
+      {%- if use_match -%}
+        {%- assign rk = r.keepsake.value | downcase -%}{%- assign hit = false -%}
+        {%- for w in kws -%}{%- if w != blank and rk contains w -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+        {%- unless hit -%}{%- continue -%}{%- endunless -%}
+      {%- endif -%}
+      {%- if rv_n >= 10 -%}{%- break -%}{%- endif -%}
+      {%- assign stars = r.rating.value | default: 5 | at_most: 5 | at_least: 1 -%}
+      {%- assign rv_sum = rv_sum | plus: stars -%}{%- assign rv_n = rv_n | plus: 1 -%}
+      <li class="mh-pdp-rv">
+        <p class="m-0 text-[13px] tracking-[0.2em] text-[#C9A45C]" aria-label="{{ 'mh.reviews.stars_label' | t: count: stars }}">{%- for i in (1..5) -%}<span aria-hidden="true"{% if i > stars %} class="opacity-30"{% endif %}>★</span>{%- endfor -%}</p>
+        <blockquote class="m-0 font-heading text-[1.15rem] italic leading-snug text-[#2B1E16] line-clamp-5">“{{ r.quote.value | escape }}”</blockquote>
+        <p class="m-0 mt-auto text-[12px] text-[#5C4A3E]"><b class="text-[#2B1E16]">{{ r.name.value | escape }}</b>{% if r.keepsake.value != blank %} · {{ r.keepsake.value | escape }}{% endif %}</p>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  <section id="u6-6-{{ uid }}" class="mh-u6__sec" aria-labelledby="u6-6h-{{ uid }}">
+    <div class="mh-band mh-band--dark">
+      <div class="mh-band__in">
+        <div class="mh-band__head mh-band__head--row">
+          <div>
+            <p class="mh-u6__step"><span>06</span>{{ 'mh.u6.st_eyebrow' | t }}</p>
+            <h2 id="u6-6h-{{ uid }}" class="mh-band__title">{{ 'mh.pdp.reviews_heading' | t }}</h2>
+          </div>
+          {%- if rv_n > 0 -%}
+            {%- assign avg = rv_sum | times: 1.0 | divided_by: rv_n | round: 1 -%}
+            <p class="mh-u6__avg"><b>{{ avg }}</b><span>{{ 'mh.pdp.reviews_count' | t: count: rv_n }}</span></p>
+          {%- endif -%}
+        </div>
+        {%- if rv_n > 0 -%}
+          <ul role="list" class="mh-pdp-rail mh-pdp-rail-1 m-0 list-none p-0" data-rail>{{ rv_cards }}</ul>
+        {%- else -%}
+          <p class="mh-u6__empty">{{ 'mh.reviews.empty_body' | t }}</p>
+        {%- endif -%}
+        <a href="{{ routes.root_url }}#mh-review-form" class="mh-u6__ghost">{{ 'mh.pdp.reviews_write' | t }}</a>
+      </div>
+    </div>
+
+    <div class="mh-band mh-band--linen">
+      <div class="mh-band__in mh-guide">
+        <div class="mh-guide__box">
+          <p class="mh-band__kick">{{ 'mh.u6.guide_eyebrow' | t }}</p>
+          {%- assign guk = 'mh.u6.' | append: k | append: '_guide' -%}
+          <h3 class="mh-guide__t">{{ guk | t }}</h3>
+          <ul class="mh-guide__tips" role="list">
+            {%- for n in (1..3) -%}{%- assign tk = 'mh.u6.' | append: k | append: '_g' | append: n -%}<li>{{ tk | t }}</li>{%- endfor -%}
+          </ul>
+          <div class="mh-pdp-eta mh-guide__eta rounded-[18px] bg-[#2B1E16] p-4 text-[#F8F4EE] md:p-5" data-eta data-make-min="7" data-make-max="10" data-ship-min="3" data-ship-max="7">
+            <p class="mh-guide__eta-h">{{ 'mh.pdp.eta_title' | t }}</p>
+            <ol role="list" class="m-0 mt-3 grid list-none grid-cols-3 gap-2 p-0">
+              <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_order' | t }}</span><b class="font-heading text-[1.15rem] leading-tight md:text-[1.35rem]" data-eta-today>—</b></li>
+              <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_made' | t }}</span><b class="font-heading text-[1.15rem] leading-tight md:text-[1.35rem]" data-eta-made>—</b></li>
+              <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot is-end" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_arrive' | t }}</span><b class="font-heading text-[1.15rem] leading-tight text-[#E8CF94] md:text-[1.35rem]" data-eta-arrive>—</b></li>
+            </ol>
+            <p class="m-0 mt-3 text-[11.5px] leading-snug text-[#D8CFC2]">{{ 'mh.pdp.eta_note' | t }}</p>
+            {%- if rush and rush.available -%}
+              <div class="mt-3 flex items-center gap-3 rounded-[12px] border border-[#C9A45C]/35 bg-white/5 p-2.5">
+                <span class="min-w-0 flex-1 text-[12px] leading-snug"><b class="text-[#E8CF94]">{{ 'mh.pdp.rush_title' | t }}</b> {%- assign rush_money = rush.price | money_without_trailing_zeros -%}{{ 'mh.pdp.rush_body' | t: price: rush_money }}</span>
+                <s-product-form class="shrink-0" data-product-form data-product-id="{{ rush.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                  <form action="{{ routes.cart_add_url }}" method="post">
+                    <input type="hidden" name="form_type" value="product"><input type="hidden" name="quantity" value="1"><input type="hidden" name="id" value="{{ rush.selected_or_first_available_variant.id }}">
+                    <button type="submit" name="add" class="inline-flex h-8 items-center rounded-full bg-[#C9A45C] px-3.5 text-[11.5px] font-semibold text-[#2B1E16] hover:bg-[#E8CF94]">{{ 'mh.cat.quick_add' | t }}</button>
+                  </form>
+                  <p data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[10.5px] text-[#F3B2A0]"></p>
+                </s-product-form>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="mh-guide__box">
+          <p class="mh-band__kick">{{ 'mh.u6.faq_eyebrow' | t }}</p>
+          <h3 class="mh-guide__t">{{ 'mh.u6.faq_heading' | t }}</h3>
+          <div class="mh-pdp-acc divide-y divide-[#E8DCC8]">
+            <details open>
+              <summary>{{ 'mh.pdp.acc_details' | t }}</summary>
+              <div class="mh-pdp-acc-body">{%- assign dk = 'mh.pdp.' | append: k | append: '_details' -%}<p>{{ dk | t }}</p></div>
+            </details>
+            <details>
+              <summary>{{ 'mh.pdp.acc_personal' | t }}</summary>
+              <div class="mh-pdp-acc-body">{%- assign pk = 'mh.pdp.' | append: k | append: '_personal' -%}<p>{{ pk | t }}</p></div>
+            </details>
+            <details>
+              <summary>{{ 'mh.pdp.acc_ship' | t }}</summary>
+              <div class="mh-pdp-acc-body"><p>{{ 'mh.pdp.acc_ship_body' | t }}</p></div>
+            </details>
+            <details>
+              <summary>{{ 'mh.pdp.acc_pay' | t }}</summary>
+              <div class="mh-pdp-acc-body"><p>{{ 'mh.pdp.acc_pay_body' | t }}</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</mh-pdp>
+<script type="module" src="{{ 'mh-pdp.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+{%- endunless -%}

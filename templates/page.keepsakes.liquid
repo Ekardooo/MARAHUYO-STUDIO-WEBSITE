@@ -1,0 +1,60 @@
+{%- comment -%} Keepsakes page: a full-screen scroll story of the two Marahuyo editions, Gunita rising over Silahis as the shopper scrolls (Silahis on espresso, Gunita on cream) under oversized watermarks, then an intro band with the page title, story copy, and one call to action per edition. {%- endcomment -%}
+{%- liquid
+  assign shop_url = routes.all_products_collection_url
+  assign sil_img = images['marahuyo-hero-mom-son-lamp.png'] | image_url: width: 2000 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-hero-silahis-arch.png?v=1796943702'
+  assign gun_img = images['marahuyo-gunita-living-magnets.png'] | image_url: width: 2000 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702'
+  assign silahis_url = all_products['silahis-memory-lamp'].url | default: shop_url
+  assign gunita_url = all_products['gunita-photo-magnets'].url | default: shop_url
+  assign studio_url = silahis_url
+-%}
+
+{% block 'container', padding: 'py-0', class: 'w-full', attributes: 'aria-labelledby="keepsakes-heading"' %}
+  {% block 'scroll-stack' %}
+    <article data-panel="a" class="scheme-night relative isolate flex min-h-[calc(100svh-7rem)] flex-col justify-center overflow-hidden px-margin py-24 md:ps-[max(var(--spacing-margin),calc((100vw-var(--spacing-page))/2+var(--spacing-margin)))]">
+      <div class="absolute inset-0 -z-20">
+        {% block 'image', fallback_src: sil_img, fallback_width: 1536, fallback_height: 1024, loading: 'eager', attributes: 'fetchpriority="high"', sizes: '100vw', alt: 'Silahis memory lamp glowing with a mother and son line-art portrait on a wooden base', class: 'size-full object-cover object-[40%_45%]' %}{% endblock %}
+      </div>
+      <span class="absolute inset-0 -z-10 bg-linear-to-r from-[#1f150f]/95 via-[#1f150f]/50 via-40% to-transparent max-md:bg-[#1f150f]/55" aria-hidden="true"></span>
+      <p class="pointer-events-none absolute inset-x-0 top-8 m-0 ps-6 font-heading text-[clamp(5rem,16vw,15rem)] leading-none tracking-tight text-gilt opacity-[0.12]" aria-hidden="true">{{ 'mh.sil.watermark' | t }}</p>
+      <div class="relative flex max-w-[78%] flex-col items-start gap-5 md:max-w-[min(30rem,40%)]">
+        {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-[1.02] text-gilt-bright md:text-7xl' %}{{- 'mh.reveal.sil_title_lead' | t }}<br>{{ 'mh.reveal.sil_title_accent' | t -}}{% endblock %}
+        {% block 'text', class: 'font-heading text-3xl tabular-nums' %}{{- 'mh.sil.price' | t -}}{% endblock %}
+        {% block 'text', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh.reveal.sil_body' | t -}}{% endblock %}
+        {% block 'button', url: silahis_url, variant: 'button-primary', class: 'group mt-2 inline-flex h-12 items-center gap-2 rounded-button px-8 text-sm font-semibold' %}
+          {{- 'mh.shop.explore' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+        {% endblock %}
+      </div>
+    </article>
+    <article data-panel="b" class="relative isolate flex min-h-[calc(100svh-7rem)] flex-col items-end justify-center overflow-hidden bg-surface-secondary px-margin py-24 text-end md:pe-[max(var(--spacing-margin),calc((100vw-var(--spacing-page))/2+var(--spacing-margin)))]">
+      <div class="absolute inset-0 -z-20">
+        {% block 'image', fallback_src: gun_img, fallback_width: 1536, fallback_height: 1024, loading: 'eager', sizes: '100vw', alt: 'Gunita photo magnets with a phone playing one memory as video', class: 'size-full object-cover object-[55%_50%]' %}{% endblock %}
+      </div>
+      <span class="absolute inset-0 -z-10 bg-linear-to-l from-[#F8F4EE]/95 via-[#F8F4EE]/55 via-40% to-transparent max-md:bg-[#F8F4EE]/70" aria-hidden="true"></span>
+      <p class="pointer-events-none absolute inset-x-0 top-8 m-0 pe-6 text-end font-heading text-[clamp(5rem,16vw,15rem)] leading-none tracking-tight text-accent opacity-[0.14]" aria-hidden="true">{{ 'mh.reveal.gun_watermark' | t }}</p>
+      <div class="relative flex max-w-[78%] flex-col items-end gap-5 md:max-w-[min(30rem,40%)]">
+        {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-[1.02] md:text-7xl' %}{{- 'mh.reveal.gun_title_lead' | t }}<br>{{ 'mh.reveal.gun_title_accent' | t -}}{% endblock %}
+        {% block 'text', class: 'font-heading text-3xl tabular-nums' %}{{- 'mh.gun.price' | t -}}{% endblock %}
+        {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'mh.reveal.gun_body' | t -}}{% endblock %}
+        {% block 'button', url: gunita_url, variant: 'button-primary', class: 'group mt-2 inline-flex h-12 items-center gap-2 rounded-button px-8 text-sm font-semibold' %}
+          {{- 'mh.shop.explore' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+        {% endblock %}
+      </div>
+    </article>
+  {% endblock %}
+{% endblock %}
+
+{% block 'container', padding: 'py-20', class: 'relative w-full bg-surface', attributes: 'aria-labelledby="keepsakes-heading"' %}
+  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-margin text-center">
+    <span class="text-gilt" aria-hidden="true">{%- render 'marahuyo-sunburst', class: 'h-11 w-[7.75rem]' -%}</span>
+    {% block 'overline', class: 'tracking-[0.18em] text-accent' %}{{- 'mh.reveal.page_eyebrow' | t -}}{% endblock %}
+    {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-5xl leading-tight text-balance md:text-6xl', attributes: 'id="keepsakes-heading"' %}{{- 'mh.reveal.page_heading' | t -}}{% endblock %}
+    {% block 'text', variant: 'lg', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'mh.reveal.page_body' | t -}}{% endblock %}
+    {%- if page.content != blank -%}
+      <div class="richtext max-w-2xl text-on-surface-secondary">{{ page.content }}</div>
+    {%- endif -%}
+    <div class="flex flex-wrap justify-center gap-3 pt-3">
+      {% block 'button', url: studio_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-button px-7 text-sm font-semibold' %}{{- 'mh.reveal.page_sil_cta' | t -}}{% endblock %}
+      {% block 'button', url: gunita_url, variant: 'button-outline', class: 'inline-flex h-12 items-center rounded-button px-7 text-sm font-semibold' %}{{- 'mh.reveal.page_gun_cta' | t -}}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

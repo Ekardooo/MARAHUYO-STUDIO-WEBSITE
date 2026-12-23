@@ -1,0 +1,60 @@
+{% doc %}
+  Tilt and glare cards: the caller's panels sit side by side as cards that
+  lean toward the cursor while a soft light sweeps across them, like light on
+  glossy acrylic or polished wood. On touch screens a slow sheen passes over
+  each card when it scrolls into view.
+
+  The caller's body supplies the cards as direct children marked `data-panel`.
+
+  @param {string} [class] - Utilities for the root grid (columns, gap).
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {number} [max_tilt] - Largest lean in degrees. Default 7.
+
+  @category interactive
+  @renders mh-tilt-cards
+
+  @example
+  {% block 'tilt-cards', class: 'grid gap-6 md:grid-cols-2' %}
+    <article data-panel="a">...</article>
+    <article data-panel="b">...</article>
+  {% endblock %}
+{% enddoc -%}
+{%- assign max_tilt = max_tilt | default: 7 -%}
+<mh-tilt-cards class="mh-tilt {{ class }}" data-max="{{ max_tilt }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  {{- content -}}
+</mh-tilt-cards>
+{%- style -%}
+  .mh-tilt { perspective: 1400px; }
+  .mh-tilt > [data-panel] {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 0.4s;
+    will-change: transform;
+  }
+  .mh-tilt > [data-panel][data-active] { transition: transform 0.12s linear, box-shadow 0.3s; box-shadow: 0 30px 60px -25px rgba(31, 21, 15, 0.55); }
+  .mh-tilt > [data-panel]::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
+    background:
+      radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 244, 220, 0.55), rgba(255, 244, 220, 0) 42%),
+      linear-gradient(115deg, transparent 35%, rgba(255, 250, 235, 0.22) 48%, transparent 60%);
+    background-size: 100% 100%, 250% 100%;
+    background-position: 0 0, var(--sheen, 120%) 0;
+    mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.35s;
+  }
+  .mh-tilt > [data-panel][data-active]::after { opacity: 1; }
+  .mh-tilt > [data-panel][data-sheen]::after { opacity: 1; animation: mh-tilt-sheen 1.6s ease-in-out forwards; }
+  @keyframes mh-tilt-sheen { from { background-position: 0 0, 120% 0; } to { background-position: 0 0, -20% 0; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-tilt > [data-panel] { transform: none; transition: none; }
+    .mh-tilt > [data-panel][data-sheen]::after { animation: none; opacity: 0; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-tilt-cards.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.tilt_cards",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.duo_settings.info" }
+  ]
+}
+{% endschema -%}

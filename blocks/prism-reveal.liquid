@@ -1,0 +1,84 @@
+{% doc %}
+  Three-sided 3D prism: one panel on each face. Shoppers turn it with the
+  label pills, the corner "next" tab, arrow keys on the pills, or a swipe.
+  Hidden faces are inert so keyboards and screen readers only reach the face
+  that shows.
+
+  The caller's body supplies exactly three direct children marked
+  `data-panel="a"`, `data-panel="b"` and `data-panel="c"`, in that order.
+
+  @param {string} [class] - Utilities for the root element (height, rounding).
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [label_a] - First face label.
+  @param {string} [label_b] - Second face label.
+  @param {string} [label_c] - Third face label.
+
+  @category interactive
+  @renders mh-prism-reveal
+
+  @example
+  {% block 'prism-reveal', class: 'min-h-[40rem]' %}
+    <article data-panel="a">...</article>
+    <article data-panel="b">...</article>
+    <article data-panel="c">...</article>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign label_a = label_a | default: block.settings.label_a | default: 'Silahis'
+  assign label_b = label_b | default: block.settings.label_b | default: 'Gunita'
+  assign label_c = label_c | default: block.settings.label_c | default: 'Pahina'
+  assign labels = label_a | append: '|' | append: label_b | append: '|' | append: label_c | split: '|'
+-%}
+<mh-prism-reveal class="mh-prism relative block {{ class }}" data-face="0"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="mh-prism__card grid size-full min-h-[inherit] rounded-[inherit]" data-card>
+    {{ content }}
+  </div>
+
+  <div class="pointer-events-none absolute inset-x-0 top-4 z-30 flex justify-center px-3">
+    <div class="mh-prism__pills pointer-events-auto relative inline-grid grid-cols-3 items-center rounded-full border border-gilt/60 bg-[#1f150f]/75 p-1 text-xs font-semibold tracking-wide text-[#F8F4EE] backdrop-blur-md" role="group" aria-label="{{ 'mh.reveal.prism_label' | t }}" data-prism-pills>
+      <span class="mh-prism__thumb pointer-events-none absolute inset-y-1 start-1 rounded-full bg-gilt" aria-hidden="true"></span>
+      {%- for label in labels -%}
+        <button type="button" class="relative z-10 h-9 min-w-[5.5rem] rounded-full px-3 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright sm:min-w-24 sm:px-4" data-prism-to="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ label | escape }}</button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <button type="button" class="mh-prism__next absolute bottom-0 end-0 z-30 inline-flex h-14 items-center gap-2 rounded-ss-[22px] rounded-ee-[inherit] border-s border-t border-gilt/60 bg-[#1f150f]/80 ps-5 pe-6 text-xs font-semibold tracking-[0.14em] uppercase text-gilt-bright backdrop-blur-md transition-[padding,background-color] duration-300 hover:bg-[#1f150f] hover:pe-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright md:h-16" data-prism-next>
+    <span>{{ 'mh.reveal.prism_turn' | t }}</span>
+    <svg class="mh-prism__next-icon size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>
+  </button>
+</mh-prism-reveal>
+{%- style -%}
+  .mh-prism { perspective: 2600px; --mh-prism-z: 30vw; --mh-prism-angle: 0deg; }
+  .mh-prism__card { transform-style: preserve-3d; transform: translateZ(calc(var(--mh-prism-z) * -1)) rotateY(var(--mh-prism-angle)); transition: transform 1s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-prism__card > * { grid-area: 1 / 1; min-width: 0; border-radius: inherit; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(calc(var(--mh-face, 0) * 120deg)) translateZ(var(--mh-prism-z)); }
+  .mh-prism__card > :nth-child(2) { --mh-face: 1; }
+  .mh-prism__card > :nth-child(3) { --mh-face: 2; }
+  .mh-prism[data-instant] .mh-prism__card { transition: none; }
+  .mh-prism__thumb { width: calc((100% - 0.5rem) / 3); transition: translate 0.4s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-prism[data-face="1"] .mh-prism__thumb { translate: 100% 0; }
+  .mh-prism[data-face="2"] .mh-prism__thumb { translate: 200% 0; }
+  [dir="rtl"] .mh-prism[data-face="1"] .mh-prism__thumb { translate: -100% 0; }
+  [dir="rtl"] .mh-prism[data-face="2"] .mh-prism__thumb { translate: -200% 0; }
+  .mh-prism [data-prism-to][aria-pressed="true"] { color: #1f150f; }
+  .mh-prism__next:hover .mh-prism__next-icon { translate: 3px 0; }
+  .mh-prism__next-icon { transition: translate 0.3s; }
+  [dir="rtl"] .mh-prism__next-icon { scale: -1 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-prism__card { transform: none !important; transition: none; }
+    .mh-prism__card > * { transform: none; backface-visibility: visible; transition: opacity 0.25s; }
+    .mh-prism__card > [inert] { opacity: 0; visibility: hidden; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-prism-reveal.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.prism_reveal",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.trio_settings.info" },
+    { "type": "text", "id": "label_a", "label": "t:blocks.trio_settings.label_a", "default": "Silahis" },
+    { "type": "text", "id": "label_b", "label": "t:blocks.trio_settings.label_b", "default": "Gunita" },
+    { "type": "text", "id": "label_c", "label": "t:blocks.trio_settings.label_c", "default": "Pahina" }
+  ]
+}
+{% endschema -%}

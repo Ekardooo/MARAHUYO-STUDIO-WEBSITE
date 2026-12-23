@@ -1,0 +1,22 @@
+{%- doc -%}
+  Edition inclusions tray for a studio. The list follows form[data-scene]: each edition's items show for that edition.
+  Items come from the shared inclusions list (snippets/mh-inclusions, locale mh.inc.*).
+
+  @param {string} keepsake - 'sil', 'gun' or 'pah'
+  @param {number} [price] - Starting price in cents for the price chip
+  @param {boolean} [show_tala] - Include the Tala (Plus) list
+{%- enddoc -%}
+{%- assign pill = 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs' -%}
+<div class="rounded-card border border-border bg-surface p-3" data-p-tray>
+  <div class="mb-2 flex items-center justify-between gap-3">
+    <span class="text-sm font-semibold" data-inc="diwa">{{ 'mh.studio.tray_title' | t: edition: 'Diwa' }}</span>
+    <span class="text-sm font-semibold" data-inc="hiraya">{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' }}</span>
+    {%- if show_tala -%}<span class="text-sm font-semibold" data-inc="tala">{{ 'mh.studio.tray_title' | t: edition: 'Tala' }}</span>{%- endif -%}
+    {%- if price -%}<span class="rounded-full bg-[#C5A059] px-3 py-0.5 text-xs font-semibold text-[#2B1E16] tabular-nums" data-tray-price>{{ price | money_without_trailing_zeros }}</span>{%- endif -%}
+  </div>
+  <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+    {%- if show_tala -%}{%- render 'mh-inclusions', keepsake: keepsake, edition: 'tala', item_class: pill, item_attrs: 'data-inc="tala"' -%}{%- endif -%}
+    {%- render 'mh-inclusions', keepsake: keepsake, edition: 'diwa', item_class: pill, item_attrs: 'data-inc="diwa"' -%}
+    {%- render 'mh-inclusions', keepsake: keepsake, edition: 'hiraya', item_class: pill, item_attrs: 'data-inc="hiraya"' -%}
+  </ul>
+</div>

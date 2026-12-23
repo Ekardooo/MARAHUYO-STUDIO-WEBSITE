@@ -1,0 +1,360 @@
+{%- liquid
+  assign first_variant = product.selected_or_first_available_variant
+  assign showcase_url = pages['pahina-memory-booklet'].url | default: '/pages/pahina-memory-booklet'
+  assign scene_diwa = images['marahuyo-pack-diwa-kraft.png'] | image_url: width: 1600 | default: ''
+  assign scene_hiraya = images['marahuyo-pack-hiraya-box.png'] | image_url: width: 1600 | default: ''
+-%}
+{%- comment -%}
+  Pahina Customization Studio (product template suffix "pahina").
+  Left: intro, cover colour and cover title. Centre: live booklet preview that opens to show the uploaded slides.
+  Right: edition, 12 slide slots, video link (Hiraya), Liham ng Alaala and the summary card.
+  Posts natively to the cart with line item properties, so every slide photo travels with the order.
+  Edition picks the real variant by name (Diwa, Tala, Hiraya), so the Admin option order doesn't matter.
+{%- endcomment -%}
+{%- liquid
+  assign scene_tala = images['marahuyo-pack-tala-box.png'] | image_url: width: 1600 | default: ''
+  assign p_has_tala = false
+  for v in product.variants
+    if v.title contains 'Tala'
+      assign p_has_tala = true
+      break
+    endif
+  endfor
+-%}
+{% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
+{% block 'container', padding: 'pt-3 pb-12 lg:pt-4', class: 'w-full' %}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-pstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="diwa" data-pstudio data-cover="kamagong" data-open="0" data-edition="0" novalidate>
+  <input type="hidden" name="form_type" value="product">
+  <input type="hidden" name="utf8" value="✓">
+  <input type="hidden" name="id" value="{{ first_variant.id }}" data-p-variant>
+  <input type="hidden" name="quantity" value="1">
+  <input type="hidden" name="properties[Cover Colour]" value="" data-p-prop="cover">
+  <input type="hidden" name="properties[Slides Uploaded]" value="" data-p-prop="count">
+  <input type="hidden" name="properties[Configured Item]" value="" data-p-prop="title">
+  <input type="hidden" name="properties[_Edit URL]" value="" data-p-prop="edit">
+  {%- assign opt1_values = product.options_with_values[0].values | map: 'name' -%}{%- assign opt2_values = product.options_with_values[1].values | map: 'name' -%}
+  <script type="application/json" data-p-variants>{"o1":{{ opt1_values | json }},"o2":{{ opt2_values | json }},"money":{{ shop.money_format | json }},"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+
+  {%- assign card = 'flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent motion-safe:transition-colors' -%}
+  {%- assign chip = 'flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
+  {%- assign legend = 'mb-2 flex items-center gap-2 font-heading text-lg' -%}
+
+  {%- comment -%} Live order title bar: Edition: Pahina Memory Booklet: Slides: Cover, with the live price. {%- endcomment -%}
+  <div class="mh-ck-bar" aria-live="polite">
+    <div class="min-w-0">
+      <span class="mh-ck-bar__kicker">{{ 'mh.studio.order_label' | t }}</span>
+      <h2 class="mh-ck-bar__title" data-p-order-title>{{ product.title }}</h2>
+    </div>
+    <span class="mh-ck-bar__price" data-p-bar-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+  </div>
+
+  {%- comment -%} STAGE: live booklet over the edition packaging scene; WebAR scan overlay for Hiraya. {%- endcomment -%}
+  <div class="mh-ck-stage">
+    <div class="relative flex min-h-0 flex-1 flex-col">
+      <div class="mh-hud">
+        <div class="mh-hud__pills" role="group" aria-label="{{ 'mh.pstudio.step_cover' | t | escape }}">
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="kamagong" aria-pressed="true"><span class="mh-hud__dot bg-[#3A2A22] ring-1 ring-[#C5A059]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_kamagong' | t }}</span></button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="abaca" aria-pressed="false"><span class="mh-hud__dot bg-[#F3ECDD]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_abaca' | t }}</span></button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="terracotta" aria-pressed="false"><span class="mh-hud__dot bg-[#A65A3A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_terracotta' | t }}</span></button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="sage" aria-pressed="false"><span class="mh-hud__dot bg-[#9AA88A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_sage' | t }}</span></button>
+        </div>
+        <button type="button" class="mh-hud__room" aria-pressed="false" data-p-toggle>{{ 'mh.pstudio.open' | t }}</button>
+      </div>
+      <div class="mh-pstage mh-scene relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden rounded-card" role="img" aria-label="{{ 'mh.pstudio.preview_label' | t | escape }}" data-p-stage>
+        <span class="mh-scene__bg mh-scene__bg--diwa" aria-hidden="true"></span>
+        <span class="mh-scene__bg mh-scene__bg--hiraya" aria-hidden="true"></span>
+        <span class="mh-scene__bg mh-scene__bg--tala" aria-hidden="true"></span>
+        <span class="mh-scene__shade" aria-hidden="true"></span>
+        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_diwa' | t }}</span>
+        {%- render 'mh-webar-phone', label: 'mh.ck.webar_scan' -%}
+        <div class="mh-book relative" data-p-book>
+          <div class="mh-inside absolute inset-0 flex flex-col gap-2 rounded-[6px] p-[7%]" aria-hidden="true">
+            <div class="mh-slide relative flex flex-1 items-center justify-center overflow-hidden rounded-[4px]" data-p-main>
+              <span class="px-3 text-center font-heading text-lg italic text-[#8a7a68]" data-p-main-empty>{{ 'mh.pstudio.slide_empty' | t }}</span>
+              <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="600" height="800" class="absolute inset-0 hidden size-full object-cover" data-p-main-img>
+              <span class="mh-ar absolute end-2 top-2 rounded-full bg-[#2B1E16] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#D4B36E]">{{ 'mh.pstudio.ar_badge' | t }}</span>
+            </div>
+            <p class="m-0 text-center text-[11px] tabular-nums text-[#6b5a48]" data-p-main-label></p>
+          </div>
+          <div class="mh-cover absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-[6px]" data-p-cover>
+            {%- liquid
+              assign pcf_default = 'mh.pstudio.cover_default' | t
+              render 'mh-pahina-cover-face', title: pcf_default, title_attributes: 'data-p-out-title'
+            -%}
+          </div>
+        </div>
+      </div>
+    </div>
+    {%- render 'mh-edition-tray', keepsake: 'pah', price: first_variant.price, show_tala: true -%}
+    <p class="sr-only" aria-live="polite" data-p-summary></p>
+  </div>
+
+  {%- comment -%} CONTROL DECK {%- endcomment -%}
+  <div class="mh-ck-deck">
+    {% render 'mh-studio-head' %}
+    <div class="mh-ck-panels">
+    <div class="mh-ck-panel" data-ck-panel="edition">
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.pstudio.step_edition' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.pstudio.step_edition' | t }}</p>
+      <div class="grid gap-2 {% if p_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
+        <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only" checked data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.diwa_sub' | t }}</span></span></label>
+        {%- if p_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
+        <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-semibold text-[#2B1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
+      </div>
+    </fieldset>
+    </div>
+    <div class="mh-ck-panel" data-ck-panel="slides">
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice data-p-slides-zone>
+      <legend class="sr-only">{{ 'mh.pstudio.step_slides' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.pstudio.step_slides' | t }}</p>
+      <div class="mb-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label="{{ 'mh.pstudio.count_label' | t | escape }}">
+        {%- for c in (1..3) -%}
+          {%- assign slides = c | times: 3 | plus: 3 -%}
+          <label class="{{ chip }} flex-col !gap-0 !rounded-card py-2 text-center"><input type="radio" name="mh_slides" value="{{ forloop.index0 }}" data-count="{{ slides }}" class="sr-only" {% if forloop.first %}checked{% endif %} data-p-opt><span class="text-sm font-semibold" data-label>{{ 'mh.pstudio.count_n' | t: count: slides }}</span><span class="tabular-nums text-on-surface-secondary" data-p-chip-price></span></label>
+        {%- endfor -%}
+      </div>
+      <p class="mt-0 mb-3 text-xs text-on-surface-secondary">{{ 'mh.pstudio.slides_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-p-count>0/6</span></p>
+      <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-6">
+        {%- for i in (1..12) -%}
+          {%- capture n -%}{% if i < 10 %}0{% endif %}{{ i }}{%- endcapture -%}
+          <div class="relative" data-p-wrap="{{ i }}">
+            <label for="mh-p-slide-{{ i }}" class="mh-slot flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-md border border-dashed border-accent bg-surface text-xs text-on-surface-secondary hover:bg-[rgba(200,162,82,0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent" data-p-slot="{{ i }}">
+              <span class="tabular-nums" data-p-slot-num>{{ n }}</span>
+              <span aria-hidden="true" class="text-base leading-none">+</span>
+              <span class="sr-only">{{ 'mh.pstudio.slot_label' | t: number: i }}</span>
+            </label>
+            <input id="mh-p-slide-{{ i }}" type="file" name="properties[Slide {{ n }}]" accept="image/jpeg,image/png,image/heic,image/webp" class="sr-only" data-p-file="{{ i }}" data-required data-required-msg="{{ 'mh.pstudio.slides_required' | t | escape }}">
+          </div>
+        {%- endfor -%}
+      </div>
+      <p class="mt-2 mb-0 hidden text-sm text-sale" role="alert" data-p-slides-error>{{ 'mh.pstudio.slides_required' | t }}</p>
+      <div class="mt-4 hidden flex-col gap-2" data-p-video>
+        <label for="mh-p-video" class="text-xs font-semibold">{{ 'mh.pstudio.field_video' | t }}</label>
+        <input id="mh-p-video" type="url" name="properties[Video Clips Link]" class="w-full" placeholder="https://drive.google.com/…" disabled data-required data-required-msg="{{ 'mh.ck.video_required' | t | escape }}">
+        <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.pstudio.video_hint' | t }}</p>
+      </div>
+    </fieldset>
+    </div>
+    <div class="mh-ck-panel" data-ck-panel="cover">
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.pstudio.step_cover' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.pstudio.step_cover' | t }}</p>
+      <div class="mh-ck-tiles mh-ck-tiles--wood grid grid-cols-4 gap-2">
+        <label class="{{ chip }}"><input type="radio" name="mh_cover" value="kamagong" class="sr-only" checked data-p-opt><span class="size-4 rounded-full border border-border bg-[#3A2A22]" aria-hidden="true"></span><span data-label>{{ 'mh.pstudio.cover_kamagong' | t }}</span></label>
+        <label class="{{ chip }}"><input type="radio" name="mh_cover" value="abaca" class="sr-only" data-p-opt><span class="size-4 rounded-full border border-border bg-[#EFE6D2]" aria-hidden="true"></span><span data-label>{{ 'mh.pstudio.cover_abaca' | t }}</span></label>
+        <label class="{{ chip }}"><input type="radio" name="mh_cover" value="terracotta" class="sr-only" data-p-opt><span class="size-4 rounded-full border border-border bg-[#A65A3A]" aria-hidden="true"></span><span data-label>{{ 'mh.pstudio.cover_terracotta' | t }}</span></label>
+        <label class="{{ chip }}"><input type="radio" name="mh_cover" value="sage" class="sr-only" data-p-opt><span class="size-4 rounded-full border border-border bg-[#9AA88A]" aria-hidden="true"></span><span data-label>{{ 'mh.pstudio.cover_sage' | t }}</span></label>
+      </div>
+      <div class="mt-4 flex flex-col gap-2">
+        <label for="mh-p-title" class="text-xs font-semibold">{{ 'mh.pstudio.field_title' | t }}</label>
+        <input id="mh-p-title" type="text" name="properties[Cover Title]" maxlength="24" class="w-full" placeholder="{{ 'mh.pstudio.title_placeholder' | t | escape }}" data-p-live>
+        <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.pstudio.title_hint' | t }}</p>
+      </div>
+    </fieldset>
+    </div>
+    <div class="mh-ck-panel" data-ck-panel="notes">
+    <div class="mh-ck-group flex flex-col gap-2" data-ck-optional>
+      <label for="mh-p-liham" class="text-sm font-semibold">{{ 'mh.studio.liham_label' | t }}</label>
+      <textarea id="mh-p-liham" name="properties[Liham ng Alaala]" rows="3" maxlength="400" class="w-full rounded-card" placeholder="{{ 'mh.studio.liham_placeholder' | t | escape }}"></textarea>
+      <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.studio.liham_hint' | t }}</p>
+    </div>
+    </div>
+    </div>
+    <div class="mh-ck-cta">
+      <p class="mh-ck-sum" aria-live="polite" data-ck-sum data-empty="{{ 'mh.ck.summary_empty' | t | escape }}"></p>
+      <div class="mh-ck-cta__extra mb-1 flex flex-wrap items-baseline gap-2 tabular-nums">
+        <span class="font-heading text-2xl" data-p-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+        <s class="hidden text-sm text-on-surface-secondary" data-p-compare></s>
+        <span class="ms-auto rounded-full border border-border px-3 py-1 text-xs">{{ 'mh.common.free_shipping' | t }}</span>
+      </div>
+      <p class="mh-ck-cta__extra mt-0 mb-2 text-xs text-on-surface-secondary" data-p-includes>{{ 'mh.pstudio.includes_diwa' | t }}</p>
+      <p class="mh-ck-hint">{{ 'mh.ck.locked_hint' | t }}</p>
+      <div class="mh-ck-actions">
+      <button type="submit" class="mh-ck-submit flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-6 text-base font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60" data-p-submit data-ck-submit {% unless product.available %}disabled{% endunless %}>
+        {%- if product.available -%}
+          <span data-ck-ready>{{ 'mh.ck.add' | t }}<span class="sr-only"> · <span data-p-btn-price>{{ first_variant.price | money_without_trailing_zeros }}</span></span></span>
+          <span data-ck-locked>{{ 'mh.ck.add' | t }}</span>
+        {%- else -%}{{ 'mh.studio.unavailable' | t }}{%- endif -%}
+      </button>
+      <button type="submit" name="return_to" value="/checkout" class="mh-ck-submit mh-ck-submit--checkout flex h-12 items-center justify-center gap-2 rounded-full px-4 disabled:cursor-not-allowed disabled:opacity-60" data-ck-submit data-ck-checkout {% unless product.available %}disabled{% endunless %}>{{ 'mh.ck.checkout_now' | t }}</button>
+      </div>
+      <p class="mh-ck-gate" role="alert" hidden data-ck-gate data-default="{{ 'mh.pstudio.slides_required' | t | escape }}"></p>
+    </div>
+  </div>
+</form>
+</s-view-event>
+{% endblock %}
+
+{% block 'container', padding: 'pb-16', class: 'w-full' %}
+<div class="mx-auto w-full max-w-page px-margin">
+    <div class="flex max-w-2xl flex-col gap-3">
+      <a href="{{ showcase_url }}" class="text-sm text-on-surface-secondary underline-offset-4 hover:underline">← {{ 'mh.pstudio.back' | t }}</a>
+      {% block 'overline', class: 'text-accent' %}{{ 'mh.pstudio.eyebrow' | t }}{% endblock %}
+      {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-4xl leading-tight text-balance md:text-5xl' %}{{ 'mh.pstudio.heading' | t }}{% endblock %}
+      {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{ 'mh.pstudio.sub' | t }}{% endblock %}
+    </div>
+</div>
+{% endblock %}
+
+<script type="application/json" data-p-strings>{"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ product.url | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
+<style>
+  [data-pstudio] .mh-pstage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); perspective: 1600px; }
+  [data-pstudio] .mh-pstage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 52%, rgba(229,193,112,.22), transparent 70%); pointer-events: none; }
+  [data-pstudio] .mh-book { width: 52%; aspect-ratio: 3 / 4; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
+  [data-pstudio][data-open="1"] .mh-book { transform: translateX(22%); }
+  [data-pstudio] .mh-inside { background: #F8F4EE; box-shadow: inset 6px 0 12px rgba(0,0,0,.12); }
+  [data-pstudio] .mh-slide { background: repeating-linear-gradient(135deg, #efe7da 0 8px, #f4ede2 8px 16px); border: 1px solid #e3d8c6; }
+  [data-pstudio] .mh-ar { display: none; }
+  [data-pstudio][data-edition="1"] .mh-ar { display: inline-block; }
+  [data-pstudio] .mh-cover { --c1: #3A2A22; --c2: #2B1E16; --ink: #D9B25E; background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--ink); transform-origin: left center; backface-visibility: hidden; transition: transform .8s cubic-bezier(.2,.7,.2,1), background .4s ease; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), inset -1px 0 0 rgba(255,255,255,.08); }
+  [data-pstudio][data-open="1"] .mh-cover { transform: rotateY(-160deg); }
+  [data-pstudio][data-cover="abaca"] .mh-cover { --c1: #F3ECDD; --c2: #E6DAC2; --ink: #B8924A; }
+  [data-pstudio][data-cover="terracotta"] .mh-cover { --c1: #B4694A; --c2: #8E4429; --ink: #F3D9A4; }
+  [data-pstudio][data-cover="sage"] .mh-cover { --c1: #A3B094; --c2: #84937A; --ink: #F4E3B8; }
+  [data-pstudio] .mh-scene .mh-book { width: auto; height: 78%; max-width: 62%; }
+  [data-pstudio][data-open="1"] .mh-scene .mh-book { transform: translateX(28%); }
+  [data-pstudio] .mh-sun { filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); }
+  [data-pstudio] .mh-slot.is-filled { border-style: solid; padding: 0; }
+  [data-pstudio] .mh-slot.is-active { outline: 2px solid #C5A059; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { [data-pstudio] * { transition: none !important; } }
+</style>
+<script>
+  (() => {
+    const form = document.getElementById('mh-pstudio');
+    if (!form) return;
+    const $ = (s) => form.querySelector(s);
+    const data = JSON.parse($('[data-p-variants]').textContent);
+    const str = JSON.parse(document.querySelector('[data-p-strings]').textContent);
+    const money = (cents) => {
+      const n = (cents / 100).toFixed(cents % 100 ? 2 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const fmt = data.money || ''; return fmt.indexOf('amount') > -1 ? fmt.replace(/\{\{\s*\w+\s*\}\}/, n) : '₱' + n;
+    };
+    const checked = (n) => (form.querySelector('input[name="' + n + '"]:checked') || form.querySelector('input[name="' + n + '"][data-ck-default]') || {}).value;
+    const label = (n) => { const r = form.querySelector('input[name="' + n + '"]:checked'); const l = r && r.closest('label').querySelector('[data-label]'); return l ? l.textContent.trim() : ''; };
+    const urls = {};
+    let active = 0;
+
+    const filled = () => Object.keys(urls).map(Number).sort((a, b) => a - b);
+    const showMain = () => {
+      const list = filled();
+      if (!urls[active]) active = list[0] || 0;
+      const img = $('[data-p-main-img]');
+      img.classList.toggle('hidden', !active); $('[data-p-main-empty]').classList.toggle('hidden', !!active);
+      if (active) img.src = urls[active];
+      $('[data-p-main-label]').textContent = active ? str.slide.replace('__N__', active).replace('__C__', list.length) : '';
+      form.querySelectorAll('[data-p-slot]').forEach((s) => s.classList.toggle('is-active', Number(s.dataset.pSlot) === active));
+    };
+
+    const update = () => {
+      const key = ['diwa', 'tala', 'hiraya'].includes(checked('mh_edition')) ? checked('mh_edition') : 'diwa';
+      const ed = key === 'hiraya' ? 1 : 0;
+      const oi = Math.max(0, data.o1.findIndex((n) => String(n).toLowerCase().includes(key)));
+      const edName = key.charAt(0).toUpperCase() + key.slice(1);
+      const slideRadio = form.querySelector('input[name="mh_slides"]:checked') || form.querySelector('input[name="mh_slides"][data-ck-default]');
+      const slideIdx = Number(slideRadio ? slideRadio.value : 0);
+      const max = Number(slideRadio ? slideRadio.dataset.count : 12) || 12;
+      Object.assign(form.dataset, { cover: checked('mh_cover'), edition: String(ed), scene: key });
+      const sceneTag = $('[data-scene-tag]'); if (sceneTag) sceneTag.textContent = str['scene_' + key] || str.scene_diwa;
+      // Only the chosen number of slide slots is open.
+      form.querySelectorAll('[data-p-wrap]').forEach((w) => {
+        const on = Number(w.dataset.pWrap) <= max;
+        w.hidden = !on;
+        w.querySelectorAll('input').forEach((i) => (i.disabled = !on));
+      });
+      // Live order title: Edition: Pahina Memory Booklet: N (WebAR) Slides: Cover.
+      const slideName = max + (ed ? ' WebAR' : '') + ' Slides';
+      const title = [edName, str.product, slideName, label('mh_cover')].filter(Boolean).join(': ');
+      $('[data-p-order-title]').textContent = title;
+      $('[data-p-prop="title"]').value = title;
+      $('[data-p-prop="edit"]').value = str.url + '?' + new URLSearchParams({ edition: key, slides: String(max), cover: checked('mh_cover') || '' }).toString();
+      $('[data-p-out-title]').textContent = $('#mh-p-title').value.trim() || str.title;
+      const vid = $('[data-p-video]');
+      vid.classList.toggle('hidden', ed !== 1); vid.classList.toggle('flex', ed === 1); $('#mh-p-video').disabled = ed !== 1;
+      $('[data-p-includes]').textContent = str['inc_' + key] || str.inc_diwa;
+      const v = data.variants.find((x) => data.o1.indexOf(x.o1) === oi && (data.o2.length === 0 || data.o2.indexOf(x.o2) === slideIdx)) || data.variants.find((x) => data.o1.indexOf(x.o1) === oi) || data.variants[0];
+      if (v) {
+        $('[data-p-variant]').value = v.id;
+        $('[data-p-price]').textContent = money(v.price);
+        ['[data-p-bar-price]', '[data-p-btn-price]', '[data-tray-price]'].forEach((s) => { const el = $(s) || document.querySelector(s); if (el) el.textContent = money(v.price); });
+        const c = $('[data-p-compare]');
+        c.classList.toggle('hidden', !(v.compare > v.price)); c.textContent = v.compare > v.price ? money(v.compare) : '';
+        const btn = $('[data-p-submit]');
+        if (btn && btn.dataset.ready) btn.disabled = !v.available;
+      }
+      const count = filled().length;
+      $('[data-p-count]').textContent = count + '/' + max;
+      $('[data-p-prop="cover"]').value = label('mh_cover');
+      $('[data-p-prop="count"]').value = String(count);
+      $('[data-p-summary]').textContent = [label('mh_edition'), label('mh_slides'), label('mh_cover'), count + '/' + max].filter(Boolean).join(' · ');
+      form.dispatchEvent(new Event('mh:gate'));
+    };
+
+    form.addEventListener('change', (e) => {
+      if (e.target.matches('[data-p-file]')) {
+        const i = Number(e.target.dataset.pFile), f = e.target.files && e.target.files[0];
+        const slot = form.querySelector('[data-p-slot="' + i + '"]');
+        if (urls[i]) URL.revokeObjectURL(urls[i]);
+        if (f) {
+          urls[i] = URL.createObjectURL(f);
+          slot.classList.add('is-filled');
+          slot.querySelectorAll('[data-p-slot-num], [aria-hidden="true"]').forEach((el) => el.classList.add('hidden'));
+          let im = slot.querySelector('img');
+          if (!im) { im = document.createElement('img'); im.alt = ''; im.className = 'size-full object-cover'; slot.prepend(im); }
+          im.src = urls[i];
+          active = i;
+          $('[data-p-slides-error]').classList.add('hidden');
+          setOpen(true);
+        } else { delete urls[i]; }
+        showMain();
+      }
+      update();
+    });
+    form.addEventListener('input', (e) => { if (e.target.matches('[data-p-live]')) update(); });
+
+    const toggle = $('[data-p-toggle]');
+    const setOpen = (on) => { form.dataset.open = on ? '1' : '0'; toggle.setAttribute('aria-pressed', String(on)); toggle.textContent = on ? str.close : str.open; };
+    toggle.addEventListener('click', () => setOpen(form.dataset.open !== '1'));
+    $('[data-p-book]').addEventListener('click', () => {
+      const list = filled();
+      if (form.dataset.open !== '1' || list.length < 2) { setOpen(form.dataset.open !== '1'); return; }
+      active = list[(list.indexOf(active) + 1) % list.length]; showMain();
+    });
+
+    form.addEventListener('submit', (e) => {
+      if (!filled().length) {
+        e.preventDefault();
+        $('[data-p-slides-error]').classList.remove('hidden');
+        $('[data-p-slides-zone]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      update();
+    });
+
+    const btn = $('[data-p-submit]');
+    if (btn && !btn.disabled) btn.dataset.ready = '1';
+    // Pre-select from a clicked card, e.g. ?edition=hiraya&slides=9&cover=sage.
+    const params = new URLSearchParams(window.location.search);
+    const pickP = (name, val) => { if (!val) return; const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(val) + '"]'); if (r) { r.checked = true; r.setAttribute('data-ck-picked', ''); } };
+    const ep = (params.get('edition') || '').toLowerCase();
+    if (ep) pickP('mh_edition', ['diwa', 'tala', 'hiraya'].includes(ep) ? ep : 'diwa');
+    const sp = form.querySelector('input[name="mh_slides"][data-count="' + (params.get('slides') || '').replace(/\D/g, '') + '"]'); if (sp) { sp.checked = true; sp.setAttribute('data-ck-picked', ''); }
+    pickP('mh_cover', (params.get('cover') || '').toLowerCase());
+    update(); showMain();
+  })();
+</script>
+
+{%- comment -%} Switch keepsake: a gold tab on the screen's edge opens a side panel with all three hero keepsakes, so a shopper can move to another studio at any point. {%- endcomment -%}
+{%- capture switch_tab_attrs -%}aria-label="{{ 'mh.switch.heading' | t | escape }}" aria-haspopup="dialog"{%- endcapture -%}
+{% block 'button', commandfor: 'mh-switch-drawer', command: 'show-modal', variant: 'button-primary', class: 'fixed end-0 top-[38%] z-30 inline-flex items-center gap-1.5 rounded-button !rounded-e-none px-2 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-[0_8px_20px_-8px_rgba(35,24,18,0.6)] [writing-mode:vertical-rl] md:top-1/2 md:px-2.5 md:py-4 md:text-xs', attributes: switch_tab_attrs %}{{ 'mh.switch.tab' | t }}{% endblock %}
+{%- capture switch_close_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
+{%- capture switch_close -%}
+  {% block 'button', commandfor: 'mh-switch-drawer', command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:opacity-70', autofocus: true, attributes: switch_close_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
+{%- endcapture -%}
+{%- capture switch_content -%}
+  <p class="m-0 mb-4 text-sm text-on-surface-secondary">{{ 'mh.switch.body' | t }}</p>
+  {% render 'mh-keepsake-switcher', current: 'pahina' %}
+{%- endcapture -%}
+{%- assign switch_title = 'mh.switch.heading' | t -%}
+{% render 'drawer', id: 'mh-switch-drawer', position: 'right', title: switch_title, content: switch_content, close_button: switch_close, close_on_navigate: true, class: 'bg-surface' %}

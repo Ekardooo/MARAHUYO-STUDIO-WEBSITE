@@ -1,0 +1,58 @@
+{% doc %}
+  Spotlight showcase: panels sit side by side in low, warm light. A soft
+  spotlight follows the cursor (or a finger) over each panel's photo,
+  bringing out wood grain, ribbon, and paper texture. When nobody is
+  pointing, the light drifts slowly on its own. Text always stays lit.
+
+  The caller's body supplies the panels as direct children marked
+  `data-panel`. Each panel's first child is its full-bleed image layer;
+  the spotlight darkens and lights only that layer.
+
+  @param {string} [class] - Utilities for the root grid (columns, rounding, height).
+  @param {string} [attributes] - Extra attributes on the root element.
+
+  @category interactive
+  @renders mh-spotlight-duo
+
+  @example
+  {% block 'spotlight-duo', class: 'grid md:grid-cols-2' %}
+    <article data-panel="a"><div class="absolute inset-0 -z-20">image</div>...</article>
+    <article data-panel="b"><div class="absolute inset-0 -z-20">image</div>...</article>
+  {% endblock %}
+{% enddoc -%}
+<mh-spotlight-duo class="mh-spot relative {{ class }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  {{- content -}}
+  <p class="pointer-events-none absolute top-4 left-1/2 z-30 m-0 -translate-x-1/2 rounded-full border border-gilt/50 bg-[#1f150f]/70 px-4 py-1.5 text-[11px] tracking-wide whitespace-nowrap text-[#F8F4EE] backdrop-blur-sm transition-opacity duration-500" aria-hidden="true" data-spot-hint><span class="max-md:hidden">{{ 'mh.reveal.spot_hint' | t }}</span><span class="md:hidden">{{ 'mh.reveal.spot_hint_touch' | t }}</span></p>
+</mh-spotlight-duo>
+{%- style -%}
+  @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  @property --my { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+  @property --mr { syntax: '<length>'; inherits: true; initial-value: 160px; }
+  .mh-spot > [data-panel] { --mr: 150px; transition: --mr 0.4s ease-out; }
+  .mh-spot > [data-panel] > :first-child::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle var(--mr) at var(--mx) var(--my), rgba(255, 200, 130, 0.22), rgba(255, 200, 130, 0) 70%),
+      radial-gradient(circle calc(var(--mr) * 1.9) at var(--mx) var(--my), rgba(16, 10, 6, 0) 30%, rgba(16, 10, 6, 0.74) 100%);
+  }
+  .mh-spot > [data-panel] > :first-child img { transition: scale 0.6s ease-out; }
+  .mh-spot > [data-panel][data-lit] { --mr: 210px; }
+  .mh-spot > [data-panel][data-lit] > :first-child img { scale: 1.03; }
+  .mh-spot > [data-panel]:not([data-lit]):not([data-touched]) { animation: mh-spot-drift 9s ease-in-out infinite alternate; }
+  .mh-spot > [data-panel="b"]:not([data-lit]):not([data-touched]) { animation-delay: -4.5s; }
+  .mh-spot[data-used] [data-spot-hint] { opacity: 0; }
+  @keyframes mh-spot-drift { 0% { --mx: 30%; --my: 35%; } 50% { --mx: 70%; --my: 30%; } 100% { --mx: 55%; --my: 60%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-spot > [data-panel] { animation: none !important; transition: none; }
+    .mh-spot > [data-panel] > :first-child img { transition: none; scale: none !important; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-spotlight-duo.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.spotlight_duo",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.duo_settings.info" }
+  ]
+}
+{% endschema -%}

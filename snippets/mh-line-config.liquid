@@ -1,0 +1,70 @@
+{% doc %}
+  Shows a customized keepsake's configuration under its cart line: the assembled order title
+  (e.g. "Hiraya: Bamboo Collection: Arko: Clear Natural: Soft Amber"), a thumbnail of the shopper's
+  uploaded reference photo, and an Edit Choices link back to the studio with those options pre-selected.
+  Renders nothing for lines without a "Configured Item" property.
+
+  @param {line_item} item - Cart line item. @required
+  @param {boolean} [compact] - Smaller type for the cart drawer.
+{% enddoc %}
+{%- liquid
+  assign config = item.properties['Configured Item']
+  assign photo = item.properties['Reference Photo']
+  assign edit_url = item.properties['_Edit URL']
+-%}
+{%- if config != blank -%}
+  <div class="mt-1.5 flex items-start gap-2">
+    {%- if photo != blank and photo contains '/' -%}
+      <img src="{{ photo | escape }}" alt="{{ 'mh.cartcfg.photo_alt' | t | escape }}" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-md border border-border object-cover">
+    {%- endif -%}
+    <div class="min-w-0">
+      {%- assign edition_word = config | split: ':' | first | strip -%}
+      {%- if edition_word == 'Hiraya' or edition_word == 'Diwa' or edition_word == 'Tala' -%}
+        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if edition_word == 'Hiraya' %}bg-[#2B1E16] text-[#D4B36E]{% elsif edition_word == 'Tala' %}bg-[#FBF6EC] text-[#7A5A2E] border border-[#D9C49A]{% else %}bg-[#E9DCC7] text-[#2B1E16]{% endif %}">{{ edition_word }}</span>
+      {%- endif -%}
+      <p class="m-0 {% if compact %}text-xs{% else %}text-sm{% endif %} font-semibold leading-snug text-on-surface">{{ config | escape }}</p>
+      {%- if edit_url != blank -%}
+        <a href="{{ edit_url | escape }}" class="text-xs text-accent underline underline-offset-2 hover:opacity-70">{{ 'mh.cartcfg.edit' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+{%- comment -%}
+  Tala upsell nudge: for a Tala line, find the Hiraya variant with the same other options and show the real price gap.
+  Silahis Bamboo lines get the "save" version, because Hiraya includes the Bamboo base for free.
+{%- endcomment -%}
+{%- if item.variant.title contains 'Tala' -%}
+  {%- liquid
+    assign up = nil
+    for v in item.product.variants
+      if v.title contains 'Hiraya' and v.option2 == item.variant.option2 and v.option3 == item.variant.option3
+        assign up = v
+        break
+      endif
+    endfor
+  -%}
+  {%- if up -%}
+    {%- liquid
+      assign up_url = item.product.url | append: '?variant=' | append: up.id
+      if edit_url != blank
+        assign up_url = edit_url | replace: 'edition=tala', 'edition=hiraya'
+      endif
+      assign is_sil = false
+      if item.variant.title contains 'Bamboo' or item.variant.title contains 'Hardwood'
+        assign is_sil = true
+      endif
+    -%}
+    <div class="mh-cart-nudge mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-gradient-to-r from-[#F3E3BD] to-[#E8CF94] px-3 py-2 text-[#24160F]">
+      <p class="m-0 text-xs font-bold leading-snug">
+        {%- if up.price > item.variant.price -%}
+          {%- assign gap = up.price | minus: item.variant.price | money_without_trailing_zeros -%}
+          {%- if is_sil -%}{{ 'mh.cmp.cart_nudge_sil' | t | replace: '%G%', gap }}{%- else -%}{{ 'mh.cmp.cart_nudge_other' | t | replace: '%G%', gap }}{%- endif -%}
+        {%- else -%}
+          {%- assign gap = item.variant.price | minus: up.price | money_without_trailing_zeros -%}
+          {{ 'mh.cmp.cart_nudge_save' | t | replace: '%G%', gap }}
+        {%- endif -%}
+      </p>
+      <a href="{{ up_url | escape }}" class="text-xs font-bold text-[#24160F] underline underline-offset-2">{{ 'mh.cmp.cart_nudge_cta' | t }}</a>
+    </div>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,131 @@
+{% doc %}
+  "Flip through Pahina": a Pahina booklet drawn open, its hinged espresso cover on
+  one side and the slotted compartment on the other, holding the caller's photo
+  slides. Shoppers step through the slides with numbered thumbnails, arrows,
+  arrow keys or a swipe. Tapping the stage, hovering it with a mouse, or the scan
+  button raises a phone with a gold scan reticle that then plays the slide as a
+  looping memory preview, or the block's video when one is picked.
+
+  The caller's body supplies the slides: one `<figure data-slide class="mh-pf-slide">`
+  per slide, each holding an image block and an optional figcaption.
+
+  @param {string} [class] - Utilities for the root element.
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [id] - Unique element id; command buttons target it. Default: block id.
+
+  @category interactive
+  @renders mh-pahina-flipper
+
+  @example
+  {% block 'pahina-flipper' %}
+    <figure data-slide class="mh-pf-slide">{% block 'image' %}{% endblock %}</figure>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign flipper_id = id | default: block.id | prepend: 'pahina-flipper-'
+  assign video = block.settings.video
+-%}
+<mh-pahina-flipper id="{{ flipper_id }}" class="mh-pf relative block {{ class }}" data-label-slide="{{ 'mh.pahina.slide_n' | t: number: '[n]' | escape }}" data-label-of="{{ 'mh.pahina.slide_of' | t: number: '[n]', total: '[total]' | escape }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="mh-pf-stage relative mx-auto w-full max-w-[40rem] touch-pan-y select-none" data-stage>
+    <div class="mh-pf-book relative grid aspect-[5/4] grid-cols-[38%_1fr] sm:aspect-[4/3]">
+      <div class="mh-pf-cover relative flex flex-col items-center justify-center gap-4 rounded-s-[18px] rounded-e-[6px] border border-gilt/50 bg-[linear-gradient(135deg,#3a2a1f,#22170f)] shadow-[inset_-14px_0_24px_-12px_rgba(0,0,0,0.7)]" aria-hidden="true">
+        {%- render 'mh-pahina-cover-face', class: 'text-gilt' -%}
+        <span class="mh-pf-hinge absolute inset-y-4 -end-2 w-3 rounded-full bg-[linear-gradient(90deg,#1a110b,#5b4430,#1a110b)]"></span>
+      </div>
+      <div class="mh-pf-tray relative rounded-e-[18px] rounded-s-[6px] border border-gilt/50 bg-[linear-gradient(160deg,#4a3627,#2B1E16)] p-[7%] shadow-[inset_10px_0_22px_-14px_rgba(0,0,0,0.8)]">
+        <span class="mh-pf-slots pointer-events-none absolute inset-x-[7%] bottom-[4%] h-[5%]" aria-hidden="true"></span>
+        <div class="mh-pf-slides relative size-full" data-slides>
+          {{ content }}
+        </div>
+
+        <div class="mh-pf-phone pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[9/17] w-[46%] rounded-[1.6rem] border-[5px] border-[#14100c] bg-[#14100c] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(200,162,82,0.55)]" aria-hidden="true">
+          <span class="absolute start-1/2 top-1.5 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-[#2b221b]"></span>
+          <div class="mh-pf-screen relative size-full overflow-hidden rounded-[1.25rem] bg-[#1b140f]">
+            <img data-phone-img class="mh-pf-play-img absolute inset-0 size-full object-cover" src="" alt="" width="400" height="760">
+            {%- if video != blank -%}
+              {{ video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', class: 'mh-pf-video absolute inset-0 size-full object-cover' }}
+            {%- endif -%}
+            <span class="mh-pf-reticle absolute inset-[18%]">
+              <span class="absolute start-0 top-0 size-5 border-s-2 border-t-2 border-gilt-bright"></span>
+              <span class="absolute end-0 top-0 size-5 border-e-2 border-t-2 border-gilt-bright"></span>
+              <span class="absolute bottom-0 start-0 size-5 border-b-2 border-s-2 border-gilt-bright"></span>
+              <span class="absolute bottom-0 end-0 size-5 border-b-2 border-e-2 border-gilt-bright"></span>
+              <span class="mh-pf-sweep absolute inset-x-1 h-px bg-gilt-bright shadow-[0_0_12px_2px_rgba(232,201,129,0.8)]"></span>
+            </span>
+            <span class="mh-pf-chip absolute inset-x-2 top-5 flex items-center justify-center gap-1.5 rounded-full bg-[#14100c]/75 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-gilt-bright backdrop-blur">
+              <span class="size-1.5 rounded-full bg-gilt-bright"></span>{{ 'mh.pahina.playing' | t }}
+            </span>
+            <span class="mh-pf-bar absolute inset-x-3 bottom-3 h-[3px] overflow-hidden rounded-full bg-white/25"><span class="mh-pf-bar-fill block h-full w-full origin-left bg-gilt-bright"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-5 flex w-full max-w-[40rem] items-center justify-between gap-3">
+    <button type="button" commandfor="{{ flipper_id }}" command="--prev" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2B1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.prev' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-left.svg' | inline_asset_content -}}</span></button>
+    <p class="m-0 font-heading text-lg tabular-nums text-gilt" data-counter aria-hidden="true"></p>
+    <button type="button" commandfor="{{ flipper_id }}" command="--scan" data-scan-btn aria-pressed="false" class="mh-pf-scan inline-flex h-10 items-center gap-2 rounded-full border border-gilt/60 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F4EE] transition-colors hover:border-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright">
+      <svg class="size-4 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+      <span>{{ 'mh.pahina.scan' | t }}</span>
+    </button>
+    <button type="button" commandfor="{{ flipper_id }}" command="--next" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2B1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.next' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span></button>
+  </div>
+
+  <ul role="list" class="mh-pf-thumbs m-0 mx-auto mt-4 flex w-full max-w-[40rem] snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-thumbs aria-label="{{ 'mh.pahina.thumbs_label' | t }}"></ul>
+  <p class="sr-only" aria-live="polite" data-live></p>
+</mh-pahina-flipper>
+{%- style -%}
+  .mh-pf-book { perspective: 1600px; }
+  .mh-pf-cover { transform: none; transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-pf-stage:hover .mh-pf-cover { transform: translateX(-3%); }
+  .mh-pf-slots { background: repeating-linear-gradient(90deg, rgba(0,0,0,0.55) 0 2px, transparent 2px 9px); border-radius: 2px; opacity: 0.6; }
+  .mh-pf-slide { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem; padding: 6% 6% 4%; background: #fbf7f0; border-radius: 6px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.8); transform-origin: left center; transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.5s ease, filter 0.5s ease; }
+  .mh-pf-slide img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; border-radius: 3px; }
+  .mh-pf-slide figcaption { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6a5444; text-align: center; }
+  .mh-pf-slide[data-pos="current"] { z-index: 10; transform: none; }
+  .mh-pf-slide[data-pos="stack-1"] { z-index: 9; transform: translate(4%, -3%) scale(0.97); filter: brightness(0.86); }
+  .mh-pf-slide[data-pos="stack-2"] { z-index: 8; transform: translate(8%, -6%) scale(0.94); filter: brightness(0.72); }
+  .mh-pf-slide[data-pos="stack-3"] { z-index: 7; transform: translate(12%, -9%) scale(0.91); filter: brightness(0.6); }
+  .mh-pf-slide[data-pos="hidden"] { z-index: 1; opacity: 0; transform: translate(12%, -9%) scale(0.9); }
+  /* Viewed slides pull straight out to the left, accordion-style. Pahina never turns pages. */
+  .mh-pf-slide[data-pos="turned"] { z-index: 11; opacity: 0; transform: translateX(-62%) scale(0.94); pointer-events: none; }
+  .mh-pf-slide[data-pos="off"] { display: none; }
+  .mh-pf-phone { opacity: 0; transform: translate(-50%, -30%) scale(0.86) rotate(-4deg); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-pf[data-scanning] .mh-pf-phone { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  .mh-pf-play-img { filter: brightness(0.55) blur(1px); transition: filter 0.5s ease; }
+  .mh-pf-video { opacity: 0; transition: opacity 0.5s ease; }
+  .mh-pf-reticle { transition: opacity 0.4s ease, transform 0.4s ease; }
+  .mh-pf-sweep { top: 0; animation: mh-pf-sweep 1.2s ease-in-out infinite alternate; }
+  .mh-pf-chip, .mh-pf-bar { opacity: 0; transition: opacity 0.4s ease; }
+  .mh-pf[data-scanning] .mh-pf-reticle { animation: mh-pf-pulse 1.1s ease-in-out infinite; }
+  .mh-pf[data-playing] .mh-pf-reticle { opacity: 0; transform: scale(1.15); animation: none; }
+  .mh-pf[data-playing] .mh-pf-play-img { filter: none; animation: mh-pf-kenburns 7s ease-in-out infinite alternate; }
+  .mh-pf[data-playing] .mh-pf-video { opacity: 1; }
+  .mh-pf[data-playing] .mh-pf-chip, .mh-pf[data-playing] .mh-pf-bar { opacity: 1; }
+  .mh-pf[data-playing] .mh-pf-bar-fill { animation: mh-pf-progress 7s linear infinite; }
+  .mh-pf-scan[aria-pressed="true"] { background: var(--color-gilt); color: #2B1E16; border-color: var(--color-gilt); }
+  .mh-pf-scan[aria-pressed="true"] svg { color: #2B1E16; }
+  .mh-pf-thumb { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 4.25rem; flex-shrink: 0; scroll-snap-align: start; padding: 0.25rem; border-radius: 8px; border: 1px solid rgba(197,160,89,0.3); color: rgba(248,244,238,0.7); font-size: 10px; letter-spacing: 0.06em; transition: border-color 0.25s, color 0.25s, transform 0.25s; }
+  .mh-pf-thumb img { width: 100%; height: 2.6rem; object-fit: cover; border-radius: 4px; }
+  .mh-pf-thumb:hover { border-color: var(--color-gilt); color: #F8F4EE; transform: translateY(-2px); }
+  .mh-pf-thumb[aria-current="true"] { border-color: var(--color-gilt); background: rgba(197,160,89,0.16); color: var(--color-gilt); }
+  .mh-pf-thumb:focus-visible { outline: 2px solid var(--color-gilt-bright); outline-offset: 2px; }
+  @keyframes mh-pf-sweep { from { top: 4%; } to { top: 94%; } }
+  @keyframes mh-pf-pulse { 50% { transform: scale(0.94); } }
+  @keyframes mh-pf-kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.16) translate(-3%, -2%); } }
+  @keyframes mh-pf-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-pf-slide, .mh-pf-phone, .mh-pf-cover { transition-duration: 0.01s; }
+    .mh-pf-sweep, .mh-pf[data-scanning] .mh-pf-reticle, .mh-pf[data-playing] .mh-pf-play-img, .mh-pf[data-playing] .mh-pf-bar-fill { animation: none; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-pahina-flipper.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.pahina_flipper",
+  "settings": [
+    { "type": "video", "id": "video", "label": "t:blocks.pahina_flipper_settings.video", "info": "t:blocks.pahina_flipper_settings.video_info" }
+  ]
+}
+{% endschema -%}

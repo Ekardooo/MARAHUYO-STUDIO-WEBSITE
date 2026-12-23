@@ -1,0 +1,96 @@
+[
+  {
+    "id": "gid://shopify/Menu/221842309181",
+    "handle": "main-menu",
+    "title": "Main menu",
+    "items": [
+      {
+        "title": "Home",
+        "type": "FRONTPAGE",
+        "url": "/",
+        "items": []
+      },
+      {
+        "title": "Silahis Lamp",
+        "type": "HTTP",
+        "url": "/products/silahis-memory-lamp",
+        "items": []
+      },
+      {
+        "title": "Gunita Magnets",
+        "type": "HTTP",
+        "url": "/products/gunita-photo-magnets",
+        "items": []
+      },
+      {
+        "title": "Pahina Booklet",
+        "type": "HTTP",
+        "url": "/pages/pahina-memory-booklet",
+        "items": []
+      },
+      {
+        "title": "Keepsake Add-Ons",
+        "type": "COLLECTION",
+        "url": "/collections/keepsake-add-ons",
+        "items": []
+      },
+      {
+        "title": "Our Story & FAQ",
+        "type": "HTTP",
+        "url": "/pages/our-story-faq",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/221842341949",
+    "handle": "footer",
+    "title": "Footer menu",
+    "items": [
+      {
+        "title": "Search",
+        "type": "SEARCH",
+        "url": "/search",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/221842374717",
+    "handle": "customer-account-main-menu",
+    "title": "Customer account main menu",
+    "items": [
+      {
+        "title": "Orders",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/68112711741/account/orders",
+        "items": []
+      },
+      {
+        "title": "Profile",
+        "type": "CUSTOMER_ACCOUNT_PAGE",
+        "url": "https://shopify.com/68112711741/account/profile",
+        "items": []
+      }
+    ]
+  },
+  {
+    "id": "gid://shopify/Menu/221967319101",
+    "handle": "storefront-account-menu",
+    "title": "Storefront account menu",
+    "items": [
+      {
+        "title": "Orders",
+        "type": "HTTP",
+        "url": "/?view=orders",
+        "items": []
+      },
+      {
+        "title": "Profile",
+        "type": "HTTP",
+        "url": "/?view=profile",
+        "items": []
+      }
+    ]
+  }
+]

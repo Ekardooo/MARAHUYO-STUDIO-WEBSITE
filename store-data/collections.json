@@ -1,0 +1,676 @@
+[
+  {
+    "id": "gid://shopify/Collection/304095789117",
+    "handle": "frontpage",
+    "title": "Home page",
+    "templateSuffix": null,
+    "descriptionHtml": "",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "silahis-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304133537853",
+    "handle": "next-order-qr-voucher-eligible",
+    "title": "Next-Order QR Voucher Eligible",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Redeem your Next-Order QR Voucher for 1 free keepsake add-on (up to ₱99 value) on your next Marahuyo Studio order.</p>",
+    "sortOrder": "MOST_RELEVANT",
+    "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/collections/marahuyo-addon-polaroid-ar.jpg?v=1797007257",
+      "altText": "Polaroid-style Gunita AR prints"
+    },
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "voucher-eligible"
+        }
+      ]
+    },
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-living-memory-polaroid-print-upgrade"
+        },
+        {
+          "handle": "marahuyo-keepsake-gift-bag"
+        },
+        {
+          "handle": "sampaguita-ylang-ylang-scented-card"
+        },
+        {
+          "handle": "printed-reference-photo-4r-keepsake-print"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304191111229",
+    "handle": "keepsake-add-ons",
+    "title": "Keepsake Add-Ons",
+    "templateSuffix": "add-ons",
+    "descriptionHtml": "<p>Finish your gift with custom prints, scented cards, a keepsake gift bag, priority handling, and extra pieces for your Silahis.</p>",
+    "sortOrder": "MANUAL",
+    "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/collections/marahuyo-addons-hero.jpg?v=1797007257",
+      "altText": "Marahuyo Studio gift box with a Liham ng Alaala letter"
+    },
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel"
+        },
+        {
+          "handle": "printed-reference-photo-4r-keepsake-print"
+        },
+        {
+          "handle": "sampaguita-ylang-ylang-scented-card"
+        },
+        {
+          "handle": "marahuyo-keepsake-gift-bag"
+        },
+        {
+          "handle": "gunita-living-memory-polaroid-print-upgrade"
+        },
+        {
+          "handle": "rush-priority-processing-24-48-hr-dispatch"
+        },
+        {
+          "handle": "custom-engraved-wooden-led-base"
+        },
+        {
+          "handle": "pahina-photo-slide-only"
+        },
+        {
+          "handle": "pahina-photo-slide-regular-photo"
+        },
+        {
+          "handle": "pahina-photo-slide-webar-photo"
+        },
+        {
+          "handle": "5v-usb-wall-adapter-plug"
+        },
+        {
+          "handle": "plain-acrylic-glass-replacement"
+        },
+        {
+          "handle": "extra-bamboo-base-standard"
+        },
+        {
+          "handle": "custom-engraved-bamboo-base"
+        },
+        {
+          "handle": "extra-wooden-base-standard"
+        },
+        {
+          "handle": "packaging-upgrade-diwa-to-hiraya"
+        },
+        {
+          "handle": "bamboo-photo-frame-upgrade"
+        },
+        {
+          "handle": "gunita-extra-photo-magnet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304191504445",
+    "handle": "silahis-memory-lamps",
+    "title": "Silahis: Memory Lamps",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Silahis means ray of light. A 3.0 mm clear cast acrylic plaque, laser-engraved with your portrait, pet or milestone, on a locally crafted bamboo or hardwood base. Choose the Bamboo Series or Hardwood Series, in Diwa or Hiraya Edition.</p>",
+    "sortOrder": "MANUAL",
+    "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/collections/marahuyo-silahis-dark-hero.jpg?v=1797007254",
+      "altText": "Silahis arch lamp glowing with the Julius and Jollybie line-art portrait"
+    },
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "silahis-memory-lamp"
+        },
+        {
+          "handle": "silahis-bamboo-desk-edition"
+        },
+        {
+          "handle": "silahis-bamboo-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304191569981",
+    "handle": "gunita-living-memory",
+    "title": "Gunita: Living Memories",
+    "templateSuffix": null,
+    "descriptionHtml": "<p><strong>Gunita</strong> means recollection or cherished remembrance, bringing everyday photos back to life. Point your phone camera at a Gunita photo and your video memory plays right on top of it with WebAR. No app download required. Diwa Edition comes as glossy photo prints; Hiraya Edition upgrades to rigid photo magnets.</p>",
+    "sortOrder": "MANUAL",
+    "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/collections/marahuyo-gunita-living-magnets.jpg?v=1797007256",
+      "altText": "Gunita living memory photo magnets"
+    },
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-webar-memories"
+        },
+        {
+          "handle": "gunita-bamboo-photo-frame-bundle"
+        },
+        {
+          "handle": "gunita-photo-magnets"
+        },
+        {
+          "handle": "gunita-photo-prints"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304201957437",
+    "handle": "all-keepsakes",
+    "title": "All Keepsakes",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Every handcrafted keepsake from Marahuyo Studio—custom-engraved Silahis Memory Lamps, scannable Gunita WebAR Living Photo Magnets, and heirloom Kamagong presentation add-ons.</p>",
+    "sortOrder": "BEST_SELLING",
+    "image": null,
+    "ruleSet": {
+      "appliedDisjunctively": true,
+      "rules": [
+        {
+          "column": "VENDOR",
+          "relation": "EQUALS",
+          "condition": "Marahuyo Studio"
+        }
+      ]
+    },
+    "products": {
+      "nodes": [
+        {
+          "handle": "tanda-baybayin-name-keychain"
+        },
+        {
+          "handle": "lakbay-memory-map-lamp"
+        },
+        {
+          "handle": "himig-memory-music-box"
+        },
+        {
+          "handle": "gunita-extra-photo-magnet"
+        },
+        {
+          "handle": "gunita-photo-prints"
+        },
+        {
+          "handle": "gunita-photo-magnets"
+        },
+        {
+          "handle": "bamboo-photo-frame-upgrade"
+        },
+        {
+          "handle": "packaging-upgrade-diwa-to-hiraya"
+        },
+        {
+          "handle": "extra-wooden-base-standard"
+        },
+        {
+          "handle": "custom-engraved-bamboo-base"
+        },
+        {
+          "handle": "extra-bamboo-base-standard"
+        },
+        {
+          "handle": "gunita-bamboo-photo-frame-bundle"
+        },
+        {
+          "handle": "silahis-bamboo-desk-edition"
+        },
+        {
+          "handle": "plain-acrylic-glass-replacement"
+        },
+        {
+          "handle": "5v-usb-wall-adapter-plug"
+        },
+        {
+          "handle": "silahis-bamboo-memory-lamp"
+        },
+        {
+          "handle": "pahina-photo-slide-webar-photo"
+        },
+        {
+          "handle": "pahina-photo-slide-regular-photo"
+        },
+        {
+          "handle": "pahina-photo-slide-only"
+        },
+        {
+          "handle": "pahina-memory-booklet"
+        },
+        {
+          "handle": "sampaguita-scented-card-letter-set"
+        },
+        {
+          "handle": "signature-kamagong-keepsake-box"
+        },
+        {
+          "handle": "gunita-living-memory-set-of-6"
+        },
+        {
+          "handle": "silahis-memory-lamp-2"
+        },
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel-1"
+        },
+        {
+          "handle": "custom-engraved-wooden-led-base"
+        },
+        {
+          "handle": "rush-priority-processing-24-48-hr-dispatch"
+        },
+        {
+          "handle": "gunita-living-memory-polaroid-print-upgrade"
+        },
+        {
+          "handle": "marahuyo-keepsake-gift-bag"
+        },
+        {
+          "handle": "sampaguita-ylang-ylang-scented-card"
+        },
+        {
+          "handle": "gunita-webar-memories"
+        },
+        {
+          "handle": "printed-reference-photo-4r-keepsake-print"
+        },
+        {
+          "handle": "silahis-memory-lamp-1"
+        },
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel"
+        },
+        {
+          "handle": "silahis-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304201990205",
+    "handle": "silahis-lamps",
+    "title": "Silahis Lamps",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Custom-engraved optical acrylic portrait lamps on handcrafted wood bases with 3-tone ambient LED lighting (Sinag, Aninag, Tanglaw).</p>",
+    "sortOrder": "BEST_SELLING",
+    "image": null,
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "silahis"
+        }
+      ]
+    },
+    "products": {
+      "nodes": [
+        {
+          "handle": "extra-wooden-base-standard"
+        },
+        {
+          "handle": "custom-engraved-bamboo-base"
+        },
+        {
+          "handle": "extra-bamboo-base-standard"
+        },
+        {
+          "handle": "silahis-bamboo-desk-edition"
+        },
+        {
+          "handle": "plain-acrylic-glass-replacement"
+        },
+        {
+          "handle": "5v-usb-wall-adapter-plug"
+        },
+        {
+          "handle": "silahis-memory-lamp-2"
+        },
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel-1"
+        },
+        {
+          "handle": "custom-engraved-wooden-led-base"
+        },
+        {
+          "handle": "silahis-memory-lamp-1"
+        },
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel"
+        },
+        {
+          "handle": "silahis-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304202022973",
+    "handle": "gunita-ar-magnets",
+    "title": "Gunita AR Magnets",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Tactile, archival photo magnets powered by instant WebAR—scan with any smartphone camera to watch your video memory play with full audio.</p>",
+    "sortOrder": "BEST_SELLING",
+    "image": null,
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "gunita"
+        }
+      ]
+    },
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-extra-photo-magnet"
+        },
+        {
+          "handle": "gunita-photo-prints"
+        },
+        {
+          "handle": "gunita-photo-magnets"
+        },
+        {
+          "handle": "bamboo-photo-frame-upgrade"
+        },
+        {
+          "handle": "gunita-bamboo-photo-frame-bundle"
+        },
+        {
+          "handle": "gunita-living-memory-set-of-6"
+        },
+        {
+          "handle": "gunita-living-memory-polaroid-print-upgrade"
+        },
+        {
+          "handle": "gunita-webar-memories"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304202055741",
+    "handle": "keepsake-add-ons-1",
+    "title": "Keepsake Add-Ons",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Handcrafted Kamagong wood keepsake boxes, Sampaguita-scented cotton letter sets, and gold-wax-sealed gifting upgrades.</p>",
+    "sortOrder": "BEST_SELLING",
+    "image": null,
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "addons"
+        }
+      ]
+    },
+    "products": {
+      "nodes": [
+        {
+          "handle": "sampaguita-scented-card-letter-set"
+        },
+        {
+          "handle": "signature-kamagong-keepsake-box"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304253927485",
+    "handle": "bamboo-collection",
+    "title": "Bamboo Series",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Silahis lamps on handcrafted Philippine bamboo bases in five designs: Arko, Duyan, Bigkis, Haligi and Bakod. Available in Diwa or Hiraya Edition, plus the Hiraya Bamboo Scroll + Pen Holder Desk Edition.</p>",
+    "sortOrder": "MANUAL",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "silahis-bamboo-desk-edition"
+        },
+        {
+          "handle": "silahis-bamboo-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304253960253",
+    "handle": "hardwood-collection",
+    "title": "Hardwood Series",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Silahis lamps on stained hardwood bases: Classic Rectangle, Large Oval or Custom Round Pedestal. Available in Diwa or Hiraya Edition.</p>",
+    "sortOrder": "MANUAL",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "silahis-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304253993021",
+    "handle": "add-ons-and-parts",
+    "title": "Lamp Bases & Acrylic Replacements",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Extra bamboo and wooden bases, plain and custom engraved acrylic glass, and the 5V USB wall adapter. Every part fits the universal 120 × 12 mm slot, so you can swap or add plaques anytime.</p>",
+    "sortOrder": "MANUAL",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "extra-swappable-engraved-acrylic-panel"
+        },
+        {
+          "handle": "printed-reference-photo-4r-keepsake-print"
+        },
+        {
+          "handle": "custom-engraved-wooden-led-base"
+        },
+        {
+          "handle": "5v-usb-wall-adapter-plug"
+        },
+        {
+          "handle": "plain-acrylic-glass-replacement"
+        },
+        {
+          "handle": "extra-bamboo-base-standard"
+        },
+        {
+          "handle": "custom-engraved-bamboo-base"
+        },
+        {
+          "handle": "extra-wooden-base-standard"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304284598333",
+    "handle": "gunita-photo-magnets",
+    "title": "Gunita Photo Magnets",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Gunita: Living Memories rigid photo magnets, the Hiraya Edition upgrade. Scan one with your phone and your video memory plays on the photo. Sets of 6 or 12, plus extra magnets per piece.</p>",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-photo-magnets"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304284631101",
+    "handle": "gunita-photo-prints",
+    "title": "Gunita Photo Prints",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Gunita: Living Memories glossy photo prints, the Diwa Edition format. Scan one with your phone and your video memory plays on the photo. Sets of 6 or 12, plus extra prints per piece.</p>",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-photo-prints"
+        },
+        {
+          "handle": "gunita-photo-magnets"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304284663869",
+    "handle": "extra-memories",
+    "title": "Extra Memories",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Add more memories, one piece at a time: extra Gunita: Living Memories photo magnets (₱149 WebAR / ₱119 Normal) and printed photos (₱89 WebAR / ₱69 Normal), plus extra Pahina slides.</p>",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-extra-photo-magnet"
+        },
+        {
+          "handle": "pahina-photo-slide-webar-photo"
+        },
+        {
+          "handle": "pahina-photo-slide-regular-photo"
+        },
+        {
+          "handle": "pahina-photo-slide-only"
+        },
+        {
+          "handle": "gunita-living-memory-polaroid-print-upgrade"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304284696637",
+    "handle": "gift-packaging-upgrades",
+    "title": "Gift & Packaging Upgrades",
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Rush crafting, gift bags, scented cards and the Hiraya packaging upgrade.</p>",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "bamboo-photo-frame-upgrade"
+        },
+        {
+          "handle": "packaging-upgrade-diwa-to-hiraya"
+        },
+        {
+          "handle": "rush-priority-processing-24-48-hr-dispatch"
+        },
+        {
+          "handle": "marahuyo-keepsake-gift-bag"
+        },
+        {
+          "handle": "sampaguita-ylang-ylang-scented-card"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304512696381",
+    "handle": "memory-lamp",
+    "title": "Memory Lamp",
+    "templateSuffix": null,
+    "descriptionHtml": "",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "silahis-bamboo-desk-edition"
+        },
+        {
+          "handle": "silahis-bamboo-memory-lamp"
+        },
+        {
+          "handle": "silahis-memory-lamp"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304512729149",
+    "handle": "living-memories",
+    "title": "Living Memories",
+    "templateSuffix": null,
+    "descriptionHtml": "",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "gunita-photo-magnets"
+        },
+        {
+          "handle": "gunita-bamboo-photo-frame-bundle"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Collection/304512761917",
+    "handle": "memory-booklet",
+    "title": "Memory Booklet",
+    "templateSuffix": null,
+    "descriptionHtml": "",
+    "sortOrder": "MOST_RELEVANT",
+    "image": null,
+    "ruleSet": null,
+    "products": {
+      "nodes": [
+        {
+          "handle": "pahina-memory-booklet"
+        }
+      ]
+    }
+  }
+]

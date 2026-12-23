@@ -1,0 +1,134 @@
+{%- doc -%}
+  Home "3-tab keepsake showcase": one row of three tabs (01 Silahis · 02 Gunita · 03 Pahina).
+  Each tab restyles the whole band in its keepsake's look (Silahis: espresso with amber
+  candlelight; Gunita: cocoa cinema frame with a shutter reveal; Pahina: abaca cream folio
+  whose photos pull out accordion-style) and shows the locked tagline, a craft summary,
+  three functions, customization chips, a live "from" price, an Explore button and a
+  3-photo bento (tap a small photo to swap it with the large one).
+  Fits one screen on desktop and one scroll on phones.
+  Copy: home.tab3.* · Styles: assets/marahuyo-home-3tab-showcase.css · Script: assets/marahuyo-home-3tab-showcase.js
+  Photos come from Files; blueprint images are never used here.
+{%- enddoc -%}
+{%- liquid
+  assign p_sil = all_products['silahis-memory-lamp']
+  assign p_gun = all_products['gunita-photo-magnets']
+  assign p_pah = all_products['pahina-memory-booklet']
+  assign u_sil = p_sil.url | default: '/collections/memory-lamp'
+  assign u_gun = p_gun.url | default: '/collections/living-memories'
+  assign u_pah = pages['pahina-memory-booklet'].url | default: p_pah.url | default: '/collections/memory-booklet'
+  assign pr_sil = p_sil.price_min | money_without_trailing_zeros
+  assign pr_gun = p_gun.price_min | money_without_trailing_zeros
+  assign pr_pah = p_pah.price_min | money_without_trailing_zeros
+  assign slide_min = all_products['pahina-photo-slide-only'].price | money_without_trailing_zeros
+
+  assign i_sil1 = images['marahuyo-glow-preview-lamp.png']
+  assign i_sil2 = images['marahuyo-base-baybayin-lip.png']
+  assign i_sil3 = images['marahuyo-silahis-couple-lamp.png']
+  assign i_gun1 = images['Gunita_Living_Memories_Studio_Photo.jpg']
+  assign i_gun2 = images['marahuyo-gunita-living-magnets.png']
+  assign i_gun3 = images['marahuyo-review-fridge-family.png']
+  assign i_pah1 = images['marahuyo-pahina-hero-extended.png']
+  assign i_pah2 = images['marahuyo-pahina-hero-extending.png']
+  assign i_pah3 = images['marahuyo-pahina-hero-closed.png']
+
+  assign keys = 'sil,gun,pah' | split: ','
+-%}
+{{ 'marahuyo-home-3tab-showcase.css' | asset_url | stylesheet_tag }}
+<section class="mh-3t" data-mh-3tab data-theme="sil" aria-label="{{ 'home.tab3.aria' | t | escape }}">
+  <div class="mh-3t__ambient" aria-hidden="true"></div>
+  <img class="mh-3t__corner mh-3t__corner--tl" src="{{ 'mh-filigree-corner.svg' | asset_url }}" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+  <img class="mh-3t__corner mh-3t__corner--tr" src="{{ 'mh-filigree-corner.svg' | asset_url }}" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+  <img class="mh-3t__corner mh-3t__corner--bl" src="{{ 'mh-filigree-corner.svg' | asset_url }}" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+  <img class="mh-3t__corner mh-3t__corner--br" src="{{ 'mh-filigree-corner.svg' | asset_url }}" alt="" width="64" height="64" loading="lazy" aria-hidden="true">
+
+  <div class="mh-3t__inner">
+    <div class="mh-3t__tabs" role="tablist" aria-label="{{ 'home.tab3.list' | t | escape }}">
+      {%- for k in keys -%}
+        {%- assign ts = 'home.tab3.tab_' | append: k | append: '_s' -%}{%- assign tf = 'home.tab3.tab_' | append: k -%}
+        <button type="button" class="mh-3t__tab" role="tab" id="mh3t-tab-{{ k }}" aria-controls="mh3t-panel-{{ k }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" data-tab="{{ k }}">
+          <span class="mh-3t__tab-s">{{ ts | t }}</span><span class="mh-3t__tab-l">{{ tf | t }}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="mh-3t__stage">
+      {%- for k in keys -%}
+        {%- liquid
+          case k
+            when 'sil'
+              assign tagline = 'mh.reveal.p_sil_tagline' | t
+              assign name = 'Silahis'
+              assign url = u_sil
+              assign price = pr_sil
+              assign im1 = i_sil1
+              assign im2 = i_sil2
+              assign im3 = i_sil3
+            when 'gun'
+              assign tagline = 'mh.reveal.p_gun_tagline' | t
+              assign name = 'Gunita'
+              assign url = u_gun
+              assign price = pr_gun
+              assign im1 = i_gun1
+              assign im2 = i_gun2
+              assign im3 = i_gun3
+            else
+              assign tagline = 'mh.reveal.p_pah_tagline' | t
+              assign name = 'Pahina'
+              assign url = u_pah
+              assign price = pr_pah
+              assign im1 = i_pah1
+              assign im2 = i_pah2
+              assign im3 = i_pah3
+          endcase
+          assign pre = 'home.tab3.' | append: k | append: '_'
+        -%}
+        <div class="mh-3t__panel{% if forloop.first %} is-active{% endif %}" role="tabpanel" id="mh3t-panel-{{ k }}" aria-labelledby="mh3t-tab-{{ k }}" data-panel="{{ k }}"{% unless forloop.first %} hidden{% endunless %}>
+          <div class="mh-3t__copy">
+            <p class="mh-3t__kicker">{{ pre | append: 'kicker' | t }}</p>
+            <h2 class="mh-3t__tagline">{{ tagline }}</h2>
+            <p class="mh-3t__purpose">{{ pre | append: 'purpose' | t }}</p>
+            <ul class="mh-3t__fns" role="list">
+              {%- for n in (1..3) -%}<li><span class="mh-3t__dot" aria-hidden="true"></span>{{ pre | append: 'f' | append: n | t }}</li>{%- endfor -%}
+            </ul>
+            <ul class="mh-3t__chips" role="list">
+              {%- for n in (1..5) -%}
+                {%- assign ck = pre | append: 'c' | append: n -%}
+                <li class="mh-3t__chip">{%- if k == 'pah' and n == 5 -%}{{ ck | t: price: slide_min }}{%- else -%}{{ ck | t }}{%- endif -%}</li>
+              {%- endfor -%}
+            </ul>
+            <div class="mh-3t__cta-row">
+              <a href="{{ url }}" class="mh-3t__cta">{{ 'home.tab3.cta' | t: name: name }} <span aria-hidden="true">→</span></a>
+              {%- if price != blank -%}<span class="mh-3t__price">{{ 'home.tab3.from' | t: price: price }}</span>{%- endif -%}
+            </div>
+          </div>
+          <div class="mh-3t__media" data-bento>
+            {%- for n in (1..3) -%}
+              {%- liquid
+                case n
+                  when 1
+                    assign im = im1
+                  when 2
+                    assign im = im2
+                  else
+                    assign im = im3
+                endcase
+                assign alt = pre | append: 'alt' | append: n | t
+                assign cap = pre | append: 'cap' | append: n | t
+              -%}
+              <figure class="mh-3t__photo{% if n == 1 %} is-main{% endif %}" data-photo>
+                {%- if im != blank -%}
+                  {{ im | image_url: width: 1100 | image_tag: widths: '360,520,760,1100', sizes: '(min-width: 768px) 34vw, 92vw', loading: 'lazy', alt: alt }}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'mh-3t__ph' }}
+                {%- endif -%}
+                <figcaption class="mh-3t__cap">{{ cap }}</figcaption>
+                {%- unless n == 1 -%}<button type="button" class="mh-3t__swap" data-swap aria-label="{{ 'home.tab3.show_photo' | t | escape }}: {{ cap | escape }}"></button>{%- endunless -%}
+              </figure>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<script src="{{ 'marahuyo-home-3tab-showcase.js' | asset_url }}" defer></script>

@@ -1,0 +1,131 @@
+{%- liquid
+  assign silahis_stage = images['marahuyo-silahis-dark-hero.png'] | image_url: width: 1800 | default: 'https://cdn.shopify.com/s/files/1/0926/5994/1398/files/e2767bec6d7064345b80b39f694164fb.png?v=14163511'
+  assign studio_url = product.url | append: '?view=customize'
+  if product.url == blank
+    assign studio_url = '/products/silahis-memory-lamp?view=customize'
+  endif
+  assign product_title = product.title
+  if product_title == blank
+    assign product_title = 'product.placeholder_title' | t
+  endif
+  assign silahis_day = images['marahuyo-silahis-dark-hero-day.png']
+  assign sil_from = product.price_min | money_without_trailing_zeros
+-%}
+
+{%- comment -%} Silahis nocturnal hero: a faint SILAHIS watermark, product details and form on the left, a live glow preview in the middle, and the Switch the Glow panel on the right. The glow panel drives the real Light Color option so what the customer previews is what they buy. {%- endcomment -%}
+{% block 'container', class: 'scheme-night relative overflow-hidden', padding: 'pt-8 pb-0 lg:pt-6' %}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<div class="relative w-full max-w-page mx-auto px-margin" data-silahis-glow-root data-glow="sinag" data-scene="night">
+  <p class="mh-kp-watermark" aria-hidden="true">{{ 'mh.sil.watermark' | t }}</p>
+
+  {%- comment -%} Shared keepsake hero format (Silahis · Gunita · Pahina): stage first on phones, then eyebrow, gold title, italic tagline, intro, from-price, the two buttons and three checks. Laptops: copy 5 columns, stage 7. {%- endcomment -%}
+  <div class="mh-kp-grid relative pb-10 lg:pb-8">
+    <div class="mh-kp-copy">
+      {% partial 'product-title' %}
+      {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{ 'mh.sil.eyebrow' | t }}{% endblock %}
+      {%- if shop.products_count == 0 -%}
+        {% block 'heading', tag: 'h1', variant: 'xl', class: 'mh-kp-title text-gilt text-balance' %}{{ 'product.silahis.title' | t }}{% endblock %}
+      {%- else -%}
+        {% block 'heading', tag: 'h1', variant: 'xl', class: 'mh-kp-title text-gilt text-balance' %}{{ product_title | escape }}{% endblock %}
+      {%- endif -%}
+      {% endpartial %}
+      {% block 'heading', tag: 'p', variant: 'md', class: 'mh-kp-tagline' %}{{ 'mh.sil.tagline_short' | t }}{% endblock %}
+      {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{ 'mh.sil.tagline' | t }}{% endblock %}
+      <p class="mh-kp-price" data-price>
+        {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.sil.from' | t: price: sil_from }}{% endblock %}
+        <span class="text-gilt" aria-hidden="true">•</span>
+        {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{ 'mh.common.free_shipping' | t }}{% endblock %}
+      </p>
+      <div class="mh-kp-ctas">
+        {% block 'button', url: studio_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}{{- 'mh.sil.customize_cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+        {% block 'button', url: '#mh-editions', attributes: 'data-cmp-go="hiraya"', variant: 'button-outline', class: 'mh-kp-cta' %}{{- 'mh.sticky.explore' | t -}}{% endblock %}
+      </div>
+      <ul role="list" class="mh-kp-checks">
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.sil.check_1' | t }}{% endblock %}</li>
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.sil.check_2' | t }}{% endblock %}</li>
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.sil.check_3' | t }}{% endblock %}</li>
+      </ul>
+    </div>
+
+    {%- comment -%} Centre: glow preview stage. The tint layer changes with the chosen light. {%- endcomment -%}
+    <div class="mh-kp-visual">
+      <div class="mh-kp-stage mh-kp-stage--halo">
+        {%- if product.featured_media != blank -%}
+          {% block 'image', image: product.featured_media, alt: product_title, sizes: '(min-width: 1024px) 40vw, 100vw', class: 'size-full object-cover object-[60%_50%] mh-glow-img', attributes: 'loading="eager" fetchpriority="high"' %}{% endblock %}
+        {%- else -%}
+          {% block 'image', fallback_src: silahis_stage, fallback_width: 1536, fallback_height: 1024, alt: 'Silahis arch lamp glowing with the Julius and Jollybie line-art portrait', sizes: '(min-width: 1024px) 40vw, 100vw', class: 'size-full object-cover object-[64%_50%] mh-glow-img', attributes: 'loading="eager" fetchpriority="high"' %}{% endblock %}
+        {%- endif -%}
+        {% render 'mh-glow-layers', base_line: '78%' %}
+        {%- comment -%} Sunlit: the same lamp by daylight, switched off. Moonlit: the lit night photo. Picking a light colour switches back to Moonlit. {%- endcomment -%}
+        <div class="mh-sil-day absolute inset-0" aria-hidden="true">{% block 'image', fallback_image: silahis_day, fallback_src: silahis_stage, fallback_width: 1536, fallback_height: 1024, alt: '', loading: 'lazy', sizes: '(min-width: 1024px) 55vw, 100vw', class: 'size-full object-cover object-[60%_50%]' %}{% endblock %}</div>
+        <div class="mh-kh__scene mh-kp-glass" role="group" aria-label="{{ 'home.khero.scene_label' | t | escape }}">
+          <button type="button" class="mh-kp-pill" data-sil-scene="day" aria-pressed="false"><span aria-hidden="true">☀</span> {{ 'home.khero.scene_day' | t }}</button>
+          <button type="button" class="mh-kp-pill" data-sil-scene="night" aria-pressed="true"><span aria-hidden="true">☾</span> {{ 'home.khero.scene_night' | t }}</button>
+        </div>
+        {%- comment -%} Glow dock: switch the light right on the photo. Same buttons as the Switch the Glow panel, so the form's Light Color stays in sync. {%- endcomment -%}
+        <p class="mh-glow-dock__txt" aria-live="polite"><span class="mh-glow-dock__hint">{{ 'mh.glowdock.label' | t }}</span><span class="mh-glow-dock__name" data-glow-label>{{ 'mh.glow.sinag' | t }}</span></p>
+        <div class="mh-glow-dock" role="group" aria-label="{{ 'mh.sil.glow_heading' | t | escape }}">
+          <div class="mh-glow-dock__dots">
+            <button type="button" class="mh-glow-dot" data-glow-btn="sinag" aria-pressed="true" style="--dot:#FFD38A"><span class="sr-only" data-glow-name>{{ 'mh.glow.sinag' | t }}</span></button>
+            <button type="button" class="mh-glow-dot" data-glow-btn="tanglaw" aria-pressed="false" style="--dot:#F5F9FF"><span class="sr-only" data-glow-name>{{ 'mh.glow.tanglaw' | t }}</span></button>
+            <button type="button" class="mh-glow-dot" data-glow-btn="bahaghari" aria-pressed="false" style="--dot:#7CE8FF"><span class="sr-only" data-glow-name>{{ 'mh.glow.bahaghari' | t }}</span></button>
+          </div>
+        </div>
+        <style>
+          .mh-sil-day { z-index: 3; opacity: 0; transition: opacity .8s ease; }
+          [data-scene="day"] .mh-sil-day { opacity: 1; }
+          [data-scene="day"] .mh-glow-layer { opacity: 0 !important; }
+          [data-scene="day"] .mh-kp-stage--halo { box-shadow: none; border-color: rgb(200 162 82 / .35); }
+          [data-scene="day"] .mh-kp-stage--halo::after { box-shadow: none; }
+          [data-scene="day"] .mh-glow-dot[aria-pressed="true"]::after { border-color: transparent; }
+          @media (prefers-reduced-motion: reduce) { .mh-sil-day { transition: none; } }
+          .mh-glow-dock { position: absolute; z-index: 5; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); padding: 5px; border-radius: 999px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,164,92,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+          .mh-glow-dock__txt { position: absolute; z-index: 5; inset-inline-start: 10px; bottom: 10px; margin: 0; max-width: calc(100% - 20px); display: flex; flex-direction: column; line-height: 1.15; padding: 7px 14px; border-radius: 14px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,164,92,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+          .mh-glow-dock__hint { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,239,230,.6); }
+          .mh-glow-dock__name { font-size: 13px; color: #E8CF94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .mh-glow-dock__dots { display: flex; flex-direction: column; gap: 2px; }
+          .mh-glow-dot { position: relative; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+          .mh-glow-dot::before { content: ''; width: 24px; height: 24px; border-radius: 999px; background: var(--dot); box-shadow: 0 0 10px var(--dot); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
+          .mh-glow-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; border: 1.5px solid transparent; transition: border-color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1); transform: scale(.85); }
+          .mh-glow-dot[aria-pressed="true"]::before { transform: scale(1.08); box-shadow: 0 0 16px 3px var(--dot); }
+          .mh-glow-dot[aria-pressed="true"]::after { border-color: #E8CF94; transform: scale(1); }
+          .mh-glow-dot:focus-visible { outline: 2px solid #E8CF94; outline-offset: 1px; }
+          @media (prefers-reduced-motion: reduce) { .mh-glow-dot::before, .mh-glow-dot::after { transition: none; } }
+          /* Phones only: the lamp slides left of centre and fades into the dark on the right, so the light buttons get their own clear lane. */
+          @media (max-width: 47.99rem) {
+            .mh-kp-stage .mh-glow-img, .mh-kp-stage .mh-sil-day img { object-position: 100% 50% !important; }
+            .mh-kp-stage .mh-glow-img, .mh-kp-stage .mh-sil-day, .mh-kp-stage .mh-glow-bloom { translate: -18% 0; }
+            .mh-kp-stage .mh-glow-img, .mh-kp-stage .mh-sil-day { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14%); mask-image: linear-gradient(to left, transparent 0, #000 14%); }
+            .mh-kp-stage .mh-glow-dock { inset-inline-start: auto; inset-inline-end: 8px; }
+            .mh-kp-stage .mh-kh__scene { inset-inline-end: 8px; }
+          }
+        </style>
+      </div>
+    </div>
+
+  </div>
+</div>
+</s-view-event>
+{% render 'mh-glow-script' %}
+<script>
+  (() => {
+    const root = document.querySelector('[data-silahis-glow-root]');
+    if (!root) return;
+    const setScene = (s) => {
+      root.dataset.scene = s;
+      root.querySelectorAll('[data-sil-scene]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.silScene === s)));
+    };
+    root.addEventListener('click', (e) => {
+      const sc = e.target.closest('[data-sil-scene]');
+      if (sc) return setScene(sc.dataset.silScene);
+      if (e.target.closest('[data-glow-btn]') && root.dataset.scene === 'day') setScene('night');
+    });
+  })();
+</script>
+{% endblock %}
+
+{%- comment -%} Shared landing flow: ordering & delivery, Diwa vs Hiraya, details, reviews, more like this, add-ons (snippets/mh-pdp-flow). {%- endcomment -%}
+{% render 'mh-pdp-flow', product: product, key: 'sil', studio: studio_url %}
+
+{%- comment -%} Pinned Personalize My Order bar on phones and tablets. {%- endcomment -%}
+{% render 'mh-sticky-cta', name: product.title, price: sil_from, url: studio_url %}

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Edition ladder: Diwa → Tala → Hiraya, with live prices from the product's variants, the Bamboo base cost per edition
+  (worked out from the Bamboo and Hardwood variant prices), a Best value badge on Hiraya and a nudge showing how little
+  more Hiraya costs than Tala. Renders nothing unless the product has Tala variants, so other keepsakes are unaffected.
+  Copy lives under mh.tier.*.
+
+  @param {object} product - Product with an Edition option (Silahis)
+  @param {string} [studio] - Studio URL; each step links to it with ?edition= (when no target is given)
+  @param {string} [target] - In-page anchor such as '#mh-editions'; each step then scrolls to the Compare Editions
+                             section and opens that edition there instead of going to the studio
+  @param {string} [tone] - 'light' (default, cream backgrounds) or 'dark' (espresso backgrounds)
+  @param {boolean} [compact] - Hide the nudge line and Bamboo notes for tight spaces
+{%- endcomment -%}
+{%- liquid
+  assign tp = product
+  assign has_t = false
+  assign l_d = nil
+  assign l_t = nil
+  assign l_h = nil
+  assign d_hw = nil
+  assign d_bb = nil
+  assign t_hw = nil
+  assign t_bb = nil
+  assign h_hw = nil
+  assign h_bb = nil
+  for v in tp.variants
+    assign vt = v.title | downcase
+    if vt contains 'tala'
+      assign has_t = true
+      if l_t == nil or v.price < l_t
+        assign l_t = v.price
+      endif
+      if vt contains 'bamboo'
+        assign t_bb = v.price
+      elsif vt contains 'hardwood'
+        assign t_hw = v.price
+      endif
+    elsif vt contains 'hiraya'
+      if l_h == nil or v.price < l_h
+        assign l_h = v.price
+      endif
+      if vt contains 'bamboo'
+        assign h_bb = v.price
+      elsif vt contains 'hardwood'
+        assign h_hw = v.price
+      endif
+    elsif vt contains 'diwa'
+      if l_d == nil or v.price < l_d
+        assign l_d = v.price
+      endif
+      if vt contains 'bamboo'
+        assign d_bb = v.price
+      elsif vt contains 'hardwood'
+        assign d_hw = v.price
+      endif
+    endif
+  endfor
+  assign go = studio | default: tp.url
+  if go contains '?'
+    assign sep = '&'
+  else
+    assign sep = '?'
+  endif
+  assign tone_c = tone | default: 'light'
+-%}
+{%- if has_t and l_d and l_h -%}
+  <div class="mh-tl mh-tl--{{ tone_c }}" role="group" aria-label="{{ 'mh.tier.label' | t | escape }}">
+    <ol role="list" class="mh-tl__row">
+      {%- assign eds = 'diwa,tala,hiraya' | split: ',' -%}
+      {%- for e in eds -%}
+        {%- liquid
+          case e
+            when 'diwa'
+              assign e_p = l_d
+              assign e_hw = d_hw
+              assign e_bb = d_bb
+            when 'tala'
+              assign e_p = l_t
+              assign e_hw = t_hw
+              assign e_bb = t_bb
+            else
+              assign e_p = l_h
+              assign e_hw = h_hw
+              assign e_bb = h_bb
+          endcase
+          assign e_n = 'mh.tier.' | append: e
+          assign e_s = 'mh.tier.' | append: e | append: '_sub'
+          assign e_b = ''
+          if e_hw and e_bb
+            if e_bb > e_hw
+              assign e_up = e_bb | minus: e_hw | money_without_trailing_zeros
+              assign e_b = 'mh.tier.bamboo_plus' | t: price: e_up
+            else
+              assign e_b = 'mh.tier.bamboo_free' | t
+            endif
+          endif
+        -%}
+        <li class="mh-tl__step{% if e == 'hiraya' %} is-best{% elsif e == 'tala' %} is-mid{% endif %}">
+          <a href="{% if target != blank %}{{ target }}{% else %}{{ go }}{{ sep }}edition={{ e }}{% endif %}"{% if target != blank %} data-cmp-go="{{ e }}"{% endif %} class="mh-tl__link">
+            {%- if e == 'hiraya' -%}<span class="mh-tl__badge">{{ 'mh.tier.best' | t }}</span>{%- endif -%}
+            <span class="mh-tl__name">{{ e_n | t }}</span>
+            <span class="mh-tl__sub">{{ e_s | t }}</span>
+            <span class="mh-tl__price">{{ e_p | money_without_trailing_zeros }}</span>
+            {%- unless compact -%}{%- if e_b != blank -%}<span class="mh-tl__bb{% if e == 'hiraya' %} is-free{% endif %}">{{ e_b }}</span>{%- endif -%}{%- endunless -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- unless compact -%}
+      {%- assign gap = l_h | minus: l_t -%}
+      {%- if gap > 0 -%}
+        {%- assign gap_m = gap | money_without_trailing_zeros -%}
+        <p class="mh-tl__nudge">{{ 'mh.tier.nudge' | t: price: gap_m }}</p>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+{%- endif -%}

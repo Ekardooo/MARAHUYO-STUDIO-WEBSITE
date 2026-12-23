@@ -1,0 +1,53 @@
+{%- liquid
+  assign kind = 'slide'
+  if product.handle contains 'webar'
+    assign kind = 'webar'
+  elsif product.handle contains 'regular'
+    assign kind = 'regular'
+  endif
+  assign desc_key = 'mh.slides.' | append: kind | append: '_body'
+  assign booklet_url = pages['pahina-memory-booklet'].url | default: '/pages/pahina-memory-booklet'
+  assign addons_url = collections['keepsake-add-ons'].url | default: '/collections/keepsake-add-ons'
+-%}
+{%- comment -%}
+  Pahina slide add-on product page (template suffix "pahina-slide"): photo on the left, title, price,
+  description and the add-to-cart form with the upload fields this slide needs on the right.
+{%- endcomment -%}
+{% block 'container', padding: 'py-12', class: 'w-full' %}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+  <div class="mx-auto grid w-full max-w-page grid-cols-1 items-start gap-10 px-margin md:grid-cols-2">
+    <div class="relative overflow-hidden rounded-card border border-gilt/50 bg-surface-secondary">
+      {%- if product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'aspect-square size-full object-cover', alt: product.featured_image.alt | default: product.title }}
+      {%- else -%}
+        <div class="aspect-square"></div>
+      {%- endif -%}
+      {%- if kind == 'webar' -%}<span class="absolute start-4 top-4 rounded-full bg-[#2B1E16] px-3 py-1 text-xs font-semibold tracking-wide text-[#D4B36E]">{{ 'mh.pstudio.ar_badge' | t }}</span>{%- endif -%}
+    </div>
+    <div class="flex flex-col gap-5">
+      <nav class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-on-surface-secondary" aria-label="{{ 'mh.slides.related_label' | t | escape }}">
+        <a href="{{ addons_url }}" class="underline-offset-4 hover:underline">← {{ 'mh.slides.back_addons' | t }}</a>
+        <a href="{{ booklet_url }}" class="underline-offset-4 hover:underline">{{ 'mh.slides.see_booklet' | t }}</a>
+      </nav>
+      <p class="m-0 text-xs font-medium uppercase tracking-[0.18em] text-accent">{{ 'mh.slides.eyebrow' | t }}</p>
+      <h1 class="m-0 font-heading text-4xl leading-tight text-balance md:text-5xl">{{ product.title | escape }}</h1>
+      <p class="m-0 flex items-baseline gap-3 tabular-nums">
+        <span class="font-heading text-3xl">{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+        <span class="text-sm text-on-surface-secondary">{{ 'mh.slides.per_piece' | t }}</span>
+      </p>
+      {%- if product.description != blank -%}
+        <div class="richtext leading-relaxed text-on-surface-secondary">{{ product.description }}</div>
+      {%- else -%}
+        <p class="m-0 leading-relaxed text-on-surface-secondary">{{ desc_key | t }}</p>
+      {%- endif -%}
+      <div class="rounded-card border border-accent bg-surface-secondary p-5">
+        {% render 'mh-pahina-slide-form', product: product, uid: '-pdp', large: true %}
+      </div>
+      <span class="w-fit rounded-full border border-border px-3 py-1 text-xs">{{ 'mh.common.free_shipping' | t }}</span>
+    </div>
+  </div>
+</s-view-event>
+{% endblock %}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>

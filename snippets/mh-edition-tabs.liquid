@@ -1,0 +1,41 @@
+{%- doc -%}
+  Swipeable edition tabs for the Shop and Add-Ons pages: Shop All, then the
+  Silahis, Gunita, and Keepsake Add-Ons collections, labelled with each
+  collection's own title. Scrolls sideways with snap on small screens, with
+  soft edge fades, and marks the current page with aria-current.
+
+  @param {string} [current] - Handle of the collection being viewed.
+  @param {string} [class] - Utilities for the outer nav.
+
+  @example
+  {% render 'mh-edition-tabs', current: collection.handle %}
+{%- enddoc -%}
+{%- liquid
+  assign handles = 'silahis-memory-lamps,gunita-living-memory,keepsake-add-ons' | split: ','
+  assign is_all = false
+  if current == 'all' or current == blank
+    assign is_all = true
+  endif
+-%}
+<nav class="relative {{ class }}" aria-label="{{ 'mh.reveal.tabs_label' | t | escape }}">
+  <ul role="list" class="mh-tabs m-0 flex list-none snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 py-1 [scrollbar-width:none] md:justify-center [&::-webkit-scrollbar]:hidden">
+    <li class="shrink-0 snap-start">
+      <a href="{{ routes.all_products_collection_url }}" class="mh-tab inline-flex h-11 items-center rounded-full border px-5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"{% if is_all %} aria-current="page"{% endif %}>{{ 'mh.reveal.tab_all' | t }}</a>
+    </li>
+    {%- for handle in handles -%}
+      {%- assign c = collections[handle] -%}
+      {%- if c != blank and c.title != blank -%}
+        <li class="shrink-0 snap-start">
+          <a href="{{ c.url }}" class="mh-tab inline-flex h-11 items-center rounded-full border px-5 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"{% if current == handle %} aria-current="page"{% endif %}>{{ c.title | escape }}</a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <span class="pointer-events-none absolute inset-y-0 start-0 w-6 bg-linear-to-r from-surface to-transparent md:hidden" aria-hidden="true"></span>
+  <span class="pointer-events-none absolute inset-y-0 end-0 w-10 bg-linear-to-l from-surface to-transparent md:hidden" aria-hidden="true"></span>
+</nav>
+{%- style -%}
+  .mh-tab { border-color: rgb(200 162 82 / 0.55); color: var(--color-on-surface); background: transparent; }
+  .mh-tab:hover { background: rgb(200 162 82 / 0.14); }
+  .mh-tab[aria-current="page"] { background: var(--color-interactive); border-color: var(--color-interactive); color: var(--color-interactive-text); }
+{%- endstyle -%}

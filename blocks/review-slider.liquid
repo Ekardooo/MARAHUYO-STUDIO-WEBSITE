@@ -1,0 +1,73 @@
+{% doc %}
+  Spotlight review slider: one review sits large in the centre while its
+  neighbours wait smaller and dimmer on either side, like the slider in a
+  gallery. Arrows, dots, swipe and arrow keys move it; it advances on its own
+  every few seconds and pauses on hover, focus, or reduced motion. Shows
+  reviews marked Featured, or the first eight when none are. Renders nothing
+  until the store has at least one review.
+
+  @param {string} [class] - Utilities for the root element.
+  @param {string} [attributes] - Extra attributes on the root element.
+
+  @category interactive
+  @renders mh-review-slider
+
+  @example
+  {% block 'review-slider' %}{% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign all_reviews = shop.metaobjects.marahuyo_review.values
+  assign featured_count = 0
+  for r in all_reviews
+    if r.featured.value == true
+      assign featured_count = featured_count | plus: 1
+    endif
+  endfor
+  assign total = all_reviews.size
+  if featured_count > 0
+    assign total = featured_count
+  endif
+  assign total = total | at_most: 8
+-%}
+{%- if total > 0 -%}
+<mh-review-slider class="relative block {{ class }}" role="region" aria-roledescription="carousel" aria-label="{{ 'mh.reviews.slider_label' | t | escape }}" tabindex="0"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="relative mx-auto h-[22rem] max-w-5xl [perspective:1200px] sm:h-[19rem]">
+    {%- assign shown = 0 -%}{%- for r in all_reviews -%}{%- if featured_count > 0 and r.featured.value != true -%}{%- continue -%}{%- endif -%}{%- if shown >= total -%}{%- break -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}
+      {%- assign stars = r.rating.value | default: 5 | at_most: 5 | at_least: 1 -%}
+      <figure data-slide class="mh-slide absolute left-1/2 top-1/2 m-0 w-[86%] max-w-xl rounded-[22px] border border-[rgba(200,162,82,0.45)] bg-[#FBF8F3] p-7 text-center text-[#2B1E16] shadow-[0_30px_70px_-30px_rgba(0,0,0,0.7)] sm:p-9" role="group" aria-roledescription="slide" aria-label="{{ shown }} / {{ total }}">
+        <p class="m-0 text-xl tracking-[0.2em] text-[#B88A2E]" aria-label="{{ 'mh.reviews.stars_label' | t: count: stars }}">{%- for i in (1..5) -%}<span aria-hidden="true"{% if i > stars %} class="opacity-25"{% endif %}>★</span>{%- endfor -%}</p>
+        <blockquote class="m-0 mt-4 line-clamp-5 font-heading text-2xl leading-snug italic sm:text-[1.7rem]">“{{ r.quote.value | escape }}”</blockquote>
+        <figcaption class="mt-6 flex items-center justify-center gap-3">
+          <span class="inline-flex size-10 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-[#D4B36E]" aria-hidden="true">{{ r.name.value | slice: 0 | upcase }}</span>
+          <span class="flex flex-col text-start text-sm leading-tight"><span class="font-semibold">{{ r.name.value | escape }}</span><span class="text-xs text-[#6A5444]">{{ r.keepsake.value | escape }}{% if r.keepsake.value != blank and r.occasion.value != blank %} · {% endif %}{{ r.occasion.value | escape }}</span></span>
+        </figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+  {%- if total > 1 -%}
+    <div class="mt-6 flex items-center justify-center gap-4">
+      <button type="button" data-prev class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-gilt text-gilt hover:bg-[rgba(200,162,82,0.15)] motion-safe:active:scale-[0.93] motion-safe:transition-[transform,background-color]" aria-label="{{ 'mh.reviews.prev' | t | escape }}"><span class="size-4 rtl:-scale-x-100" aria-hidden="true">{{- 'icon-chevron-left.svg' | inline_asset_content -}}</span></button>
+      <div class="flex gap-2" data-dots>
+        {%- assign shown = 0 -%}{%- for r in all_reviews -%}{%- if featured_count > 0 and r.featured.value != true -%}{%- continue -%}{%- endif -%}{%- if shown >= total -%}{%- break -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}
+          <button type="button" data-dot="{{ shown | minus: 1 }}" class="h-2 w-2 cursor-pointer rounded-full bg-[rgba(200,162,82,0.35)] aria-[current=true]:w-7 aria-[current=true]:bg-gilt motion-safe:transition-[width,background-color] motion-safe:duration-300" aria-label="{{ 'mh.reviews.go_to' | t: n: shown | escape }}"></button>
+        {%- endfor -%}
+      </div>
+      <button type="button" data-next class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-gilt text-gilt hover:bg-[rgba(200,162,82,0.15)] motion-safe:active:scale-[0.93] motion-safe:transition-[transform,background-color]" aria-label="{{ 'mh.reviews.next' | t | escape }}"><span class="size-4 rtl:-scale-x-100" aria-hidden="true">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span></button>
+    </div>
+  {%- endif -%}
+</mh-review-slider>
+<script type="module" src="{{ 'mh-review-slider.js' | asset_url }}"></script>
+{%- style -%}
+  .mh-slide { transform: translate(-50%, -50%) translateX(calc(var(--off, 0) * 62%)) scale(calc(1 - var(--abs, 0) * 0.16)) rotateY(calc(var(--off, 0) * -10deg)); opacity: calc(1 - var(--abs, 0) * 0.55); filter: blur(calc(var(--abs, 0) * 1.5px)); transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.5s, filter 0.5s; }
+  .mh-slide[data-hidden] { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .mh-slide { transition: none; } }
+{%- endstyle -%}
+{%- endif -%}
+{%- schema %}
+{
+  "name": "t:blocks.review_slider",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.review_settings.info" }
+  ]
+}
+{% endschema -%}

@@ -1,0 +1,12 @@
+{%- doc -%}
+  Small phone that "scans" the keepsake and plays a video. Shown on a studio stage when Hiraya (WebAR) is active.
+
+  @param {string} label - Locale key for the caption
+{%- enddoc -%}
+<span class="mh-webar" aria-hidden="true">
+  <span class="mh-webar__screen">
+    <span class="mh-webar__scan"></span>
+    <svg class="mh-webar__play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  </span>
+  <span class="mh-webar__cap">{{ label | t }}</span>
+</span>

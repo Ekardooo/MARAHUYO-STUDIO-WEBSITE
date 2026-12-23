@@ -1,0 +1,53 @@
+[
+  {
+    "id": "gid://shopify/Blog/90708115517",
+    "handle": "news",
+    "title": "News",
+    "articles": {
+      "nodes": [
+        {
+          "handle": "choosing-the-right-photo-for-your-silahis-memory-lamp",
+          "title": "Choosing the Right Photo for Your Silahis Memory Lamp",
+          "body": "<p>Every Silahis lamp begins with one photo. That photo becomes the line art engraved on clear acrylic and lit from the wooden base, so choosing well makes all the difference.</p>\n<h2>Faces first</h2><p>Pick a photo where faces are clear, well lit and not too small in the frame. Close, warm moments, like a hug, a shared laugh or a cheek-to-cheek selfie, translate beautifully into line art.</p>\n<h2>Keep the background simple</h2><p>Busy backgrounds can crowd the design. If your favorite photo has a lot going on, don't worry. Send it anyway and tell us who should be the focus in your order notes.</p>\n<h2>Think about the shape</h2><p>Silahis comes in Portrait/Arch/Dome, Circle, Landscape and Custom Silhouette shapes. A tall photo of two people suits an arch; a wide group photo suits landscape.</p>\n<h2>Choose the glow</h2><p>Pick Sinag (Warm Light) for a cozy golden glow, Tanglaw (White Light) for crisp, clean lines, or Bahaghari (RGB) for a lamp that changes color.</p>\n<p>Not sure which photo to send? Send us a message and the studio will help you decide.</p>",
+          "tags": [
+            "Guides",
+            "Silahis"
+          ],
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/articles/marahuyo-hero-mom-son-lamp.jpg?v=1797175194",
+            "altText": "A Silahis memory lamp glowing with a mother and son portrait"
+          },
+          "publishedAt": null
+        },
+        {
+          "handle": "diwa-or-hiraya-which-edition-is-right-for-your-gift",
+          "title": "Diwa or Hiraya: Which Edition Is Right for Your Gift?",
+          "body": "<p>Our keepsakes come in two editions: <strong>Diwa (Basic)</strong> and <strong>Hiraya (Premium)</strong>. Both are made to order, just for you, and both ship free nationwide.</p>\n<h2>Diwa: the heart of it</h2><p>Diwa keeps everything that matters: your photo, your names, your words, beautifully made. It's perfect for everyday gifting and for anyone who loves a clean, simple keepsake.</p>\n<h2>Hiraya: the full experience</h2><p>Hiraya is our premium edition, with richer presentation and packaging details for the milestones that deserve a little more: anniversaries, debuts, graduations and remembrance gifts.</p>\n<h2>How to choose</h2><p>If it's a \"just because\" gift, Diwa says it perfectly. If it's a once-in-a-lifetime moment, or you want the unboxing to feel like an event, go Hiraya.</p>\n<p>You can compare both editions on each keepsake's page before you customize.</p>",
+          "tags": [
+            "Guides",
+            "Pahina",
+            "Silahis"
+          ],
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/articles/marahuyo-review-anniversary-hands.jpg?v=1797175194",
+            "altText": "Two hands holding a Marahuyo keepsake"
+          },
+          "publishedAt": null
+        },
+        {
+          "handle": "keepsake-gift-ideas-for-every-filipino-milestone",
+          "title": "Keepsake Gift Ideas for Every Filipino Milestone",
+          "body": "<p>Some moments are too meaningful for an ordinary gift. Here's how families use our keepsakes to mark the milestones that matter.</p>\n<h2>Anniversaries</h2><p>A <strong>Silahis Memory Lamp</strong> with your wedding photo, names and date makes a glowing reminder of where it all began.</p>\n<h2>Debuts and birthdays</h2><p>A <strong>Pahina Memory Booklet</strong> holds a small story of photos in the palm of a hand, with slides that can unlock video memories.</p>\n<h2>For families far apart</h2><p><strong>Gunita Living Memory</strong> photo magnets play a saved video with sound when scanned, so a message from Lola or a parent abroad is always one scan away on the fridge.</p>\n<h2>Remembrance</h2><p>For a loved one who has passed, a softly lit Silahis portrait keeps their face and their light at home.</p>\n<h2>Finishing touches</h2><p>Add a Sampaguita Scented Card or a Keepsake Gift Bag to make the unboxing feel complete.</p>\n<p>Bawat alaala, may tahanan. Every memory has a home.</p>",
+          "tags": [
+            "Gift Guide"
+          ],
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/articles/marahuyo-craft-hand-drawn.jpg?v=1797175195",
+            "altText": "Line art sketch on the studio table"
+          },
+          "publishedAt": null
+        }
+      ]
+    }
+  }
+]

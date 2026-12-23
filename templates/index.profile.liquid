@@ -1,0 +1,106 @@
+{%- comment -%} Storefront Profile page, opened from the account menu at /?view=profile. Shows the signed-in customer's details and saved addresses; edits open in Shopify customer accounts, where they are saved. {%- endcomment -%}
+{%- liquid
+  assign hosted_profile_url = routes.account_url
+  for l in linklists['customer-account-main-menu'].links
+    if l.url contains '/profile'
+      assign hosted_profile_url = l.url
+    endif
+  endfor
+  assign orders_view_url = routes.root_url | append: '?view=orders'
+  assign profile_view_url = routes.root_url | append: '?view=profile'
+-%}
+<h1 class="sr-only">{{ 'mh_account.profile_heading' | t }}</h1>
+
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="profile-hero-heading"' %}
+  {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
+  <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-margin pb-10 pt-14 md:flex-row md:items-end md:justify-between">
+    <div class="flex items-center gap-5">
+      {%- if customer -%}
+        {%- assign initial_source = customer.first_name | default: customer.email -%}
+        <span class="inline-flex size-20 shrink-0 items-center justify-center rounded-full border border-gilt/70 font-heading text-4xl uppercase text-gilt" aria-hidden="true">{{ initial_source | slice: 0 }}</span>
+      {%- endif -%}
+      <div class="flex flex-col gap-3">
+        {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh_account.eyebrow' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-tight md:text-6xl', attributes: 'id="profile-hero-heading"' %}{{- 'mh_account.profile_heading' | t -}}{% endblock %}
+        {% block 'text', class: 'max-w-lg text-on-night-secondary' %}{{- 'mh_account.profile_sub' | t -}}{% endblock %}
+      </div>
+    </div>
+    <nav aria-label="{{ 'mh_account.tabs_label' | t | escape }}" class="flex items-center gap-1 self-start rounded-full border border-gilt/40 p-1 md:self-auto">
+      <a href="{{ orders_view_url }}" class="inline-flex h-10 items-center rounded-full px-5 text-sm text-on-surface hover:text-gilt-bright motion-safe:transition-colors">{{ 'mh_account.tab_orders' | t }}</a>
+      <a href="{{ profile_view_url }}" aria-current="page" class="inline-flex h-10 items-center rounded-full bg-gilt px-5 text-sm font-semibold text-deep">{{ 'mh_account.tab_profile' | t }}</a>
+    </nav>
+  </div>
+{% endblock %}
+
+{%- if customer -%}
+  {% block 'container', padding: 'py-12', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="profile-details-heading"' %}
+    <div class="mx-auto grid w-full max-w-page gap-6 px-margin lg:grid-cols-12">
+      <section class="relative flex flex-col gap-6 rounded-[24px] border border-gilt/50 bg-surface p-8 lg:col-span-5" aria-labelledby="profile-details-heading">
+        {%- render 'filigree-corners', tight: true -%}
+        {% block 'heading', tag: 'h2', variant: 'md', class: 'text-3xl leading-tight', attributes: 'id="profile-details-heading"' %}{{- 'mh_account.details_heading' | t -}}{% endblock %}
+        <dl class="m-0 flex flex-col divide-y divide-gilt/25">
+          <div class="flex flex-col gap-1 py-3">
+            <dt class="text-xs uppercase tracking-[0.15em] text-on-surface-secondary">{{ 'mh_account.name' | t }}</dt>
+            <dd class="m-0 text-base font-medium">{% if customer.name != blank %}{{ customer.name | escape }}{% else %}<span class="text-on-surface-secondary">{{ 'mh_account.not_set' | t }}</span>{% endif %}</dd>
+          </div>
+          <div class="flex flex-col gap-1 py-3">
+            <dt class="text-xs uppercase tracking-[0.15em] text-on-surface-secondary">{{ 'mh_account.email' | t }}</dt>
+            <dd class="m-0 break-all text-base font-medium"><bdi>{{ customer.email | escape }}</bdi></dd>
+          </div>
+          <div class="flex flex-col gap-1 py-3">
+            <dt class="text-xs uppercase tracking-[0.15em] text-on-surface-secondary">{{ 'mh_account.phone' | t }}</dt>
+            <dd class="m-0 text-base font-medium">{% if customer.phone != blank %}<bdi>{{ customer.phone | escape }}</bdi>{% else %}<span class="text-on-surface-secondary">{{ 'mh_account.not_set' | t }}</span>{% endif %}</dd>
+          </div>
+          <div class="flex flex-col gap-1 py-3">
+            <dt class="text-xs uppercase tracking-[0.15em] text-on-surface-secondary">{{ 'mh_account.news' | t }}</dt>
+            <dd class="m-0 flex items-center gap-2 text-base font-medium"><span class="size-2 rounded-full {% if customer.accepts_marketing %}bg-success{% else %}bg-border{% endif %}" aria-hidden="true"></span>{% if customer.accepts_marketing %}{{ 'mh_account.news_on' | t }}{% else %}{{ 'mh_account.news_off' | t }}{% endif %}</dd>
+          </div>
+        </dl>
+        <div class="flex flex-wrap items-center gap-4">
+          {% block 'button', url: hosted_profile_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold' %}{{- 'mh_account.edit_profile' | t -}}{% endblock %}
+          <a href="{{ routes.account_logout_url }}" class="text-sm text-on-surface-secondary underline underline-offset-4 hover:text-on-surface">{{ 'mh_account.sign_out' | t }}</a>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-5 lg:col-span-7" aria-labelledby="profile-addresses-heading">
+        {% block 'heading', tag: 'h2', variant: 'md', class: 'text-3xl leading-tight', attributes: 'id="profile-addresses-heading"' %}{{- 'mh_account.addresses_heading' | t -}}{% endblock %}
+        {%- if customer.addresses.size > 0 -%}
+          <ul role="list" class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+            {% for address in customer.addresses %}
+              {%- assign is_default = false -%}
+              {%- if address.id == customer.default_address.id -%}{%- assign is_default = true -%}{%- endif -%}
+              <li class="relative flex flex-col gap-2 rounded-[20px] border p-6 {% if is_default %}scheme-night border-gilt{% else %}border-gilt/40 bg-surface{% endif %}">
+                {%- if is_default -%}<span class="self-start rounded-full bg-gilt px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-deep">{{ 'mh_account.default_address' | t }}</span>{%- endif -%}
+                <address class="text-sm not-italic leading-relaxed">{{ address | format_address }}</address>
+              </li>
+            {% endfor %}
+          </ul>
+        {%- else -%}
+          <div class="rounded-[20px] border border-dashed border-gilt/60 bg-surface p-8 text-center">
+            {% block 'text', class: 'text-on-surface-secondary' %}{{- 'mh_account.no_addresses' | t -}}{% endblock %}
+          </div>
+        {%- endif -%}
+        <div class="scheme-night flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-gilt/50 p-6">
+          <div class="flex flex-col gap-1">
+            {% block 'heading', tag: 'h3', variant: 'sm', class: 'text-2xl leading-tight' %}{{- 'mh_account.orders_heading' | t -}}{% endblock %}
+            {% block 'text', variant: 'sm', class: 'text-on-night-secondary' %}{{- 'mh_account.orders_sub' | t -}}{% endblock %}
+          </div>
+          {% block 'button', url: orders_view_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold' %}{{- 'mh_account.tab_orders' | t -}}{% endblock %}
+        </div>
+      </section>
+    </div>
+  {% endblock %}
+{%- else -%}
+  {% block 'container', padding: 'py-16', class: 'w-full bg-surface', attributes: 'aria-labelledby="profile-signin-heading"' %}
+    <div class="mx-auto w-full max-w-xl px-margin">
+      <div class="scheme-night relative flex flex-col items-center gap-4 rounded-[24px] border border-gilt/60 px-8 py-14 text-center">
+        {%- render 'filigree-corners', tight: true -%}
+        {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight', attributes: 'id="profile-signin-heading"' %}{{- 'mh_account.signin_heading' | t -}}{% endblock %}
+        {% block 'text', class: 'max-w-sm text-on-night-secondary' %}{{- 'mh_account.signin_profile_body' | t -}}{% endblock %}
+        {%- assign profile_return = routes.account_login_url | append: '?return_url=' | append: profile_view_url -%}
+        {% block 'button', url: profile_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-xs text-on-night-secondary' %}{{- 'mh_account.signin_note' | t -}}{% endblock %}
+      </div>
+    </div>
+  {% endblock %}
+{%- endif -%}

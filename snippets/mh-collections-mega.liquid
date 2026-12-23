@@ -1,0 +1,81 @@
+{%- comment -%}
+  Collections dropdown for the header tab rail (tablets and up). It opens while the Collections tab or the panel
+  is hovered or focused (CSS :has on the rail nav), and the tab itself still links to the Collections page.
+  It shows the four keepsake worlds with live "from" prices, plus quick links. Copy: header.mega.*
+{%- endcomment -%}
+{%- liquid
+  assign mg_sil = all_products['silahis-memory-lamp']
+  assign mg_gun = all_products['gunita-photo-magnets']
+  assign mg_pah = all_products['pahina-memory-booklet']
+  assign mg_add = collections['keepsake-add-ons']
+  assign mg_add_min = nil
+  for p in mg_add.products
+    if mg_add_min == nil or p.price_min < mg_add_min
+      assign mg_add_min = p.price_min
+    endif
+  endfor
+  assign mg_pah_url = pages['pahina-memory-booklet'].url | default: mg_pah.url
+  assign mg_worlds = 'sil,gun,pah,add' | split: ','
+-%}
+<div class="mh-mega pointer-events-none invisible absolute inset-x-0 top-full z-40 opacity-0 max-md:hidden" data-mh-mega>
+  <div class="mx-auto mt-px max-w-[68rem] px-6">
+    <div class="grid grid-cols-[1fr_15rem] gap-5 rounded-b-[18px] border border-t-0 border-gilt/25 bg-[#2B1E16] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] lg:p-5">
+      <ul role="list" class="m-0 grid list-none grid-cols-4 gap-3 p-0">
+        {%- for w in mg_worlds -%}
+          {%- liquid
+            case w
+              when 'sil'
+                assign w_url = mg_sil.url | default: routes.collections_url
+                assign w_img = images['marahuyo-silahis-couple-lamp.png']
+                assign w_price = mg_sil.price_min
+                assign w_title = 'header.mega.sil_title' | t
+                assign w_meta = 'header.mega.sil_meta' | t
+              when 'gun'
+                assign w_url = mg_gun.url | default: routes.collections_url
+                assign w_img = images['marahuyo-gunita-phone-scan.png']
+                assign w_price = mg_gun.price_min
+                assign w_title = 'header.mega.gun_title' | t
+                assign w_meta = 'header.mega.gun_meta' | t
+              when 'pah'
+                assign w_url = mg_pah_url | default: routes.collections_url
+                assign w_img = images['marahuyo-pahina-open-fan.png']
+                assign w_price = mg_pah.price_min
+                assign w_title = 'header.mega.pah_title' | t
+                assign w_meta = 'header.mega.pah_meta' | t
+              else
+                assign w_url = mg_add.url | default: routes.collections_url
+                assign w_img = images['marahuyo-addons-hero.png']
+                assign w_price = mg_add_min
+                assign w_title = 'header.mega.add_title' | t
+                assign w_meta = 'header.mega.add_meta' | t
+            endcase
+          -%}
+          <li>
+            <a href="{{ w_url }}" class="mh-mega-card group block overflow-hidden rounded-[12px] border border-gilt/20 bg-white/[0.03] no-underline">
+              <span class="block aspect-[4/3] overflow-hidden bg-[#2E2018]">
+                {%- if w_img -%}{{ w_img | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '240,360,480', sizes: '14rem', class: 'size-full object-cover transition-transform duration-700 group-hover:scale-105' }}{%- endif -%}
+              </span>
+              <span class="flex flex-col gap-0.5 px-3 py-2.5">
+                <span class="font-heading text-[1.05rem] leading-tight text-[#F8F4EE] group-hover:text-gilt-bright">{{ w_title }}</span>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C9A45C]">{{ w_meta }}</span>
+                {%- if w_price -%}<span class="text-[12px] text-[#D8CFC2]">{%- assign w_money = w_price | money_without_trailing_zeros -%}{{ 'header.mega.from' | t: price: w_money }}</span>{%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="flex flex-col justify-between gap-3 border-s border-gilt/20 ps-5">
+        <div>
+          <p class="m-0 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9A45C]">{{ 'header.mega.quick' | t }}</p>
+          <ul role="list" class="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px]">
+            <li><a class="mh-mega-link" href="{{ routes.collections_url }}#collections-directory">{{ 'header.mega.directory' | t }}</a></li>
+            <li><a class="mh-mega-link" href="{{ routes.collections_url }}#edition-overview">{{ 'header.mega.tiers' | t }}</a></li>
+            {%- if mg_sil -%}<li><a class="mh-mega-link" href="{{ mg_sil.url }}?view=customize&collection=bamboo">{{ 'header.mega.bamboo' | t }}</a></li>{%- endif -%}
+            <li><a class="mh-mega-link" href="{{ routes.all_products_collection_url }}">{{ 'header.mega.catalog' | t }}</a></li>
+          </ul>
+        </div>
+        <a href="{{ routes.collections_url }}" class="inline-flex h-10 items-center justify-center rounded-full bg-[#C9A45C] px-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#2B1E16] no-underline hover:bg-[#E8CF94]">{{ 'header.mega.all' | t }} <span aria-hidden="true" class="ms-1.5">→</span></a>
+      </div>
+    </div>
+  </div>
+</div>

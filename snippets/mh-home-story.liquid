@@ -1,0 +1,30 @@
+{%- doc -%}
+  Home "Mula sa puso, para sa tahanan": the craft story with three steps that hold for every keepsake
+  (Silahis, Gunita, Pahina) and a payment-first trust line. Replaces the Silahis-only "Made Slowly".
+  Copy: home.story.* · Styles: marahuyo-product-unified.css
+{%- enddoc -%}
+{%- assign story_img = images['marahuyo-craft-hand-drawn.png'] | default: images['marahuyo-base-baybayin-lip.png'] -%}
+{{ 'marahuyo-product-unified.css' | asset_url | stylesheet_tag }}
+<section class="mh-band mh-band--linen" aria-labelledby="mh-story-h">
+  <div class="mh-band__in">
+    <div class="mh-story">
+      <div class="mh-story__img">
+        {%- if story_img != blank -%}{%- assign story_alt = 'home.story.alt' | t -%}{{ story_img | image_url: width: 1000 | image_tag: widths: '480,720,1000', sizes: '(min-width: 768px) 46vw, 92vw', loading: 'lazy', alt: story_alt }}{%- endif -%}
+        <span class="mh-story__origin">{{ 'home.story.origin' | t }}</span>
+      </div>
+      <div>
+        <span class="mh-story__sun" aria-hidden="true"><i></i>{%- render 'marahuyo-sunburst', class: 'mh-story__mark' -%}<i></i></span>
+        <p class="mh-band__kick">{{ 'home.story.eyebrow' | t }}</p>
+        <h2 id="mh-story-h" class="mh-band__title">{{ 'home.story.heading' | t }}</h2>
+        <p class="mh-story__body">{{ 'home.story.body' | t }}</p>
+        <ol class="mh-steps" role="list">
+          {%- for n in (1..3) -%}
+            {%- assign st_t = 'home.story.s' | append: n | append: '_t' -%}{%- assign st_b = 'home.story.s' | append: n | append: '_b' -%}
+            <li><span class="mh-steps__n">0{{ n }}</span><span><b>{{ st_t | t }}</b><span>{{ st_b | t }}</span></span></li>
+          {%- endfor -%}
+        </ol>
+        <p class="mh-pay"><b>{{ 'home.story.pay' | t }}</b><span aria-hidden="true">·</span><span>{{ 'home.story.methods' | t }}</span></p>
+      </div>
+    </div>
+  </div>
+</section>

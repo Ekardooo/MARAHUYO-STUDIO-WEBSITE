@@ -1,0 +1,159 @@
+{% doc %}
+  Edition world: a page-wide Diwa / Hiraya switch at the top of its region,
+  plus a compact floating switch once that top bar scrolls away. Everything in
+  the caller's body follows the chosen edition:
+  - `data-only="diwa"` / `data-only="hiraya"` elements show only in that edition
+    (use for edition prices, notes and Customize links).
+  - `.mh-tier` cards restyle by tier: Diwa is a kraft card with a dashed edge;
+    Hiraya is espresso with a double gold frame and arched media.
+    Add `data-tier="diwa|hiraya"` to pin a card to one tier.
+  - Inside a tier card, mark media with `data-tier-media` and titles with `data-tier-title`.
+  - Overview cards marked `data-ed-card="diwa|hiraya"` lift when their edition is chosen.
+
+  @param {string} [class] - Utilities for the root element.
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [active] - Edition shown first, "diwa" or "hiraya". Default "diwa".
+  @param {string} [bar_label] - Short label beside the top switch.
+  @param {string} [diwa_label] - Diwa pill label.
+  @param {string} [diwa_sub] - Diwa pill tier word.
+  @param {string} [hiraya_label] - Hiraya pill label.
+  @param {string} [hiraya_sub] - Hiraya pill tier word.
+  @param {string} [float_label] - Label on the floating switch.
+  @param {string} [status_diwa] - Screen reader announcement for Diwa.
+  @param {string} [status_hiraya] - Screen reader announcement for Hiraya.
+  @param {string} [tala_label] - Tala (Plus) pill label; when set, the switch has three pills (Diwa, Tala, Hiraya).
+  @param {string} [tala_sub] - Tala pill subtitle.
+  @param {string} [status_tala] - Screen reader announcement for Tala.
+
+  @category interactive
+  @renders mh-edition-world
+
+  @example
+  {% block 'edition-world', active: 'diwa' %}
+    <article class="mh-tier">...<span data-only="diwa">₱1,199</span><span data-only="hiraya">₱1,499</span></article>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign world_id = block.id | prepend: 'edition-world-'
+  assign active = active | default: block.settings.active | default: 'diwa'
+  assign bar_label = bar_label | default: block.settings.bar_label
+  assign diwa_label = diwa_label | default: block.settings.diwa_label | default: 'Diwa Edition'
+  assign diwa_sub = diwa_sub | default: block.settings.diwa_sub
+  assign hiraya_label = hiraya_label | default: block.settings.hiraya_label | default: 'Hiraya Edition'
+  assign hiraya_sub = hiraya_sub | default: block.settings.hiraya_sub
+  assign float_label = float_label | default: block.settings.float_label
+-%}
+<mh-edition-world id="{{ world_id }}" class="mh-ew block{% if tala_label != blank %} is-three{% endif %} {{ class }}" data-edition="{{ active }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  {%- style -%}
+    .mh-ew {
+      --t-bg: #F5EFE6; --t-fg: #2B1E16; --t-muted: #5C4A3E; --t-line: #C9B79C; --t-accent: #A65A3A;
+      --t-title: #2B1E16; --t-btn: #2B1E16; --t-btn-text: #F8F4EE; --t-btn-hover: #3d2b20;
+    }
+    .mh-ew[data-edition="hiraya"], .mh-ew .mh-tier[data-tier="hiraya"] {
+      --t-bg: #2B1E16; --t-fg: #F8F4EE; --t-muted: #D8CFC2; --t-line: #C5A059; --t-accent: #D4B36E;
+      --t-title: #D4B36E; --t-btn: #C5A059; --t-btn-text: #2B1E16; --t-btn-hover: #D4B36E;
+    }
+    .mh-ew .mh-tier[data-tier="diwa"] {
+      --t-bg: #F5EFE6; --t-fg: #2B1E16; --t-muted: #5C4A3E; --t-line: #C9B79C; --t-accent: #A65A3A;
+      --t-title: #2B1E16; --t-btn: #2B1E16; --t-btn-text: #F8F4EE; --t-btn-hover: #3d2b20;
+    }
+    .mh-ew[data-edition="diwa"] [data-only="hiraya"], .mh-ew[data-edition="hiraya"] [data-only="diwa"],
+    .mh-ew[data-edition="diwa"] [data-only="tala"], .mh-ew[data-edition="hiraya"] [data-only="tala"],
+    .mh-ew[data-edition="tala"] [data-only="diwa"], .mh-ew[data-edition="tala"] [data-only="hiraya"] { display: none !important; }
+
+    .mh-ew .mh-tier {
+      --color-on-surface: var(--t-fg);
+      --color-on-surface-secondary: var(--t-muted);
+      --color-accent: var(--t-accent);
+      --color-button-primary: var(--t-btn);
+      --color-button-primary-text: var(--t-btn-text);
+      --color-button-primary-hover: var(--t-btn-hover);
+      --color-button-primary-hover-text: var(--t-btn-text);
+      position: relative;
+      isolation: isolate;
+      background-color: var(--t-bg);
+      color: var(--t-fg);
+      border: 1.5px dashed var(--t-line);
+      border-radius: 18px;
+      transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease, transform .4s ease, opacity .4s ease;
+    }
+    /* Diwa: kraft paper grain */
+    .mh-ew .mh-tier::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+      background-image: repeating-linear-gradient(115deg, rgb(120 90 60 / .045) 0 2px, transparent 2px 7px);
+      transition: opacity .5s ease;
+    }
+    .mh-ew .mh-tier [data-tier-title] { color: var(--t-title); transition: color .5s ease; }
+    .mh-ew .mh-tier [data-tier-media] { border-radius: 12px; overflow: hidden; transition: border-radius .6s ease, box-shadow .5s ease; }
+    .mh-ew .mh-tier [data-tier-chip] {
+      display: inline-flex; align-items: center; gap: .4rem; border-radius: 6px; padding: .3rem .6rem;
+      border: 1px dashed var(--t-line); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--t-accent);
+    }
+
+    /* Hiraya: espresso, solid gold double frame, arched media, glow */
+    .mh-ew[data-edition="hiraya"] .mh-tier:not([data-tier="diwa"]), .mh-ew .mh-tier[data-tier="hiraya"] {
+      border-style: solid;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 7px var(--t-bg), inset 0 0 0 8px rgb(184 144 71 / .55), 0 30px 70px -36px rgb(26 18 13 / .75);
+    }
+    .mh-ew[data-edition="hiraya"] .mh-tier:not([data-tier="diwa"])::before, .mh-ew .mh-tier[data-tier="hiraya"]::before {
+      background-image: radial-gradient(120% 70% at 50% 0%, rgb(184 144 71 / .18), transparent 60%);
+    }
+    .mh-ew[data-edition="hiraya"] .mh-tier:not([data-tier="diwa"]) [data-tier-media], .mh-ew .mh-tier[data-tier="hiraya"] [data-tier-media] {
+      border-radius: 999px 999px 14px 14px / 240px 240px 14px 14px;
+      box-shadow: 0 0 0 1px rgb(184 144 71 / .7), 0 0 0 6px var(--t-bg), 0 0 0 7px rgb(184 144 71 / .35);
+    }
+    .mh-ew[data-edition="hiraya"] .mh-tier:not([data-tier="diwa"]) [data-tier-chip], .mh-ew .mh-tier[data-tier="hiraya"] [data-tier-chip] {
+      border-style: solid; border-radius: 999px;
+    }
+
+    /* Overview cards: the chosen edition lifts, the other rests */
+    .mh-ew[data-edition="diwa"] [data-ed-card="hiraya"], .mh-ew[data-edition="hiraya"] [data-ed-card="diwa"] { opacity: .72; transform: scale(.97); }
+    .mh-ew[data-edition="diwa"] [data-ed-card="diwa"], .mh-ew[data-edition="hiraya"] [data-ed-card="hiraya"] { transform: translateY(-6px); }
+    .mh-ew [data-ed-selected] { display: none; }
+    .mh-ew[data-edition="diwa"] [data-ed-card="diwa"] [data-ed-selected], .mh-ew[data-edition="hiraya"] [data-ed-card="hiraya"] [data-ed-selected] { display: inline-flex; }
+    .mh-ew[data-edition="diwa"] [data-ed-card="diwa"] [data-ed-choose], .mh-ew[data-edition="hiraya"] [data-ed-card="hiraya"] [data-ed-choose] { display: none; }
+
+    /* Pill switch thumb */
+    .mh-ew .mh-ew-thumb { inset-inline-start: 4px; width: calc(50% - 4px); transition: transform .45s cubic-bezier(.65,0,.35,1); }
+    .mh-ew[data-edition="hiraya"] .mh-ew-thumb { transform: translateX(100%); }
+    [dir="rtl"] .mh-ew[data-edition="hiraya"] .mh-ew-thumb { transform: translateX(-100%); }
+    .mh-ew.is-three .mh-ew-thumb { width: calc(33.333% - 2.67px); }
+    .mh-ew.is-three[data-edition="tala"] .mh-ew-thumb { transform: translateX(100%); }
+    .mh-ew.is-three[data-edition="hiraya"] .mh-ew-thumb { transform: translateX(200%); }
+    [dir="rtl"] .mh-ew.is-three[data-edition="tala"] .mh-ew-thumb { transform: translateX(-100%); }
+    [dir="rtl"] .mh-ew.is-three[data-edition="hiraya"] .mh-ew-thumb { transform: translateX(-200%); }
+    .mh-ew.is-three [data-ew-float] .mh-ew-thumb { width: 33.333% !important; }
+    .mh-ew [data-ew-pill][aria-pressed="true"] { color: #2B1E16; }
+    .mh-ew [data-ew-float] { opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s ease, transform .3s ease; }
+    .mh-ew [data-ew-float][data-visible] { opacity: 1; transform: none; }
+    .mh-ew [data-ew-float][data-visible] > * { pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      .mh-ew .mh-tier, .mh-ew .mh-tier [data-tier-media], .mh-ew .mh-ew-thumb, .mh-ew [data-ew-float] { transition: none; }
+      .mh-ew [data-ed-card] { transform: none !important; }
+    }
+  {%- endstyle -%}
+
+  <p class="sr-only" aria-live="polite" data-ew-status data-diwa="{{ status_diwa | escape }}" data-hiraya="{{ status_hiraya | escape }}" data-tala="{{ status_tala | escape }}"></p>
+
+  {{ content }}
+
+</mh-edition-world>
+<script type="module" src="{{ 'mh-edition-world.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.edition_world",
+  "settings": [
+    { "type": "select", "id": "active", "label": "t:blocks.edition_world_settings.active", "default": "diwa", "options": [
+      { "value": "diwa", "label": "Diwa" },
+      { "value": "hiraya", "label": "Hiraya" }
+    ] },
+    { "type": "text", "id": "bar_label", "label": "t:blocks.edition_world_settings.bar_label" },
+    { "type": "text", "id": "diwa_label", "label": "t:blocks.edition_world_settings.diwa_label" },
+    { "type": "text", "id": "diwa_sub", "label": "t:blocks.edition_world_settings.diwa_sub" },
+    { "type": "text", "id": "hiraya_label", "label": "t:blocks.edition_world_settings.hiraya_label" },
+    { "type": "text", "id": "hiraya_sub", "label": "t:blocks.edition_world_settings.hiraya_sub" },
+    { "type": "text", "id": "float_label", "label": "t:blocks.edition_world_settings.float_label" }
+  ]
+}
+{% endschema -%}

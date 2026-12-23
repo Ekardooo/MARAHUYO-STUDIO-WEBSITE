@@ -1,0 +1,143 @@
+{%- comment -%} Gift card product page: an espresso gallery with the Marahuyo gift card artwork beside the amount picker and recipient form, then a cream "How it works" band. Assign this template to the gift card product in Admin. {%- endcomment -%}
+{%- liquid
+  assign product_title = product.title
+  if product_title == blank
+    assign product_title = 'mh_gift.eyebrow' | t
+  endif
+  assign current_variant = product.selected_or_first_available_variant
+  assign brand_logo = images['marahuyo-logo-sunburst-gold.webp']
+  assign product_form_error_id = 'gift-form-error-' | append: product.id
+-%}
+
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="gift-title"' %}
+  {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
+  <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+  <div class="mx-auto grid w-full max-w-page items-start gap-10 px-margin py-14 md:grid-cols-12 md:py-20">
+
+    {%- comment -%} Card artwork. The amount on the card is inside the product-title partial so it follows the chosen value. {%- endcomment -%}
+    <div class="md:sticky md:top-32 md:col-span-6">
+      {% partial 'product-title' %}
+      <div class="relative mx-auto aspect-[1.586] w-full max-w-lg overflow-hidden rounded-[22px] border border-gilt/70 bg-deep p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:p-8">
+        <span class="pointer-events-none absolute -end-16 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(229,193,112,0.35),transparent_65%)]" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute -bottom-28 -start-10 size-72 rounded-full bg-[radial-gradient(circle,rgba(200,162,82,0.18),transparent_65%)]" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute inset-3 rounded-[16px] border border-gilt/30" aria-hidden="true"></span>
+        <div class="relative flex h-full flex-col justify-between">
+          <div class="flex items-start justify-between gap-4">
+            {%- if brand_logo -%}
+              {{ brand_logo | image_url: width: 400 | image_tag: class: 'h-14 w-auto -my-2 md:h-16', alt: shop.name, loading: 'eager' }}
+            {%- else -%}
+              <span class="font-heading text-2xl text-on-surface">{{ shop.name }}</span>
+            {%- endif -%}
+            <span class="text-[10px] uppercase tracking-[0.2em] text-gilt">{{ 'mh_gift.card_label' | t }}</span>
+          </div>
+          <div class="flex items-end justify-between gap-4">
+            <p class="m-0 max-w-[12rem] font-heading text-base italic leading-snug text-on-night-secondary">{{ 'mh_gift.card_line' | t }}</p>
+            <p class="m-0 font-heading text-5xl leading-none text-gilt-bright tabular-nums md:text-6xl" data-price><bdi>{{ current_variant.price | money_without_trailing_zeros }}</bdi></p>
+          </div>
+        </div>
+      </div>
+      {% endpartial %}
+      {% block 'text', variant: 'sm', class: 'mt-5 text-center text-on-night-secondary' %}{{- 'mh_gift.digital_note' | t -}}{% endblock %}
+    </div>
+
+    <div class="flex flex-col gap-6 md:col-span-6">
+      <div class="flex flex-col gap-3">
+        {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh_gift.eyebrow' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h1', variant: 'lg', class: 'text-5xl leading-tight text-balance', attributes: 'id="gift-title"' %}{{ product_title | escape }}{% endblock %}
+        {% block 'text', variant: 'lg', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh_gift.body' | t -}}{% endblock %}
+      </div>
+
+      <s-product-form class="block" data-product-form data-product-id="{{ product.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+        {%- comment -%} The product-form partial, the form tag and the hidden input[name="id"] are load-bearing for variant switching and add-to-cart. {%- endcomment -%}
+        {% partial 'product-form' %}
+        <script type="application/json" data-product-view-payload>{{ product | standard_event_data: 'view' }}</script>
+        {% form 'product', product %}
+          {% if product.variants.size > 1 %}
+            <s-variant-picker class="block space-y-4" data-updated-message="{{ 'accessibility.variant_updated' | t }}" data-error-message="{{ 'accessibility.update_error' | t | escape }}" data-product-id="{{ product.id }}" data-product-title="{{ product.title | escape }}" data-product-handle="{{ product.handle }}">
+              <p class="m-0 text-sm font-medium">{{ 'mh_gift.amount_label' | t }}</p>
+              {%- for option in product.options_with_values -%}
+                {%- block 'variant-picker', product: product, option: option, show_selected_value: false, style: 'buttons', radius: 'rounded-full' -%}{%- endblock -%}
+              {%- endfor -%}
+              <p data-variant-picker-error hidden class="text-sm text-sale">{{ 'accessibility.update_error' | t }}</p>
+            </s-variant-picker>
+          {% endif %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- comment -%} Shopify reads these recipient properties only when the send-to-recipient box is checked. {%- endcomment -%}
+          <div class="group/send mt-6 rounded-[20px] border border-gilt/40 p-5">
+            <label class="flex cursor-pointer items-center gap-3 text-sm font-medium">
+              <input type="checkbox" name="properties[__shopify_send_gift_card_to_recipient]" value="on" class="size-5 accent-[var(--color-gilt)]">
+              {{ 'mh_gift.send_toggle' | t }}
+            </label>
+            <div class="mt-5 hidden flex-col gap-4 group-has-[:checked]/send:flex">
+              <div class="flex flex-col gap-1.5">
+                <label for="gift-recipient-email-{{ product.id }}" class="text-sm font-medium">{{ 'mh_gift.recipient_email' | t }}</label>
+                <input id="gift-recipient-email-{{ product.id }}" type="email" name="properties[Recipient email]" autocomplete="off" class="h-11 rounded-input border border-border bg-surface px-4 text-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="gift-recipient-name-{{ product.id }}" class="text-sm font-medium">{{ 'mh_gift.recipient_name' | t }}</label>
+                <input id="gift-recipient-name-{{ product.id }}" type="text" name="properties[Recipient name]" autocomplete="off" class="h-11 rounded-input border border-border bg-surface px-4 text-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="gift-message-{{ product.id }}" class="text-sm font-medium">{{ 'mh_gift.message' | t }}</label>
+                <textarea id="gift-message-{{ product.id }}" name="properties[Message]" rows="3" maxlength="200" placeholder="{{ 'mh_gift.message_placeholder' | t | escape }}" class="rounded-input border border-border bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"></textarea>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="gift-send-on-{{ product.id }}" class="text-sm font-medium">{{ 'mh_gift.send_on' | t }}</label>
+                <input id="gift-send-on-{{ product.id }}" type="date" name="properties[Send on]" pattern="\d{4}-\d{2}-\d{2}" class="h-11 rounded-input border border-border bg-surface px-4 text-sm text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh_gift.send_hint' | t }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            {%- if current_variant.available -%}
+              {%- capture add_button_attrs -%}aria-describedby="{{ product_form_error_id }}"{%- endcapture -%}
+              {% block 'button', type: 'submit', name: 'add', variant: 'button-primary', class: 'h-13 w-full rounded-button px-6 text-base font-semibold', attributes: add_button_attrs %}{{- 'product.add_to_cart' | t -}}{% endblock %}
+            {%- else -%}
+              {% block 'button', type: 'button', inert: true, variant: 'button-primary', class: 'h-13 w-full rounded-button px-6 text-base font-semibold', disabled: true %}{{- 'product.sold_out' | t -}}{% endblock %}
+            {%- endif -%}
+            <p id="{{ product_form_error_id }}" data-add-to-cart-error role="alert" hidden class="mt-3 text-sm text-sale"></p>
+            <div class="mt-3 [--shopify-accelerated-checkout-button-block-size:var(--spacing-touch-target)] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)] [--shopify-accelerated-checkout-button-box-shadow:none]">
+              {{ form | payment_button }}
+            </div>
+          </div>
+        {% endform %}
+        {% endpartial %}
+      </s-product-form>
+
+      {%- if product.description != blank -%}
+        <div class="border-t border-gilt/30 pt-5">
+          {% block 'richtext', text: product.description, class: 'text-sm text-on-night-secondary' %}{% endblock %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  </s-view-event>
+{% endblock %}
+
+{% block 'container', padding: 'py-16', class: 'w-full bg-surface', attributes: 'aria-labelledby="gift-how-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin">
+    {% block 'heading', tag: 'h2', variant: 'xl', class: 'mb-10 text-center text-5xl leading-tight', attributes: 'id="gift-how-heading"' %}{{- 'mh_gift.how_heading' | t -}}{% endblock %}
+    <ol role="list" class="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+      <li class="flex flex-col gap-2 rounded-[20px] border border-gilt/50 bg-surface-secondary p-6">
+        <span class="font-heading text-4xl italic leading-none text-accent" aria-hidden="true">i.</span>
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'text-2xl' %}{{- 'mh_gift.step_1_title' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{- 'mh_gift.step_1_body' | t -}}{% endblock %}
+      </li>
+      <li class="flex flex-col gap-2 rounded-[20px] border border-gilt/50 bg-surface-secondary p-6">
+        <span class="font-heading text-4xl italic leading-none text-accent" aria-hidden="true">ii.</span>
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'text-2xl' %}{{- 'mh_gift.step_2_title' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{- 'mh_gift.step_2_body' | t -}}{% endblock %}
+      </li>
+      <li class="flex flex-col gap-2 rounded-[20px] border border-gilt/50 bg-surface-secondary p-6">
+        <span class="font-heading text-4xl italic leading-none text-accent" aria-hidden="true">iii.</span>
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'text-2xl' %}{{- 'mh_gift.step_3_title' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{- 'mh_gift.step_3_body' | t -}}{% endblock %}
+      </li>
+    </ol>
+  </div>
+{% endblock %}
+
+<script type="module" src="{{ 's-variant-picker.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>

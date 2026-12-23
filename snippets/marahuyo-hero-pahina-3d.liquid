@@ -1,0 +1,33 @@
+{%- comment -%}
+  MARAHUYO STUDIO: Pahina Memory Booklet for slide 03 of the homepage hero.
+  Pahina is a 3D-printed booklet whose removable photo-slide frames are hinged together and pull out like an
+  accordion, so the stage shows the real object in three states that share one camera angle:
+    0 closed · 1 three slides pulled out · 2 fully extended
+  Photos (Shopify Files): marahuyo-pahina-hero-closed.png, marahuyo-pahina-hero-extending.png,
+  marahuyo-pahina-hero-extended.png. Replace a file with the same name to change a state.
+  Buttons live in the slide copy: data-pahina-action="extend" steps forward, data-pahina-action="close" folds it.
+  Labels: home.khero.pah_state_0..2. Script: assets/marahuyo-hero-pahina-3d.js. Styles: marahuyo-hero-refinements.css §10.
+{%- endcomment -%}
+{%- liquid
+  assign pz_closed = images['marahuyo-pahina-hero-closed.png']
+  assign pz_mid = images['marahuyo-pahina-hero-extending.png']
+  assign pz_open = images['marahuyo-pahina-hero-extended.png']
+-%}
+<div class="mh-pz" data-pz data-state="0" data-labels="{{ 'home.khero.pah_state_0' | t | escape }}|{{ 'home.khero.pah_state_1' | t | escape }}|{{ 'home.khero.pah_state_2' | t | escape }}">
+  <div class="mh-pz__tilt" data-pz-tilt>
+    {%- for img in (0..2) -%}
+      {%- case img -%}
+        {%- when 0 -%}{%- assign pz_img = pz_closed -%}{%- assign pz_alt = 'home.khero.pah_alt_0' | t -%}
+        {%- when 1 -%}{%- assign pz_img = pz_mid -%}{%- assign pz_alt = 'home.khero.pah_alt_1' | t -%}
+        {%- else -%}{%- assign pz_img = pz_open -%}{%- assign pz_alt = 'home.khero.pah_alt_2' | t -%}
+      {%- endcase -%}
+      {%- if pz_img != blank -%}
+        <div class="mh-pz__layer" data-pz-layer="{{ img }}"{% if img > 0 %} aria-hidden="true"{% endif %}>
+          {{ pz_img | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 60vw, 100vw', widths: '600, 900, 1200, 1600', alt: pz_alt, class: 'mh-pz__img', draggable: 'false' }}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    <span class="mh-pz__sheen" aria-hidden="true"></span>
+  </div>
+  <span class="mh-pz__badge" data-pz-badge aria-live="polite">{{ 'home.khero.pah_state_0' | t }}</span>
+</div>

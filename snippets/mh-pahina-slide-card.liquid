@@ -1,0 +1,31 @@
+{%- doc -%}
+  Card for one Pahina slide add-on: photo, title, price, short description and the add-to-cart form.
+
+  @param {object} product - The slide add-on product.
+  @param {string} [uid] - Unique suffix for element ids.
+{%- enddoc -%}
+{%- liquid
+  assign kind = 'slide'
+  if product.handle contains 'webar'
+    assign kind = 'webar'
+  elsif product.handle contains 'regular'
+    assign kind = 'regular'
+  endif
+  assign desc_key = 'mh.slides.' | append: kind | append: '_body'
+-%}
+<article class="flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
+  <a href="{{ product.url }}" class="relative block aspect-[4/3] overflow-hidden bg-surface-secondary" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image != blank -%}
+      {{ product.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}
+    {%- endif -%}
+    {%- if kind == 'webar' -%}<span class="absolute start-3 top-3 rounded-full bg-[#2B1E16] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#D4B36E]">{{ 'mh.pstudio.ar_badge' | t }}</span>{%- endif -%}
+  </a>
+  <div class="flex grow flex-col gap-2 p-4">
+    <div class="flex items-baseline justify-between gap-2">
+      <h3 class="m-0 font-heading text-xl leading-tight"><a href="{{ product.url }}" class="no-underline hover:text-accent">{{ product.title | escape }}</a></h3>
+      <span class="shrink-0 font-heading text-xl tabular-nums">{{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+    </div>
+    <p class="m-0 grow text-sm leading-relaxed text-on-surface-secondary">{{ desc_key | t }}</p>
+    <div class="mt-2">{% render 'mh-pahina-slide-form', product: product, uid: uid %}</div>
+  </div>
+</article>

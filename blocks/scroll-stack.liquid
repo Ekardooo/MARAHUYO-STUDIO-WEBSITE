@@ -1,0 +1,65 @@
+{% doc %}
+  Scroll story: the stage pins under the header while the shopper scrolls.
+  Panel a fills the screen first; as scrolling continues it sinks back and
+  dims while panel b rises up over it like the next page of an album. Without
+  JavaScript, or with reduced motion, the panels simply stack.
+
+  The caller's body supplies exactly two direct children marked
+  `data-panel="a"` and `data-panel="b"`.
+
+  @param {string} [class] - Utilities for the pinned stage (rounding, borders).
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [label_a] - First panel label for the progress rail.
+  @param {string} [label_b] - Second panel label for the progress rail.
+
+  @category interactive
+  @renders mh-scroll-stack
+
+  @example
+  {% block 'scroll-stack' %}
+    <article data-panel="a">...</article>
+    <article data-panel="b">...</article>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign label_a = label_a | default: block.settings.label_a | default: 'Silahis'
+  assign label_b = label_b | default: block.settings.label_b | default: 'Gunita'
+-%}
+<mh-scroll-stack class="mh-stack relative block"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="mh-stack__pin grid overflow-hidden {{ class }}" data-pin>
+    {{ content }}
+    <nav class="mh-stack__rail pointer-events-auto absolute top-5 left-1/2 z-30 -translate-x-1/2 items-center gap-3 rounded-full border border-gilt/50 bg-[#1f150f]/65 p-1 backdrop-blur-md" aria-label="{{ label_a | escape }} / {{ label_b | escape }}">
+      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F8F4EE] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="a">{{ label_a | escape }}</button>
+      <span class="relative block h-px w-12 bg-gilt/35 md:w-20" aria-hidden="true"><span class="mh-stack__fill absolute inset-y-0 start-0 block bg-gilt-bright"></span></span>
+      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F8F4EE] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="b">{{ label_b | escape }}</button>
+    </nav>
+    <p class="mh-stack__hint pointer-events-none absolute bottom-6 left-1/2 z-30 m-0 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-gilt-bright" aria-hidden="true">{{ 'mh.reveal.stack_hint' | t }}<span class="mh-stack__chev block size-4">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span></p>
+  </div>
+</mh-scroll-stack>
+{%- style -%}
+  .mh-stack { --p: 0; }
+  .mh-stack__pin > [data-panel] { min-width: 0; }
+  .mh-stack__rail, .mh-stack__hint { display: none; }
+  .mh-stack[data-ready] { height: calc(var(--mh-stack-vh, 100svh) * 2.1); }
+  .mh-stack[data-ready] .mh-stack__pin { position: sticky; top: var(--mh-stack-top, 0px); height: var(--mh-stack-vh, 100svh); }
+  .mh-stack[data-ready] .mh-stack__pin > [data-panel] { grid-area: 1 / 1; min-height: 0; }
+  .mh-stack[data-ready] .mh-stack__pin > [data-panel="a"] { transform: scale(calc(1 - var(--p) * 0.08)); filter: brightness(calc(1 - var(--p) * 0.45)); border-radius: calc(var(--p) * 28px); transform-origin: 50% 30%; }
+  .mh-stack[data-ready] .mh-stack__pin > [data-panel="b"] { transform: translateY(calc((1 - var(--p)) * 100%)); border-radius: calc((1 - var(--p)) * 36px) calc((1 - var(--p)) * 36px) 0 0; box-shadow: 0 -30px 60px -20px rgba(16, 10, 6, calc(0.6 * (1 - var(--p)))); }
+  .mh-stack[data-ready] .mh-stack__rail { display: flex; }
+  .mh-stack[data-ready] .mh-stack__hint { display: flex; opacity: calc(1 - var(--p) * 4); }
+  .mh-stack__fill { width: calc(var(--p) * 100%); }
+  .mh-stack[data-side="a"] [data-jump="a"], .mh-stack[data-side="b"] [data-jump="b"] { background: var(--color-gilt); color: #1f150f; }
+  @media (prefers-reduced-motion: no-preference) { .mh-stack__chev { animation: mh-stack-bob 1.6s ease-in-out infinite; } }
+  @keyframes mh-stack-bob { 50% { translate: 0 5px; } }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-scroll-stack.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.scroll_stack",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.duo_settings.info" },
+    { "type": "text", "id": "label_a", "label": "t:blocks.duo_settings.label_a", "default": "Silahis" },
+    { "type": "text", "id": "label_b", "label": "t:blocks.duo_settings.label_b", "default": "Gunita" }
+  ]
+}
+{% endschema -%}

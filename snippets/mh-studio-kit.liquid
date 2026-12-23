@@ -1,0 +1,410 @@
+{%- doc -%}
+  Shared guided studio for the Silahis, Gunita and Pahina customizers.
+  One screen, no tabs, numbered steps with a progress header (snippet mh-studio-head).
+  Phone: sticky order bar (with a Preview jump once the preview scrolls away), the live preview first, a sticky
+  step/progress header, the numbered option cards, and a bottom bar with the live summary, Add to Keepsake Tray
+  and Checkout now. Tablet: option cards in two columns. Desktop: preview (42%) beside a two-column card deck.
+  Choice groups marked [data-ck-choice] start unselected (the template's default only drives the preview,
+  via [data-ck-default]) unless a link preselected them ([data-ck-picked]). Groups get a Required badge,
+  [data-ck-optional] groups an Optional badge. Both buttons stay locked until every required choice,
+  [data-required] field and [data-required-any] group is filled; the first missing group is highlighted.
+
+  @param {string} diwa_scene - Image URL for the Diwa kraft packaging backdrop
+  @param {string} hiraya_scene - Image URL for the Hiraya rigid-box backdrop
+  @param {string} [tala_scene] - Image URL for the Tala kraft gift-box backdrop
+{%- enddoc -%}
+<style>
+  .mh-ck { --mh-scene-diwa: url('{{ diwa_scene }}'); --mh-scene-hiraya: url('{{ hiraya_scene }}'); --mh-scene-tala: url('{{ tala_scene | default: diwa_scene }}'); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mh-ck-bar { position: sticky; top: var(--mh-header-h, 0px); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 14px; border-radius: 12px; background: #2B1E16; color: #F8F4EE; box-shadow: 0 8px 24px -16px rgba(35,24,18,.6); }
+  .mh-ck-bar__title { margin: 0; font-family: var(--font-heading, serif); font-size: clamp(.95rem, 2.4vw, 1.35rem); line-height: 1.2; color: #F8F4EE; overflow-wrap: anywhere; }
+  .mh-ck-bar__kicker { display: block; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #C5A059; }
+  .mh-ck-bar__price { flex-shrink: 0; font-size: clamp(1rem, 2.6vw, 1.35rem); font-weight: 700; color: #D4B36E; font-variant-numeric: tabular-nums; }
+  .mh-ck-stage { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .mh-ck-deck { min-width: 0; display: flex; flex-direction: column; border: 1px solid rgba(35,24,18,.14); border-radius: 14px; background: #F7F2EA; }
+  .mh-ck-tabs { display: none !important; }
+  .mh-ck-tab { flex-shrink: 0; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(35,24,18,.16); background: #F5EFE6; color: #2B1E16; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .mh-ck-tab[aria-selected="true"] { background: #2B1E16; color: #F8F4EE; border-color: #C5A059; }
+  .mh-ck-tab[data-missing="1"]::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline-start: 6px; border-radius: 50%; background: #A65A3A; vertical-align: middle; }
+  .mh-ck-panels { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .mh-ck-panel { display: contents; }
+  .mh-ck-panels > .mh-ck-panel > fieldset, .mh-ck-panels > .mh-ck-panel > .mh-ck-group, .mh-ck-panels > fieldset, .mh-ck-panels > .mh-ck-group, .mh-ck-panels fieldset.mh-ck-box { margin: 0; padding: 10px 12px !important; border: 1px solid rgba(35,24,18,.12); border-radius: 12px; background: #FFFDF9; min-width: 0; transition: border-color .2s ease, box-shadow .2s ease; }
+  .mh-ck-panels legend + p, .mh-ck-group__title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px !important; font-family: var(--font-heading, serif); font-size: 1.02rem !important; line-height: 1.2; }
+  .mh-ck-badge { margin-inline-start: auto; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-family: var(--font-body, sans-serif); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #2B1E16; color: #D4B36E; }
+  .mh-ck-badge--opt { background: transparent; color: #6b5a4c; border: 1px solid rgba(35,24,18,.2); }
+  .mh-ck-badge--done { background: #C5A059; color: #2B1E16; }
+  [data-ck-missing="1"] { border-color: #C0392B !important; box-shadow: 0 0 0 2px rgba(192,57,43,.22); background-color: rgba(192,57,43,.04) !important; }
+  .mh-ck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mh-ck-actions .mh-ck-submit { width: 100%; min-width: 0; padding-inline: 10px !important; font-size: 14px !important; text-align: center; }
+  .mh-ck-submit--checkout { background: #C5A059 !important; color: #2B1E16 !important; font-weight: 700 !important; }
+  .mh-ck-submit--checkout:hover { background: #D4B36E !important; }
+  .mh-ck-hint { display: none; margin: 0 0 6px; font-size: 12px; line-height: 1.3; color: #6b5a4c; text-align: center; }
+  .mh-ck-cta:has([data-ck-submit][aria-disabled="true"]) .mh-ck-hint { display: block; }
+  .mh-ck-cta { padding: 10px 12px; border-top: 1px solid rgba(35,24,18,.1); background: #F8F4EE; border-radius: 0 0 14px 14px; }
+  .mh-ck-submit[aria-disabled="true"] { background: #E9E0D2 !important; color: #6b5a4c !important; cursor: pointer; }
+  .mh-ck-submit [data-ck-locked] { display: none; }
+  .mh-ck-submit[aria-disabled="true"] [data-ck-locked] { display: inline; }
+  .mh-ck-submit[aria-disabled="true"] [data-ck-ready] { display: none; }
+  .mh-ck-gate { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(192,57,43,.35); background: rgba(192,57,43,.07); font-size: 13px; font-weight: 600; line-height: 1.35; color: #C0392B; }
+
+  /* Guided header: studio name, step count, current step, progress bar. */
+  .mh-ck-head { padding: 12px 14px 10px; border-bottom: 1px solid rgba(35,24,18,.1); background: #F8F4EE; border-radius: 14px 14px 0 0; }
+  .mh-ck-head__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .mh-ck-head__title { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; color: #2B1E16; }
+  .mh-ck-head__count { display: block; font-weight: 500; letter-spacing: .02em; text-transform: none; color: #6b5a4c; }
+  .mh-ck-head__step { flex-shrink: 0; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(184,144,71,.7); background: #F5EFE6; color: #2B1E16; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  .mh-ck-head__step[data-done] { background: #C5A059; border-color: #C5A059; }
+  .mh-ck-head__track { height: 5px; margin-top: 8px; border-radius: 999px; background: #E9E0D2; overflow: hidden; }
+  .mh-ck-head__track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #C5A059; transition: width .35s ease; }
+  .mh-ck-head__hint { display: none; margin: 6px 0 0; font-size: 12px; color: #6b5a4c; text-align: center; }
+  [data-ck-current] { border-color: #C5A059 !important; box-shadow: 0 0 0 2px rgba(184,144,71,.22); }
+  .mh-ck-num { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #2B1E16; color: #D4B36E; font-family: var(--font-body, sans-serif); font-size: 11px; font-weight: 700; }
+  [data-ck-step-done] .mh-ck-num { background: #C5A059; color: #2B1E16; }
+
+  /* Visual option tiles. */
+  .mh-ck-tiles > label { flex-direction: column; gap: 8px; min-height: 78px; padding: 12px 6px 10px !important; border-radius: 12px !important; text-align: center; font-size: 12px; line-height: 1.2; }
+  .mh-ck-tiles > label > span[aria-hidden] { transform: scale(1.9); margin: 6px 0 4px; }
+  .mh-ck-tiles--wood > label > span[aria-hidden] { transform: none; margin: 0; width: 100% !important; height: 44px !important; border-radius: 8px !important; background-image: repeating-linear-gradient(100deg, rgba(255,255,255,.09) 0 2px, transparent 2px 9px), linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.14)); }
+  .mh-ck-edcards > label { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px !important; text-align: start; }
+  .mh-ck-edcards > label > img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; border-radius: 8px; }
+
+  /* Live summary in the bottom bar and the Preview jump in the order bar. */
+  .mh-ck-sum { margin: 0 0 6px; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.35; color: #2B1E16; text-overflow: ellipsis; white-space: nowrap; }
+  .mh-ck-sum:empty::before { content: attr(data-empty); font-weight: 400; color: #6b5a4c; }
+  .mh-ck-peek { display: none; flex-shrink: 0; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid #C5A059; background: transparent; color: #D4B36E; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .mh-ck-peek.is-flash { animation: mh-ck-flash .9s ease; }
+  @keyframes mh-ck-flash { 0%, 100% { background: transparent; color: #D4B36E; } 35% { background: #C5A059; color: #2B1E16; } }
+
+  /* Edition packaging scene behind the model. */
+  .mh-scene { position: relative; isolation: isolate; overflow: hidden; background: #1F150F !important; aspect-ratio: auto !important; }
+  .mh-scene__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform 1.2s ease; }
+  .mh-scene__bg--diwa { background-image: var(--mh-scene-diwa); }
+  .mh-scene__bg--hiraya { background-image: var(--mh-scene-hiraya); }
+  .mh-scene__bg--tala { background-image: var(--mh-scene-tala); }
+  [data-scene="diwa"] .mh-scene__bg--diwa, [data-scene="hiraya"] .mh-scene__bg--hiraya, [data-scene="tala"] .mh-scene__bg--tala { opacity: 1; transform: scale(1); }
+  [data-scene="tala"] .mh-scene__shade { background: linear-gradient(180deg, rgba(245,239,230,.15), rgba(35,24,18,.08) 55%, rgba(35,24,18,.35)); }
+  [data-scene="tala"] .mh-scene__tag { background: #FBF6EC; color: #7A5A2E; border: 1px solid #D9C49A; }
+  [data-scene="tala"] [data-p-tray] [data-inc]:not([data-inc="tala"]) { display: none; }
+  .mh-ed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; margin-top: .2rem; font-size: 11px; }
+  .mh-ed-meta b { font-weight: 700; color: #2B1E16; font-variant-numeric: tabular-nums; }
+  .mh-ed-meta i { font-style: normal; border-radius: 999px; border: 1px dashed #CDBB9E; padding: 0 .45rem; color: #7A5A2E; }
+  .mh-ed-meta i:empty { display: none; }
+  .mh-ed-meta i.is-free { border: 1px solid #C5A059; background: rgba(184,144,71,.16); color: #6B4E1E; font-weight: 700; }
+  .mh-bb-delta { border-radius: 999px; background: rgba(184,144,71,.14); padding: 0 .4rem; font-size: 10px; font-weight: 700; color: #7A5A2E; }
+  .mh-bb-delta:empty { display: none; }
+  .mh-bb-delta.is-free { background: #C5A059; color: #2B1E16; }
+  .mh-scene__shade { position: absolute; inset: 0; z-index: -1; transition: background .5s ease; background: rgba(35,24,18,.35); }
+  [data-scene="diwa"] .mh-scene__shade { background: linear-gradient(180deg, rgba(245,239,230,.25), rgba(245,239,230,.05) 55%, rgba(35,24,18,.25)); }
+  [data-scene="hiraya"] .mh-scene__shade { background: linear-gradient(180deg, rgba(35,24,18,.45), rgba(35,24,18,.25) 55%, rgba(18,12,9,.6)); }
+  [data-room="night"] .mh-scene__shade { background: radial-gradient(60% 55% at 50% 55%, rgba(18,12,9,.5), rgba(10,7,5,.88)) !important; }
+  .mh-scene__tag { position: absolute; inset-inline-start: 10px; bottom: 10px; z-index: 5; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: rgba(252,251,247,.92); color: #2B1E16; }
+  [data-scene="hiraya"] .mh-scene__tag { background: #2B1E16; color: #D4B36E; border: 1px solid #C5A059; }
+  .mh-hud { position: absolute; inset-inline: 10px; top: 10px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+  .mh-hud > * { pointer-events: auto; }
+  .mh-hud__pills { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(35,24,18,.78); border: 1px solid rgba(184,144,71,.6); }
+  .mh-hud__pill { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #F8F4EE; cursor: pointer; }
+  .mh-hud__pill[aria-pressed="true"] { background: #C5A059; color: #2B1E16; font-weight: 700; }
+  .mh-hud__dot { width: 9px; height: 9px; border-radius: 50%; }
+  .mh-hud__room { min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid #C5A059; background: #2B1E16; color: #F8F4EE; font-size: 12px; cursor: pointer; }
+
+  [data-scene="diwa"] [data-p-tray] [data-inc="hiraya"], [data-scene="hiraya"] [data-p-tray] [data-inc="diwa"], [data-scene="diwa"] [data-p-tray] [data-inc="tala"], [data-scene="hiraya"] [data-p-tray] [data-inc="tala"] { display: none; }
+  [data-p-tray] .mh-inc { animation: mh-ck-pop .25s ease both; }
+  @keyframes mh-ck-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+  .mh-webar { position: absolute; inset-inline-end: 12px; bottom: 12px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; pointer-events: none; }
+  [data-scene="hiraya"] .mh-webar { opacity: 1; transform: none; }
+  .mh-webar__screen { position: relative; display: flex; align-items: center; justify-content: center; width: 54px; height: 96px; border-radius: 12px; border: 3px solid #2B1E16; background: linear-gradient(160deg, #3a2a1f, #120c08); box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 1px #C5A059; overflow: hidden; color: #D4B36E; }
+  .mh-webar__scan { position: absolute; inset-inline: 4px; top: 10%; height: 2px; background: #D4B36E; box-shadow: 0 0 10px #D4B36E; animation: mh-scan 2.2s ease-in-out infinite; }
+  .mh-webar__play { width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(212,179,110,.8)); }
+  .mh-webar__cap { padding: 2px 8px; border-radius: 999px; background: #2B1E16; color: #D4B36E; font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+  @keyframes mh-scan { 0%, 100% { top: 10%; } 50% { top: 86%; } }
+
+  @media (max-width: 1023px) {
+    .mh-ck { padding-bottom: 150px; }
+    /* Phone: the live preview leads, then the guided steps. */
+    .mh-ck-stage .mh-scene { height: 42dvh; min-height: 250px; max-height: 420px; padding-top: 46px !important; }
+    .mh-ck-stage [data-tray], .mh-ck-stage [data-p-tray] { display: none; }
+    .mh-ck-head { position: sticky; top: calc(var(--mh-header-h, 0px) + var(--mh-bar-h, 56px) + 6px); z-index: 25; box-shadow: 0 10px 18px -16px rgba(35,24,18,.7); }
+    .mh-ck-head__hint { display: block; }
+    [data-ck-started] .mh-ck-head__hint { display: none; }
+    .mh-ck-bar[data-peek] .mh-ck-peek { display: inline-flex; }
+    .mh-ck-cta { position: fixed; inset-inline: 0; bottom: 0; z-index: 45; border-radius: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(252,251,247,.97); box-shadow: 0 -10px 30px -18px rgba(35,24,18,.5); backdrop-filter: blur(8px); }
+    .mh-ck-cta .mh-ck-cta__extra { display: none; }
+  }
+  /* Steps read top to bottom in one column on every device (Dec 2026 polish: the old two-column flow read 1, 5, 2, 6 and squeezed every option). */
+  .mh-ck-panels { gap: 10px; padding: 10px; }
+
+  /* Polish pass: rounder, calmer cards with aligned option tiles. */
+  .mh-ck-bar { border-radius: 16px; }
+  .mh-ck-deck { border-radius: 20px; overflow: clip; }
+  .mh-ck-head { border-radius: 20px 20px 0 0; }
+  .mh-ck-cta { border-radius: 0 0 20px 20px; }
+  .mh-ck-stage .mh-scene, .mh-ck-stage [data-tray], .mh-ck-stage [data-p-tray] { border-radius: 20px !important; }
+  .mh-ck-panels > .mh-ck-panel > fieldset, .mh-ck-panels > .mh-ck-panel > .mh-ck-group, .mh-ck-panels > fieldset, .mh-ck-panels > .mh-ck-group, .mh-ck-panels fieldset.mh-ck-box { border-radius: 18px; padding: 14px 16px !important; }
+  .mh-ck-panels legend + p, .mh-ck-group__title { font-size: 1.12rem !important; margin-bottom: 12px !important; }
+  .mh-ck-panels label.mh-opt, .mh-ck-tiles > label, .mh-ck-edcards > label { border-radius: 14px !important; }
+  /* A picture under every option already shows the choice, so the small glyph above it is hidden. */
+  .mh-opt:has(> .mh-opt-art) > span[aria-hidden="true"], .mh-opt:has(> .mh-opt-photo) > span.size-3[aria-hidden="true"] { display: none !important; }
+  /* Labels share one height so every picture lines up along the bottom. */
+  .mh-ck-tiles > label [data-label], .mh-opt--engrave [data-label], .mh-opt--base [data-label] { display: flex; align-items: center; justify-content: center; min-height: 2.5em; line-height: 1.2; text-wrap: balance; }
+  .mh-ck-panels .mh-opt > .mh-opt-art, .mh-ck-panels .mh-opt > .mh-opt-photo { margin-top: auto !important; }
+  .mh-ck-panels input[type="text"], .mh-ck-panels input[type="url"], .mh-ck-panels textarea { border-radius: 12px; }
+  /* Edition badges (Best value / Most popular) sit on the card's top edge, clear of the title. */
+  .mh-ck-edcards > label:has(> span.absolute), .mh-ck-panels label:has(> span.absolute.-top-2) { position: relative; padding-top: 1.15rem !important; overflow: visible; }
+  .mh-ck-edcards > label > span.absolute, .mh-ck-panels label > span.absolute.-top-2 { top: -.6rem !important; inset-inline-end: .6rem !important; white-space: nowrap; box-shadow: 0 4px 10px -6px rgba(35,24,18,.5); }
+  /* Phones: edition cards become compact rows, words on the left and the packaging photo on the right. */
+  @media (max-width: 639px) {
+    .mh-ck-edcards > label.mh-opt--ed { display: grid !important; grid-template-columns: minmax(0, 1fr) 96px; align-items: center !important; column-gap: 12px; padding: 10px 12px !important; }
+    .mh-ck-edcards > label.mh-opt--ed > .mh-opt-photo { grid-column: 2; grid-row: 1; margin: 0 !important; width: 96px !important; aspect-ratio: 4 / 3; }
+    .mh-ck-edcards > label.mh-opt--ed > span:not(.absolute) { grid-column: 1; grid-row: 1; }
+    .mh-ck-edcards > label.mh-ed-best { padding-top: 16px !important; }
+  }
+  /* Switch keepsake: a labelled gold tab on the right edge. */
+  .shopify-block [commandfor="mh-switch-drawer"][command="show-modal"], [commandfor="mh-switch-drawer"][command="show-modal"] { left: auto !important; right: 0 !important; inset-inline-start: auto !important; }
+  @media (min-width: 1024px) {
+    .mh-ck { grid-template-columns: 42fr 58fr; gap: 14px; }
+    .mh-ck-bar { grid-column: 1 / -1; position: static; }
+    /* The page scrolls the step cards; the preview stays pinned beside them and the buttons stay pinned below. */
+    .mh-ck { align-items: start; }
+    .mh-ck-stage { position: sticky; top: calc(var(--mh-header-h, 0px) + 10px); height: max(560px, calc(100dvh - var(--mh-header-h, 120px) - 24px)); }
+    .mh-ck-stage .mh-scene { flex: 1; min-height: 0; }
+    .mh-ck-head { position: sticky; top: var(--mh-header-h, 0px); z-index: 25; }
+    .mh-ck-cta { position: sticky; bottom: 0; z-index: 25; padding: 10px 14px; box-shadow: 0 -12px 24px -20px rgba(35,24,18,.6); }
+    /* Compact pinned bar so it covers less of the steps: the lock reason shows when a shopper tries to add. */
+    .mh-ck-cta .mh-ck-hint { display: none !important; }
+    .mh-ck-cta .mh-ck-sum { margin-bottom: 4px; }
+    .mh-ck-cta .mh-ck-cta__extra { margin-bottom: 6px !important; }
+    .mh-ck-head__count { display: inline; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mh-scene__bg, .mh-scene__shade { transition: none; } }
+</style>
+<script>
+  (() => {
+    if (window.mhStudioKit) return;
+    const setHeader = () => {
+      const h = document.querySelector('.sticky.top-0');
+      const bar = document.querySelector('.mh-ck-bar');
+      document.documentElement.style.setProperty('--mh-header-h', (h ? Math.round(h.getBoundingClientRect().height) : 0) + 'px');
+      if (bar) document.documentElement.style.setProperty('--mh-bar-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+    };
+    const filled = (el) => {
+      if (el.disabled) return true;
+      if (el.type === 'file') return !!(el.files && el.files.length);
+      if (el.type === 'radio' || el.type === 'checkbox') return !!el.form.querySelector('input[name="' + el.name + '"]:checked');
+      return el.value.trim() !== '';
+    };
+    const init = (form) => {
+      if (form.dataset.ckReady) return;
+      form.dataset.ckReady = '1';
+      const boxes = [...form.querySelectorAll('[data-ck-choice]')];
+
+      // Choice groups start empty: the template's default keeps driving the preview, but the customer must pick.
+      boxes.forEach((box) => box.querySelectorAll('input[type="radio"]:checked').forEach((r) => {
+        if (r.hasAttribute('data-ck-picked')) return;
+        r.setAttribute('data-ck-default', '');
+        r.checked = false;
+      }));
+
+      // Required / Optional badges on each group heading.
+      const heading = (box) => box.querySelector(':scope > p[aria-hidden], :scope > .mh-ck-group__title, :scope > label, :scope > h2');
+      const addBadge = (box, text, mod) => {
+        const h = heading(box);
+        if (!h || !text || h.querySelector('.mh-ck-badge')) return;
+        const b = document.createElement('span');
+        b.className = 'mh-ck-badge' + (mod ? ' mh-ck-badge--' + mod : '');
+        b.textContent = text;
+        b.setAttribute('aria-hidden', 'true');
+        h.appendChild(b);
+      };
+      boxes.forEach((box) => addBadge(box, form.dataset.ckReq));
+      form.querySelectorAll('[data-ck-required-box]').forEach((box) => addBadge(box, form.dataset.ckReq));
+      form.querySelectorAll('[data-ck-optional]').forEach((box) => addBadge(box, form.dataset.ckOpt, 'opt'));
+
+      // Quick light / option pills on the stage mirror a radio group.
+      const syncHud = () => form.querySelectorAll('[data-hud-for]').forEach((b) => {
+        const r = form.querySelector('input[name="' + b.dataset.hudFor + '"]:checked');
+        b.setAttribute('aria-pressed', String(!!r && r.value === b.dataset.value));
+      });
+      form.querySelectorAll('[data-hud-for]').forEach((b) => b.addEventListener('click', () => {
+        const r = form.querySelector('input[name="' + b.dataset.hudFor + '"][value="' + b.dataset.value + '"]');
+        if (!r) return;
+        r.checked = true;
+        r.dispatchEvent(new Event('change', { bubbles: true }));
+      }));
+
+      // Customization gate: both Add to cart and Checkout now stay locked until everything required is done.
+      const btns = [...form.querySelectorAll('[data-ck-submit]')];
+      const msg = form.querySelector('[data-ck-gate]');
+      const groupName = (box) => {
+        const h = heading(box);
+        if (!h) return '';
+        const c = h.cloneNode(true);
+        c.querySelectorAll('.mh-ck-num, .mh-ck-badge, [aria-hidden="true"]').forEach((x) => x.remove());
+        return c.textContent.replace(/\s+/g, ' ').trim();
+      };
+      const missing = () => {
+        const out = [];
+        boxes.forEach((box) => {
+          const names = [...new Set([...box.querySelectorAll('input[type="radio"]:not([disabled])')].map((r) => r.name))];
+          const gap = names.find((n) => !form.querySelector('input[name="' + n + '"]:checked:not([disabled])'));
+          const done = !gap;
+          const badge = box.querySelector('.mh-ck-badge');
+          if (badge) badge.classList.toggle('mh-ck-badge--done', done);
+          if (badge && form.dataset.ckDone) badge.textContent = done ? form.dataset.ckDone : form.dataset.ckReq;
+          if (!done) out.push({ el: box.querySelector('input[name="' + gap + '"]'), box, msg: (form.dataset.ckChoose || '').replace('__G__', groupName(box)) });
+        });
+        form.querySelectorAll('[data-required]').forEach((el) => {
+          if (!filled(el)) out.push({ el, box: el.closest('fieldset, .mh-ck-group'), msg: el.dataset.requiredMsg });
+        });
+        form.querySelectorAll('[data-required-any]').forEach((box) => {
+          const ins = [...box.querySelectorAll('input:not([disabled])')];
+          if (ins.length && !ins.some(filled)) out.push({ el: ins[0], box: box.closest('fieldset, .mh-ck-group') || box, msg: box.dataset.requiredMsg || ins[0].dataset.requiredMsg });
+        });
+        return out;
+      };
+      // Numbered steps, in the order they appear.
+      const steps = [...form.querySelectorAll('[data-ck-choice], [data-ck-required-box]')];
+      steps.forEach((box, i) => {
+        const h = heading(box);
+        if (!h || h.querySelector('.mh-ck-num')) return;
+        const n = document.createElement('span');
+        n.className = 'mh-ck-num';
+        n.setAttribute('aria-hidden', 'true');
+        n.textContent = String(i + 1);
+        h.prepend(n);
+      });
+      const head = form.querySelector('[data-ck-head]');
+      const stepBtn = form.querySelector('[data-ck-step-btn]');
+      const fill = form.querySelector('[data-ck-fill]');
+      const countEl = form.querySelector('[data-ck-count]');
+      if (head && countEl) countEl.textContent = (head.dataset.count || '').replace('__N__', steps.length);
+      let current = null;
+      if (stepBtn) stepBtn.addEventListener('click', () => {
+        const t = current || steps[0];
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      const progress = (m) => {
+        const gaps = m.map((x) => x.box).filter(Boolean);
+        let done = 0;
+        current = null;
+        steps.forEach((box) => {
+          const open = gaps.some((g) => g === box || box.contains(g));
+          box.toggleAttribute('data-ck-step-done', !open);
+          box.removeAttribute('data-ck-current');
+          if (open && !current) current = box;
+          if (!open) done += 1;
+        });
+        if (current) current.setAttribute('data-ck-current', '');
+        if (done > 0) form.setAttribute('data-ck-started', '');
+        if (fill) fill.style.width = (steps.length ? Math.round((done / steps.length) * 100) : 0) + '%';
+        if (stepBtn && head) {
+          const all = !current;
+          stepBtn.toggleAttribute('data-done', all);
+          stepBtn.textContent = all ? head.dataset.done : (head.dataset.step || '').replace('__X__', steps.indexOf(current) + 1).replace('__N__', steps.length);
+        }
+      };
+      // Live summary of every choice made, shown above the buttons.
+      const sum = form.querySelector('[data-ck-sum]');
+      const summarize = () => {
+        if (!sum) return;
+        const picks = boxes.map((box) => {
+          const r = box.querySelector('input[type="radio"]:checked:not([disabled])');
+          const l = r && r.closest('label');
+          if (!l) return '';
+          const t = l.querySelector('[data-label]') || l;
+          return t.textContent.replace(/\s+/g, ' ').trim();
+        }).filter(Boolean);
+        sum.textContent = picks.join(' • ');
+      };
+      // Phone: once the preview scrolls away, a Preview button in the order bar jumps back and flashes on each change.
+      const bar = form.querySelector('.mh-ck-bar');
+      const scene = form.querySelector('.mh-ck-stage .mh-scene') || form.querySelector('.mh-ck-stage');
+      let peek = null;
+      if (bar && scene && head && head.dataset.preview && 'IntersectionObserver' in window) {
+        peek = document.createElement('button');
+        peek.type = 'button';
+        peek.className = 'mh-ck-peek';
+        peek.innerHTML = '<span aria-hidden="true">◐</span>';
+        peek.append(document.createTextNode(head.dataset.preview));
+        bar.appendChild(peek);
+        peek.addEventListener('click', () => scene.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+        new IntersectionObserver(([e]) => bar.toggleAttribute('data-peek', !e.isIntersecting), { threshold: 0.25 }).observe(scene);
+      }
+      const flash = (e) => {
+        if (!peek || !bar.hasAttribute('data-peek') || !e.isTrusted) return;
+        peek.classList.remove('is-flash');
+        void peek.offsetWidth;
+        peek.classList.add('is-flash');
+      };
+      form.addEventListener('change', flash);
+
+      let tried = false;
+      const gate = () => {
+        const m = missing();
+        const primary = btns.find((b) => !b.hasAttribute('data-ck-checkout'));
+        btns.forEach((b) => {
+          if (primary && b !== primary) b.disabled = primary.disabled;
+          if (!b.disabled) b.setAttribute('aria-disabled', String(m.length > 0));
+        });
+        form.querySelectorAll('[data-ck-missing]').forEach((b) => b.removeAttribute('data-ck-missing'));
+        if (tried) m.forEach((x) => x.box && x.box.setAttribute('data-ck-missing', '1'));
+        // Red alert inside every unfinished step after a blocked Add to cart / Checkout; it clears as soon as the step is filled.
+        const missBoxes = tried ? m.map((x) => x.box).filter(Boolean) : [];
+        form.querySelectorAll('.mh-guard-alert[data-ck]').forEach((al) => { if (!missBoxes.includes(al.mhBox)) al.remove(); });
+        if (tried) m.forEach((x, i) => {
+          if (!x.box || [...form.querySelectorAll('.mh-guard-alert[data-ck]')].some((al) => al.mhBox === x.box)) return;
+          const al = document.createElement('p');
+          al.className = 'mh-guard-alert';
+          al.dataset.ck = '1';
+          al.mhBox = x.box;
+          al.setAttribute('role', i === 0 ? 'alert' : 'status');
+          al.textContent = x.msg || (msg && msg.dataset.default) || '';
+          const h = heading(x.box);
+          if (h && h.parentElement === x.box) h.after(al); else x.box.prepend(al);
+        });
+        if (msg) {
+          if (!m.length) msg.hidden = true;
+          else if (tried) { msg.textContent = m[0].msg || msg.dataset.default || ''; msg.hidden = false; }
+        }
+        syncHud();
+        progress(m);
+        summarize();
+        return m;
+      };
+      form.addEventListener('change', gate);
+      form.addEventListener('input', gate);
+      form.addEventListener('mh:gate', gate);
+      form.addEventListener('submit', (e) => {
+        const m = gate();
+        if (!m.length) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        tried = true;
+        gate();
+        const first = m[0];
+        const target = first.box || (first.el && (form.querySelector('label[for="' + first.el.id + '"]') || first.el.closest('label'))) || first.el;
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (first.box) { first.box.classList.remove('mh-guard-shake'); void first.box.offsetWidth; first.box.classList.add('mh-guard-shake'); }
+        // The pressed button shakes (and the phone buzzes) so it's clear the order is blocked, and the red note names the step.
+        const btn = e.submitter || form.querySelector('[data-ck-submit]');
+        if (btn) { btn.classList.remove('mh-guard-shake'); void btn.offsetWidth; btn.classList.add('mh-guard-shake'); }
+        try { if (navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate([70, 50, 70]); } catch (_) {}
+        if (msg && msg.dataset.stepMsg && first.box) {
+          const h = heading(first.box);
+          if (h) {
+            const c = h.cloneNode(true);
+            c.querySelectorAll('.mh-ck-badge, .mh-ck-num, .mh-guard-tick, .mh-guard-alert').forEach((n) => n.remove());
+            const name = c.textContent.replace(/\s+/g, ' ').replace(/^\d+\s*[.·:-]?\s*/, '').trim();
+            if (name) { msg.textContent = msg.dataset.stepMsg.replace('__STEP__', name); msg.hidden = false; }
+          }
+        }
+        try { first.el && first.el.focus({ preventScroll: true }); } catch (_) {}
+      }, true);
+      // Re-run the template's preview with the defaults, then lock the buttons.
+      form.dispatchEvent(new Event('change'));
+    };
+    window.mhStudioKit = { init };
+    setHeader();
+    window.addEventListener('resize', setHeader);
+    const boot = () => document.querySelectorAll('[data-ck-form]').forEach(init);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+</script>

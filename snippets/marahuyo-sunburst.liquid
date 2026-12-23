@@ -1,0 +1,25 @@
+{%- doc -%}
+  The Marahuyo Studio sunburst mark from the current logo: a rising half sun
+  outlined over a split horizon line, with 11 tapered rays.
+  Drawn in currentColor, so set its color with a text class (for example text-gilt).
+
+  @param {string} [class] - Size classes for the mark. Keep roughly a 2.9:1 width-to-height ratio.
+
+  @example
+  {% render 'marahuyo-sunburst', class: 'h-10 w-28 text-gilt' %}
+{%- enddoc -%}
+<svg class="{{ class | default: 'h-10 w-28' }}" viewBox="166 162 668 228" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d="M174 383H424M576 383H826" fill="none" stroke="currentColor" stroke-width="10"/>
+  <path d="M424 383A76 50 0 0 1 576 383" fill="none" stroke="currentColor" stroke-width="8"/>
+  <path d="M496.0 322.0L492.5 170.0L507.5 170.0L504.0 322.0Z"/>
+  <path d="M477.2 324.8L440.0 219.5L454.2 215.0L484.8 322.4Z"/>
+  <path d="M515.2 322.4L545.8 215.0L560.0 219.5L522.8 324.8Z"/>
+  <path d="M458.6 330.9L394.1 244.8L406.3 236.2L465.2 326.3Z"/>
+  <path d="M534.8 326.3L593.7 236.2L605.9 244.8L541.4 330.9Z"/>
+  <path d="M441.0 340.4L330.5 255.4L340.0 243.8L446.0 334.2Z"/>
+  <path d="M554.0 334.2L660.0 243.8L669.5 255.4L559.0 340.4Z"/>
+  <path d="M426.6 352.7L306.9 300.0L313.3 286.5L430.0 345.5Z"/>
+  <path d="M570.0 345.5L686.7 286.5L693.1 300.0L573.4 352.7Z"/>
+  <path d="M416.7 367.9L285.9 341.3L289.3 326.7L418.5 360.1Z"/>
+  <path d="M581.5 360.1L710.7 326.7L714.1 341.3L583.3 367.9Z"/>
+</svg>

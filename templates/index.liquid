@@ -1,0 +1,449 @@
+{%- comment -%} Visually-hidden page heading keeps the homepage's h1 contract while its regions provide the visible composition. {%- endcomment -%}
+<h1 class="sr-only">{{ shop.name }}: {{ 'footer.tagline' | t }}</h1>
+
+{%- liquid
+
+  assign shop_url = routes.all_products_collection_url
+  comment
+    Personalize My Order opens the Silahis customization studio; its Switch keepsake tab lets shoppers move to Gunita or Pahina.
+  endcomment
+  assign order_url = all_products['silahis-memory-lamp'].url | default: shop_url | append: '?view=customize'
+-%}
+
+{%- liquid
+  comment
+    Brand photos live in Files; replace a file under the same name to update it everywhere, or pick an image on any image block.
+  endcomment
+  assign img_gallery = images['marahuyo-hero-mom-son-lamp.png'] | image_url: width: 2000 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-hero-silahis-arch.png?v=1796943702'
+  assign img_card_silahis = images['marahuyo-silahis-couple-lamp.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-nocturnal-card.png?v=1796943702'
+  assign img_card_gunita = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702'
+  comment
+    Gunita "from" price = the lowest WebAR Living Video variant (the default experience), read live from Admin.
+  endcomment
+  assign gunita_from = 0
+  for v in all_products['gunita-photo-magnets'].variants
+    if v.title contains 'Normal'
+      continue
+    endif
+    if gunita_from == 0 or v.price < gunita_from
+      assign gunita_from = v.price
+    endif
+  endfor
+  if gunita_from == 0
+    assign gunita_from = 59900
+  endif
+  assign gunita_min = gunita_from | money_without_trailing_zeros
+-%}
+
+{%- comment -%} Interactive 3-keepsake hero. A gold-bordered pill switcher (01 Silahis · 02 Gunita · 03 Pahina) with arrows sits on top; side arrows, swipe, arrow keys and the dots under each visual cycle the slides and loop from 3 back to 1. Each slide carries its own live preview: Silahis lamp light modes, Gunita magnet flip + WebAR scan, Pahina page turn + spread view, plus its own CTA. On laptops and desktops the hero fits the screen under the header and the brand-promise bar, so nothing is cut off. Titles and prices are read live from the products; every photo is an image block or a Files image you can replace. {%- endcomment -%}
+{%- liquid
+  assign kh_sil = all_products['silahis-memory-lamp']
+  assign kh_gun = all_products['gunita-photo-magnets']
+  assign kh_pah = all_products['pahina-memory-booklet']
+  assign kh_sil_title = kh_sil.title | default: 'Silahis: Memory Lamp'
+  assign kh_gun_title = kh_gun.title | default: 'Gunita: Living Memories'
+  assign kh_pah_title = kh_pah.title | default: 'Pahina: Memory Booklet'
+  assign kh_sil_price = kh_sil.price_min | default: 119900 | money_without_trailing_zeros
+  assign kh_pah_price = kh_pah.price_min | default: 149900 | money_without_trailing_zeros
+  assign kh_gun_url = kh_gun.url | default: shop_url
+  assign kh_pah_url = kh_pah.url | default: shop_url
+  assign hero_night = images['marahuyo-hero-mom-son-lamp.png']
+  assign hero_day = images['marahuyo-hero-mom-son-lamp-day.png']
+  assign kh_tint_src = hero_night | image_url: width: 1500 | default: img_gallery
+  assign kh_magnet = images['marahuyo-gunita-living-magnets.png'] | image_url: width: 1200 | default: img_card_gunita
+  assign kh_print = images['marahuyo-shop-gunita-set.png'] | image_url: width: 1200 | default: img_card_gunita
+  assign kh_scan = images['marahuyo-gunita-phone-scan.png'] | image_url: width: 500 | default: img_card_gunita
+  assign kh_alt_night = 'home.hero01b.night_alt' | t
+  assign kh_ctrl = 'mh-kh__ctrl inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[11.5px] font-semibold md:h-9 md:px-4 md:text-[13px]'
+  assign kh_cta = 'group inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[13px] font-semibold md:h-11 md:px-7 md:text-sm'
+  assign kh_arrow = 'inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100'
+-%}
+{% block 'container', padding: '', class: 'mh-kh-wrap relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="home-hero-heading"' %}
+<mh-keepsake-hero class="mh-kh relative block" data-autoplay="6" role="region" aria-roledescription="carousel" aria-label="{{ 'home.khero.label' | t | escape }}">
+  <div class="pointer-events-none absolute inset-0 z-0 max-md:hidden" aria-hidden="true">{%- render 'marahuyo-filigree', size: 'sm', inset: 'tight' -%}</div>
+  <div class="mh-kh__inner relative z-10 flex w-full flex-col">
+    {%- comment -%} Ambient life: a slow warm aura behind the photo, a faint sunburst behind the copy, and drifting gold dust. All decorative; switched off with reduced motion. {%- endcomment -%}
+    <div class="mh-kh__aura" aria-hidden="true"></div>
+    <div class="mh-kh__sun" aria-hidden="true">{%- render 'marahuyo-sunburst', class: 'size-full text-gilt' -%}</div>
+    <div class="mh-kh__dust" aria-hidden="true">{%- for d in (1..14) -%}<i></i>{%- endfor -%}</div>
+
+    <div class="mh-kh__slides" data-kh-swipe aria-live="polite">
+      {%- for i in (1..3) -%}
+        {%- liquid
+          case i
+            when 1
+              assign k = 'silahis'
+              assign k_title = kh_sil_title
+              assign k_price = kh_sil_price
+              assign k_url = order_url
+            when 2
+              assign k = 'gunita'
+              assign k_title = kh_gun_title
+              assign k_price = gunita_min
+              assign k_url = kh_gun_url
+            else
+              assign k = 'pahina'
+              assign k_title = kh_pah_title
+              assign k_price = kh_pah_price
+              assign k_url = kh_pah_url
+          endcase
+          assign kh_heading = 'home.khero.' | append: k | append: '_heading'
+          assign kh_body = 'home.khero.' | append: k | append: '_body'
+          assign kh_cta_key = 'home.khero.' | append: k | append: '_cta'
+        -%}
+        <div class="mh-kh__slide" id="kh-slide-{{ i }}" role="tabpanel" aria-labelledby="kh-tab-{{ i }}" aria-roledescription="slide" data-kh-slide="{{ forloop.index0 }}"{% if i == 1 %} data-active{% else %} inert{% endif %}{% if i == 3 %} data-mh-pahina-hero{% endif %}>
+          <div class="mh-kh__copy flex flex-col items-start gap-2.5 md:gap-[clamp(0.6rem,1.8svh,1.15rem)]">
+            <p class="m-0 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gilt md:text-xs">0{{ i }} · {{ k_title }}</p>
+            <h2 class="mh-kh__title m-0 font-heading text-[#F8F4EE] text-balance"{% if i == 1 %} id="home-hero-heading"{% endif %}>
+              {%- if i == 1 -%}
+                {{- 'home.hero01b.heading_lead' | t }} <span class="block">{{ 'home.hero01b.heading_accent' | t -}}</span>
+              {%- else -%}
+                {{- kh_heading | strip | t -}}
+              {%- endif -%}
+            </h2>
+            <p class="m-0 max-w-[28rem] text-[13px] leading-relaxed text-[#EDE4D6] md:text-[15px] lg:text-base">{%- if i == 1 -%}{{ 'home.hero01b.body' | t }}{%- else -%}{{ kh_body | strip | t }}{%- endif -%}</p>
+
+            {%- case i -%}
+              {%- when 1 -%}
+                <p class="mh-kh__orb-hint">{{ 'mh.glowdock.label' | t }}: <span class="text-gilt-bright" data-kh-mode-name aria-live="polite">{{ 'home.khero.mode_warm' | t }}</span></p>
+              {%- when 2 -%}
+                <div class="mh-kh__ctrls flex flex-wrap gap-1.5 md:gap-2">
+                  <button type="button" class="{{ kh_ctrl }}" data-kh-flip aria-pressed="false"><span aria-hidden="true">⟲</span>{{ 'home.khero.flip' | t }}</button>
+                  <button type="button" class="{{ kh_ctrl }} mh-kh__wave" data-kh-scan aria-pressed="false"><span class="mh-kh__wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>{{ 'home.khero.scan' | t }}</button>
+                </div>
+              {%- else -%}
+                <div class="mh-kh__ctrls flex flex-wrap gap-1.5 md:gap-2">
+                  <button type="button" class="{{ kh_ctrl }}" data-pahina-action="extend" aria-pressed="false">{{ 'home.khero.extend' | t }} <span aria-hidden="true">▶</span></button>
+                  <button type="button" class="{{ kh_ctrl }}" data-pahina-action="close" aria-pressed="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 3v18"/></svg>{{ 'home.khero.close' | t }}</button>
+                </div>
+            {%- endcase -%}
+
+            <div class="mh-kh__cta-row flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
+              {% block 'button', url: k_url, variant: 'button-primary', class: kh_cta %}{{- kh_cta_key | strip | t -}}<span class="{{ kh_arrow }}" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+              <p class="m-0 text-sm tabular-nums text-[#EDE4D6]">{{ 'home.cards01b.from' | t: price: k_price }}</p>
+            </div>
+          </div>
+
+          <div class="mh-kh__visual">
+            {%- case i -%}
+              {%- when 1 -%}
+                <div class="mh-kh__box mh-kh-lamp" data-kh-lamp data-mode="warm" data-scene="night">
+                  <div class="mh-kh-lamp__night absolute inset-0">{% block 'image', fallback_image: hero_night, fallback_src: img_gallery, fallback_width: 1500, fallback_height: 1000, loading: 'eager', attributes: 'fetchpriority="high"', sizes: '(min-width: 768px) 55vw, 100vw', alt: kh_alt_night, class: 'size-full object-cover object-[60%_55%]' %}{% endblock %}</div>
+                  {%- comment -%} White and Ice Blue: a recoloured copy of the night photo, clipped to the acrylic arch. {%- endcomment -%}
+                  <div class="mh-kh-lamp__tinted absolute inset-0" aria-hidden="true"><img src="{{ kh_tint_src }}" alt="" width="1500" height="1006" loading="lazy" class="size-full object-cover object-[60%_55%]"></div>
+                  {%- comment -%} Sunlit: the same lamp in daylight, switched off. {%- endcomment -%}
+                  <div class="mh-kh-lamp__day absolute inset-0">{% block 'image', fallback_image: hero_day, fallback_src: img_gallery, fallback_width: 1264, fallback_height: 848, loading: 'lazy', sizes: '(min-width: 768px) 55vw, 100vw', alt: 'The same Silahis lamp in morning daylight, switched off', class: 'size-full object-cover object-[60%_55%]' %}{% endblock %}</div>
+                  <div class="mh-kh__scene mh-kp-glass" role="group" aria-label="{{ 'home.khero.scene_label' | t | escape }}">
+                    <button type="button" class="mh-kp-pill" data-kh-scene="day" aria-pressed="false"><span aria-hidden="true">☀</span> {{ 'home.khero.scene_day' | t }}</button>
+                    <button type="button" class="mh-kp-pill" data-kh-scene="night" aria-pressed="true"><span aria-hidden="true">☾</span> {{ 'home.khero.scene_night' | t }}</button>
+                  </div>
+                  {%- comment -%} Light modes tint only the acrylic arch: data-acrylic is the arch's box in the photo as left,top,width,height fractions (0–1). If you pick a different lamp photo, update these four numbers so the glow lines up. {%- endcomment -%}
+                  <span class="mh-kh-glow" data-kh-glow data-acrylic="0.56,0.142,0.273,0.603" aria-hidden="true"><span class="mh-kh-glow__halo"></span><span class="mh-kh-glow__tint"></span><span class="mh-kh-glow__lift"></span></span>
+                  {%- comment -%} Light color dots sit on the side of the photo. {%- endcomment -%}
+                  <div class="mh-kh__orbs" role="group" aria-label="{{ 'home.khero.mode_label' | t | escape }}">
+                    <button type="button" class="mh-kh__orb" data-kh-mode="warm" aria-pressed="true" style="--orb:#F6C46F"><span class="sr-only">{{ 'home.khero.mode_warm' | t }}</span></button>
+                    <button type="button" class="mh-kh__orb" data-kh-mode="day" aria-pressed="false" style="--orb:#FBF6EC"><span class="sr-only">{{ 'home.khero.mode_day' | t }}</span></button>
+                    <button type="button" class="mh-kh__orb" data-kh-mode="cool" aria-pressed="false" style="--orb:#8FDDF7"><span class="sr-only">{{ 'home.khero.mode_cool' | t }}</span></button>
+                  </div>
+                </div>
+              {%- when 2 -%}
+                <div class="mh-kh__box mh-kh-gun" data-kh-gunita data-face="magnet" data-scan="off">
+                  <div class="mh-kh-flip absolute inset-0">
+                    <div class="mh-kh-flip__face">{% block 'image', fallback_src: kh_magnet, fallback_width: 1200, fallback_height: 900, loading: 'lazy', sizes: '(min-width: 768px) 55vw, 100vw', alt: 'Gunita photo magnets on a fridge, each one playing its video when scanned', class: 'size-full object-cover' %}{% endblock %}</div>
+                    <div class="mh-kh-flip__face mh-kh-flip__back">{% block 'image', fallback_src: kh_print, fallback_width: 1200, fallback_height: 900, loading: 'lazy', sizes: '(min-width: 768px) 55vw, 100vw', alt: 'Gunita glossy photo prints set', class: 'size-full object-cover' %}{% endblock %}</div>
+                  </div>
+                  <div class="mh-kh-phone" aria-hidden="true">
+                    <img src="{{ kh_scan }}" alt="" width="400" height="800" loading="lazy" class="size-full object-cover">
+                    <span class="mh-kh-phone__play"><span></span></span>
+                    <span class="mh-kh-phone__wave"><i></i><i></i><i></i><i></i><i></i></span>
+                  </div>
+                  <span class="mh-kh__chip"><span data-only-face="magnet">{{ 'home.khero.face_magnet' | t }}</span><span data-only-face="print">{{ 'home.khero.face_print' | t }}</span><span data-only-scan>· {{ 'home.khero.scanning' | t }}</span></span>
+                </div>
+              {%- else -%}
+                {%- comment -%} Pahina 3D-printed booklet: real photos of the booklet closed, three slides out and fully extended; Extend Slides pulls the hinged slide frames out. {%- endcomment -%}
+                <div class="mh-kh__box mh-kh-pah mh-kh-pah3d">
+                  {% render 'marahuyo-hero-pahina-3d' %}
+                </div>
+            {%- endcase -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Keepsake switcher: three photo cards (Silahis, Gunita, Pahina) with live "from" prices. Tap one to switch at once; the gold line under the current card fills while autoplay waits, then the next keepsake slides in. Arrows step back and forth. Names come from home.khero.*_tab and *_tab_sub. {%- endcomment -%}
+    {%- liquid
+      assign kh_th_sil = hero_night | image_url: width: 160 | default: img_gallery
+      assign kh_th_gun = images['marahuyo-gunita-living-magnets.png'] | image_url: width: 160 | default: img_card_gunita
+      assign kh_th_pah = images['marahuyo-pahina-closed.png'] | default: images['marahuyo-pahina-open-fan.png'] | image_url: width: 160
+    -%}
+    <div class="mh-kh__nav">
+      <div class="mh-kh__rail" role="tablist" aria-label="{{ 'home.khero.label' | t | escape }}">
+        {%- for i in (1..3) -%}
+          {%- liquid
+            case i
+              when 1
+                assign k = 'silahis'
+                assign th = kh_th_sil
+                assign kp = kh_sil_price
+              when 2
+                assign k = 'gunita'
+                assign th = kh_th_gun
+                assign kp = gunita_min
+              else
+                assign k = 'pahina'
+                assign th = kh_th_pah
+                assign kp = kh_pah_price
+            endcase
+            assign tn = 'home.khero.' | append: k | append: '_tab'
+            assign ts = 'home.khero.' | append: k | append: '_tab_sub'
+          -%}
+          <button type="button" role="tab" id="kh-tab-{{ i }}" aria-controls="kh-slide-{{ i }}" aria-selected="{% if i == 1 %}true{% else %}false{% endif %}" tabindex="{% if i == 1 %}0{% else %}-1{% endif %}" data-kh-go="{{ forloop.index0 }}" class="mh-kh__card">
+            <span class="mh-kh__thumb" aria-hidden="true">{%- if th != blank -%}<img src="{{ th }}" alt="" width="160" height="160" loading="lazy">{%- endif -%}</span>
+            <span class="mh-kh__card-txt">
+              <span class="mh-kh__card-num">0{{ i }}</span>
+              <span class="mh-kh__card-name">{{ tn | t }}</span>
+              <span class="mh-kh__card-sub">{{ ts | t }}{% if kp != blank %} · {{ kp }}{% endif %}</span>
+            </span>
+            <span class="mh-kh__prog-track" aria-hidden="true"><span class="mh-kh__prog"></span></span>
+          </button>
+        {%- endfor -%}
+      </div>
+      <div class="mh-kh__steps">
+        <button type="button" class="mh-kh__stepbtn" data-kh-step="-1" aria-label="{{ 'home.khero.prev' | t | escape }}"><span class="inline-flex size-4 rotate-180 rtl:rotate-0" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span></button>
+        <button type="button" class="mh-kh__stepbtn" data-kh-step="1" aria-label="{{ 'home.khero.next' | t | escape }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span></button>
+      </div>
+    </div>
+  </div>
+</mh-keepsake-hero>
+<script src="{{ 'mh-keepsake-hero.js' | asset_url }}" type="module" fetchpriority="low"></script>
+{{ 'marahuyo-hero-refinements.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'marahuyo-hero-pahina-3d.js' | asset_url }}" defer></script>
+{% endblock %}
+
+{%- liquid
+  assign img_card_pahina = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
+-%}
+{%- comment -%} Brand promises: one slim row pinned to the bottom of the screen on every device (see .mh-trust in config/styles.css), so all four show from the first view as shoppers scroll. Icon above label on phones, side by side from tablet up. {%- endcomment -%}
+{% block 'container', padding: '', class: 'scheme-night' %}
+  <div class="mh-trust border-t border-gilt/60 bg-[#2B1E16]/95 backdrop-blur-md backdrop-saturate-150">
+    <ul role="list" class="mx-auto m-0 grid w-full max-w-page list-none grid-cols-3 items-center p-0 px-1.5 sm:px-margin">
+      <li class="flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-center md:flex-row md:gap-2.5">
+        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
+          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
+        </span>
+        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.ship_title' | t -}}{% endblock %}
+      </li>
+      <li class="flex min-w-0 flex-col items-center justify-center gap-1 border-s border-gilt/25 px-0.5 text-center md:flex-row md:gap-2.5">
+        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
+          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </span>
+        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.made_title' | t -}}{% endblock %}
+      </li>
+      <li class="flex min-w-0 flex-col items-center justify-center gap-1 border-s border-gilt/25 px-0.5 text-center md:flex-row md:gap-2.5">
+        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
+          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L9 19l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
+        </span>
+        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.custom_title' | t -}}{% endblock %}
+      </li>
+    </ul>
+  </div>
+{% endblock %}
+
+{%- comment -%} The older 3-tab showcase (snippets/mh-home-3tab.liquid) was replaced on 23 Dec 2026 by the v5 "Two Keepsakes, Two Worlds" split below; the snippet is kept for reference. {%- endcomment -%}
+{%- comment -%} "Two Keepsakes, Two Worlds" (v5, 23 Dec 2026): Silahis on espresso (left), Gunita on cream (right), then a Pahina strip so the third keepsake stays on home. Price ranges are read live from Admin. Copy: home.worlds.* {%- endcomment -%}
+{%- liquid
+  assign w_sil = all_products['silahis-memory-lamp']
+  assign w_gun = all_products['gunita-photo-magnets']
+  assign w_pah = all_products['pahina-memory-booklet']
+  assign w_sil_min = w_sil.price_min | default: 124500 | money_without_trailing_zeros
+  assign w_sil_max = w_sil.price_max | default: 154500 | money_without_trailing_zeros
+  assign w_gun_min = w_gun.price_min | default: 59900 | money_without_trailing_zeros
+  assign w_gun_max = w_gun.price_max | default: 99900 | money_without_trailing_zeros
+  assign w_pah_min = w_pah.price_min | default: 149900 | money_without_trailing_zeros
+  if w_sil_min == w_sil_max
+    assign w_sil_price = 'home.cards01b.from' | t: price: w_sil_min
+  else
+    assign w_sil_price = 'home.worlds.range' | t: min: w_sil_min, max: w_sil_max
+  endif
+  if w_gun_min == w_gun_max
+    assign w_gun_price = 'home.cards01b.from' | t: price: w_gun_min
+  else
+    assign w_gun_price = 'home.worlds.range' | t: min: w_gun_min, max: w_gun_max
+  endif
+  assign w_pah_price = 'home.cards01b.from' | t: price: w_pah_min
+  assign w_sil_url = w_sil.url | default: shop_url
+  assign w_gun_url = w_gun.url | default: shop_url
+  assign w_pah_url = w_pah.url | default: shop_url
+  assign w_gun_img = images['marahuyo-gunita-living-magnets.png'] | image_url: width: 1400 | default: img_card_gunita
+  assign w_pah_img = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1000 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
+  assign w_cta = 'inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform'
+-%}
+{% block 'container', padding: '', class: 'mh-worlds bg-surface text-on-surface', attributes: 'id="two-worlds" aria-labelledby="home-worlds-heading"' %}
+  <div class="mx-auto flex max-w-2xl flex-col items-center gap-3 px-margin pt-16 pb-10 text-center md:pt-24 md:pb-14">
+    {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.overline' | t -}}{% endblock %}
+    {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-4xl leading-tight text-balance md:text-6xl', attributes: 'id="home-worlds-heading"' %}{{- 'home.worlds.heading' | t -}}{% endblock %}
+    {% block 'text', class: 'max-w-xl text-on-surface-secondary' %}{{- 'home.worlds.body' | t -}}{% endblock %}
+  </div>
+
+  <div class="grid md:grid-cols-2">
+    {% block 'container', padding: '', class: 'scheme-night bg-surface text-on-surface' %}
+      <div class="flex h-full flex-col items-center gap-8 px-margin py-16 text-center md:py-20 lg:px-16">
+        <div class="w-full max-w-xs overflow-hidden rounded-t-full border border-gilt/60 p-2">
+          {% block 'image', fallback_src: img_card_silahis, fallback_width: 1600, fallback_height: 2000, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Silahis memory lamp glowing with a husband and wife line-art acrylic portrait', class: 'aspect-[4/5] w-full rounded-t-full object-cover' %}{% endblock %}
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'home.worlds.sil_label' | t -}}{% endblock %}
+          {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.sil_title' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-gilt-bright' %}{{- 'home.worlds.sil_tagline' | t -}}{% endblock %}
+          {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.sil_body' | t -}}{% endblock %}
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_sil_price }}</p>
+        </div>
+        {% block 'button', url: w_sil_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.sil_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
+      </div>
+    {% endblock %}
+    {% block 'container', padding: '', class: 'bg-surface-secondary text-on-surface' %}
+      <div class="flex h-full flex-col items-center gap-8 px-margin py-16 text-center md:py-20 lg:px-16">
+        <div class="w-full max-w-xs overflow-hidden rounded-t-full border border-accent/40 p-2">
+          {% block 'image', fallback_src: w_gun_img, fallback_width: 1400, fallback_height: 1050, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Gunita living memory photo magnets on a fridge', class: 'aspect-[4/5] w-full rounded-t-full object-cover' %}{% endblock %}
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.gun_label' | t -}}{% endblock %}
+          {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.gun_title' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.gun_tagline' | t -}}{% endblock %}
+          {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.gun_body' | t -}}{% endblock %}
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_gun_price }}</p>
+        </div>
+        {% block 'button', url: w_gun_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.gun_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
+      </div>
+    {% endblock %}
+  </div>
+
+  {% block 'container', padding: '', class: 'bg-surface text-on-surface border-t border-accent/30' %}
+    <div class="mx-auto grid w-full max-w-page items-center gap-8 px-margin py-14 md:grid-cols-12 md:py-16">
+      <div class="md:col-span-5">
+        {% block 'image', fallback_src: w_pah_img, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 768px) 32rem, 90vw', alt: 'Pahina memory booklet with its photo slides pulled out', class: 'aspect-[3/2] w-full rounded-card object-cover' %}{% endblock %}
+      </div>
+      <div class="flex flex-col items-start gap-3 md:col-span-7 md:ps-6">
+        {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.pah_label' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.pah_title' | t -}}{% endblock %}
+        {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
+        {% block 'text', class: 'max-w-lg text-on-surface-secondary' %}{{- 'home.worlds.pah_body' | t -}}{% endblock %}
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+          {% block 'button', url: w_pah_url, variant: 'button-outline', class: w_cta %}{{- 'home.worlds.pah_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_pah_price }}</p>
+        </div>
+      </div>
+    </div>
+  {% endblock %}
+{% endblock %}
+
+
+{%- comment -%} Screen 5, "Compare Editions & What's Inside": the 3-tier showcase (Diwa · Tala · Hiraya) with keepsake pills and the Silahis base toggle. Replaces the old two-tab unboxing story. Content and live prices: snippets/mh-edition-compare.liquid. {%- endcomment -%}
+<div class="w-full bg-[#F5EFE6]">
+  {% render 'mh-edition-compare', id: 'home-editions' %}
+</div>
+
+{%- comment -%} Occasion finder, the craft story with 3 steps that hold for every keepsake, and a compact add-on strip with Quick add. These replace the Silahis-only Made Slowly, Choose Your Glow, Engraved in Light and Finishing Touches (glow and anatomy now live on the Memory Lamp page). {%- endcomment -%}
+{% render 'mh-home-occasions' %}
+{% render 'mh-home-story' %}
+{% render 'mh-addons-strip', handles: 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,5v-usb-wall-adapter-plug,printed-reference-photo-4r-keepsake-print', id: 'home-addons' %}
+
+{%- comment -%} Screen 8, "Every memory, lovingly kept.": the customer review home at the very bottom. A spotlight slider of featured reviews, a drifting masonry wall that mixes approved reviews (Marahuyo review metaobjects) with keepsake photos and prompt cards, and a share-your-story form that sends each review to the store inbox for approval. {%- endcomment -%}
+{%- liquid
+  assign img_rev_1 = images['marahuyo-unbox-5-glowing.png'] | image_url: width: 700 | default: img_card_silahis
+  assign img_rev_2 = images['marahuyo-shop-gunita-set.png'] | image_url: width: 700 | default: img_card_gunita
+  assign img_rev_3 = images['marahuyo-acrylic-couple-closeup.png'] | image_url: width: 700 | default: img_card_silahis
+  assign img_rev_4 = images['marahuyo-pahina-open-stack.png'] | image_url: width: 700 | default: img_card_pahina
+  assign img_rev_5 = images['marahuyo-unbox-4-reveal.png'] | image_url: width: 700 | default: img_card_silahis
+-%}
+{% block 'container', padding: '', class: 'relative isolate overflow-hidden scheme-night bg-[radial-gradient(ellipse_at_15%_0%,#4A3424_0%,#2B1E16_50%,#1F150F_100%)]', attributes: 'id="reviews" aria-labelledby="home-reviews-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin py-20 md:py-24">
+    <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.28em] text-gilt' %}{{- 'mh.reviews.overline' | t -}}{% endblock %}
+      {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-4xl leading-[1.05] md:text-6xl', attributes: 'id="home-reviews-heading"' %}{{- 'mh.reviews.title_lead' | t }} <em class="text-gilt-bright">{{ 'mh.reviews.title_accent' | t -}}</em>{% endblock %}
+      {% block 'text', class: 'max-w-xl text-on-surface-secondary' %}{{- 'mh.reviews.body' | t -}}{% endblock %}
+    </div>
+
+    {% block 'review-slider', class: 'mt-12' %}{% endblock %}
+
+    <div class="mt-14 grid items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        {% block 'review-wall', class: 'h-[34rem] md:h-[42rem]' %}
+          <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
+            {% block 'image', fallback_src: img_rev_1, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Silahis memory lamp glowing warmly beside its gift box', class: 'aspect-[4/5] w-full object-cover' %}{% endblock %}
+          </figure>
+          <div data-tile class="flex flex-col gap-3 rounded-[18px] border border-dashed border-gilt/60 bg-[rgba(197,160,89,0.08)] p-5">
+            <span class="text-2xl text-gilt" aria-hidden="true">✦</span>
+            {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.prompt_1' | t -}}{% endblock %}
+          </div>
+          <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
+            {% block 'image', fallback_src: img_rev_2, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Gunita: Living Memories photo magnets set', class: 'aspect-square w-full object-cover' %}{% endblock %}
+          </figure>
+          <div data-tile class="flex flex-col gap-3 rounded-[18px] bg-[#FBF8F3] p-5 text-[#2B1E16]">
+            {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.empty_title' | t -}}{% endblock %}
+            {% block 'text', variant: 'sm', class: 'text-[#6A5444]' %}{{- 'mh.reviews.empty_body' | t -}}{% endblock %}
+            {% block 'button', url: '#mh-review-form', variant: 'button-primary', class: 'mt-1 inline-flex h-10 w-fit items-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh.reviews.empty_cta' | t -}}{% endblock %}
+          </div>
+          <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
+            {% block 'image', fallback_src: img_rev_3, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Close-up of a husband and wife line-art acrylic portrait', class: 'aspect-[3/4] w-full object-cover' %}{% endblock %}
+          </figure>
+          <div data-tile class="flex flex-col gap-3 rounded-[18px] border border-dashed border-gilt/60 bg-[rgba(197,160,89,0.08)] p-5">
+            <span class="text-2xl text-gilt" aria-hidden="true">✦</span>
+            {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.prompt_2' | t -}}{% endblock %}
+          </div>
+          <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
+            {% block 'image', fallback_src: img_rev_4, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Pahina memory booklet with its espresso cover open and cream photo slides standing behind it', class: 'aspect-[4/3] w-full object-cover' %}{% endblock %}
+          </figure>
+          <div data-tile class="flex flex-col gap-3 rounded-[18px] border border-dashed border-gilt/60 bg-[rgba(197,160,89,0.08)] p-5">
+            <span class="text-2xl text-gilt" aria-hidden="true">✦</span>
+            {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.prompt_3' | t -}}{% endblock %}
+          </div>
+          <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
+            {% block 'image', fallback_src: img_rev_5, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Hiraya gift box opened to reveal the keepsake', class: 'aspect-[4/5] w-full object-cover' %}{% endblock %}
+          </figure>
+        {% endblock %}
+      </div>
+      <div class="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-5">
+        <div class="flex flex-col gap-2">
+          {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl text-gilt-bright' %}{{- 'mh.reviews.form_title' | t -}}{% endblock %}
+          {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{- 'mh.reviews.form_body' | t -}}{% endblock %}
+        </div>
+        {% block 'review-form' %}{% endblock %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{%- comment -%} Explore Product Collection (19 Dec 2026): the last band on home. Its button opens the Collections menu panel on every device. Copy: home.explore.* {%- endcomment -%}
+<section class="mh-explore" aria-labelledby="mh-explore-h">
+  <span class="mh-explore__sun" aria-hidden="true"><i></i>{%- render 'marahuyo-sunburst', class: 'mh-explore__mark' -%}<i></i></span>
+  <p class="mh-explore__kick">{{ 'home.explore.eyebrow' | t }}</p>
+  <h2 id="mh-explore-h" class="mh-explore__h">{{ 'home.explore.heading' | t }}</h2>
+  <p class="mh-explore__body">{{ 'home.explore.body' | t }}</p>
+  <button type="button" class="mh-explore__btn" commandfor="mh-collections-drawer" command="show-modal" aria-haspopup="dialog">{{ 'home.explore.cta' | t }} <span aria-hidden="true">→</span></button>
+</section>
+<style>
+  .mh-explore { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 20px 56px; background: #F5EFE6; border-top: 1px solid rgb(184 144 71 / .25); }
+  .mh-explore__sun { display: flex; align-items: center; gap: 10px; width: 170px; color: #C5A059; }
+  .mh-explore__sun > i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(184,144,71,.7)); }
+  .mh-explore__sun > i:last-child { background: linear-gradient(90deg, rgba(184,144,71,.7), transparent); }
+  .mh-explore__mark { flex: none; width: 58px; height: 20px; }
+  .mh-explore__kick { margin: 4px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #A07A35; }
+  .mh-explore__h { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; color: #2B1E16; text-wrap: balance; }
+  .mh-explore__body { margin: 0; max-width: 36ch; font-size: .95rem; line-height: 1.5; color: #5C4A3D; }
+  .mh-explore__btn { margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 28px; border-radius: 999px; border: 0; background: linear-gradient(90deg, #A8853F, #E8CF94 55%, #C9A45C); color: #2B1E16; font-size: .95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 26px -14px rgba(35,24,18,.6); transition: transform .25s, box-shadow .25s; }
+  .mh-explore__btn:hover { transform: translateY(-1px); box-shadow: 0 16px 30px -14px rgba(35,24,18,.7); }
+  .mh-explore__btn:focus-visible { outline: 2px solid #2B1E16; outline-offset: 3px; }
+  @media (max-width: 47.99rem) { .mh-explore { padding-bottom: 110px; } .mh-explore__btn { width: 100%; max-width: 22rem; } }
+  @media (prefers-reduced-motion: reduce) { .mh-explore__btn { transition: none; } }
+</style>
+{%- capture coll_close_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
+{%- capture coll_close -%}
+  {% block 'button', commandfor: 'mh-collections-drawer', command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:opacity-70', autofocus: true, attributes: coll_close_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
+{%- endcapture -%}
+{%- capture coll_content -%}
+  <p class="m-0 mb-4 text-sm text-on-surface-secondary">{{ 'home.explore.drawer_body' | t }}</p>
+  {% render 'mh-collections-list' %}
+{%- endcapture -%}
+{%- assign coll_title = 'home.explore.drawer_title' | t -%}
+{% render 'drawer', id: 'mh-collections-drawer', position: 'left', title: coll_title, content: coll_content, close_button: coll_close, close_on_navigate: true, class: 'bg-surface' %}

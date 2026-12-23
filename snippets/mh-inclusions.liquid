@@ -1,0 +1,23 @@
+{%- doc -%}
+  Renders one edition's packaging inclusions as list items, from the single shared list in the theme's language file (mh.inc.*).
+  Every showcase, editions tab, studio tray and card uses this, so wording is edited in one place.
+
+  @param {string} keepsake - 'sil', 'gun' or 'pah' (silahis, gunita, pahina also work)
+  @param {string} edition - 'diwa', 'tala' or 'hiraya' ('simula' maps to diwa)
+  @param {string} [item_class] - Optional class for each list item
+  @param {string} [item_attrs] - Optional extra attributes for each list item, e.g. data-inc="diwa"
+{%- enddoc -%}
+{%- liquid
+  assign k = keepsake | downcase | slice: 0, 3
+  assign e = edition | downcase
+  if e == 'simula'
+    assign e = 'diwa'
+  endif
+  assign base = 'mh.inc.' | append: k | append: '_' | append: e
+  assign count_key = base | append: '_count'
+  assign count = count_key | t | plus: 0
+-%}
+{%- for i in (1..count) -%}
+  {%- assign item_key = base | append: '_' | append: i -%}
+  <li{% if item_class != blank %} class="{{ item_class }}"{% endif %}{% if item_attrs != blank %} {{ item_attrs }}{% endif %}>{{ item_key | t }}</li>
+{%- endfor -%}

@@ -1,0 +1,58 @@
+{%- doc -%}
+  "Complete your keepsake" add-on strip with live prices and one-tap Quick add (stays on the page).
+  Used on the home page (four under-₱99 extras) and as block 5 of each keepsake page (three extras).
+
+  @param {string} handles - Comma-separated product handles, in display order
+  @param {string} [name] - Keepsake name for the heading ("Complete your Silahis"); blank uses the general heading
+  @param {string} [id] - Unique id for this strip
+  @param {string} [eyebrow] - Overrides the eyebrow text
+{%- enddoc -%}
+{%- liquid
+  assign list = handles | split: ','
+  assign sid = id | default: 'addons'
+  assign all_url = collections['keepsake-add-ons'].url | default: '/collections/keepsake-add-ons'
+  assign has_bag = false
+-%}
+{{ 'marahuyo-product-unified.css' | asset_url | stylesheet_tag }}
+<section class="mh-band mh-band--cream" aria-labelledby="{{ sid }}-h">
+  <div class="mh-band__in">
+    <div class="mh-band__head mh-band__head--row">
+      <div>
+        <p class="mh-band__kick">{{ eyebrow | default: 'mh.addstrip.eyebrow' | t }}</p>
+        <h2 id="{{ sid }}-h" class="mh-band__title">{%- if name != blank -%}{{ 'mh.addstrip.heading_for' | t: name: name }}{%- else -%}{{ 'mh.addstrip.heading' | t }}{%- endif -%}</h2>
+      </div>
+      <a href="{{ all_url }}" class="mh-band__more">{{ 'mh.addstrip.all' | t }} <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="mh-add mh-add--{{ list.size }}" role="list">
+      {%- for h in list -%}
+        {%- assign a = all_products[h] -%}
+        {%- if a == blank or a.available == false -%}{%- continue -%}{%- endif -%}
+        {%- if a.handle == 'marahuyo-keepsake-gift-bag' -%}{%- assign has_bag = true -%}{%- endif -%}
+        <li class="mh-add__card">
+          <a href="{{ a.url }}" class="mh-add__img" tabindex="-1" aria-hidden="true">
+            {%- if a.featured_image -%}{{ a.featured_image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 768px) 22vw, 46vw', loading: 'lazy', alt: '' }}{%- endif -%}
+          </a>
+          <div class="mh-add__meta">
+            <h3 class="mh-add__t"><a href="{{ a.url }}">{{ a.title | escape }}</a></h3>
+            <span class="mh-add__p">{%- if a.price_varies -%}{%- assign add_from = a.price_min | money_without_trailing_zeros -%}{{ 'mh.addstrip.from' | t: price: add_from }}{%- else -%}{{ a.price | money_without_trailing_zeros }}{%- endif -%}</span>
+          </div>
+          {%- if a.has_only_default_variant or a.handle == 'marahuyo-keepsake-gift-bag' -%}
+          <s-product-form class="mh-add__form" data-product-form data-product-id="{{ a.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+            <form action="{{ routes.cart_add_url }}" method="post">
+              <input type="hidden" name="form_type" value="product">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="id" value="{{ a.selected_or_first_available_variant.id }}">
+              <button type="submit" name="add" class="mh-add__btn" aria-label="{{ 'mh.addstrip.quick' | t | escape }}: {{ a.title | escape }}">+ {{ 'mh.addstrip.quick' | t }}</button>
+            </form>
+            <p data-add-to-cart-error role="alert" hidden class="mh-add__err"></p>
+          </s-product-form>
+          {%- else -%}
+            <a href="{{ a.url }}" class="mh-add__btn mh-add__btn--ghost">{{ 'mh.cat.options' | t }} <span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <p class="mh-add__foot">{%- if has_bag -%}{{ 'mh.addstrip.note' | t }} {% endif -%}{{ 'mh.addstrip.foot' | t }}</p>
+  </div>
+</section>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>

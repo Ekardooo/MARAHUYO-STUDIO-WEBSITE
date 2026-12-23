@@ -1,0 +1,46 @@
+{%- doc -%}
+  The official Pahina: Memory Booklet cover face (merchant design, 14 Dec 2026): a thin gold notched-corner frame,
+  the Marahuyo Studio script wordmark, a gold rule with a four-point star, and the "Pahina: Memory Booklet" line.
+  Draws in currentColor, so the parent sets the ink colour; sizes scale with the cover's width.
+
+  @param {string} [class] - Classes for the root element (position and size are the caller's).
+  @param {string} [title_attributes] - Extra attributes for the bottom title line, such as a live-preview hook.
+  @param {string} [title] - Text for the bottom line. Default: the "Pahina: Memory Booklet" translation.
+{%- enddoc -%}
+{%- liquid
+  assign pcf_logo = images['marahuyo-logo-sunburst-gold.webp']
+  if pcf_logo
+    assign pcf_left = pcf_logo.width | times: 0.06 | round
+    assign pcf_top = pcf_logo.height | times: 0.4 | round
+    assign pcf_w = pcf_logo.width | times: 0.88 | round
+    assign pcf_h = pcf_logo.height | times: 0.4 | round
+    assign pcf_src = pcf_logo | image_url: width: 600, crop: 'region', crop_left: pcf_left, crop_top: pcf_top, crop_width: pcf_w, crop_height: pcf_h
+  endif
+  assign pcf_title = title
+  if title == blank
+    assign pcf_title = 'mh.pahina.cover_line' | t
+  endif
+-%}
+<span class="mh-pcf {{ class }}" aria-hidden="true">
+  <svg class="mh-pcf__frame" viewBox="0 0 100 140" preserveAspectRatio="none" fill="none"><path d="M7 0H93A7 7 0 0 0 100 7V133A7 7 0 0 0 93 140H7A7 7 0 0 0 0 133V7A7 7 0 0 0 7 0Z" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+  <span class="mh-pcf__body">
+    {%- if pcf_src -%}
+      <img class="mh-pcf__mark" src="{{ pcf_src }}" alt="" width="600" height="273" loading="lazy">
+    {%- else -%}
+      <span class="mh-pcf__mark-text">{{ shop.name }}</span>
+    {%- endif -%}
+    <span class="mh-pcf__rule"><svg viewBox="0 0 10 10" width="10" height="10" fill="currentColor"><path d="M5 0C5.4 3.2 6.8 4.6 10 5C6.8 5.4 5.4 6.8 5 10C4.6 6.8 3.2 5.4 0 5C3.2 4.6 4.6 3.2 5 0Z"/></svg></span>
+    <span class="mh-pcf__title"{% if title_attributes != blank %} {{ title_attributes }}{% endif %}>{{ pcf_title }}</span>
+  </span>
+</span>
+{%- style -%}
+.mh-pcf { position: absolute; inset: 0; display: block; container-type: size; pointer-events: none; }
+.mh-pcf__frame { position: absolute; inset: 7cqmin; width: calc(100% - 14cqmin); height: calc(100% - 14cqmin); opacity: 0.9; }
+.mh-pcf__body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw; padding: 0 14cqw; text-align: center; }
+.mh-pcf__mark { display: block; width: 72cqw; height: auto; }
+.mh-pcf__mark-text { font-family: var(--font-heading, serif); font-style: italic; font-size: 11cqw; line-height: 1; }
+.mh-pcf__rule { position: relative; display: block; width: 66cqw; height: 4cqw; }
+.mh-pcf__rule::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: linear-gradient(90deg, currentColor 0 44%, transparent 44% 56%, currentColor 56%); opacity: 0.85; }
+.mh-pcf__rule svg { position: absolute; left: 50%; top: 50%; width: 4cqw; height: 4cqw; transform: translate(-50%, -50%); }
+.mh-pcf__title { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-heading, serif); font-size: 6.4cqw; line-height: 1.2; letter-spacing: 0.01em; }
+{%- endstyle -%}

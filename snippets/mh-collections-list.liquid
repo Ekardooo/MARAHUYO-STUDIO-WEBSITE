@@ -1,0 +1,85 @@
+{%- comment -%}
+  Collections menu list for the "Explore Product Collection" panel at the bottom of home: the four keepsake worlds
+  with live "from" prices, then quick links. Same worlds, photos and copy as the header dropdown (header.mega.*).
+{%- endcomment -%}
+{%- liquid
+  assign cl_sil = all_products['silahis-memory-lamp']
+  assign cl_gun = all_products['gunita-photo-magnets']
+  assign cl_pah = all_products['pahina-memory-booklet']
+  assign cl_add = collections['keepsake-add-ons']
+  assign cl_add_min = nil
+  for p in cl_add.products
+    if cl_add_min == nil or p.price_min < cl_add_min
+      assign cl_add_min = p.price_min
+    endif
+  endfor
+  assign cl_pah_url = pages['pahina-memory-booklet'].url | default: cl_pah.url
+  assign cl_worlds = 'sil,gun,pah,add' | split: ','
+-%}
+<ul role="list" class="mh-cl m-0 flex list-none flex-col gap-2.5 p-0">
+  {%- for w in cl_worlds -%}
+    {%- liquid
+      case w
+        when 'sil'
+          assign w_url = cl_sil.url | default: routes.collections_url
+          assign w_img = images['marahuyo-silahis-couple-lamp.png']
+          assign w_price = cl_sil.price_min
+          assign w_title = 'header.mega.sil_title' | t
+          assign w_meta = 'header.mega.sil_meta' | t
+        when 'gun'
+          assign w_url = cl_gun.url | default: routes.collections_url
+          assign w_img = images['marahuyo-gunita-phone-scan.png']
+          assign w_price = cl_gun.price_min
+          assign w_title = 'header.mega.gun_title' | t
+          assign w_meta = 'header.mega.gun_meta' | t
+        when 'pah'
+          assign w_url = cl_pah_url | default: routes.collections_url
+          assign w_img = images['marahuyo-pahina-open-fan.png']
+          assign w_price = cl_pah.price_min
+          assign w_title = 'header.mega.pah_title' | t
+          assign w_meta = 'header.mega.pah_meta' | t
+        else
+          assign w_url = cl_add.url | default: routes.collections_url
+          assign w_img = images['marahuyo-addons-hero.png']
+          assign w_price = cl_add_min
+          assign w_title = 'header.mega.add_title' | t
+          assign w_meta = 'header.mega.add_meta' | t
+      endcase
+      assign w_money = w_price | money_without_trailing_zeros
+    -%}
+    <li>
+      <a href="{{ w_url }}" class="mh-cl__card group">
+        <span class="mh-cl__img">{%- if w_img -%}{{ w_img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '', widths: '120,240', sizes: '5.5rem' }}{%- endif -%}</span>
+        <span class="mh-cl__txt">
+          <span class="mh-cl__title">{{ w_title }}</span>
+          <span class="mh-cl__meta">{{ w_meta }}</span>
+          {%- if w_price -%}<span class="mh-cl__price">{{ 'header.mega.from' | t: price: w_money }}</span>{%- endif -%}
+        </span>
+        <span class="mh-cl__go" aria-hidden="true">→</span>
+      </a>
+    </li>
+  {%- endfor -%}
+</ul>
+<p class="mh-cl__quick-h">{{ 'header.mega.quick' | t }}</p>
+<ul role="list" class="m-0 flex list-none flex-col p-0">
+  <li><a class="mh-cl__link" href="{{ routes.collections_url }}#collections-directory">{{ 'header.mega.directory' | t }}</a></li>
+  <li><a class="mh-cl__link" href="{{ routes.collections_url }}#edition-overview">{{ 'header.mega.tiers' | t }}</a></li>
+  <li><a class="mh-cl__link" href="{{ routes.all_products_collection_url }}">{{ 'header.mega.catalog' | t }}</a></li>
+</ul>
+<a href="{{ routes.collections_url }}" class="mh-cl__all">{{ 'header.mega.all' | t }} <span aria-hidden="true">→</span></a>
+<style>
+  .mh-cl__card { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; border: 1px solid rgb(184 144 71 / .28); background: #F8F4EE; color: #2B1E16; text-decoration: none; transition: border-color .25s, transform .25s; }
+  .mh-cl__card:hover, .mh-cl__card:focus-visible { border-color: #C5A059; transform: translateY(-1px); }
+  .mh-cl__img { flex: none; width: 5.5rem; aspect-ratio: 4 / 3; border-radius: 11px; overflow: hidden; background: #F5EFE6; }
+  .mh-cl__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mh-cl__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .mh-cl__title { font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: 1.1rem; line-height: 1.15; }
+  .mh-cl__meta { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #A07A35; }
+  .mh-cl__price { font-size: 12.5px; color: #5C4A3D; }
+  .mh-cl__go { flex: none; padding-inline-end: 6px; color: #C5A059; }
+  .mh-cl__quick-h { margin: 18px 0 4px; font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #A07A35; }
+  .mh-cl__link { display: block; padding: 9px 2px; border-bottom: 1px solid rgb(184 144 71 / .18); color: #2B1E16; text-decoration: none; font-size: 14px; }
+  .mh-cl__link:hover { color: #A65A3A; }
+  .mh-cl__all { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 999px; background: #2B1E16; color: #F8F4EE; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .mh-cl__all:hover { background: #3a281d; }
+</style>

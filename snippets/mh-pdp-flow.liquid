@@ -1,0 +1,467 @@
+{%- comment -%}
+  Shared product landing flow, the same order on every keepsake and product page, placed under each page's hero:
+  1. How ordering works: delivery estimate (order today → handcrafted by → arrives), 4-step process, rush option
+  2. Diwa vs Hiraya: packaging look, inclusions and starting price (keepsakes with an Edition option)
+  3. The details: three feature points and an accordion (details, personalization, shipping, payment)
+  4. Reviews from the store's approved reviews, matched to this keepsake
+  5. More like this: every other product in a two-row strip that scrolls sideways
+  6. Compatible add-ons with Quick Add
+  Copy lives under mh.pdp.* and collections.editions.preview.*.
+
+  @param {object} product - The product this page sells
+  @param {string} [key] - sil, gun or pah for the three hero keepsakes; blank for other products
+  @param {string} [studio] - Personalize / studio URL
+{%- endcomment -%}
+{%- if key == 'sil' or key == 'gun' or key == 'pah' -%}
+  {%- comment -%} The three keepsake pages use the unified 6-block system. Other products keep this flow. {%- endcomment -%}
+  {% render 'mh-pdp-6block', product: product, key: key, studio: studio, extra: extra %}
+{%- else -%}
+{%- liquid
+  assign pp = product
+  assign k = key | default: ''
+  assign go = studio | default: pp.url
+  assign uid = pp.id | default: k
+  assign sec = 'w-full max-w-page mx-auto px-margin'
+  assign eyebrow = 'm-0 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#A8853F]'
+  assign h2c = 'm-0 font-heading text-[1.8rem] leading-[1.08] text-[#2B1E16] md:text-[2.4rem]'
+
+  assign d_min = nil
+  assign t_min = nil
+  assign h_min = nil
+  assign d_hw = nil
+  assign d_bb = nil
+  assign t_hw = nil
+  assign t_bb = nil
+  assign h_hw = nil
+  assign h_bb = nil
+  for v in pp.variants
+    assign vt = v.title | downcase
+    if vt contains 'diwa'
+      if d_min == nil or v.price < d_min
+        assign d_min = v.price
+      endif
+      if vt contains 'bamboo'
+        assign d_bb = v.price
+      elsif vt contains 'hardwood'
+        assign d_hw = v.price
+      endif
+    elsif vt contains 'tala'
+      if t_min == nil or v.price < t_min
+        assign t_min = v.price
+      endif
+      if vt contains 'bamboo'
+        assign t_bb = v.price
+      elsif vt contains 'hardwood'
+        assign t_hw = v.price
+      endif
+    elsif vt contains 'hiraya'
+      if h_min == nil or v.price < h_min
+        assign h_min = v.price
+      endif
+      if vt contains 'bamboo'
+        assign h_bb = v.price
+      elsif vt contains 'hardwood'
+        assign h_hw = v.price
+      endif
+    endif
+  endfor
+  assign has_eds = false
+  if k != blank and d_min and h_min
+    assign has_eds = true
+  endif
+  assign has_tala = false
+  if has_eds and t_min
+    assign has_tala = true
+  endif
+  case k
+    when 'sil'
+      assign ek = 'silahis'
+      assign rv_kw = 'silahis,lamp'
+      assign add_kw = 'base,acrylic,adapter,silahis,gift,scented,rush,packaging'
+    when 'gun'
+      assign ek = 'gunita'
+      assign rv_kw = 'gunita,magnet,living'
+      assign add_kw = 'gunita,magnet,polaroid,frame,print,gift,scented,rush,packaging'
+    when 'pah'
+      assign ek = 'pahina'
+      assign rv_kw = 'pahina,booklet'
+      assign add_kw = 'pahina,slide,print,gift,scented,rush,packaging'
+    else
+      assign ek = ''
+      assign rv_kw = ''
+      assign add_kw = ''
+  endcase
+  assign rush = all_products['rush-priority-processing-24-48-hr-dispatch']
+-%}
+<mh-pdp class="mh-pdp block bg-[#F8F4EE] text-[#2B1E16]">
+  {%- comment -%} Jump links to each part of the page. {%- endcomment -%}
+  <nav class="border-b border-[#E8DCC8] bg-[#F8F4EE]" aria-label="{{ 'mh.pdp.jump' | t | escape }}">
+    <ul role="list" class="{{ sec }} m-0 flex list-none snap-x gap-1.5 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-2">
+      <li><a class="mh-pdp-jump" href="#pdp-order-{{ uid }}">{{ 'mh.pdp.nav_order' | t }}</a></li>
+      {%- if has_eds -%}<li><a class="mh-pdp-jump" href="#pdp-eds-{{ uid }}">{{ 'mh.pdp.nav_editions' | t }}</a></li>{%- endif -%}
+      <li><a class="mh-pdp-jump" href="#pdp-details-{{ uid }}">{{ 'mh.pdp.nav_details' | t }}</a></li>
+      <li><a class="mh-pdp-jump" href="#pdp-reviews-{{ uid }}">{{ 'mh.pdp.nav_reviews' | t }}</a></li>
+      <li><a class="mh-pdp-jump" href="#pdp-more-{{ uid }}">{{ 'mh.pdp.nav_more' | t }}</a></li>
+      <li><a class="mh-pdp-jump" href="#pdp-addons-{{ uid }}">{{ 'mh.pdp.nav_addons' | t }}</a></li>
+    </ul>
+  </nav>
+
+  {%- comment -%} 1. How ordering works {%- endcomment -%}
+  <section id="pdp-order-{{ uid }}" class="scroll-mt-28 py-8 md:py-12" aria-labelledby="pdp-order-h-{{ uid }}">
+    <div class="{{ sec }}">
+      <div class="mb-4 md:mb-6">
+        <p class="{{ eyebrow }}">{{ 'mh.pdp.order_eyebrow' | t }}</p>
+        <h2 id="pdp-order-h-{{ uid }}" class="{{ h2c }}">{{ 'mh.pdp.order_heading' | t }}</h2>
+      </div>
+      <div class="grid gap-3 lg:grid-cols-[1.05fr_1.4fr] lg:gap-5">
+        <div class="mh-pdp-eta rounded-[18px] bg-[#2B1E16] p-4 text-[#F8F4EE] md:p-5" data-eta data-make-min="7" data-make-max="10" data-ship-min="3" data-ship-max="7">
+          <p class="m-0 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#C9A45C]">{{ 'mh.pdp.eta_title' | t }}</p>
+          <ol role="list" class="m-0 mt-3 grid list-none grid-cols-3 gap-2 p-0">
+            <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_order' | t }}</span><b class="font-heading text-[1.15rem] leading-tight md:text-[1.35rem]" data-eta-today>—</b></li>
+            <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_made' | t }}</span><b class="font-heading text-[1.15rem] leading-tight md:text-[1.35rem]" data-eta-made>—</b></li>
+            <li class="mh-pdp-eta-step"><span class="mh-pdp-eta-dot is-end" aria-hidden="true"></span><span class="text-[10.5px] uppercase tracking-[0.12em] text-[#D8CFC2]">{{ 'mh.pdp.eta_arrive' | t }}</span><b class="font-heading text-[1.15rem] leading-tight text-[#E8CF94] md:text-[1.35rem]" data-eta-arrive>—</b></li>
+          </ol>
+          <p class="m-0 mt-3 text-[11.5px] leading-snug text-[#D8CFC2]">{{ 'mh.pdp.eta_note' | t }}</p>
+          {%- if rush and rush.available -%}
+            <div class="mt-3 flex items-center gap-3 rounded-[12px] border border-[#C9A45C]/35 bg-white/5 p-2.5">
+              <span class="min-w-0 flex-1 text-[12px] leading-snug"><b class="text-[#E8CF94]">{{ 'mh.pdp.rush_title' | t }}</b> {%- assign rush_money = rush.price | money_without_trailing_zeros -%}{{ 'mh.pdp.rush_body' | t: price: rush_money }}</span>
+              <s-product-form class="shrink-0" data-product-form data-product-id="{{ rush.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                <form action="{{ routes.cart_add_url }}" method="post">
+                  <input type="hidden" name="form_type" value="product"><input type="hidden" name="quantity" value="1"><input type="hidden" name="id" value="{{ rush.selected_or_first_available_variant.id }}">
+                  <button type="submit" name="add" class="inline-flex h-8 items-center rounded-full bg-[#C9A45C] px-3.5 text-[11.5px] font-semibold text-[#2B1E16] hover:bg-[#E8CF94]">{{ 'mh.cat.quick_add' | t }}</button>
+                </form>
+                <p data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[10.5px] text-[#F3B2A0]"></p>
+              </s-product-form>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="flex flex-col gap-3">
+          <ol role="list" class="m-0 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-4 md:gap-3">
+            {%- for i in (1..4) -%}
+              {%- assign st = 'mh.pdp.step' | append: i | append: '_t' -%}{%- assign sb = 'mh.pdp.step' | append: i | append: '_b' -%}
+              <li class="mh-pdp-step"><span class="mh-pdp-step-n">{{ i }}</span><b class="text-[13.5px] leading-tight">{{ st | t }}</b><span class="text-[11.5px] leading-snug text-[#5C4A3E]">{{ sb | t }}</span></li>
+            {%- endfor -%}
+          </ol>
+          <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+            <li class="mh-pdp-fact">{{ 'mh.pdp.fact_made' | t }}</li>
+            <li class="mh-pdp-fact">{{ 'mh.pdp.fact_local' | t }}</li>
+            <li class="mh-pdp-fact">{{ 'mh.pdp.fact_ship' | t }}</li>
+            <li class="mh-pdp-fact">{{ 'mh.pdp.fact_pay' | t }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%}
+    2. Editions. Diwa vs Hiraya, plus Tala in the middle when the product has Tala variants (Silahis).
+    Each card shows its packaging, starting price, the Bamboo base cost worked out from the real variant prices, and inclusions.
+    Hiraya is marked Best value; with Tala present it also shows how little more it costs than Tala.
+  {%- endcomment -%}
+  {%- if key == 'sil' or key == 'gun' or key == 'pah' -%}
+    {%- comment -%} The three hero keepsakes use the shared 3-tier Compare Editions showcase, locked to this keepsake. {%- endcomment -%}
+    {%- assign cmp_id = 'pdp-cmp-' | append: uid -%}
+    <section id="pdp-eds-{{ uid }}" class="scroll-mt-28 bg-[#F5EFE6]" aria-label="{{ 'mh.cmp.heading' | t | escape }}">
+      <span id="mh-editions" class="block scroll-mt-28" aria-hidden="true"></span>
+      {% render 'mh-edition-compare', only: key, id: cmp_id %}
+    </section>
+  {%- elsif has_eds -%}
+    {%- assign pack_d = images['marahuyo-pack-diwa-kraft.png'] -%}
+    {%- assign pack_t = images['marahuyo-pack-tala-box.png'] -%}
+    {%- assign pack_h = images['marahuyo-pack-hiraya-box.png'] -%}
+    {%- if has_tala -%}{%- assign eds = 'diwa,tala,hiraya' | split: ',' -%}{%- else -%}{%- assign eds = 'diwa,hiraya' | split: ',' -%}{%- endif -%}
+    <section id="pdp-eds-{{ uid }}" class="mh-pdp-eds scroll-mt-28 bg-[#F5EFE6] py-8 md:py-12" aria-labelledby="pdp-eds-h-{{ uid }}">
+      <div class="{{ sec }}">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-3 md:mb-6">
+          <div>
+            <p class="{{ eyebrow }}">{{ 'mh.pdp.eds_eyebrow' | t }}</p>
+            <h2 id="pdp-eds-h-{{ uid }}" class="{{ h2c }}">{% if has_tala %}{{ 'mh.pdp.eds_heading_3' | t }}{% else %}{{ 'mh.pdp.eds_heading' | t }}{% endif %}</h2>
+          </div>
+          <div class="flex gap-1 rounded-full border border-[#E3D6C2] bg-[#F8F4EE] p-1 md:hidden" role="radiogroup" aria-label="{{ 'mh.cat.edition' | t | escape }}">
+            {%- for e in eds -%}
+              {%- assign e_name = 'mh.cat.e_' | append: e -%}
+              <label class="mh-pdp-edt"><input type="radio" class="sr-only" name="pdp-ed-{{ uid }}" value="{{ e }}"{% if e == 'hiraya' %} checked{% endif %}>{{ e_name | t }}</label>
+            {%- endfor -%}
+          </div>
+        </div>
+        <div class="grid gap-3 md:gap-5{% if has_tala %} md:grid-cols-3{% else %} md:grid-cols-2{% endif %}">
+          {%- for e in eds -%}
+            {%- liquid
+              assign e_hw = nil
+              assign e_bb = nil
+              case e
+                when 'diwa'
+                  assign e_price = d_min
+                  assign e_pack = pack_d
+                  assign e_hw = d_hw
+                  assign e_bb = d_bb
+                  assign e_box = 'collections.editions.preview.box_diwa' | t
+                when 'tala'
+                  assign e_price = t_min
+                  assign e_pack = pack_t
+                  assign e_hw = t_hw
+                  assign e_bb = t_bb
+                  assign e_box = 'collections.editions.preview.box_tala' | t
+                else
+                  assign e_price = h_min
+                  assign e_pack = pack_h
+                  assign e_hw = h_hw
+                  assign e_bb = h_bb
+                  assign e_box = 'collections.editions.preview.box_hiraya' | t
+              endcase
+              assign e_name = 'mh.cat.e_' | append: e
+              assign e_label = e_name | t
+              assign e_tier = 'mh.pdp.tier_' | append: e
+              assign e_body = 'collections.editions.preview.' | append: ek | append: '_' | append: e | append: '_body'
+              assign e_bamboo = ''
+              if e_hw and e_bb
+                if e_bb > e_hw
+                  assign e_up = e_bb | minus: e_hw | money_without_trailing_zeros
+                  assign e_bamboo = 'mh.pdp.bamboo_plus' | t: price: e_up
+                else
+                  assign e_bamboo = 'mh.pdp.bamboo_free' | t
+                endif
+              endif
+            -%}
+            <article class="mh-pdp-ed{% if e == 'hiraya' %} is-h{% elsif e == 'tala' %} is-t{% endif %}" data-ed="{{ e }}">
+              <div class="mh-pdp-ed-img">
+                {%- if e_pack -%}{{ e_pack | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 768px) 32vw, 92vw', loading: 'lazy', alt: e_box, class: 'size-full object-cover' }}{%- endif -%}
+                <span class="mh-pdp-ed-box">{{ e_box }}</span>
+                {%- if e == 'hiraya' -%}<span class="mh-pdp-ed-best">{{ 'mh.pdp.best_value' | t }}</span>{%- endif -%}
+              </div>
+              <div class="flex flex-1 flex-col gap-2 p-4 md:p-5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="m-0 font-heading text-[1.6rem] leading-none">{{ e_label }} <span class="align-middle text-[10px] font-semibold uppercase tracking-[0.16em] opacity-70">{{ e_tier | t }}</span></h3>
+                  <p class="m-0 text-[12px] opacity-80">{{ 'mh.pdp.from' | t }} <b class="text-[1.15rem]">{{ e_price | money_without_trailing_zeros }}</b></p>
+                </div>
+                {%- if e_bamboo != blank -%}<p class="mh-pdp-ed-bb{% if e == 'hiraya' %} is-free{% endif %}">{{ e_bamboo }}</p>{%- endif -%}
+                {%- if e == 'hiraya' and has_tala and t_min -%}
+                  {%- assign gap_t = h_min | minus: t_min -%}
+                  {%- if gap_t > 0 -%}{%- assign gap_m = gap_t | money_without_trailing_zeros -%}<p class="mh-pdp-ed-nudge">{{ 'mh.pdp.hiraya_nudge' | t: price: gap_m }}</p>{%- endif -%}
+                {%- endif -%}
+                <p class="m-0 text-[13px] leading-relaxed opacity-85">{{ e_body | t }}</p>
+                <p class="m-0 mt-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] opacity-70">{{ 'collections.editions.preview.inc_heading' | t }}</p>
+                <ul role="list" class="m-0 grid list-none gap-1 p-0 text-[13px]{% unless has_tala %} sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2{% endunless %}">
+                  {%- if ek != blank -%}{%- render 'mh-inclusions', keepsake: ek, edition: e, item_class: 'mh-pdp-inc' -%}{%- endif -%}
+                </ul>
+                {%- assign e_q = go -%}
+                {%- if go contains '?' -%}{%- assign e_q = go | append: '&edition=' | append: e -%}{%- else -%}{%- assign e_q = go | append: '?edition=' | append: e -%}{%- endif -%}
+                <a href="{{ e_q }}" class="mh-pdp-ed-btn mt-auto">{{ 'mh.pdp.eds_cta' | t: edition: e_label }} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 3. The details {%- endcomment -%}
+  <section id="pdp-details-{{ uid }}" class="scroll-mt-28 py-8 md:py-12" aria-labelledby="pdp-details-h-{{ uid }}">
+    <div class="{{ sec }}">
+      <div class="mb-4 md:mb-6">
+        <p class="{{ eyebrow }}">{{ 'mh.pdp.details_eyebrow' | t }}</p>
+        <h2 id="pdp-details-h-{{ uid }}" class="{{ h2c }}">{{ 'mh.pdp.details_heading' | t }}</h2>
+      </div>
+      <div class="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:gap-8">
+        {%- if k != blank -%}
+          <ol role="list" class="m-0 grid list-none gap-2 p-0 sm:grid-cols-3 lg:grid-cols-1">
+            {%- for i in (1..3) -%}
+              {%- assign ft = 'mh.pdp.' | append: k | append: '_f' | append: i | append: '_t' -%}{%- assign fb = 'mh.pdp.' | append: k | append: '_f' | append: i | append: '_b' -%}
+              <li class="mh-pdp-feat"><span class="mh-pdp-feat-n">0{{ i }}</span><span class="flex flex-col gap-0.5"><b class="font-heading text-[1.25rem] leading-tight">{{ ft | t }}</b><span class="text-[13px] leading-snug text-[#5C4A3E]">{{ fb | t }}</span></span></li>
+            {%- endfor -%}
+          </ol>
+        {%- elsif pp.featured_image -%}
+          <div class="overflow-hidden rounded-[18px] border border-[#E8DCC8] bg-[#F5EFE6]">{{ pp.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'size-full max-h-[22rem] object-cover', sizes: '(min-width: 1024px) 45vw, 92vw' }}</div>
+        {%- endif -%}
+        <div class="mh-pdp-acc divide-y divide-[#E8DCC8] rounded-[18px] border border-[#E8DCC8] bg-[#FFFDF9]">
+          <details open>
+            <summary>{{ 'mh.pdp.acc_details' | t }}</summary>
+            <div class="mh-pdp-acc-body">
+              {%- if k != blank -%}{%- assign dk = 'mh.pdp.' | append: k | append: '_details' -%}<p>{{ dk | t }}</p>{%- else -%}<div class="richtext">{{ pp.description | default: '—' }}</div>{%- endif -%}
+            </div>
+          </details>
+          {%- if k != blank -%}
+            <details>
+              <summary>{{ 'mh.pdp.acc_personal' | t }}</summary>
+              <div class="mh-pdp-acc-body">{%- assign pk = 'mh.pdp.' | append: k | append: '_personal' -%}<p>{{ pk | t }}</p></div>
+            </details>
+          {%- endif -%}
+          <details>
+            <summary>{{ 'mh.pdp.acc_ship' | t }}</summary>
+            <div class="mh-pdp-acc-body"><p>{{ 'mh.pdp.acc_ship_body' | t }}</p></div>
+          </details>
+          <details>
+            <summary>{{ 'mh.pdp.acc_pay' | t }}</summary>
+            <div class="mh-pdp-acc-body"><p>{{ 'mh.pdp.acc_pay_body' | t }}</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 4. Reviews: approved Marahuyo reviews naming this keepsake, or all reviews when none match. {%- endcomment -%}
+  {%- liquid
+    assign all_rv = shop.metaobjects.marahuyo_review.values
+    assign kws = rv_kw | split: ','
+    assign match_ct = 0
+    for r in all_rv
+      assign rk = r.keepsake.value | downcase
+      for w in kws
+        if w != blank and rk contains w
+          assign match_ct = match_ct | plus: 1
+          break
+        endif
+      endfor
+    endfor
+    assign use_match = false
+    if match_ct > 0
+      assign use_match = true
+    endif
+    assign rv_sum = 0
+    assign rv_n = 0
+  -%}
+  <section id="pdp-reviews-{{ uid }}" class="scroll-mt-28 bg-[#2B1E16] py-8 text-[#F8F4EE] md:py-12" aria-labelledby="pdp-reviews-h-{{ uid }}">
+    <div class="{{ sec }}">
+      {%- capture rv_cards -%}
+        {%- for r in all_rv -%}
+          {%- if use_match -%}
+            {%- assign rk = r.keepsake.value | downcase -%}{%- assign hit = false -%}
+            {%- for w in kws -%}{%- if w != blank and rk contains w -%}{%- assign hit = true -%}{%- endif -%}{%- endfor -%}
+            {%- unless hit -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- if rv_n >= 10 -%}{%- break -%}{%- endif -%}
+          {%- assign stars = r.rating.value | default: 5 | at_most: 5 | at_least: 1 -%}
+          {%- assign rv_sum = rv_sum | plus: stars -%}{%- assign rv_n = rv_n | plus: 1 -%}
+          <li class="mh-pdp-rv">
+            <p class="m-0 text-[13px] tracking-[0.2em] text-[#C9A45C]" aria-label="{{ 'mh.reviews.stars_label' | t: count: stars }}">{%- for i in (1..5) -%}<span aria-hidden="true"{% if i > stars %} class="opacity-30"{% endif %}>★</span>{%- endfor -%}</p>
+            <blockquote class="m-0 font-heading text-[1.15rem] italic leading-snug text-[#2B1E16] line-clamp-5">“{{ r.quote.value | escape }}”</blockquote>
+            <p class="m-0 mt-auto text-[12px] text-[#5C4A3E]"><b class="text-[#2B1E16]">{{ r.name.value | escape }}</b>{% if r.keepsake.value != blank %} · {{ r.keepsake.value | escape }}{% endif %}</p>
+          </li>
+        {%- endfor -%}
+      {%- endcapture -%}
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3 md:mb-6">
+        <div>
+          <p class="{{ eyebrow }} !text-[#C9A45C]">{{ 'mh.pdp.reviews_eyebrow' | t }}</p>
+          <h2 id="pdp-reviews-h-{{ uid }}" class="{{ h2c }} !text-[#F8F4EE]">{{ 'mh.pdp.reviews_heading' | t }}</h2>
+        </div>
+        {%- if rv_n > 0 -%}
+          {%- assign avg = rv_sum | times: 1.0 | divided_by: rv_n | round: 1 -%}
+          <p class="m-0 flex items-baseline gap-2"><b class="font-heading text-[2rem] leading-none text-[#E8CF94]">{{ avg }}</b><span class="text-[12px] text-[#D8CFC2]">{{ 'mh.pdp.reviews_count' | t: count: rv_n }}</span></p>
+        {%- endif -%}
+      </div>
+      {%- if rv_n > 0 -%}
+        <div class="relative">
+          <ul role="list" class="mh-pdp-rail mh-pdp-rail-1 m-0 list-none p-0" data-rail>{{ rv_cards }}</ul>
+        </div>
+      {%- else -%}
+        <p class="m-0 max-w-xl text-[14px] text-[#D8CFC2]">{{ 'mh.reviews.empty_body' | t }}</p>
+      {%- endif -%}
+      <a href="{{ routes.root_url }}#mh-review-form" class="mt-4 inline-flex h-10 items-center rounded-full border border-[#C9A45C] px-5 text-[12.5px] font-semibold text-[#E8CF94] no-underline hover:bg-[#C9A45C] hover:text-[#2B1E16]">{{ 'mh.pdp.reviews_write' | t }}</a>
+    </div>
+  </section>
+
+  {%- comment -%} 5. More like this: two rows, scroll sideways. Keepsakes first, then everything else. {%- endcomment -%}
+  {%- liquid
+    assign more_ct = 0
+  -%}
+  {%- capture more_cards -%}
+    {%- for pass in (1..2) -%}
+      {%- for m in collections.all.products limit: 50 -%}
+        {%- if m.id == pp.id -%}{%- continue -%}{%- endif -%}
+        {%- assign mh = m.collections | map: 'handle' | join: ',' -%}
+        {%- assign is_add = false -%}
+        {%- if mh contains 'keepsake-add-ons' or m.handle contains 'slide' -%}{%- assign is_add = true -%}{%- endif -%}
+        {%- if pass == 1 and is_add -%}{%- continue -%}{%- endif -%}
+        {%- if pass == 2 and is_add == false -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign m_url = m.url
+          if m.template_suffix == 'pahina'
+            assign m_url = pages['pahina-memory-booklet'].url | default: m.url
+          endif
+          assign more_ct = more_ct | plus: 1
+        -%}
+        <li class="mh-pdp-card">
+          <a href="{{ m_url }}" class="flex h-full flex-col text-inherit no-underline">
+            <span class="mh-pdp-card-img">{%- if m.featured_image -%}{{ m.featured_image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 1024px) 22vw, 45vw', loading: 'lazy', alt: '', class: 'size-full object-cover' }}{%- endif -%}</span>
+            <span class="flex flex-1 flex-col gap-0.5 p-2.5">
+              <span class="line-clamp-2 font-heading text-[1rem] leading-tight md:text-[1.1rem]">{{ m.title | escape }}</span>
+              <span class="mt-auto text-[13px] font-bold">{% if m.price_varies %}<span class="text-[10.5px] font-medium text-[#5C4A3E]">{{ 'mh.pdp.from' | t }}</span> {% endif %}{{ m.price_min | money_without_trailing_zeros }}</span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if more_ct > 0 -%}
+    <section id="pdp-more-{{ uid }}" class="scroll-mt-28 py-8 md:py-12" aria-labelledby="pdp-more-h-{{ uid }}">
+      <div class="{{ sec }}">
+        <div class="mb-4 flex items-end justify-between gap-3 md:mb-6">
+          <div>
+            <p class="{{ eyebrow }}">{{ 'mh.pdp.more_eyebrow' | t }}</p>
+            <h2 id="pdp-more-h-{{ uid }}" class="{{ h2c }}">{{ 'mh.pdp.more_heading' | t }}</h2>
+          </div>
+          <div class="flex shrink-0 gap-1.5">
+            <button type="button" class="mh-pdp-arrow" data-rail-prev="pdp-more-rail-{{ uid }}" aria-label="{{ 'mh.pdp.prev' | t | escape }}"><span aria-hidden="true">←</span></button>
+            <button type="button" class="mh-pdp-arrow" data-rail-next="pdp-more-rail-{{ uid }}" aria-label="{{ 'mh.pdp.next' | t | escape }}"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <ul role="list" id="pdp-more-rail-{{ uid }}" class="mh-pdp-rail mh-pdp-rail-2 m-0 list-none p-0" data-rail>{{ more_cards }}</ul>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 6. Compatible add-ons {%- endcomment -%}
+  {%- liquid
+    assign addons = collections['keepsake-add-ons']
+    assign akw = add_kw | split: ','
+    assign add_ct = 0
+  -%}
+  {%- capture add_cards -%}
+    {%- for a in addons.products limit: 30 -%}
+      {%- if a.id == pp.id or a.available == false -%}{%- continue -%}{%- endif -%}
+      {%- if akw.size > 0 -%}
+        {%- assign ok = false -%}
+        {%- for w in akw -%}{%- if a.handle contains w -%}{%- assign ok = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- unless ok -%}{%- continue -%}{%- endunless -%}
+      {%- endif -%}
+      {%- assign add_ct = add_ct | plus: 1 -%}
+      <li class="mh-pdp-card">
+        <a href="{{ a.url }}" class="block text-inherit no-underline">
+          <span class="mh-pdp-card-img">{%- if a.featured_image -%}{{ a.featured_image | image_url: width: 420 | image_tag: widths: '200,300,420', sizes: '(min-width: 1024px) 16vw, 40vw', loading: 'lazy', alt: '', class: 'size-full object-cover' }}{%- endif -%}</span>
+          <span class="block px-2.5 pt-2 line-clamp-2 text-[12.5px] leading-snug">{{ a.title | escape }}</span>
+        </a>
+        <div class="mt-auto flex items-center justify-between gap-2 p-2.5 pt-1.5">
+          <b class="text-[13px]">{{ a.price_min | money_without_trailing_zeros }}</b>
+          {%- if a.has_only_default_variant -%}
+            <s-product-form data-product-form data-product-id="{{ a.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+              <form action="{{ routes.cart_add_url }}" method="post">
+                <input type="hidden" name="form_type" value="product"><input type="hidden" name="quantity" value="1"><input type="hidden" name="id" value="{{ a.selected_or_first_available_variant.id }}">
+                <button type="submit" name="add" class="mh-pdp-qa" aria-label="{{ 'mh.cat.quick_add' | t | escape }}: {{ a.title | escape }}">{{ 'mh.cat.quick_add' | t }}</button>
+              </form>
+              <p data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[10.5px] text-sale"></p>
+            </s-product-form>
+          {%- else -%}
+            <a href="{{ a.url }}" class="mh-pdp-qa">{{ 'mh.cat.options' | t }}</a>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if add_ct > 0 -%}
+    <section id="pdp-addons-{{ uid }}" class="scroll-mt-28 bg-[#F5EFE6] py-8 md:py-12" aria-labelledby="pdp-addons-h-{{ uid }}">
+      <div class="{{ sec }}">
+        <div class="mb-4 flex items-end justify-between gap-3 md:mb-6">
+          <div>
+            <p class="{{ eyebrow }}">{{ 'mh.pdp.addons_eyebrow' | t }}</p>
+            <h2 id="pdp-addons-h-{{ uid }}" class="{{ h2c }}">{{ 'mh.pdp.addons_heading' | t }}</h2>
+          </div>
+          <a href="{{ addons.url }}" class="shrink-0 text-[12.5px] font-semibold text-[#8A5A2B] underline-offset-4 hover:underline">{{ 'mh.pdp.addons_all' | t }} →</a>
+        </div>
+        <ul role="list" class="mh-pdp-rail mh-pdp-rail-a m-0 list-none p-0" data-rail>{{ add_cards }}</ul>
+      </div>
+    </section>
+  {%- endif -%}
+</mh-pdp>
+<script type="module" src="{{ 'mh-pdp.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+{%- endif -%}

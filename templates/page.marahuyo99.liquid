@@ -1,0 +1,52 @@
+{%- comment -%}
+  MARAHUYO99 voucher landing page (/pages/marahuyo99, template suffix "marahuyo99").
+  The QR hang tag in every Diwa and Hiraya package opens this page. Shoppers enter the single-use
+  code printed on their tag; it is applied to their cart through the store's discount link and
+  they continue to the shop. Signed-in customers with past orders get a welcome-back line.
+{%- endcomment -%}
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', padding: 'py-16 md:py-24' %}
+  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-margin text-center">
+    <span class="inline-flex text-gilt" aria-hidden="true">{% render 'marahuyo-sunburst', class: 'h-10 w-28' %}</span>
+    {% block 'overline', class: 'tracking-[0.3em] text-gilt' %}{{ 'mh.voucher.eyebrow' | t }}{% endblock %}
+    {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-4xl leading-tight text-balance md:text-6xl' %}{{ 'mh.voucher.heading' | t }}{% endblock %}
+    {% block 'text', class: 'max-w-xl leading-relaxed text-on-surface-secondary' %}{{ 'mh.voucher.sub' | t }}{% endblock %}
+    {%- if customer and customer.orders_count > 0 -%}
+      <p class="m-0 rounded-full border border-gilt/50 px-4 py-2 text-sm text-gilt">{{ 'mh.voucher.welcome' | t: name: customer.first_name }}</p>
+    {%- endif -%}
+
+    <mh-voucher class="mt-4 block w-full max-w-md" data-discount-base="{{ routes.root_url | append: '/discount/' | replace: '//', '/' }}" data-redirect="{{ routes.all_products_collection_url }}">
+      <form class="flex flex-col gap-3 rounded-card border border-gilt/40 bg-[#2E2018] p-5 text-start" novalidate>
+        <label for="mh-voucher-code" class="text-sm font-semibold">{{ 'mh.voucher.label' | t }}</label>
+        <input id="mh-voucher-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ 'mh.voucher.placeholder' | t | escape }}" class="h-12 w-full rounded-full border border-gilt/50 bg-[#F8F4EE] px-5 text-center font-mono text-lg uppercase tracking-[0.2em] text-[#2B1E16]" aria-describedby="mh-voucher-error">
+        <p id="mh-voucher-error" class="m-0 text-sm text-[#F4B8A0]" role="alert" data-voucher-error hidden>{{ 'mh.voucher.error' | t }}</p>
+        <button type="submit" class="flex h-12 w-full items-center justify-center rounded-full bg-gilt px-6 font-semibold text-[#2B1E16] hover:bg-gilt-bright">{{ 'mh.voucher.submit' | t }}</button>
+      </form>
+    </mh-voucher>
+  </div>
+{% endblock %}
+
+{% block 'container', class: 'bg-surface', padding: 'py-14 md:py-20' %}
+  <div class="mx-auto grid w-full max-w-page gap-4 px-margin md:grid-cols-3">
+    <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">1</span>
+      {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_1_title' | t }}{% endblock %}
+      {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_1_body' | t }}{% endblock %}
+    </div>
+    <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">2</span>
+      {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_2_title' | t }}{% endblock %}
+      {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_2_body' | t }}{% endblock %}
+    </div>
+    <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">3</span>
+      {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_3_title' | t }}{% endblock %}
+      {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_3_body' | t }}{% endblock %}
+    </div>
+  </div>
+  <div class="mx-auto mt-8 flex max-w-xl flex-col items-center gap-4 px-margin text-center">
+    {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.note' | t }}{% endblock %}
+    {% block 'button', url: routes.all_products_collection_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold' %}{{ 'mh.voucher.shop' | t }}{% endblock %}
+  </div>
+{% endblock %}
+
+<script src="{{ 'mh-voucher.js' | asset_url }}" type="module"></script>

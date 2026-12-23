@@ -1,0 +1,166 @@
+{%- comment -%} Storefront Orders page, opened from the account menu at /?view=orders. Shows the signed-in customer's orders with progress, items and tracking; order details and edits open in Shopify customer accounts. {%- endcomment -%}
+{%- liquid
+  assign hosted_orders_url = routes.account_url
+  for l in linklists['customer-account-main-menu'].links
+    if l.url contains '/orders'
+      assign hosted_orders_url = l.url
+    endif
+  endfor
+  assign orders_view_url = routes.root_url | append: '?view=orders'
+  assign profile_view_url = routes.root_url | append: '?view=profile'
+  assign contact_url = pages['contact'].url | default: '/pages/contact'
+-%}
+<h1 class="sr-only">{{ 'mh_account.orders_heading' | t }}</h1>
+
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="orders-hero-heading"' %}
+  {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
+  <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-margin pb-10 pt-14 md:flex-row md:items-end md:justify-between">
+    <div class="flex flex-col gap-3">
+      {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh_account.eyebrow' | t -}}{% endblock %}
+      {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-tight md:text-6xl', attributes: 'id="orders-hero-heading"' %}{{- 'mh_account.orders_heading' | t -}}{% endblock %}
+      {% block 'text', class: 'max-w-lg text-on-night-secondary' %}{{- 'mh_account.orders_sub' | t -}}{% endblock %}
+    </div>
+    <nav aria-label="{{ 'mh_account.tabs_label' | t | escape }}" class="flex items-center gap-1 self-start rounded-full border border-gilt/40 p-1 md:self-auto">
+      <a href="{{ orders_view_url }}" aria-current="page" class="inline-flex h-10 items-center rounded-full bg-gilt px-5 text-sm font-semibold text-deep">{{ 'mh_account.tab_orders' | t }}</a>
+      <a href="{{ profile_view_url }}" class="inline-flex h-10 items-center rounded-full px-5 text-sm text-on-surface hover:text-gilt-bright motion-safe:transition-colors">{{ 'mh_account.tab_profile' | t }}</a>
+    </nav>
+  </div>
+{% endblock %}
+
+{%- if customer -%}
+  {% block 'container', padding: 'py-12', class: 'w-full bg-surface', attributes: 'aria-labelledby="orders-list-heading"' %}
+    <div class="mx-auto grid w-full max-w-page gap-8 px-margin lg:grid-cols-12">
+      <aside class="flex flex-col gap-4 lg:col-span-4">
+        <div class="scheme-night relative overflow-hidden rounded-[20px] border border-gilt/50 p-6">
+          {%- render 'filigree-corners', tight: true -%}
+          {%- assign greet_name = customer.first_name | default: customer.name -%}
+          <p class="m-0 font-heading text-3xl leading-tight">{{ 'mh_account.greeting' | t: name: greet_name }}</p>
+          <dl class="mt-6 grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1 border-t border-gilt/30 pt-3">
+              <dt class="text-xs uppercase tracking-[0.15em] text-on-night-secondary">{{ 'mh_account.stat_orders' | t }}</dt>
+              <dd class="m-0 font-heading text-3xl tabular-nums">{{ customer.orders_count }}</dd>
+            </div>
+            <div class="flex flex-col gap-1 border-t border-gilt/30 pt-3">
+              <dt class="text-xs uppercase tracking-[0.15em] text-on-night-secondary">{{ 'mh_account.stat_spent' | t }}</dt>
+              <dd class="m-0 font-heading text-3xl tabular-nums" data-price><bdi>{{ customer.total_spent | money_without_trailing_zeros }}</bdi></dd>
+            </div>
+            {%- if customer.last_order -%}
+              <div class="col-span-2 flex flex-col gap-1 border-t border-gilt/30 pt-3">
+                <dt class="text-xs uppercase tracking-[0.15em] text-on-night-secondary">{{ 'mh_account.stat_latest' | t }}</dt>
+                <dd class="m-0 text-sm"><bdi>{{ customer.last_order.name }}</bdi> · {{ customer.last_order.created_at | date: format: 'date' }}</dd>
+              </div>
+            {%- endif -%}
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {% block 'button', url: hosted_orders_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.manage_orders' | t -}}{% endblock %}
+          </div>
+        </div>
+        <div class="rounded-[20px] border border-gilt/50 bg-surface-secondary p-6">
+          {% block 'heading', tag: 'h2', variant: 'sm', class: 'text-2xl leading-tight' %}{{- 'mh_account.help_heading' | t -}}{% endblock %}
+          {% block 'text', variant: 'sm', class: 'mt-2 text-on-surface-secondary' %}{{- 'mh_account.help_body' | t -}}{% endblock %}
+          {% block 'link', url: contact_url, class: 'mt-3 text-sm font-semibold' %}{{- 'mh_account.help_cta' | t -}}{% endblock %}
+        </div>
+        <a href="{{ routes.account_logout_url }}" class="self-start text-sm text-on-surface-secondary underline underline-offset-4 hover:text-on-surface">{{ 'mh_account.sign_out' | t }}</a>
+      </aside>
+
+      <div class="flex flex-col gap-5 lg:col-span-8">
+        <h2 id="orders-list-heading" class="sr-only">{{ 'mh_account.orders_heading' | t }}</h2>
+        {% paginate customer.orders by 10 %}
+          {%- if customer.orders.size > 0 -%}
+            <ol role="list" class="m-0 flex list-none flex-col gap-5 p-0">
+              {% for order in customer.orders %}
+                {%- liquid
+                  assign step = 1
+                  if order.financial_status == 'paid' or order.financial_status == 'partially_paid' or order.financial_status == 'partially_refunded'
+                    assign step = 2
+                  endif
+                  if order.fulfillment_status == 'fulfilled' or order.fulfillment_status == 'partial'
+                    assign step = 3
+                  endif
+                  assign tracking_url = blank
+                  for li in order.line_items
+                    if li.fulfillment.tracking_url != blank
+                      assign tracking_url = li.fulfillment.tracking_url
+                      break
+                    endif
+                  endfor
+                  assign order_link = order.customer_url | default: hosted_orders_url
+                -%}
+                <li class="overflow-hidden rounded-[20px] border border-gilt/50 bg-surface shadow-[0_18px_40px_-34px_rgba(43,30,22,0.55)]">
+                  <div class="flex flex-wrap items-start justify-between gap-4 border-b border-gilt/30 bg-surface-secondary px-6 py-4">
+                    <div class="flex flex-col">
+                      <p class="m-0 font-heading text-2xl leading-tight">{{ 'mh_account.order_label' | t: name: order.name }}</p>
+                      <p class="m-0 text-xs text-on-surface-secondary">{%- assign placed_date = order.created_at | date: format: 'date' -%}{{ 'mh_account.placed_on' | t: date: placed_date }} · {{ 'mh_account.items_count' | t: count: order.item_count }}</p>
+                    </div>
+                    <p class="m-0 text-end">
+                      <span class="block text-xs uppercase tracking-[0.15em] text-on-surface-secondary">{{ 'mh_account.total' | t }}</span>
+                      <span class="font-heading text-2xl tabular-nums" data-price><bdi>{{ order.total_price | money }}</bdi></span>
+                    </p>
+                  </div>
+
+                  <div class="grid gap-6 px-6 py-5 md:grid-cols-[1fr_auto] md:items-center">
+                    <div class="flex flex-col gap-5">
+                      {%- if order.cancelled -%}
+                        <p class="m-0 inline-flex self-start rounded-full bg-critical/10 px-3 py-1 text-xs font-semibold text-on-surface">{{ 'mh_account.cancelled' | t }}</p>
+                      {%- else -%}
+                        <ol role="list" aria-label="{{ 'mh_account.progress_label' | t | escape }}" class="m-0 grid list-none grid-cols-3 gap-2 p-0">
+                          <li class="flex flex-col gap-2"{% if step == 1 %} aria-current="step"{% endif %}><span class="h-1 rounded-full bg-accent" aria-hidden="true"></span><span class="text-xs font-medium">{{ 'mh_account.step_placed' | t }}</span></li>
+                          <li class="flex flex-col gap-2"{% if step == 2 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 2 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 2 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_making' | t }}</span></li>
+                          <li class="flex flex-col gap-2"{% if step == 3 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 3 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 3 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_shipped' | t }}</span></li>
+                        </ol>
+                      {%- endif -%}
+                      <ul role="list" class="m-0 flex list-none flex-wrap gap-3 p-0">
+                        {% for li in order.line_items limit: 6 %}
+                          <li class="flex items-center gap-3 rounded-[12px] border border-border bg-surface p-2 pe-4">
+                            <span class="block size-12 shrink-0 overflow-hidden rounded-[8px] bg-surface-secondary">
+                              {%- if li.image -%}{{ li.image | image_url: width: 120 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}{%- endif -%}
+                            </span>
+                            <span class="flex flex-col text-xs">
+                              <span class="line-clamp-1 max-w-[14rem] font-medium">{{ li.product.title | default: li.title | escape }}</span>
+                              {%- unless li.variant.title == 'Default Title' or li.variant.title == blank -%}<span class="text-on-surface-secondary">{{ li.variant.title | escape }}</span>{%- endunless -%}
+                              <span class="text-on-surface-secondary">× {{ li.quantity }}</span>
+                            </span>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                      <dl class="m-0 flex flex-wrap gap-x-6 gap-y-1 text-xs">
+                        <div class="flex gap-1"><dt class="text-on-surface-secondary">{{ 'mh_account.payment' | t }}:</dt><dd class="m-0 font-medium">{{ order.financial_status_label }}</dd></div>
+                        <div class="flex gap-1"><dt class="text-on-surface-secondary">{{ 'mh_account.fulfillment' | t }}:</dt><dd class="m-0 font-medium">{{ order.fulfillment_status_label }}</dd></div>
+                      </dl>
+                    </div>
+                    <div class="flex flex-col gap-2 md:items-end">
+                      {% block 'button', url: order_link, variant: 'button-primary', class: 'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.view_order' | t -}}{% endblock %}
+                      {%- if tracking_url != blank -%}
+                        {% block 'button', url: tracking_url, variant: 'button-outline', class: 'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.track' | t -}}{% endblock %}
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+            {% block 'pagination', paginate: paginate, class: 'mt-6' %}{% endblock %}
+          {%- else -%}
+            <div class="flex flex-col items-center gap-4 rounded-[20px] border border-dashed border-gilt/60 bg-surface-secondary px-6 py-16 text-center">
+              {% block 'heading', tag: 'h2', variant: 'md', class: 'text-3xl' %}{{- 'mh_account.no_orders_heading' | t -}}{% endblock %}
+              {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'mh_account.no_orders_body' | t -}}{% endblock %}
+              {% block 'button', url: routes.all_products_collection_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold' %}{{- 'mh_account.start_shopping' | t -}}{% endblock %}
+            </div>
+          {%- endif -%}
+        {% endpaginate %}
+      </div>
+    </div>
+  {% endblock %}
+{%- else -%}
+  {% block 'container', padding: 'py-16', class: 'w-full bg-surface', attributes: 'aria-labelledby="orders-signin-heading"' %}
+    <div class="mx-auto w-full max-w-xl px-margin">
+      <div class="relative flex flex-col items-center gap-4 rounded-[24px] border border-gilt/60 bg-surface-secondary px-8 py-14 text-center">
+        {%- render 'filigree-corners', tight: true -%}
+        {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight', attributes: 'id="orders-signin-heading"' %}{{- 'mh_account.signin_heading' | t -}}{% endblock %}
+        {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'mh_account.signin_orders_body' | t -}}{% endblock %}
+        {%- assign orders_return = routes.account_login_url | append: '?return_url=' | append: orders_view_url -%}
+        {% block 'button', url: orders_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'mh_account.signin_note' | t -}}{% endblock %}
+      </div>
+    </div>
+  {% endblock %}
+{%- endif -%}

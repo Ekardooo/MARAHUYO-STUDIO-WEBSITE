@@ -1,0 +1,73 @@
+{% doc %}
+  Edition toggle: a sliding gold pill switch above two edition cards. On phones
+  only the selected card shows; on wider screens both show side by side, the
+  selected one lifted with a gold edge and the other resting until clicked.
+
+  The caller's body supplies exactly two cards, marked `data-edition="a"` and
+  `data-edition="b"`.
+
+  @param {string} [class] - Utilities for the root element.
+  @param {string} [attributes] - Extra attributes on the root element.
+  @param {string} [id] - Unique element id; the pills target it. Default: block id.
+  @param {string} [label_a] - First pill label.
+  @param {string} [label_b] - Second pill label.
+  @param {string} [active] - Card selected first, "a" or "b". Default "a".
+
+  @category interactive
+  @renders mh-edition-toggle
+
+  @example
+  {% block 'edition-toggle', label_a: 'Diwa', label_b: 'Hiraya' %}
+    <article data-edition="a">...</article>
+    <article data-edition="b">...</article>
+  {% endblock %}
+{% enddoc -%}
+{%- liquid
+  assign toggle_id = id | default: block.id | prepend: 'edition-toggle-'
+  assign label_a = label_a | default: block.settings.label_a | default: 'Diwa Edition'
+  assign label_b = label_b | default: block.settings.label_b | default: 'Hiraya Edition'
+  assign active = active | default: 'a'
+-%}
+<mh-edition-toggle id="{{ toggle_id }}" class="mh-et block {{ class }}" data-active="{{ active }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
+  <div class="flex justify-center">
+    <div class="mh-et-pills relative inline-flex items-center gap-1 rounded-full border border-gilt/60 bg-[#2B1E16] p-1 text-sm font-semibold text-[#F8F4EE]">
+      <span class="mh-et-thumb pointer-events-none absolute inset-y-1 start-1 rounded-full bg-gilt" aria-hidden="true"></span>
+      <button type="button" commandfor="{{ toggle_id }}" command="--edition-a" data-edition-pill="a" aria-pressed="{% if active == 'a' %}true{% else %}false{% endif %}" class="relative z-10 h-10 min-w-32 rounded-full px-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ label_a | escape }}</button>
+      <button type="button" commandfor="{{ toggle_id }}" command="--edition-b" data-edition-pill="b" aria-pressed="{% if active == 'b' %}true{% else %}false{% endif %}" class="relative z-10 h-10 min-w-32 rounded-full px-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ label_b | escape }}</button>
+    </div>
+  </div>
+  <div class="mh-et-cards mt-10 grid items-stretch gap-6 md:grid-cols-2">
+    {{ content }}
+  </div>
+</mh-edition-toggle>
+{%- style -%}
+  .mh-et-thumb { width: calc(50% - 0.25rem); transition: translate 0.4s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  .mh-et[data-active="b"] .mh-et-thumb { translate: 100% 0; }
+  [dir="rtl"] .mh-et[data-active="b"] .mh-et-thumb { translate: -100% 0; }
+  .mh-et [data-edition-pill][aria-pressed="true"] { color: #2B1E16; }
+  .mh-et-cards > [data-edition] { transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.4s ease, box-shadow 0.5s ease, filter 0.4s ease; }
+  @media (max-width: 767px) {
+    .mh-et-cards > [data-edition]:not([data-selected]) { display: none; }
+    .mh-et-cards > [data-selected] { animation: mh-et-in 0.45s cubic-bezier(0.22, 0.8, 0.24, 1); }
+  }
+  @media (min-width: 768px) {
+    .mh-et-cards > [data-edition]:not([data-selected]) { opacity: 0.86; transform: scale(0.97); cursor: pointer; }
+    .mh-et-cards > [data-edition]:not([data-selected]):hover { opacity: 1; }
+    .mh-et-cards > [data-selected] { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(43,30,22,0.65), 0 0 0 2px var(--color-gilt); }
+  }
+  @keyframes mh-et-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .mh-et-thumb, .mh-et-cards > [data-edition] { transition: none; animation: none; }
+  }
+{%- endstyle -%}
+<script type="module" src="{{ 'mh-edition-toggle.js' | asset_url }}"></script>
+{%- schema %}
+{
+  "name": "t:blocks.edition_toggle",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.duo_settings.info" },
+    { "type": "text", "id": "label_a", "label": "t:blocks.duo_settings.label_a", "default": "Diwa Edition" },
+    { "type": "text", "id": "label_b", "label": "t:blocks.duo_settings.label_b", "default": "Hiraya Edition" }
+  ]
+}
+{% endschema -%}

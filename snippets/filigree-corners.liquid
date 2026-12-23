@@ -1,0 +1,13 @@
+{%- doc -%}
+  Legacy entry point for framed regions; renders marahuyo-filigree so every frame follows the global filigree settings.
+
+  @param {boolean} [tight] - Sit the ornaments closer to the edge, for cards.
+
+  @example
+  {% render 'filigree-corners', tight: true %}
+{%- enddoc -%}
+{%- if tight -%}
+  {% render 'marahuyo-filigree', size: 'sm', inset: 'tight' %}
+{%- else -%}
+  {% render 'marahuyo-filigree' %}
+{%- endif -%}

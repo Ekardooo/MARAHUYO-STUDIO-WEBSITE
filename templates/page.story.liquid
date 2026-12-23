@@ -1,0 +1,124 @@
+{%- liquid
+  assign story_hero = images['marahuyo-hero-mom-son-lamp.png'] | image_url: width: 2000 | default: 'https://cdn.shopify.com/s/files/1/0926/5994/1398/files/3d24ae83e7725395c4d5449d0d15cb13.png?v=14163511'
+  assign story_craft = images['marahuyo-acrylic-couple-closeup.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0926/5994/1398/files/1373150f192142d6c600750ed2c92cf0.png?v=14163511'
+-%}
+
+{%- assign story_bench = images['marahuyo-story-workbench.png'] | image_url: width: 1800 | default: story_hero -%}
+{%- comment -%} Opening: cream editorial split. The page title is the eyebrow h1; the brand line is the display heading; the arched gold-framed workshop photo sits right, with a gold swoosh and a three-point promise row. {%- endcomment -%}
+{% block 'container', class: 'relative isolate overflow-hidden', padding: 'pt-14 pb-10', attributes: 'aria-labelledby="story-heading"' %}
+  <svg class="pointer-events-none absolute inset-x-0 bottom-16 -z-10 h-24 w-full text-gilt opacity-70" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 80 C 300 100, 600 40, 1200 10" stroke="currentColor" stroke-width="10" stroke-linecap="round"/></svg>
+  <div class="mx-auto grid w-full max-w-page items-center gap-10 px-margin md:grid-cols-12">
+    <div class="flex flex-col gap-5 md:col-span-6">
+      {% block 'overline', tag: 'h1', class: 'font-heading text-2xl normal-case tracking-normal text-accent', attributes: 'id="story-heading"' %}{{ page.title | escape }}{% endblock %}
+      <p class="m-0 font-heading text-6xl leading-[1.02] text-balance md:text-7xl">{{ 'mh.story.line_1' | t }}<br><em>{{ 'mh.story.line_2' | t }}</em></p>
+      {% block 'text', class: 'max-w-xl leading-relaxed' %}{{ 'mh.story.p1' | t }}{% endblock %}
+      {% block 'text', class: 'max-w-xl leading-relaxed text-on-surface-secondary' %}{{ 'mh.story.p2' | t }}{% endblock %}
+      {% block 'button', url: '#story-more', variant: 'button-primary', class: 'mt-2 h-11 w-fit rounded-full px-6' %}{{ 'mh.story.cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
+    </div>
+    <div class="md:col-span-6">
+      <div class="overflow-hidden rounded-[2.5rem_8rem_2.5rem_2.5rem] border-2 border-gilt p-1.5">
+        <div class="aspect-[4/3] overflow-hidden rounded-[2.2rem_7.6rem_2.2rem_2.2rem]">
+          {% block 'image', fallback_src: story_bench, fallback_width: 1536, fallback_height: 1024, loading: 'eager', attributes: 'fetchpriority="high"', alt: 'Hands placing the Caleb and Ria Joy line-art acrylic into a glowing wooden base', class: 'size-full object-cover' %}{% endblock %}
+        </div>
+      </div>
+      <ul role="list" class="m-0 mt-6 grid grid-cols-1 gap-3 p-0 text-sm sm:grid-cols-3 sm:divide-x sm:divide-border">
+        <li class="flex items-center justify-center gap-2"><span class="text-accent" aria-hidden="true">✂</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.story.promise_1' | t }}{% endblock %}</li>
+        <li class="flex items-center justify-center gap-2"><span class="text-accent" aria-hidden="true">◷</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.story.promise_2' | t }}{% endblock %}</li>
+        <li class="flex items-center justify-center gap-2"><span class="text-accent" aria-hidden="true">⛟</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.story.promise_3' | t }}{% endblock %}</li>
+      </ul>
+    </div>
+  </div>
+  <span id="story-more" class="block scroll-mt-24" aria-hidden="true"></span>
+{% endblock %}
+
+{%- comment -%} Craft: cream tabletop with an arched studio image; merchant page content appears here when written. {%- endcomment -%}
+{% block 'container', padding: 'py-24', class: 'w-full max-w-page mx-auto px-margin' %}
+  <div class="grid items-center gap-12 md:grid-cols-12 md:gap-10">
+    <div class="aspect-[4/5] overflow-hidden rounded-t-full bg-surface-secondary md:col-span-5">
+      {% block 'image', fallback_src: story_craft, fallback_width: 1792, fallback_height: 1024, loading: 'lazy', alt: 'Clear acrylic panel engraved with the Julius and Jollybie couple portrait', class: 'object-[70%_50%]' %}{% endblock %}
+    </div>
+    <div class="flex flex-col gap-6 md:col-span-6 md:col-start-7">
+      {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight text-balance md:text-6xl' %}{{ 'page.story.craft_heading' | t }}{% endblock %}
+      {%- if page.content != blank -%}
+        <div class="richtext text-lg leading-relaxed text-on-surface-secondary">{{ page.content }}</div>
+      {%- else -%}
+        {% block 'text', variant: 'lg', class: 'leading-relaxed text-on-surface-secondary' %}{{ 'page.story.craft_body' | t }}{% endblock %}
+      {%- endif -%}
+    </div>
+  </div>
+{% endblock %}
+
+{%- comment -%} Promises: espresso band, four gilt-ruled columns. {%- endcomment -%}
+{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2B1E16] text-[#F8F4EE]' %}
+  <div class="mx-auto w-full max-w-page px-margin">
+    {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight md:text-6xl' %}{{ 'page.story.values_heading' | t }}{% endblock %}
+    <ul role="list" class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <li class="flex flex-col gap-3 border-t border-gilt/70 pt-6">
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.value_1' | t }}{% endblock %}
+        {% block 'text', class: 'leading-relaxed opacity-85' %}{{ 'page.story.value_1_body' | t }}{% endblock %}
+      </li>
+      <li class="flex flex-col gap-3 border-t border-gilt/70 pt-6">
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.value_2' | t }}{% endblock %}
+        {% block 'text', class: 'leading-relaxed opacity-85' %}{{ 'page.story.value_2_body' | t }}{% endblock %}
+      </li>
+      <li class="flex flex-col gap-3 border-t border-gilt/70 pt-6">
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.value_3' | t }}{% endblock %}
+        {% block 'text', class: 'leading-relaxed opacity-85' %}{{ 'page.story.value_3_body' | t }}{% endblock %}
+      </li>
+      <li class="flex flex-col gap-3 border-t border-gilt/70 pt-6">
+        {% block 'heading', tag: 'h3', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.value_4' | t }}{% endblock %}
+        {% block 'text', class: 'leading-relaxed opacity-85' %}{{ 'page.story.value_4_body' | t }}{% endblock %}
+      </li>
+    </ul>
+  </div>
+{% endblock %}
+
+{%- comment -%} FAQ: native details/summary accordion on cream; each question and answer is its own text block. {%- endcomment -%}
+{% block 'container', padding: 'py-24', class: 'w-full max-w-page mx-auto px-margin' %}
+  <div class="grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-4">
+      {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight md:sticky md:top-28 md:text-6xl' %}{{ 'page.story.faq_heading' | t }}{% endblock %}
+    </div>
+    <div class="divide-y divide-border border-y border-border md:col-span-7 md:col-start-6">
+      {%- for i in (1..8) -%}
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-heading text-2xl leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            {%- case i -%}
+              {%- when 1 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_1_q' | t }}{% endblock %}
+              {%- when 2 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_2_q' | t }}{% endblock %}
+              {%- when 3 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_3_q' | t }}{% endblock %}
+              {%- when 4 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_4_q' | t }}{% endblock %}
+              {%- when 5 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_5_q' | t }}{% endblock %}
+              {%- when 6 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_6_q' | t }}{% endblock %}
+              {%- when 7 -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_7_q' | t }}{% endblock %}
+              {%- else -%}{% block 'heading', tag: 'span', variant: 'sm', class: 'leading-tight' %}{{ 'page.story.faq_8_q' | t }}{% endblock %}
+            {%- endcase -%}
+            <span class="size-5 shrink-0 text-accent motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-45" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3v14M3 10h14"/></svg>
+            </span>
+          </summary>
+          <div class="pb-6 pe-10">
+            {%- case i -%}
+              {%- when 1 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_1_a' | t }}{% endblock %}
+              {%- when 2 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_2_a' | t }}{% endblock %}
+              {%- when 3 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_3_a' | t }}{% endblock %}
+              {%- when 4 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_4_a' | t }}{% endblock %}
+              {%- when 5 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_5_a' | t }}{% endblock %}
+              {%- when 6 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_6_a' | t }}{% endblock %}
+              {%- when 7 -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_7_a' | t }}{% endblock %}
+              {%- else -%}{% block 'text', class: 'max-w-prose leading-relaxed text-on-surface-secondary' %}{{ 'page.story.faq_8_a' | t }}{% endblock %}
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+{% endblock %}
+
+{%- comment -%} Closing: espresso call to shop. {%- endcomment -%}
+{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2B1E16] text-[#F8F4EE]' %}
+  <div class="mx-auto flex w-full max-w-page flex-col items-start gap-8 px-margin md:flex-row md:items-end md:justify-between">
+    {% block 'heading', tag: 'h2', variant: 'xl', class: 'max-w-2xl text-5xl leading-tight text-balance md:text-6xl' %}{{ 'page.story.closing' | t }}{% endblock %}
+    {% block 'button', url: routes.all_products_collection_url, variant: 'button-surface', class: 'rounded-button h-12 px-7 text-sm' %}{{ 'page.story.closing_cta' | t }}{% endblock %}
+  </div>
+{% endblock %}

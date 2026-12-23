@@ -1,0 +1,4069 @@
+[
+  {
+    "id": "gid://shopify/Product/8179945046077",
+    "handle": "silahis-memory-lamp",
+    "title": "Silahis: Memory Lamp",
+    "status": "ACTIVE",
+    "productType": "Memory Lamp",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Free Shipping",
+      "Marahuyo Studio",
+      "Memory Lamp",
+      "Silahis"
+    ],
+    "templateSuffix": "silahis",
+    "descriptionHtml": "<p><strong>Bawat alaala, may tahanan.</strong> Silahis means ray of light. It is Marahuyo Studio's flagship glowing centerpiece: a 3.0 mm clear cast acrylic plaque, custom vector laser-engraved with your portrait, pet or milestone illustration, set on a locally crafted lamp base.</p>\n<h3>Make it yours</h3>\n<ul>\n<li><strong>Acrylic shape:</strong> Signature Arch, Rounded Rectangle, Circle or a Custom Silhouette cutout<br></li>\n<li><strong>Base Type:&nbsp;</strong>Hardwood Collection or Bamboo Collection (Free for Hiraya Edition)</li>\n<li><strong>Custom/ Personalized engraving:&nbsp;</strong>Uses light technology laser engraving to print customer's designs</li>\n<li><strong>Base finish:</strong> Clear Natural, Warm Narra or Kamagong Espresso</li>\n<li><strong>Light color:</strong> Soft Amber, Bright White or Ice Blue</li>\n</ul>\n<h3>What's inside each edition</h3>\n<h4>Diwa Edition (Basic)</h4>\n<ul>\n<li>Basic packaging</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>Laser-engraved acrylic glass</li>\n<li>Laser-engraved hardwood lamp base</li>\n<li>USB wire connection</li>\n</ul>\n<h4>Tala Edition (Plus)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>Laser-engraved acrylic glass</li>\n<li>Laser-engraved hardwood lamp base</li>\n<li>USB wire connection</li>\n<li>Microfiber cleaning cloth</li>\n</ul>\n<h4>Hiraya Edition (Premium)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>Laser-engraved acrylic glass</li>\n<li>Laser-engraved hardwood lamp base</li>\n<li>USB wire connection</li>\n<li>Microfiber cleaning cloth</li>\n<li>Vintage Polaroid reference photo</li>\n<li>Free bamboo lamp base upgrade option</li>\n<li>Free gift from Marahuyo Studio</li>\n</ul>\n<h3>Made to order</h3>\n<p>Handcrafted by local Filipino artists: 3–7 business days to make, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on.</p>\n<p>Free nationwide shipping on every order.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Diwa (Basic)",
+          "Hiraya (Premium)",
+          "Tala (Plus)"
+        ]
+      },
+      {
+        "name": "Base",
+        "values": [
+          "Bamboo",
+          "Hardwood"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-dark-hero.png?v=1797004125",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-hero-mom-son-lamp.png?v=1797002244",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-couple-lamp.png?v=1797002244",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-acrylic-couple-closeup.png?v=1797002244",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-base-baybayin-lip.png?v=1797002246",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-begin-simula.png?v=1797002254",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-begin-hiraya.png?v=1797002254",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808350793789",
+          "title": "Diwa (Basic) / Bamboo",
+          "sku": "MRH-SLH-SIM-SIN",
+          "price": "1345.00",
+          "compareAtPrice": "1885.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Base",
+              "value": "Bamboo"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808350826557",
+          "title": "Diwa (Basic) / Hardwood",
+          "sku": "MRH-SLH-SIM-ANI",
+          "price": "1245.00",
+          "compareAtPrice": "1745.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Base",
+              "value": "Hardwood"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808350892093",
+          "title": "Hiraya (Premium) / Bamboo",
+          "sku": "MRH-SLH-HIR-SIN",
+          "price": "1495.00",
+          "compareAtPrice": "1995.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Base",
+              "value": "Bamboo"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808350924861",
+          "title": "Hiraya (Premium) / Hardwood",
+          "sku": "MRH-SLH-HIR-ANI",
+          "price": "1495.00",
+          "compareAtPrice": "1995.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Base",
+              "value": "Hardwood"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312297533",
+          "title": "Tala (Plus) / Bamboo",
+          "sku": "MRH-SLH-TAL-SIN",
+          "price": "1545.00",
+          "compareAtPrice": "1945.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            },
+            {
+              "name": "Base",
+              "value": "Bamboo"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312330301",
+          "title": "Tala (Plus) / Hardwood",
+          "sku": "MRH-SLH-TAL-ANI",
+          "price": "1445.00",
+          "compareAtPrice": "1845.00",
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            },
+            {
+              "name": "Base",
+              "value": "Hardwood"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179945209917",
+    "handle": "extra-swappable-engraved-acrylic-panel",
+    "title": "Custom Engraved Acrylic Glass Replacement",
+    "status": "ACTIVE",
+    "productType": "Keepsake Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Marahuyo Studio",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A repeat-buyer favorite: your custom vector portrait engraved on 3.0 mm clear cast acrylic, sized to drop straight into any existing Marahuyo base through the universal 120 × 12 mm slot.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-extra-panel.png?v=1797002254",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808352890941",
+          "title": "Default Title",
+          "sku": "MRH-ADD-ACRYLIC",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179958939709",
+    "handle": "silahis-memory-lamp-1",
+    "title": "Silahis: Memory Lamp",
+    "status": "DRAFT",
+    "productType": "Memory Lamp",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "free-shipping",
+      "keepsake",
+      "memory-lamp",
+      "silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p><strong>Silahis: Memory Lamp</strong> turns your cherished photo, message, or song into a warm illuminated keepsake handcrafted in Daet, Camarines Norte.</p>\n<p><strong>Included in Every Order:</strong></p>\n<ul>\n<li>Custom-engraved 3mm clear cast acrylic panel (150×200 mm portrait/arch or 150×150 mm circle)</li>\n<li>Custom-engraved wooden LED base (150×45×30 mm) with integrated USB cable &amp; switch</li>\n<li>\n<em>Liham ng Alaala</em> personalized memory note, Care Card &amp; Next-Order QR Voucher hangtag</li>\n<li>\n<strong>Free Nationwide Shipping</strong> across the Philippines</li>\n</ul>\n<p><strong>Choose Your Edition:</strong></p>\n<ul>\n<li>\n<strong>Simula (Essentials Edition) — ₱1,199:</strong> Packaged in our signature Kraft E-Flute mailer box with shredded kraft filler and glassine paper wrap.</li>\n<li>\n<strong>Hiraya (Signature Keepsake Edition) — ₱1,499:</strong> Presented in a 3-compartment matte Kamagong espresso rigid magnetic flip box with gold-foil stamping, soft cream fabric bedding, microfiber cleaning cloth, and our <strong>Gunita: Living Memory</strong> scannable Polaroid AR photo print included.</li>\n</ul>\n<p><strong>Light Color Options:</strong> <em>Sinag</em> (Warm White), <em>Aninag</em> (Soft Amber), and <em>Tanglaw</em> (Daylight).</p>\n<p><em>Privacy-First Guarantee: All customer-uploaded photos and memory files are permanently deleted after your order is fulfilled.</em></p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Simula (Essentials Edition)",
+          "Hiraya (Signature Keepsake Edition)"
+        ]
+      },
+      {
+        "name": "Light Color",
+        "values": [
+          "Sinag (Warm White)",
+          "Aninag (Soft Amber)",
+          "Tanglaw (Daylight)"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443035709",
+          "title": "Simula (Essentials Edition) / Sinag (Warm White)",
+          "sku": "SIL-SIM-SIN",
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Simula (Essentials Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Sinag (Warm White)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443068477",
+          "title": "Simula (Essentials Edition) / Aninag (Soft Amber)",
+          "sku": "SIL-SIM-ANI",
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Simula (Essentials Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Aninag (Soft Amber)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443101245",
+          "title": "Simula (Essentials Edition) / Tanglaw (Daylight)",
+          "sku": "SIL-SIM-TAN",
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Simula (Essentials Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Tanglaw (Daylight)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443134013",
+          "title": "Hiraya (Signature Keepsake Edition) / Sinag (Warm White)",
+          "sku": "SIL-HIR-SIN",
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Signature Keepsake Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Sinag (Warm White)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443166781",
+          "title": "Hiraya (Signature Keepsake Edition) / Aninag (Soft Amber)",
+          "sku": "SIL-HIR-ANI",
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Signature Keepsake Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Aninag (Soft Amber)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443199549",
+          "title": "Hiraya (Signature Keepsake Edition) / Tanglaw (Daylight)",
+          "sku": "SIL-HIR-TAN",
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Signature Keepsake Edition)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Tanglaw (Daylight)"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179958972477",
+    "handle": "printed-reference-photo-4r-keepsake-print",
+    "title": "Printed Reference Photo (4R Keepsake Print)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "voucher-eligible"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A high-quality satin/gloss 4R physical print of your reference photo, tucked inside your keepsake box.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-4r-print.png?v=1797002251",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443232317",
+          "title": "Default Title",
+          "sku": "ADD-4R-PRINT",
+          "price": "69.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959005245",
+    "handle": "gunita-webar-memories",
+    "title": "Gunita: Living Memory — Custom Photo Magnets (Set of 6)",
+    "status": "DRAFT",
+    "productType": "Photo Magnets",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "free-shipping",
+      "gunita",
+      "keepsake",
+      "photo-magnets",
+      "webar"
+    ],
+    "templateSuffix": "gunita",
+    "descriptionHtml": "<p><strong>Gunita: Living Memory</strong> brings your favorite moments to life—scan any custom photo magnet to play your saved video memory with sound right over the print.</p>\n<p><strong>Set of 6 Custom AR Photo Magnets — Free Nationwide Shipping</strong></p>\n<p><strong>Size Tiers &amp; Styles:</strong></p>\n<ul>\n<li>\n<strong>Standard Size Tier (₱699):</strong> Classic Polaroid (~86×108 mm), Mini Polaroid (~54×86 mm), Square Retro (~85×85 mm), Filmstrip (~50×150 mm), Full-Bleed Wallet 2R (~64×89 mm), or Heart / Arch Die-Cut (~85×95 mm). Packaged in a 160×120×45 mm custom Kraft mailer box.</li>\n<li>\n<strong>Large Format Tier (₱899):</strong> Large Polaroid 4R (~102×135 mm), Large Square Gallery (~120×120 mm), or Panoramic Cinema Strip (~170×75 mm). Packaged in a 200×150×50 mm custom Kraft mailer box.</li>\n</ul>\n<p><strong>Signature Layered Unboxing Experience:</strong></p>\n<ol>\n<li>Custom wrapping paper laid inside a custom-printed Kraft E-Flute mailer box</li>\n<li>Cushioned bed of shredded wax and kraft paper filler</li>\n<li>2 adjustable drawstring pouches holding 3 laminated AR photo magnets each</li>\n<li>Folded wrap sealed with the Marahuyo Studio logo sticker</li>\n<li>Topped with your <em>Gunita</em> Scan Guide card, <em>Liham ng Alaala</em> personal note, and Next-Order QR Voucher hangtag</li>\n</ol>\n<p><em>Privacy-First Guarantee: All customer-uploaded photos and videos are deleted after order fulfillment.</em></p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Size Tier",
+        "values": [
+          "Standard Tier (6 pcs)",
+          "Large Format Tier (6 pcs)"
+        ]
+      },
+      {
+        "name": "Style",
+        "values": [
+          "Classic Polaroid",
+          "Mini Polaroid",
+          "Square Retro",
+          "Filmstrip / Photobooth Strip",
+          "Full-Bleed Wallet (2R)",
+          "Heart / Arch Die-Cut",
+          "Large Polaroid (4R)",
+          "Large Square Gallery",
+          "Panoramic Cinema Strip"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-phone-scan.png?v=1797004124",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-shop-gunita-set.png?v=1796968507",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443265085",
+          "title": "Standard Tier (6 pcs) / Classic Polaroid",
+          "sku": "GUN-STD-POL",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Classic Polaroid"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443297853",
+          "title": "Standard Tier (6 pcs) / Mini Polaroid",
+          "sku": "GUN-STD-MIN",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Mini Polaroid"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443330621",
+          "title": "Standard Tier (6 pcs) / Square Retro",
+          "sku": "GUN-STD-SQR",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Square Retro"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443363389",
+          "title": "Standard Tier (6 pcs) / Filmstrip / Photobooth Strip",
+          "sku": "GUN-STD-FLM",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Filmstrip / Photobooth Strip"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443396157",
+          "title": "Standard Tier (6 pcs) / Full-Bleed Wallet (2R)",
+          "sku": "GUN-STD-WLT",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Full-Bleed Wallet (2R)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443428925",
+          "title": "Standard Tier (6 pcs) / Heart / Arch Die-Cut",
+          "sku": "GUN-STD-DIE",
+          "price": "699.00",
+          "compareAtPrice": "899.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Standard Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Heart / Arch Die-Cut"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443461693",
+          "title": "Large Format Tier (6 pcs) / Large Polaroid (4R)",
+          "sku": "GUN-LRG-POL",
+          "price": "899.00",
+          "compareAtPrice": "1149.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Large Format Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Large Polaroid (4R)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443494461",
+          "title": "Large Format Tier (6 pcs) / Large Square Gallery",
+          "sku": "GUN-LRG-SQR",
+          "price": "899.00",
+          "compareAtPrice": "1149.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Large Format Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Large Square Gallery"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443527229",
+          "title": "Large Format Tier (6 pcs) / Panoramic Cinema Strip",
+          "sku": "GUN-LRG-PAN",
+          "price": "899.00",
+          "compareAtPrice": "1149.00",
+          "selectedOptions": [
+            {
+              "name": "Size Tier",
+              "value": "Large Format Tier (6 pcs)"
+            },
+            {
+              "name": "Style",
+              "value": "Panoramic Cinema Strip"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959038013",
+    "handle": "sampaguita-ylang-ylang-scented-card",
+    "title": "Sampaguita Scented Card",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "voucher-eligible"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A thick Abaca Cream dedication card infused with our signature Sampaguita scent and sealed with a Ginto Gold wax seal.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-scented-card.png?v=1797002251",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443559997",
+          "title": "Default Title",
+          "sku": "ADD-SCENT-SAM",
+          "price": "79.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959070781",
+    "handle": "marahuyo-keepsake-gift-bag",
+    "title": "Marahuyo Keepsake Gift Bag",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "voucher-eligible"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Our signature boutique gift bag: smooth matte paper with twisted gold rope handles and the gold-foil Marahuyo Studio sunburst logo on the front. Pick the size that fits your keepsake and the colour you love: soft Abaca Cream or rich Kamagong Espresso.</p><ul>\n<li>\n<strong>Mini</strong>: 15 × 18 × 8 cm (5.9\" × 7.1\" × 3.1\")</li>\n<li>\n<strong>Small</strong>: 25 × 22 × 10 cm (9.8\" × 8.7\" × 3.9\")</li>\n<li>\n<strong>Large</strong>: 40 × 32 × 16 cm (15.7\" × 12.6\" × 6.3\")</li>\n</ul>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Size",
+        "values": [
+          "Mini",
+          "Small",
+          "Large"
+        ]
+      },
+      {
+        "name": "Color",
+        "values": [
+          "Abaca Cream",
+          "Kamagong Espresso"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-sizes-colors.png?v=1797652803",
+              "width": 1254,
+              "height": 1254
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-mini-cream.png?v=1797653437",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-mini-espresso.png?v=1797653440",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-small-cream.png?v=1797653440",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-small-espresso.png?v=1797653440",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-large-cream.png?v=1797653440",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gift-bag-large-espresso.png?v=1797653440",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44989606887485",
+          "title": "Mini / Abaca Cream",
+          "sku": "ADD-GIFT-BAG-MINI-CRM",
+          "price": "89.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Mini"
+            },
+            {
+              "name": "Color",
+              "value": "Abaca Cream"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44989606920253",
+          "title": "Mini / Kamagong Espresso",
+          "sku": "ADD-GIFT-BAG-MINI-ESP",
+          "price": "89.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Mini"
+            },
+            {
+              "name": "Color",
+              "value": "Kamagong Espresso"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44989606953021",
+          "title": "Small / Abaca Cream",
+          "sku": "ADD-GIFT-BAG-SM-CRM",
+          "price": "145.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Small"
+            },
+            {
+              "name": "Color",
+              "value": "Abaca Cream"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44989606985789",
+          "title": "Small / Kamagong Espresso",
+          "sku": "ADD-GIFT-BAG-SM-ESP",
+          "price": "145.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Small"
+            },
+            {
+              "name": "Color",
+              "value": "Kamagong Espresso"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44989607018557",
+          "title": "Large / Abaca Cream",
+          "sku": "ADD-GIFT-BAG-LG-CRM",
+          "price": "195.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Large"
+            },
+            {
+              "name": "Color",
+              "value": "Abaca Cream"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44989607051325",
+          "title": "Large / Kamagong Espresso",
+          "sku": "ADD-GIFT-BAG-LG-ESP",
+          "price": "195.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "Large"
+            },
+            {
+              "name": "Color",
+              "value": "Kamagong Espresso"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959103549",
+    "handle": "gunita-living-memory-polaroid-print-upgrade",
+    "title": "Gunita Polaroid Print Upgrade",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "gunita",
+      "voucher-eligible"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Add one more glossy printed photo to your <strong>Gunita: Living Memories</strong> set, in any of our five design templates: Classic Polaroid, Minimalist Gold-Border, Vintage Filmstrip, Spotify Code or Full-Bleed Custom.</p>\n<ul>\n<li>\n<strong>WebAR Living Video:</strong> ₱89 / pc. Scan it with a phone camera and your video memory plays on the photo, no app needed.</li>\n<li>\n<strong>Normal Photo (No AR):</strong> ₱69 / pc</li>\n</ul>\n<p>Also available from the cart and the Shop page. Pre-launch promo: free nationwide shipping on orders placed until 31 January 2027.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Experience",
+        "values": [
+          "WebAR Living Video"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-polaroid-ar.png?v=1797002251",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861141254205",
+          "title": "WebAR Living Video",
+          "sku": null,
+          "price": "99.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959136317",
+    "handle": "rush-priority-processing-24-48-hr-dispatch",
+    "title": "Rush Priority Processing (24–48 hr Dispatch)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Moves your custom order to the front of our Daet studio queue so it ships within 24–48 hours, instead of our standard 7–10 business day crafting time. Delivery then takes 3–7 days nationwide.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-rush.png?v=1797002251",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443691069",
+          "title": "Default Title",
+          "sku": "ADD-RUSH-2448",
+          "price": "149.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959201853",
+    "handle": "custom-engraved-wooden-led-base",
+    "title": "Custom Laser-Engraved Wooden Base",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A stained hardwood base with your own custom front laser engraving, pre-wired with a 5V LED strip and USB cord. Fits every Marahuyo acrylic plaque.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-wooden-base.png?v=1797002252",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443789373",
+          "title": "Soft Amber",
+          "sku": "ADD-BASE-SIN",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443854909",
+          "title": "White",
+          "sku": "ADD-BASE-TAN",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44808443822141",
+          "title": "Ice Blue",
+          "sku": "ADD-BASE-ANI",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8179959234621",
+    "handle": "extra-swappable-engraved-acrylic-panel-1",
+    "title": "Extra Engraved Acrylic Panel",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>An extra swappable, custom-engraved 3mm clear cast acrylic panel (150×200 mm portrait/arch or 150×150 mm circle) delivered in a protective glassine sleeve so you can switch designs on your <em>Silahis</em> wooden base anytime.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44808443756605",
+          "title": "Default Title",
+          "sku": "ADD-ACRYLIC-EXT",
+          "price": "699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8183588716605",
+    "handle": "silahis-memory-lamp-2",
+    "title": "Silahis: Memory Lamp",
+    "status": "DRAFT",
+    "productType": "Memory Lamp",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "bestseller",
+      "memory-lamp",
+      "personalized",
+      "silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Your favorite portrait transformed into clean, minimalist line-art and laser-engraved on crystal-clear optical acrylic set in a warm handcrafted wood base. Includes an inline dimmer with three light temperatures (Sinag 3000K Warm White, Aninag 2200K Soft Amber, and Tanglaw 4500K Daylight) and a 24-hour digital artist proof before engraving.</p><ul>\n<li>\n<strong>Simula Edition (₱1,199):</strong> Engraved optical acrylic plaque, warm wooden LED base with 3-tone dimmer, and protective studio packaging.</li>\n<li>\n<strong>Hiraya Edition (₱1,499):</strong> Everything in Simula plus our signature engraved Kamagong Keepsake Box, gold-wax-sealed <em>Liham ng Alaala</em> dedication letter, and MARAHUYO99 next-order voucher.</li>\n<li>\n<strong>Privacy-First Care:</strong> All uploaded customer portraits are permanently deleted after delivery.</li>\n</ul>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Simula Edition",
+          "Hiraya Edition"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44836069998653",
+          "title": "Simula Edition",
+          "sku": "MS-SIL-SIMULA",
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Simula Edition"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44836070031421",
+          "title": "Hiraya Edition",
+          "sku": "MS-SIL-HIRAYA",
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya Edition"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8183588749373",
+    "handle": "gunita-living-memory-set-of-6",
+    "title": "Gunita: Living Memory (Set of 6)",
+    "status": "DRAFT",
+    "productType": "AR Photo Magnets",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "gunita",
+      "personalized",
+      "photo-magnets",
+      "webar"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Tactile, archival photo magnets powered by instant WebAR—scan with any smartphone camera to watch your cherished video clip play with full audio right over the print, with zero app downloads required.</p><ul>\n<li>\n<strong>Standard Set of 6 (₱699):</strong> Six square 2.5\" × 2.5\" matte-laminated WebAR photo magnets with complimentary video hosting and 24-hour digital proof.</li>\n<li>\n<strong>Large Format Set of 6 (₱899):</strong> Six oversized 3.5\" × 3.5\" display magnets with reinforced magnetic backing and gift-ready sleeve.</li>\n<li>\n<strong>Privacy-First Care:</strong> Source video and photo files are encrypted and purged after delivery.</li>\n</ul>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Format",
+        "values": [
+          "Standard Set (2.5 in)",
+          "Large Format Set (3.5 in)"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44836070064189",
+          "title": "Standard Set (2.5 in)",
+          "sku": "MS-GUN-STD6",
+          "price": "699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Standard Set (2.5 in)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44836070096957",
+          "title": "Large Format Set (3.5 in)",
+          "sku": "MS-GUN-LRG6",
+          "price": "899.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Large Format Set (3.5 in)"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8183588880445",
+    "handle": "signature-kamagong-keepsake-box",
+    "title": "Signature Kamagong Keepsake Box",
+    "status": "DRAFT",
+    "productType": "Keepsake Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "addons",
+      "gift-ready",
+      "keepsake-box",
+      "packaging"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Solid dark Kamagong-toned wood presentation box laser-engraved with the Marahuyo Studio sunburst crest and finished with a champagne-gold satin ribbon. Custom-fitted to cradle any Silahis Memory Lamp or Gunita Magnet Set for effortless gifting.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44836071309373",
+          "title": "Default Title",
+          "sku": "MS-ADD-BOX",
+          "price": "399.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8183588913213",
+    "handle": "sampaguita-scented-card-letter-set",
+    "title": "Sampaguita Scented Card & Letter Set",
+    "status": "DRAFT",
+    "productType": "Keepsake Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "addons",
+      "gift-ready",
+      "letter-set",
+      "stationery"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Heavyweight deckle-edge cotton stationery infused with delicate Sampaguita floral notes, printed with your personal dedication message and hand-sealed in metallic antique gold wax.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44836071342141",
+          "title": "Default Title",
+          "sku": "MS-ADD-LETTER",
+          "price": "79.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8184994529341",
+    "handle": "pahina-memory-booklet",
+    "title": "Pahina: Memory Booklet",
+    "status": "ACTIVE",
+    "productType": "Memory Booklet",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "hero-keepsake",
+      "pahina"
+    ],
+    "templateSuffix": "pahina",
+    "descriptionHtml": "<p><strong>Kwentong walang wakas, alaalang walang kupas.</strong> Pahina is a palm-sized, 3D-printed keepsake booklet with a customizable cover color and gold lettering. Inside, removable cream photo-slide frames are hinged together and pull out accordion-style, turning a pocket-sized object into your story album.</p>\n<h3>Choose your slides</h3>\n<ul>\n<li><strong>6, 9 or 12 photo slots</strong>, each holding one of your photos</li>\n<li>Need more? Add extra slides for ₱99 each</li>\n</ul>\n<h3>What's inside each edition</h3>\n<h4>Diwa Edition (Basic)</h4>\n<ul>\n<li>Basic packaging</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>3D-printed booklet cover</li>\n<li>6 pcs 3D-printed photo slots</li>\n<li>6 pcs photos</li>\n</ul>\n<h4>Tala Edition (Plus)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>3D-printed booklet cover</li>\n<li>9 pcs 3D-printed photo slots</li>\n<li>6 + 3 extra pcs photos</li>\n</ul>\n<h4>Hiraya Edition (Premium)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>3D-printed booklet cover</li>\n<li>12 pcs 3D-printed photo slots</li>\n<li>6 + 6 extra pcs photos</li>\n<li>1 WebAR replacement photo</li>\n<li>Free gift from Marahuyo Studio</li>\n</ul>\n<h3>Made to order</h3>\n<p>Handcrafted by local Filipino artists: 3–7 business days to make, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on.</p>\n<p>Free nationwide shipping on every order.</p>",
+    "seo": {
+      "title": "Pahina: Memory Booklet | Marahuyo Studio",
+      "description": "A palm-sized 3D-printed keepsake booklet with removable photo slides that pull out accordion-style. Diwa, Tala and Hiraya editions, 6, 9 or 12 slides, from ₱1,499."
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Diwa (Basic)",
+          "Hiraya (Premium)",
+          "Tala (Plus)"
+        ]
+      },
+      {
+        "name": "Slides",
+        "values": [
+          "6 Slides",
+          "9 Slides",
+          "12 Slides"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-closed.png?v=1797254170",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png?v=1797254170",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-stack.png?v=1797254170",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-stage.png?v=1797254168",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44847459467325",
+          "title": "Diwa (Basic) / 6 Slides",
+          "sku": null,
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Slides",
+              "value": "6 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44847459500093",
+          "title": "Hiraya (Premium) / 6 Slides",
+          "sku": null,
+          "price": "1599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Slides",
+              "value": "6 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44847500034109",
+          "title": "Diwa (Basic) / 9 Slides",
+          "sku": null,
+          "price": "1699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Slides",
+              "value": "9 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44847500066877",
+          "title": "Diwa (Basic) / 12 Slides",
+          "sku": null,
+          "price": "1899.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Slides",
+              "value": "12 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44847500099645",
+          "title": "Hiraya (Premium) / 9 Slides",
+          "sku": null,
+          "price": "1799.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Slides",
+              "value": "9 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44847500132413",
+          "title": "Hiraya (Premium) / 12 Slides",
+          "sku": null,
+          "price": "1999.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Slides",
+              "value": "12 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44977622810685",
+          "title": "Tala (Plus) / 6 Slides",
+          "sku": "MRH-PAH-TAL-6",
+          "price": "1549.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            },
+            {
+              "name": "Slides",
+              "value": "6 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44977622843453",
+          "title": "Tala (Plus) / 9 Slides",
+          "sku": "MRH-PAH-TAL-9",
+          "price": "1749.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            },
+            {
+              "name": "Slides",
+              "value": "9 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44977622876221",
+          "title": "Tala (Plus) / 12 Slides",
+          "sku": "MRH-PAH-TAL-12",
+          "price": "1949.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            },
+            {
+              "name": "Slides",
+              "value": "12 Slides"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Pahina: Memory Booklet | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "A palm-sized 3D-printed keepsake booklet with removable photo slides that pull out accordion-style. Diwa, Tala and Hiraya editions, 6, 9 or 12 slides, from ₱1,499."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185047416893",
+    "handle": "pahina-photo-slide-only",
+    "title": "Pahina Photo Slide Only",
+    "status": "ACTIVE",
+    "productType": "Pahina Slide",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "pahina",
+      "pahina-slide"
+    ],
+    "templateSuffix": "pahina-slide",
+    "descriptionHtml": "<p>A blank 3D-printed slide frame sized for your Pahina: Memory Booklet. Add as many as you need to give your story more pages.</p><p>Sold per piece.</p>",
+    "seo": {
+      "title": "Pahina Photo Slide Only | Marahuyo Studio",
+      "description": "Blank 3D-printed slide frame sized for Pahina: Memory Booklet. ₱59 per piece."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/pahina-official-slide-only.png?v=1797256169",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44848111714365",
+          "title": "Default Title",
+          "sku": null,
+          "price": "59.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Pahina Photo Slide Only | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Blank 3D-printed slide frame sized for Pahina: Memory Booklet. ₱59 per piece."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185047515197",
+    "handle": "pahina-photo-slide-regular-photo",
+    "title": "Pahina Photo Slide + Regular Photo",
+    "status": "ACTIVE",
+    "productType": "Pahina Slide",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "pahina",
+      "pahina-slide"
+    ],
+    "templateSuffix": "pahina-slide",
+    "descriptionHtml": "<p>Your photo, custom printed and mounted inside a 3D-printed slide made for your Pahina: Memory Booklet.</p><p>Upload your photo on this page before adding to cart. Sold per piece.</p>",
+    "seo": {
+      "title": "Pahina Photo Slide + Regular Photo | Marahuyo Studio",
+      "description": "Custom printed regular photo mounted in a 3D-printed Pahina slide. ₱99 per piece."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/pahina-official-slide-regular-photo.png?v=1797256169",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44848112238653",
+          "title": "Default Title",
+          "sku": null,
+          "price": "99.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Pahina Photo Slide + Regular Photo | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Custom printed regular photo mounted in a 3D-printed Pahina slide. ₱99 per piece."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185047580733",
+    "handle": "pahina-photo-slide-webar-photo",
+    "title": "Pahina Photo Slide + WebAR Photo",
+    "status": "ACTIVE",
+    "productType": "Pahina Slide",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "add-on",
+      "pahina",
+      "pahina-slide",
+      "webar"
+    ],
+    "templateSuffix": "pahina-slide",
+    "descriptionHtml": "<p>A scannable WebAR living photo mounted inside a 3D-printed slide made for your Pahina: Memory Booklet. Scan it to unlock a video memory.</p><p>Upload your photo and a short video on this page before adding to cart. Sold per piece.</p>",
+    "seo": {
+      "title": "Pahina Photo Slide + WebAR Photo | Marahuyo Studio",
+      "description": "Scannable WebAR living photo in a 3D-printed Pahina slide that unlocks a video memory. ₱119 per piece."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/pahina-official-slide-webar-photo.png?v=1797256169",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44848112762941",
+          "title": "Default Title",
+          "sku": null,
+          "price": "119.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Pahina Photo Slide + WebAR Photo | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Scannable WebAR living photo in a 3D-printed Pahina slide that unlocks a video memory. ₱119 per piece."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185688293437",
+    "handle": "silahis-bamboo-memory-lamp",
+    "title": "Silahis: Bamboo Memory Lamp",
+    "status": "DRAFT",
+    "productType": "Memory Lamp",
+    "vendor": "Marahuyo Studio",
+    "tags": [],
+    "templateSuffix": "silahis",
+    "descriptionHtml": "<p><strong>Bawat alaala, may tahanan.</strong> Silahis means ray of light. It is Marahuyo Studio's flagship glowing centerpiece: a 3.0 mm clear cast acrylic plaque, custom vector laser-engraved with your portrait, pet or milestone illustration, set on a locally crafted Philippine bamboo base.</p><h3>Make it yours</h3><ul>\n<li>\n<strong>Base design:</strong> Bamboo Series bases in five designs: Arko (Half-Split), Duyan (Cross Cradle), Bigkis (Rattan-Bound Trio), Haligi (Round Node Pedestal) or Bakod (Bamboo Fence)</li>\n<li>\n<strong>Acrylic style:</strong> Standard Shape (Signature Arch, Rounded Rectangle or Circle, 14.8 × 19.8 cm) or a Custom Silhouette outlined cutout</li>\n<li>\n<strong>Light color:</strong> Soft Amber, White or Ice Blue</li>\n<li>\n<strong>Stain finish:</strong> Natural Satin, Warm Narra or Kamagong Espresso</li>\n<li>\n<strong>Universal 120 × 12 mm slot:</strong> swap or add new plaques anytime</li>\n</ul><h3>Choose your edition</h3><ul>\n<li>\n<strong>Diwa Edition (Basic):</strong> ₱1,199 standard shape, ₱1,299 custom silhouette. Microfiber cleaning cloth, custom kraft mailer box with protective wrap, shredded paper and tissue, care and setup guide, Liham ng Alaala card, thank-you card with MARAHUYO99 QR voucher tag, logo sticker and kraft string.</li>\n<li>\n<strong>Hiraya Edition (Premium):</strong> ₱1,499 standard shape, ₱1,599 custom silhouette. Upgraded base, thick microfiber cloth, Kamagong Espresso premium rigid keepsake box, satin ribbon, wax-sealed Sampaguita scented card, product definition, care guide, Liham ng Alaala card, MARAHUYO99 QR voucher tag, logo sticker and perfume spray.</li>\n</ul><p>Free shipping nationwide.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Diwa (Basic)",
+          "Hiraya (Premium)"
+        ]
+      },
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      },
+      {
+        "name": "Acrylic Style",
+        "values": [
+          "Standard Shape",
+          "Custom Silhouette"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44853480489021",
+          "title": "Diwa (Basic) / Soft Amber / Standard Shape",
+          "sku": null,
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44853480521789",
+          "title": "Diwa (Basic) / White / Standard Shape",
+          "sku": null,
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44853480554557",
+          "title": "Diwa (Basic) / Ice Blue / Standard Shape",
+          "sku": null,
+          "price": "1199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44853480587325",
+          "title": "Hiraya (Premium) / Soft Amber / Standard Shape",
+          "sku": null,
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44853480620093",
+          "title": "Hiraya (Premium) / White / Standard Shape",
+          "sku": null,
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44853480652861",
+          "title": "Hiraya (Premium) / Ice Blue / Standard Shape",
+          "sku": null,
+          "price": "1499.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Standard Shape"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140402237",
+          "title": "Diwa (Basic) / Soft Amber / Custom Silhouette",
+          "sku": null,
+          "price": "1299.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140435005",
+          "title": "Diwa (Basic) / White / Custom Silhouette",
+          "sku": null,
+          "price": "1299.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140467773",
+          "title": "Diwa (Basic) / Ice Blue / Custom Silhouette",
+          "sku": null,
+          "price": "1299.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140500541",
+          "title": "Hiraya (Premium) / Soft Amber / Custom Silhouette",
+          "sku": null,
+          "price": "1599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140533309",
+          "title": "Hiraya (Premium) / White / Custom Silhouette",
+          "sku": null,
+          "price": "1599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140566077",
+          "title": "Hiraya (Premium) / Ice Blue / Custom Silhouette",
+          "sku": null,
+          "price": "1599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            },
+            {
+              "name": "Acrylic Style",
+              "value": "Custom Silhouette"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832505405",
+    "handle": "5v-usb-wall-adapter-plug",
+    "title": "Optional 5V USB Wall Adapter Plug",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Parts",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A compact 5V DC wall plug for plugging a Silahis lamp straight into a standard Philippine outlet.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-usb-adapter.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139288125",
+          "title": "Default Title",
+          "sku": "MRH-ADD-USB",
+          "price": "99.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832538173",
+    "handle": "plain-acrylic-glass-replacement",
+    "title": "Plain Acrylic Glass Replacement (Blank Cut)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Parts",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A laser-cut blank 3.0 mm clear cast acrylic plaque, 14.8 × 19.8 cm, with the universal 120 × 12 mm bottom tab. Fits any Marahuyo base.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-plain-acrylic.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139320893",
+          "title": "Default Title",
+          "sku": "MRH-ADD-ACR-PLN",
+          "price": "199.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832570941",
+    "handle": "silahis-bamboo-desk-edition",
+    "title": "Silahis: Bamboo Scroll + Pen Holder Desk Edition",
+    "status": "ACTIVE",
+    "productType": "Memory Lamp",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Bamboo Series",
+      "Free Shipping",
+      "Hiraya",
+      "Memory Lamp",
+      "Silahis"
+    ],
+    "templateSuffix": "silahis",
+    "descriptionHtml": "<p>The Hiraya Desk Edition of <strong>Silahis: Memory Lamp</strong>: your custom laser-engraved 3.0 mm clear cast acrylic plaque set on a handcrafted Philippine bamboo scroll base with a built-in pen holder. A glowing keepsake that works on a desk every day.</p><ul>\n<li>Light colors: Soft Amber, White or Ice Blue</li>\n<li>Stain finishes: Natural Satin, Warm Narra or Kamagong Espresso</li>\n<li>Universal 120 × 12 mm slot, so you can swap or add plaques anytime</li>\n<li>Hiraya Edition packaging: Kamagong Espresso premium rigid keepsake box, wax-sealed Sampaguita scented card, upgraded microfiber cloth, Liham ng Alaala card and MARAHUYO99 QR voucher tag</li>\n<li>Pre-launch promo: free nationwide shipping on orders placed until 31 January 2027.</li>\n</ul>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Hiraya (Premium)"
+        ]
+      },
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-bamboo-desk-edition.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139353661",
+          "title": "Hiraya (Premium) / Soft Amber",
+          "sku": "MRH-SLH-DESK-1",
+          "price": "1699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139386429",
+          "title": "Hiraya (Premium) / White",
+          "sku": "MRH-SLH-DESK-2",
+          "price": "1699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139419197",
+          "title": "Hiraya (Premium) / Ice Blue",
+          "sku": "MRH-SLH-DESK-3",
+          "price": "1699.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832603709",
+    "handle": "gunita-bamboo-photo-frame-bundle",
+    "title": "Gunita + Bamboo Photo Frame Bundle",
+    "status": "ACTIVE",
+    "productType": "Photo Frame Bundle",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Bamboo",
+      "Free Shipping",
+      "Gunita",
+      "Hiraya",
+      "WebAR"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A Hiraya Edition keepsake: one large WebAR Gunita print set in a handcrafted bamboo photo frame. Scan it with a phone camera to watch your video memory play on the photo.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Hiraya (Premium)"
+        ]
+      },
+      {
+        "name": "Print Size",
+        "values": [
+          "5R",
+          "A4"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-bamboo-frame.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139451965",
+          "title": "Hiraya (Premium) / 5R",
+          "sku": "MRH-GUN-FRM-1",
+          "price": "899.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Print Size",
+              "value": "5R"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139484733",
+          "title": "Hiraya (Premium) / A4",
+          "sku": "MRH-GUN-FRM-2",
+          "price": "999.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Print Size",
+              "value": "A4"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832636477",
+    "handle": "extra-bamboo-base-standard",
+    "title": "Extra Bamboo Base (Standard, Unengraved)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Bamboo",
+      "Parts",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A handcrafted Philippine bamboo base, pre-wired with a 5V LED strip, 5V USB cord and a 2 mm felt pad. Fits every Marahuyo acrylic plaque.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-bamboo-base.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139517501",
+          "title": "Soft Amber",
+          "sku": "MRH-ADD-BMB-STD-1",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139550269",
+          "title": "White",
+          "sku": "MRH-ADD-BMB-STD-2",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139583037",
+          "title": "Ice Blue",
+          "sku": "MRH-ADD-BMB-STD-3",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832669245",
+    "handle": "custom-engraved-bamboo-base",
+    "title": "Custom Laser-Engraved Bamboo Base",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Bamboo",
+      "Parts",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A handcrafted bamboo base with your own custom front laser engraving, pre-wired with a 5V LED strip and USB cord.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Stain Finish",
+        "values": [
+          "Natural Satin",
+          "Warm Narra",
+          "Kamagong Espresso"
+        ]
+      },
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-bamboo-base-engraved.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139615805",
+          "title": "Natural Satin / Soft Amber",
+          "sku": "MRH-ADD-BMB-CUS-1",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Natural Satin"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139648573",
+          "title": "Natural Satin / White",
+          "sku": "MRH-ADD-BMB-CUS-2",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Natural Satin"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139681341",
+          "title": "Natural Satin / Ice Blue",
+          "sku": "MRH-ADD-BMB-CUS-3",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Natural Satin"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139714109",
+          "title": "Warm Narra / Soft Amber",
+          "sku": "MRH-ADD-BMB-CUS-4",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Warm Narra"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139746877",
+          "title": "Warm Narra / White",
+          "sku": "MRH-ADD-BMB-CUS-5",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Warm Narra"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139779645",
+          "title": "Warm Narra / Ice Blue",
+          "sku": "MRH-ADD-BMB-CUS-6",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Warm Narra"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139812413",
+          "title": "Kamagong Espresso / Soft Amber",
+          "sku": "MRH-ADD-BMB-CUS-7",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Kamagong Espresso"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139845181",
+          "title": "Kamagong Espresso / White",
+          "sku": "MRH-ADD-BMB-CUS-8",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Kamagong Espresso"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139877949",
+          "title": "Kamagong Espresso / Ice Blue",
+          "sku": "MRH-ADD-BMB-CUS-9",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Stain Finish",
+              "value": "Kamagong Espresso"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832702013",
+    "handle": "extra-wooden-base-standard",
+    "title": "Extra Wooden Base (Standard, Unengraved)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Hardwood",
+      "Parts",
+      "Silahis"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>A standalone stained hardwood base, pre-wired with a 5V LED strip and USB cord. Fits every Marahuyo acrylic plaque.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Shape",
+        "values": [
+          "Classic Rectangle",
+          "Large Oval",
+          "Round Pedestal"
+        ]
+      },
+      {
+        "name": "Light Color",
+        "values": [
+          "Soft Amber",
+          "White",
+          "Ice Blue"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-addon-wooden-base.png?v=1797002252",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861139910717",
+          "title": "Classic Rectangle / Soft Amber",
+          "sku": "MRH-ADD-WD-STD-1",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Classic Rectangle"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139943485",
+          "title": "Classic Rectangle / White",
+          "sku": "MRH-ADD-WD-STD-2",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Classic Rectangle"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861139976253",
+          "title": "Classic Rectangle / Ice Blue",
+          "sku": "MRH-ADD-WD-STD-3",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Classic Rectangle"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140009021",
+          "title": "Large Oval / Soft Amber",
+          "sku": "MRH-ADD-WD-STD-4",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Large Oval"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140041789",
+          "title": "Large Oval / White",
+          "sku": "MRH-ADD-WD-STD-5",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Large Oval"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140074557",
+          "title": "Large Oval / Ice Blue",
+          "sku": "MRH-ADD-WD-STD-6",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Large Oval"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140107325",
+          "title": "Round Pedestal / Soft Amber",
+          "sku": "MRH-ADD-WD-STD-7",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Round Pedestal"
+            },
+            {
+              "name": "Light Color",
+              "value": "Soft Amber"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140140093",
+          "title": "Round Pedestal / White",
+          "sku": "MRH-ADD-WD-STD-8",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Round Pedestal"
+            },
+            {
+              "name": "Light Color",
+              "value": "White"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140172861",
+          "title": "Round Pedestal / Ice Blue",
+          "sku": "MRH-ADD-WD-STD-9",
+          "price": "449.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Shape",
+              "value": "Round Pedestal"
+            },
+            {
+              "name": "Light Color",
+              "value": "Ice Blue"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832734781",
+    "handle": "packaging-upgrade-diwa-to-hiraya",
+    "title": "Packaging Upgrade: Diwa to Hiraya",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Gift Upgrade",
+      "Packaging"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Upgrade any Diwa order, Gunita set or replacement part to the Kamagong Espresso premium rigid lid keepsake box, with ribbon and perfume spray.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pack-hiraya-box.png?v=1797213874",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861140598845",
+          "title": "Default Title",
+          "sku": "MRH-ADD-PKG",
+          "price": "299.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832767549",
+    "handle": "bamboo-photo-frame-upgrade",
+    "title": "Bamboo Photo Frame Upgrade",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Gift Upgrade",
+      "Gunita"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Frame a Gunita print in a handcrafted bamboo photo frame.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-temp-bamboo-frame.png?v=1797599992",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861140631613",
+          "title": "Default Title",
+          "sku": "MRH-ADD-FRAME",
+          "price": "399.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832800317",
+    "handle": "gunita-photo-magnets",
+    "title": "Gunita: Living Memory",
+    "status": "ACTIVE",
+    "productType": "Photo Magnets",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Free Shipping",
+      "Gunita",
+      "Photo Magnets",
+      "WebAR"
+    ],
+    "templateSuffix": "gunita",
+    "descriptionHtml": "<p><strong>Alaalang kay ganda, muling makakasama.</strong> Gunita: Living Memories is Marahuyo Studio's scannable living-memory photo line. Point a smartphone camera at your Gunita photo and your treasured video memory plays right on top of it, live, with WebAR. No app download required.</p>\n<p><em>Gunita</em> means recollection or cherished remembrance, bringing everyday photos back to life.</p>\n<h3>Choose your format</h3>\n<ul>\n<li><strong>Standard Set (6 pcs)</strong></li>\n<li><strong>Large Format Set (6 pcs)</strong></li>\n<li><strong>Design templates:</strong> Classic Polaroid, Minimalist Gold-Border, Vintage Filmstrip, Spotify Code, Full-Bleed Custom</li>\n</ul>\n<h3>What's inside each edition</h3>\n<h4>Diwa Edition (Basic)</h4>\n<ul>\n<li>Basic packaging</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>6 pcs WebAR photos</li>\n<li>2 pcs photo pouches</li>\n</ul>\n<h4>Tala Edition (Plus)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>6 + 3 extra pcs WebAR photos</li>\n<li>2 pcs photo pouches</li>\n</ul>\n<h4>Hiraya Edition (Premium)</h4>\n<ul>\n<li>Premium packaging upgrade</li>\n<li>Cushioning</li>\n<li>Marahuyo QR voucher code</li>\n<li>Product manual</li>\n<li>Personal note</li>\n<li>6 + 6 extra pcs WebAR photos</li>\n<li>4 pcs photo pouches</li>\n<li>Photo magnet upgrade</li>\n<li>Free gift from Marahuyo Studio</li>\n</ul>\n<h3>Made to order</h3>\n<p>Handcrafted by local Filipino artists: 3–7 business days to make, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on.</p>\n<p>Free nationwide shipping on every order.</p>",
+    "seo": {
+      "title": "Gunita: Living Memories | Scannable WebAR Photo Prints & Magnets",
+      "description": "Gunita: Living Memories by Marahuyo Studio. Scan the photo with your phone and your video memory plays on top of it, no app needed. Diwa glossy prints from ₱599, Hiraya rigid magnets from ₱799. Free nationwide shipping."
+    },
+    "options": [
+      {
+        "name": "Format",
+        "values": [
+          "Standard Set (6 pcs)",
+          "Large Format Set (6 pcs)"
+        ]
+      },
+      {
+        "name": "Edition",
+        "values": [
+          "Diwa (Basic)",
+          "Tala (Plus)",
+          "Hiraya (Premium)"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-shop-gunita-set.png?v=1796968507",
+              "width": 1024,
+              "height": 1024
+            }
+          }
+        },
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-phone-scan.png?v=1797004124",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861140664381",
+          "title": "Standard Set (6 pcs) / Diwa (Basic)",
+          "sku": "MRH-GUN-MAG-1",
+          "price": "599.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Standard Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140729917",
+          "title": "Large Format Set (6 pcs) / Diwa (Basic)",
+          "sku": "MRH-GUN-MAG-3",
+          "price": "799.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Large Format Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312363069",
+          "title": "Standard Set (6 pcs) / Tala (Plus)",
+          "sku": "MRH-GUN-TAL-1",
+          "price": "749.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Standard Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312395837",
+          "title": "Large Format Set (6 pcs) / Tala (Plus)",
+          "sku": "MRH-GUN-TAL-3",
+          "price": "949.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Large Format Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Tala (Plus)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312428605",
+          "title": "Standard Set (6 pcs) / Hiraya (Premium)",
+          "sku": "MRH-GUN-MAG-5",
+          "price": "799.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Standard Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/45100312461373",
+          "title": "Large Format Set (6 pcs) / Hiraya (Premium)",
+          "sku": "MRH-GUN-MAG-7",
+          "price": "999.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Format",
+              "value": "Large Format Set (6 pcs)"
+            },
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Gunita: Living Memories | Scannable WebAR Photo Prints & Magnets"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Gunita: Living Memories by Marahuyo Studio. Scan the photo with your phone and your video memory plays on top of it, no app needed. Diwa glossy prints from ₱599, Hiraya rigid magnets from ₱799. Free nationwide shipping."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832833085",
+    "handle": "gunita-photo-prints",
+    "title": "Gunita: Living Photo Prints",
+    "status": "DRAFT",
+    "productType": "Photo Prints",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Free Shipping",
+      "Gunita",
+      "Photo Prints",
+      "WebAR"
+    ],
+    "templateSuffix": "gunita",
+    "descriptionHtml": "<p>Budget-friendly <strong>Gunita</strong> photo prints on 260–300 gsm waterproof laminated paper. Scan one with a phone camera and your video memory plays right on top of the photo. No app needed.</p><ul>\n<li>Sets of 3 or 4 pieces</li>\n<li>Experience: WebAR Living Video, or Normal Photo (no AR) for ₱50 less on Diwa</li>\n<li>Templates: Classic Polaroid, Minimalist Gold-Border, Vintage Filmstrip, Song-Bar Layout, Full-Bleed Custom</li>\n<li>\n<strong>Diwa Edition:</strong> protective sleeve in a custom kraft mailer box, WebAR scan guide, Liham ng Alaala card, MARAHUYO99 QR voucher tag</li>\n<li>\n<strong>Hiraya Edition:</strong> Kamagong Espresso premium rigid lid box, wax-sealed Sampaguita scented card, perfume spray, WebAR scan guide, Liham ng Alaala card, MARAHUYO99 QR voucher tag</li>\n</ul>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Edition",
+        "values": [
+          "Diwa (Basic)",
+          "Hiraya (Premium)"
+        ]
+      },
+      {
+        "name": "Set Size",
+        "values": [
+          "Set of 3",
+          "Set of 4"
+        ]
+      },
+      {
+        "name": "Experience",
+        "values": [
+          "WebAR Living Video",
+          "Normal Photo (No AR)"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861140926525",
+          "title": "Diwa (Basic) / Set of 3 / WebAR Living Video",
+          "sku": "MRH-GUN-PRT-1",
+          "price": "349.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 3"
+            },
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140959293",
+          "title": "Diwa (Basic) / Set of 3 / Normal Photo (No AR)",
+          "sku": "MRH-GUN-PRT-2",
+          "price": "299.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 3"
+            },
+            {
+              "name": "Experience",
+              "value": "Normal Photo (No AR)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861140992061",
+          "title": "Diwa (Basic) / Set of 4 / WebAR Living Video",
+          "sku": "MRH-GUN-PRT-3",
+          "price": "399.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 4"
+            },
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141024829",
+          "title": "Diwa (Basic) / Set of 4 / Normal Photo (No AR)",
+          "sku": "MRH-GUN-PRT-4",
+          "price": "349.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Diwa (Basic)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 4"
+            },
+            {
+              "name": "Experience",
+              "value": "Normal Photo (No AR)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141057597",
+          "title": "Hiraya (Premium) / Set of 3 / WebAR Living Video",
+          "sku": "MRH-GUN-PRT-5",
+          "price": "549.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 3"
+            },
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141090365",
+          "title": "Hiraya (Premium) / Set of 3 / Normal Photo (No AR)",
+          "sku": "MRH-GUN-PRT-6",
+          "price": "549.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 3"
+            },
+            {
+              "name": "Experience",
+              "value": "Normal Photo (No AR)"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141123133",
+          "title": "Hiraya (Premium) / Set of 4 / WebAR Living Video",
+          "sku": "MRH-GUN-PRT-7",
+          "price": "549.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 4"
+            },
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141155901",
+          "title": "Hiraya (Premium) / Set of 4 / Normal Photo (No AR)",
+          "sku": "MRH-GUN-PRT-8",
+          "price": "549.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Edition",
+              "value": "Hiraya (Premium)"
+            },
+            {
+              "name": "Set Size",
+              "value": "Set of 4"
+            },
+            {
+              "name": "Experience",
+              "value": "Normal Photo (No AR)"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8185832865853",
+    "handle": "gunita-extra-photo-magnet",
+    "title": "Gunita: Living Memories Extra Photo Magnet (Per Piece)",
+    "status": "ACTIVE",
+    "productType": "Add-On",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "Add-On",
+      "Extra Memories",
+      "Gunita"
+    ],
+    "templateSuffix": null,
+    "descriptionHtml": "<p>Add one more rigid photo magnet to your <strong>Gunita: Living Memories</strong> set, in any of our five design templates: Classic Polaroid, Minimalist Gold-Border, Vintage Filmstrip, Spotify Code or Full-Bleed Custom.</p>\n<ul>\n<li>\n<strong>WebAR Living Video:</strong> ₱149 / pc. Scan it with a phone camera and your video memory plays on the photo, no app needed.</li>\n<li>\n<strong>Normal Photo (No AR):</strong> ₱119 / pc</li>\n</ul>\n<p>Also available from the cart and the Shop page. Pre-launch promo: free nationwide shipping on orders placed until 31 January 2027.</p>",
+    "seo": {
+      "title": null,
+      "description": null
+    },
+    "options": [
+      {
+        "name": "Experience",
+        "values": [
+          "WebAR Living Video",
+          "Normal Photo (No AR)"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": [
+        {
+          "alt": "",
+          "mediaContentType": "IMAGE",
+          "preview": {
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702",
+              "width": 1264,
+              "height": 848
+            }
+          }
+        }
+      ]
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/44861141188669",
+          "title": "WebAR Living Video",
+          "sku": "MRH-ADD-GMAG-1",
+          "price": "149.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Experience",
+              "value": "WebAR Living Video"
+            }
+          ],
+          "inventoryQuantity": 0
+        },
+        {
+          "id": "gid://shopify/ProductVariant/44861141221437",
+          "title": "Normal Photo (No AR)",
+          "sku": "MRH-ADD-GMAG-2",
+          "price": "119.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Experience",
+              "value": "Normal Photo (No AR)"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8197011767357",
+    "handle": "himig-memory-music-box",
+    "title": "Himig: Memory Music Box",
+    "status": "ACTIVE",
+    "productType": "Coming Soon",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "coming-soon",
+      "Himig",
+      "Marahuyo Studio"
+    ],
+    "templateSuffix": "coming-soon",
+    "descriptionHtml": "<p><em>Himig</em> means melody. A handcrafted wooden music box with your portrait or a short dedication laser-engraved on the lid, so every time it opens, a memory plays along.</p>\n<p><strong>What we're working on</strong></p>\n<ul>\n<li>Wind-up music box with a laser-engraved lid</li>\n<li>Portrait line art from your photo, in the same style as our Silahis lamps</li>\n<li>Choice of wood stains to match your Marahuyo keepsakes</li>\n</ul>",
+    "seo": {
+      "title": "Himig: Memory Music Box (Coming Soon) | Marahuyo Studio",
+      "description": "Coming soon from Marahuyo Studio: a handcrafted wooden music box with your portrait engraved on the lid. Join the list to hear first when it launches."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/45026659729469",
+          "title": "Default Title",
+          "sku": null,
+          "price": "0.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Himig: Memory Music Box (Coming Soon) | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Coming soon from Marahuyo Studio: a handcrafted wooden music box with your portrait engraved on the lid. Join the list to hear first when it launches."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8197011800125",
+    "handle": "lakbay-memory-map-lamp",
+    "title": "Lakbay: Memory Map Lamp",
+    "status": "ACTIVE",
+    "productType": "Coming Soon",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "coming-soon",
+      "Lakbay",
+      "Marahuyo Studio",
+      "Memory Lamp"
+    ],
+    "templateSuffix": "coming-soon",
+    "descriptionHtml": "<p><em>Lakbay</em> means journey. A glowing acrylic plaque engraved with the map of a place that matters: where you met, your hometown or your first home, marked with its name and coordinates.</p>\n<p><strong>What we're working on</strong></p>\n<ul>\n<li>3.0 mm clear acrylic map plaque that lights up like our Silahis lamps</li>\n<li>Your place's name, date and coordinates engraved below the map</li>\n<li>Fits the universal 120 × 12 mm slot, so it works with Marahuyo bases you already own</li>\n</ul>",
+    "seo": {
+      "title": "Lakbay: Memory Map Lamp (Coming Soon) | Marahuyo Studio",
+      "description": "Coming soon from Marahuyo Studio: a glowing acrylic lamp engraved with the map of a place that matters to you. Join the list to hear first when it launches."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/45026659762237",
+          "title": "Default Title",
+          "sku": null,
+          "price": "0.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Lakbay: Memory Map Lamp (Coming Soon) | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Coming soon from Marahuyo Studio: a glowing acrylic lamp engraved with the map of a place that matters to you. Join the list to hear first when it launches."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gid://shopify/Product/8197011832893",
+    "handle": "tanda-baybayin-name-keychain",
+    "title": "Tanda: Baybayin Name Keychain",
+    "status": "ACTIVE",
+    "productType": "Coming Soon",
+    "vendor": "Marahuyo Studio",
+    "tags": [
+      "coming-soon",
+      "Marahuyo Studio",
+      "Tanda"
+    ],
+    "templateSuffix": "coming-soon",
+    "descriptionHtml": "<p><em>Tanda</em> means remembrance. A small wooden keychain laser-engraved with a name in Baybayin on one side and the Latin spelling on the other: a keepsake you can carry every day.</p>\n<p><strong>What we're working on</strong></p>\n<ul>\n<li>Laser-engraved wooden tag with your name in Baybayin</li>\n<li>Latin-letter spelling on the back so everyone can read it</li>\n<li>A pocket-sized gift that pairs with any Marahuyo keepsake</li>\n</ul>",
+    "seo": {
+      "title": "Tanda: Baybayin Name Keychain (Coming Soon) | Marahuyo Studio",
+      "description": "Coming soon from Marahuyo Studio: a laser-engraved wooden keychain with a name written in Baybayin. Join the list to hear first when it launches."
+    },
+    "options": [
+      {
+        "name": "Title",
+        "values": [
+          "Default Title"
+        ]
+      }
+    ],
+    "media": {
+      "nodes": []
+    },
+    "variants": {
+      "nodes": [
+        {
+          "id": "gid://shopify/ProductVariant/45026659795005",
+          "title": "Default Title",
+          "sku": null,
+          "price": "0.00",
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ],
+          "inventoryQuantity": 0
+        }
+      ]
+    },
+    "metafields": {
+      "nodes": [
+        {
+          "namespace": "global",
+          "key": "title_tag",
+          "type": "string",
+          "value": "Tanda: Baybayin Name Keychain (Coming Soon) | Marahuyo Studio"
+        },
+        {
+          "namespace": "global",
+          "key": "description_tag",
+          "type": "string",
+          "value": "Coming soon from Marahuyo Studio: a laser-engraved wooden keychain with a name written in Baybayin. Join the list to hear first when it launches."
+        }
+      ]
+    }
+  }
+]

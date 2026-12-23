@@ -1,0 +1,148 @@
+{%- comment -%}
+  Pahina: Memory Booklet showcase page (/pages/pahina-memory-booklet, template suffix "pahina").
+  Espresso hero with the "Flip through Pahina" slide flipper and WebAR scan preview; cream
+  "Two Ways to Keep a Memory" edition toggle (Diwa vs Hiraya); espresso closing CTA; a sticky
+  Customize bar on phones. Every Customize button goes to the Pahina product, falling back to
+  its planned address until that product exists.
+{%- endcomment -%}
+{%- liquid
+  assign pahina_product_url = all_products['pahina-memory-booklet'].url | default: '/products/pahina-memory-booklet'
+  assign pahina_p = all_products['pahina-memory-booklet']
+  assign min_diwa = 139900
+  assign min_hiraya = 159900
+  assign seen_diwa = false
+  assign seen_hiraya = false
+  for v in pahina_p.variants
+    if v.option1 contains 'Diwa'
+      if seen_diwa == false or v.price < min_diwa
+        assign min_diwa = v.price
+        assign seen_diwa = true
+      endif
+    elsif v.option1 contains 'Hiraya'
+      if seen_hiraya == false or v.price < min_hiraya
+        assign min_hiraya = v.price
+        assign seen_hiraya = true
+      endif
+    endif
+  endfor
+  assign price_diwa = min_diwa | money_without_trailing_zeros
+
+  comment
+    Slide photos: the merchant's own family photos in Files (marahuyo-family-1 to 8.jpg). Pick a photo on any slide's image block to replace one.
+  endcomment
+  assign fallback_book = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
+  assign s_fam1 = images['marahuyo-family-1.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam2 = images['marahuyo-family-2.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam3 = images['marahuyo-family-3.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam4 = images['marahuyo-family-4.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam5 = images['marahuyo-family-5.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam6 = images['marahuyo-family-6.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam7 = images['marahuyo-family-7.jpg'] | image_url: width: 900 | default: fallback_book
+  assign s_fam8 = images['marahuyo-family-8.jpg'] | image_url: width: 900 | default: fallback_book
+  assign pk_open = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: fallback_book
+  assign pk_closed = images['marahuyo-pahina-closed.png'] | image_url: width: 1200 | default: fallback_book
+-%}
+
+{%- comment -%} Hero in the shared keepsake format (Silahis · Gunita · Pahina): the real booklet photo on a stage (Closed / Open), then eyebrow, gold title, italic tagline, intro, from-price, buttons and checks. The slide flipper follows right under it. {%- endcomment -%}
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', padding: 'pt-6 pb-10 md:pt-8 md:pb-12 lg:pt-4 lg:pb-8', attributes: 'aria-labelledby="pahina-heading"' %}
+  <div class="mh-kp-grid relative mx-auto w-full max-w-page px-margin" data-pk-stage data-view="open">
+    <p class="mh-kp-watermark" aria-hidden="true">{{ 'mh.pahina.watermark' | t }}</p>
+    <div class="mh-kp-copy">
+      {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh.pahina.hero_overline' | t -}}{% endblock %}
+      {% block 'heading', tag: 'h1', variant: 'xl', class: 'mh-kp-title text-gilt text-balance', attributes: 'id="pahina-heading"' %}{{- 'mh.pahina.title' | t -}}{% endblock %}
+      {% block 'heading', tag: 'p', variant: 'md', class: 'mh-kp-tagline' %}{{- 'mh.pahina.tagline' | t -}}{% endblock %}
+      {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{- 'mh.pahina.intro' | t -}}{% endblock %}
+      <p class="mh-kp-price" data-price>
+        {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.pahina.from_price' | t: price: price_diwa }}{% endblock %}
+        <span class="text-gilt" aria-hidden="true">•</span>
+        {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{- 'mh.common.free_shipping' | t -}}{% endblock %}
+      </p>
+      <div class="mh-kp-ctas">
+        {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}{{- 'mh.pahina.cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+        {% block 'button', url: '#mh-editions', attributes: 'data-cmp-go="hiraya"', variant: 'button-outline', class: 'mh-kp-cta' %}{{- 'mh.pahina.secondary_cta' | t -}}{% endblock %}
+      </div>
+      <ul role="list" class="mh-kp-checks">
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{- 'mh.pahina.chip_1' | t -}}{% endblock %}</li>
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{- 'mh.pahina.chip_2' | t -}}{% endblock %}</li>
+        <li><span aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{- 'mh.pahina.chip_3' | t -}}{% endblock %}</li>
+      </ul>
+    </div>
+
+    {%- comment -%} Stage: the real Pahina booklet photos. Closed / Open switch the photo; Flip the slides jumps to the flipper below. {%- endcomment -%}
+    <div class="mh-kp-visual">
+      <div class="mh-kp-stage">
+        <div class="mh-pk-shot" data-shot="open">{% block 'image', fallback_src: pk_open, fallback_width: 1264, fallback_height: 848, loading: 'eager', attributes: 'fetchpriority="high"', sizes: '(min-width: 1024px) 55vw, 100vw', alt: 'Pahina memory booklet open, with its photo slides fanned out', class: 'size-full object-cover' %}{% endblock %}</div>
+        <div class="mh-pk-shot" data-shot="closed">{% block 'image', fallback_src: pk_closed, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 55vw, 100vw', alt: 'Pahina memory booklet closed, with its engraved cover', class: 'size-full object-cover' %}{% endblock %}</div>
+        <div class="absolute inset-x-0 top-0 z-[5] flex p-3">
+          <div class="mh-kp-glass flex gap-1 p-1" role="group" aria-label="{{ 'mh.pahina.view_label' | t | escape }}">
+            <button type="button" class="mh-kp-pill" data-pk-view="open" aria-pressed="true">{{ 'mh.pahina.view_open' | t }}</button>
+            <button type="button" class="mh-kp-pill" data-pk-view="closed" aria-pressed="false">{{ 'mh.pahina.view_closed' | t }}</button>
+          </div>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 z-[5] flex items-center justify-between gap-3 p-3">
+          <p class="mh-kp-glass m-0 px-3 py-1.5 text-xs text-on-night">{{ 'mh.pahina.chip_2' | t }}</p>
+          <a href="#pahina-flip" class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#C5A059] px-5 text-sm font-semibold text-[#2B1E16] no-underline hover:bg-[#D4B36E]">{{ 'mh.pahina.flip_cta' | t }} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.currentScript.previousElementSibling;
+      root?.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-pk-view]');
+        if (!b) return;
+        root.dataset.view = b.dataset.pkView;
+        root.querySelectorAll('[data-pk-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      });
+    })();
+  </script>
+{% endblock %}
+
+{%- comment -%} Unified keepsake page, block 2: choose 6, 9 or 12 slides. The viewer below shows that many slides (snippets/mh-pdp-6block). {%- endcomment -%}
+{% render 'mh-pdp-6block', product: pahina_p, key: 'pah', studio: pahina_product_url, part: 'proof' %}
+
+{%- comment -%} Slide-by-slide viewer and WebAR scan preview. Slides pull out accordion-style; Pahina never turns pages. {%- endcomment -%}
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night border-t border-gilt/15', padding: 'py-10 md:py-12', attributes: 'id="pahina-flip" aria-labelledby="pahina-flip-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin text-center">
+    {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{ 'mh.pahina.flip_eyebrow' | t }}{% endblock %}
+    {% block 'heading', tag: 'h2', variant: 'lg', class: 'mt-2 text-3xl text-[#F8F4EE] md:text-4xl', attributes: 'id="pahina-flip-heading"' %}{{ 'mh.pahina.flip_heading' | t }}{% endblock %}
+      <div class="mx-auto mt-6 w-full max-w-[34rem]">
+        {%- capture flipper_attrs -%}role="region" aria-roledescription="carousel" aria-label="{{ 'mh.pahina.flipper_label' | t | escape }}"{%- endcapture -%}
+        {% block 'pahina-flipper', id: 'pahina-hero', attributes: flipper_attrs %}
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam1, fallback_width: 740, fallback_height: 960, loading: 'eager', alt: 'Baby in a white cap resting against a big teddy bear', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 1 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam2, fallback_width: 500, fallback_height: 1000, loading: 'lazy', alt: 'Grandmother holding her baby grandson at the front door', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 2 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam3, fallback_width: 750, fallback_height: 1000, loading: 'lazy', alt: 'Little boy laughing as he climbs a tree', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 3 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam4, fallback_width: 872, fallback_height: 1000, loading: 'lazy', alt: 'Family gathered for a birthday party', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 4 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam5, fallback_width: 750, fallback_height: 1000, loading: 'lazy', alt: 'Grandmother pinning a ribbon on her grandson at his school recognition day', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 5 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam6, fallback_width: 1000, fallback_height: 1000, loading: 'lazy', alt: 'Mother and son selfie with a peace sign', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 6 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam7, fallback_width: 1000, fallback_height: 791, loading: 'lazy', alt: 'Mother and son cuddled close in a bedtime selfie', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 7 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam8, fallback_width: 563, fallback_height: 1000, loading: 'lazy', alt: 'Son in a red jacket cheek to cheek with his mother', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 8 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam1, fallback_width: 740, fallback_height: 960, loading: 'lazy', alt: 'Baby in a white cap resting against a big teddy bear', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 9 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam2, fallback_width: 500, fallback_height: 1000, loading: 'lazy', alt: 'Grandmother holding her baby grandson at the front door', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 10 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam3, fallback_width: 750, fallback_height: 1000, loading: 'lazy', alt: 'Little boy laughing as he climbs a tree', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 11 }}</figcaption></figure>
+          <figure data-slide class="mh-pf-slide">{% block 'image', fallback_src: s_fam4, fallback_width: 872, fallback_height: 1000, loading: 'lazy', alt: 'Family gathered for a birthday party', class: '' %}{% endblock %}<figcaption>{{ 'mh.pahina.slide_n' | t: number: 12 }}</figcaption></figure>
+        {% endblock %}
+        {% block 'text', variant: 'sm', class: 'mt-3 text-center text-xs text-on-night-secondary' %}{{- 'mh.pahina.flip_hint' | t -}}{% endblock %}
+      </div>
+  </div>
+{% endblock %}
+
+{%- comment -%} Unified keepsake page, blocks 3–6: what goes into it, editions, add-ons, stories, guide and FAQ (snippets/mh-pdp-6block). {%- endcomment -%}
+{% render 'mh-pdp-6block', product: pahina_p, key: 'pah', studio: pahina_product_url, part: 'rest' %}
+
+{%- comment -%} Closing: espresso band with the sunburst, brand line and the gold Customize pill. Extra bottom padding on phones clears the sticky bar. {%- endcomment -%}
+{% block 'container', class: 'relative isolate overflow-hidden scheme-night', padding: 'pt-20 pb-32 md:pb-20', attributes: 'aria-labelledby="pahina-closing-heading"' %}
+  <div class="mx-auto flex w-full max-w-2xl flex-col items-center gap-5 px-margin text-center">
+    {%- render 'marahuyo-sunburst', class: 'h-10 w-28 text-gilt' -%}
+    {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight text-balance text-gilt md:text-6xl', attributes: 'id="pahina-closing-heading"' %}{{- 'mh.pahina.closing_heading' | t -}}{% endblock %}
+    {% block 'text', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh.pahina.closing_body' | t -}}{% endblock %}
+    {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'group mt-2 inline-flex h-13 items-center gap-2 rounded-full px-9 text-sm font-semibold shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}
+      {{- 'mh.pahina.cta' | t -}}<span class="inline-flex size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
+    {% endblock %}
+  </div>
+{% endblock %}
+
+{%- comment -%} Pinned Personalize My Order bar on phones and tablets (shared snippet). {%- endcomment -%}
+{%- assign pah_name = 'mh.pahina.sticky_name' | t -%}
+{% render 'mh-sticky-cta', name: pah_name, price: price_diwa, url: pahina_product_url %}

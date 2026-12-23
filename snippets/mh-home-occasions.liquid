@@ -1,0 +1,63 @@
+{%- doc -%}
+  Home "Find a keepsake by occasion": four photo tiles (anniversary, family, memorial, barkada & graduation),
+  each naming the best keepsake pair with a link to both keepsake pages. Copy: home.occ.* · Styles: marahuyo-product-unified.css
+{%- enddoc -%}
+{%- liquid
+  assign u_sil = all_products['silahis-memory-lamp'].url | default: '/collections/memory-lamp'
+  assign u_gun = all_products['gunita-photo-magnets'].url | default: '/collections/living-memories'
+  assign u_pah = pages['pahina-memory-booklet'].url | default: '/collections/memory-booklet'
+-%}
+{{ 'marahuyo-product-unified.css' | asset_url | stylesheet_tag }}
+<section class="mh-band mh-band--cream" aria-labelledby="mh-occ-h">
+  <div class="mh-band__in">
+    <div class="mh-band__head">
+      <p class="mh-band__kick">{{ 'home.occ.eyebrow' | t }}</p>
+      <h2 id="mh-occ-h" class="mh-band__title">{{ 'home.occ.heading' | t }}</h2>
+    </div>
+    <ul class="mh-occ" role="list">
+      {%- for n in (1..4) -%}
+        {%- liquid
+          case n
+            when 1
+              assign im = images['marahuyo-silahis-couple-lamp.png']
+              assign a = 'sil'
+              assign b = 'pah'
+            when 2
+              assign im = images['marahuyo-review-fridge-family.png']
+              assign a = 'sil'
+              assign b = 'gun'
+            when 3
+              assign im = images['marahuyo-hero-mom-son-lamp.png']
+              assign a = 'sil'
+              assign b = 'pah'
+            else
+              assign im = images['marahuyo-pahina-hero-extended.png']
+              assign a = 'gun'
+              assign b = 'pah'
+          endcase
+          assign pair = a | append: ',' | append: b | split: ','
+        -%}
+        <li class="mh-occ__card">
+          <div class="mh-occ__img">
+            {%- if im != blank -%}{{ im | image_url: width: 640 | image_tag: widths: '320,480,640', sizes: '(min-width: 768px) 24vw, 46vw', loading: 'lazy', alt: '' }}{%- endif -%}
+          </div>
+          <div class="mh-occ__body">
+            {%- assign kt = 'home.occ.t' | append: n -%}{%- assign km = 'home.occ.m' | append: n -%}{%- assign kg = 'home.occ.g' | append: n -%}
+            <h3 class="mh-occ__t">{{ kt | t }}</h3>
+            <p class="mh-occ__m">{{ km | t }}</p>
+            <span class="mh-occ__tag">{{ kg | t }}</span>
+            <span class="mh-occ__links">
+              {%- for k in pair -%}
+                {%- case k -%}
+                  {%- when 'sil' -%}<a href="{{ u_sil }}" class="mh-occ__link">Silahis <span aria-hidden="true">→</span></a>
+                  {%- when 'gun' -%}<a href="{{ u_gun }}" class="mh-occ__link">Gunita <span aria-hidden="true">→</span></a>
+                  {%- else -%}<a href="{{ u_pah }}" class="mh-occ__link">Pahina <span aria-hidden="true">→</span></a>
+                {%- endcase -%}
+              {%- endfor -%}
+            </span>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>

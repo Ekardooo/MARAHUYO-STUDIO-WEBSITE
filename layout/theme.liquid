@@ -1,0 +1,792 @@
+<!doctype html>
+{%- comment -%} dir comes from the platform (request.locale.direction); never derive it from a theme-local RTL language list. {%- endcomment -%}
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+  <head>
+    {%- comment -%} The import map must precede the first module script, so it stays first in the head. {%- endcomment -%}
+    {% render 'import-map' %}
+    {% render 'meta-tags' %}
+    {{ 'styles.min.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'theme-styles' %}
+
+    {% render 'lcp-preload' %}
+
+    {%- comment -%}
+      Standard Actions configuration must register before content_for_header so
+      platform cart mutations use the theme handler instead of the full-page fallback.
+    {%- endcomment -%}
+    {% render 'standard-actions-config' %}
+
+    {{ content_for_header }}
+    {%- comment -%} Baybayin glyphs for the footer mark only; most devices ship no Baybayin font. {%- endcomment -%}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&display=swap">
+  </head>
+
+  <body class="flex flex-col min-h-svh bg-surface text-on-surface font-body antialiased">
+    {% render 'skip-link' %}
+    {%- comment -%} Gold announcement bar: one pre-launch promo line in its own text block so it can be reworded; bar background and text colour are the container's and text block's colour settings. Wraps on very narrow phones. {%- endcomment -%}
+    {% block 'container', tag: 'div', background: settings.announcement_bg, attributes: 'role="region" aria-label="Store announcement"' %}
+      <div class="mx-auto flex min-h-[30px] w-full max-w-page items-center justify-center px-margin py-1 text-center md:h-[28px] md:min-h-0 md:py-0">
+        {% block 'text', variant: 'sm', color: settings.announcement_text, class: 'text-[10.5px] font-medium leading-tight tracking-[0.02em] tabular-nums md:text-xs md:tracking-[0.04em]' %}{{- 'announcement.promo' | t -}}{% endblock %}
+      </div>
+    {% endblock %}
+    {% block 'header', class: 'sticky top-0 z-40 scheme-night [--scheme-night-bg:var(--color-header)] !bg-header/90 backdrop-blur-md backdrop-saturate-150 border-b border-gilt/25 [--icon-stroke-width:1.5]' %}
+      {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
+      {%- comment -%} Two-tier gallery header: utility icons, centred logo and account/cart on top; the navigation rail sits on its own row below on desktop. {%- endcomment -%}
+      <div class="mx-auto w-full max-w-page" data-header-nav-group>
+      <div class="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 md:h-[52px] md:gap-2 md:px-6 lg:h-[52px] lg:px-8 min-[1400px]:px-10">
+        <div class="flex shrink-0 items-center gap-0 justify-self-start">
+          {%- comment -%} Sheet 01B: phones show the Menu button left (the drawer carries the shop tabs plus help links); from tablet up the left side stays clear and Search, Cart and Account sit right. {%- endcomment -%}
+          {%- comment -%} Menu button on every screen size: hamburger icon plus the word "Menu", opening the slide-in menu drawer. {%- endcomment -%}
+          <div class="ms-[min(0px,calc(var(--safe-area-inset-inline)-0.5rem))]">
+            {%- capture menu_button_attrs -%}aria-haspopup="dialog"{%- endcapture -%}
+            {% block 'button',
+              commandfor: 'mobile-nav-drawer',
+              command: 'show-modal',
+              variant: 'button-ghost',
+              class: 'inline-flex min-h-touch-target items-center gap-2 rounded px-2 text-on-surface hover:bg-transparent hover:text-gilt',
+              attributes: menu_button_attrs -%}
+              <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+                {{- 'icon-menu.svg' | inline_asset_content -}}
+              </span>
+              <span class="text-[11px] font-medium uppercase tracking-[0.14em] md:text-xs md:tracking-[0.16em]">{{ 'header.menu' | t }}</span>
+            {%- endblock %}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center">
+          {%- comment -%} Official Marahuyo Studio logo (gold, transparent) from Files; negative margins trim the file's built-in padding. Replace the file in Files under the same name to update it. Without it, the sunburst emblem and text wordmark show instead. {%- endcomment -%}
+          {%- assign official_logo = images['marahuyo-logo-sunburst-gold.webp'] -%}
+          {% block 'logo', image: official_logo, class: 'gap-3 text-on-surface [&_img]:-mt-[12px] [&_img]:-mb-[15px] [&_img]:-mx-[4px] md:[&_img]:-mt-[14px] md:[&_img]:-mb-[18px] md:[&_img]:-mx-[5px] [&_img]:max-md:!h-[64px]', emblem_fallback: true, height: 86 %}
+            {%- unless official_logo -%}
+            <span class="flex flex-col font-heading text-xl leading-[1.05] font-medium">
+              {% block 'text', tag: 'span', class: 'font-heading text-xl leading-[1.05] text-on-surface' %}{{- 'header.wordmark' | t -}}{% endblock %}
+              {% block 'text', tag: 'span', class: 'font-heading text-xl leading-[1.05] text-on-surface' %}{{- 'header.wordmark_sub' | t -}}{% endblock %}
+            </span>
+            {%- endunless -%}
+          {% endblock %}
+        </div>
+
+        {%- capture mobile_nav_close_button -%}
+          {%- capture nav_close_button_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
+          {% block 'button', commandfor: 'mobile-nav-drawer', command: 'close', variant: 'button-ghost', class: 'ms-auto size-touch-target rounded hover:bg-transparent hover:opacity-70', attributes: nav_close_button_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
+        {%- endcapture -%}
+        {%- capture mobile_nav_localization_submit -%}
+          {% block 'button', type: 'submit', variant: 'button-secondary', class: 'h-11 rounded-button px-3 text-xs' %}{{ 'localization.update_language' | t }}{% endblock %}
+        {%- endcapture -%}
+        <div class="flex shrink-0 items-center gap-0 justify-self-end">
+          {%- capture header_localization_submit -%}
+            {% block 'button', type: 'submit', variant: 'button-secondary', class: 'h-11 rounded-button px-3 text-xs' %}{{ 'localization.update_language' | t }}{% endblock %}
+          {%- endcapture -%}
+          {% render 'localization-form', show_country: true, id: 'header-localization', class: 'hidden lg:block me-2', submit_button: header_localization_submit %}
+
+          {%- capture search_button_attrs -%}aria-label="{{ 'general.search' | t | escape }}"{%- endcapture -%}
+          {% block 'button',
+            commandfor: 'predictive-search',
+            command: 'show-modal',
+            variant: 'button-ghost',
+            class: 'mh-hdr-opt size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt max-md:!hidden',
+            attributes: search_button_attrs -%}
+            <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+              {{- 'icon-search.svg' | inline_asset_content -}}
+            </span>
+          {%- endblock %}
+
+          {%- capture header_account -%}
+          {% if shop.customer_accounts_enabled %}
+            {%- comment -%} The storefront account menu links Orders and Profile to the theme's own account pages (/?view=orders and /?view=profile); until that menu exists it falls back to Shopify's default customer-account menu. {%- endcomment -%}
+            {%- if linklists['storefront-account-menu'].links.size > 0 -%}{%- assign account_menu_handle = 'storefront-account-menu' -%}{%- else -%}{%- assign account_menu_handle = 'customer-account-main-menu' -%}{%- endif -%}
+            <shopify-account
+              menu="{{ account_menu_handle }}"
+              title="{{ 'general.account' | t | escape }}"
+              class="mh-hdr-opt max-md:!hidden inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
+            >
+              {% if customer %}
+                <div class="size-7 rounded-full bg-interactive" aria-hidden="true"></div>
+              {% else %}
+                <span
+                  slot="signed-out-avatar"
+                  class="inline-flex size-5 items-center justify-center [&_svg]:size-full"
+                  aria-hidden="true"
+                >
+                  {{- 'icon-account.svg' | inline_asset_content -}}
+                </span>
+              {% endif %}
+            </shopify-account>
+          {% endif %}
+          {%- endcapture -%}
+
+          {%- comment -%}
+            The cart-count partial is swapped by s-cart.js after every cart mutation
+            to keep the header badge count in sync — do not remove or rename this partial.
+          {%- endcomment -%}
+          {% partial 'cart-count' %}
+            {%- comment -%} The label carries the live count so the trigger stays correctly named for assistive tech after each partial swap. {%- endcomment -%}
+            {%- capture cart_button_attrs -%}id="header-cart-trigger" aria-label="{{ 'cart.icon_label' | t: count: cart.item_count | escape }}"{%- endcapture -%}
+            {% block 'button',
+              commandfor: 'cart-drawer',
+              command: 'show-modal',
+              variant: 'button-ghost',
+              class: 'size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt',
+              attributes: cart_button_attrs -%}
+              <span class="relative inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
+                {{- 'icon-cart.svg' | inline_asset_content -}}
+                {% if cart.item_count > 0 -%}
+                  <span class="absolute top-0 inset-e-0 translate-x-1/2 rtl:-translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-[18px] text-[10px] font-bold tabular-nums bg-gilt text-interactive-text rounded-full">
+                    {{- cart.item_count -}}
+                  </span>
+                {%- endif -%}
+              </span>
+            {%- endblock %}
+            <span aria-live="polite" aria-atomic="true" class="sr-only">
+              {{ 'cart.item_count' | t: count: cart.item_count }}
+            </span>
+          {% endpartial %}
+          {%- comment -%} Sheet 01B order on tablet and desktop: Search, Cart, then Account. Phones show only the Cart here; Account lives in the menu drawer. {%- endcomment -%}
+          {{ header_account }}
+        </div>
+      </div>
+      {%- comment -%}
+        Sheet 01B sub-nav strip: the Main menu's top-level tabs (Home first) on every screen size, with a gold underline on the active tab.
+        On phones the row scrolls sideways with a hidden scrollbar and never wraps or clips a word; from tablet up it sits centred.
+        Edit the tabs in Content > Menus > Main menu.
+      {%- endcomment -%}
+      {%- liquid
+        assign rail_menu = linklists['main-menu']
+        assign rail_has_home = false
+        assign rail_has_collections = false
+        assign rail_has_shop = false
+        for l in rail_menu.links
+          if l.url == routes.root_url
+            assign rail_has_home = true
+          endif
+          if l.url == routes.collections_url
+            assign rail_has_collections = true
+          endif
+          if l.url == routes.all_products_collection_url
+            assign rail_has_shop = true
+          endif
+        endfor
+        assign rail_tab = 'relative inline-flex min-h-11 md:min-h-[36px] shrink-0 snap-start items-center whitespace-nowrap rounded-sm text-[11px] font-medium uppercase tracking-[0.12em] text-on-night-secondary no-underline hover:text-gilt-bright aria-[current=page]:text-gilt-bright md:text-xs md:tracking-[0.16em] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-gilt after:opacity-0 motion-safe:after:transition-opacity aria-[current=page]:after:opacity-100 hover:after:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent'
+      -%}
+      <nav class="mh-rail relative border-t border-gilt/15" aria-label="{{ 'header.tabs_label' | t | escape }}">
+        <ul role="list" class="m-0 flex list-none snap-x scroll-px-4 items-center gap-x-6 overflow-x-auto overscroll-x-contain p-0 ps-4 pe-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-x-10 md:px-6">
+          {%- comment -%} Collections and Shop always follow Home: when the Main menu doesn't carry them, these two tabs are added here. {%- endcomment -%}
+          {%- capture rail_core_tabs -%}
+            {%- unless rail_has_collections -%}
+              <li class="shrink-0" data-mega-trigger><a href="{{ routes.collections_url }}" class="{{ rail_tab }}" aria-haspopup="true"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{{ 'header.nav_collections' | t }}</a></li>
+            {%- endunless -%}
+            {%- unless rail_has_shop -%}
+              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="{{ rail_tab }}"{% if request.path == routes.all_products_collection_url %} aria-current="page"{% endif %}>{{ 'header.nav_shop' | t }}</a></li>
+            {%- endunless -%}
+          {%- endcapture -%}
+          {%- unless rail_has_home -%}
+            <li class="shrink-0"><a href="{{ routes.root_url }}" class="{{ rail_tab }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'header.nav_home' | t }}</a></li>
+            {{- rail_core_tabs -}}
+          {%- endunless -%}
+          {%- liquid
+            comment
+              Keepsake tabs point at collections that forward to showcase pages, so map the page the shopper is
+              on back to its tab (Memory Lamp, Living Memories, Memory Booklet, Add-Ons) to light it up.
+            endcomment
+            assign rail_key = ''
+            case request.page_type
+              when 'product'
+                if product.handle contains 'silahis'
+                  assign rail_key = 'memory-lamp'
+                elsif product.handle contains 'gunita'
+                  assign rail_key = 'living-memories'
+                elsif product.handle == 'pahina-memory-booklet'
+                  assign rail_key = 'memory-booklet'
+                else
+                  for pc in product.collections
+                    if pc.handle == 'keepsake-add-ons'
+                      assign rail_key = 'keepsake-add-ons'
+                    endif
+                  endfor
+                endif
+              when 'page'
+                if page.handle contains 'pahina'
+                  assign rail_key = 'memory-booklet'
+                endif
+              when 'collection'
+                case collection.handle
+                  when 'silahis-memory-lamps'
+                    assign rail_key = 'memory-lamp'
+                  when 'gunita-living-memory'
+                    assign rail_key = 'living-memories'
+                  when 'pahina-memory-booklet'
+                    assign rail_key = 'memory-booklet'
+                endcase
+            endcase
+            assign rail_key_url = '/collections/' | append: rail_key
+          -%}
+          {%- for link in rail_menu.links -%}
+            {%- liquid
+              assign rail_current = link.current
+              if rail_key != blank and link.url == rail_key_url
+                assign rail_current = true
+              endif
+              if link.url == routes.collections_url and request.page_type == 'list-collections'
+                assign rail_current = true
+              endif
+              if link.url == routes.root_url
+                assign rail_current = false
+                if request.page_type == 'index'
+                  assign rail_current = true
+                endif
+              endif
+            -%}
+            <li class="shrink-0"{% if link.url == routes.collections_url %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="{{ rail_tab }}"{% if link.url == routes.collections_url %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- if link.url == routes.root_url -%}{{- rail_core_tabs -}}{%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <script>
+          (() => {
+            const nav = document.currentScript.closest('.mh-rail');
+            const ul = nav?.querySelector('ul');
+            const on = ul?.querySelector('a[aria-current="page"]');
+            const flag = () => ul && ul.toggleAttribute('data-overflow', ul.scrollWidth > ul.clientWidth + 2);
+            flag();
+            if (ul && window.ResizeObserver) new ResizeObserver(flag).observe(ul);
+            if (!ul || !on || ul.scrollWidth <= ul.clientWidth) return;
+            const li = on.parentElement;
+            ul.scrollLeft = Math.max(0, li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2);
+          })();
+        </script>
+        {% render 'mh-collections-mega' %}
+        <span class="pointer-events-none absolute inset-y-0 end-0 flex w-10 items-center justify-end bg-linear-to-l from-surface via-surface/80 to-transparent pe-2 text-on-surface md:hidden" aria-hidden="true">
+          <span class="inline-flex size-3.5 rtl:-scale-x-100">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span>
+        </span>
+      </nav>
+      {%- comment -%} The main-menu block now only supplies the slide-in drawer; its desktop link row is replaced by the strip above. {%- endcomment -%}
+      {% block 'main-menu', class: 'hidden', mobile_nav_close_button: mobile_nav_close_button, mobile_nav_localization_submit: mobile_nav_localization_submit %}{% endblock %}
+      </div>
+      {% block 'predictive-search', class: 'scheme-night' %}
+        {%- comment -%} These two partials are fetched together by s-live-form; keep their producers in the layout body so child usages and search data remain caller-owned. {%- endcomment -%}
+        {%- comment -%} The action is both the native GET target and the partial fetch URL. Action-scoped requests never modify a search page's URL. {%- endcomment -%}
+        <s-live-form class="block" partial="predictive-results,predictive-meta" debounce="300" data-no-url-sync data-updated-message="{{ 'accessibility.results_updated' | t }}" data-error-message="{{ 'accessibility.update_error' | t }}">
+          <form action="{{ routes.search_url }}" method="get">
+            {% partial 'predictive-meta' %}
+              <span data-results-count hidden>{{ search.results_count }}</span>
+            {% endpartial %}
+            <p class="m-0 px-4 pt-4 text-center font-heading text-xl text-on-surface">{{ 'search.smart_title' | t }}</p>
+            <div class="relative mx-4 mt-3 mb-1 flex items-center gap-1 rounded-full border border-gilt/60 py-1.5 shrink-0 ps-3 focus-within:border-gilt">
+              <span class="inline-flex items-center justify-center shrink-0 size-5 text-on-surface-secondary" aria-hidden="true">{{- 'icon-search.svg' | inline_asset_content -}}</span>
+              <label for="predictive-search-input" class="sr-only">{{ 'search.placeholder' | t }}</label>
+              <input
+                id="predictive-search-input"
+                type="search"
+                name="q"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="predictive-search-listbox"
+                aria-expanded="false"
+                placeholder="{{ 'search.placeholder' | t | escape }}"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                autofocus
+                class="peer flex-1 bg-transparent text-on-surface text-base outline-none border-none placeholder:text-on-surface-secondary [&::-webkit-search-cancel-button]:hidden ps-1.5"
+              >
+              {%- comment -%} Clearing redispatches input through s-live-form's debounce/fetch flow. {%- endcomment -%}
+              <button
+                type="button"
+                data-clear-search
+                aria-label="{{ 'general.clear' | t }}"
+                class="inline-flex items-center shrink-0 min-h-6 text-sm text-on-surface-secondary hover:text-on-surface motion-safe:transition-[color,transform] motion-safe:active:scale-[0.97] cursor-pointer peer-placeholder-shown:hidden pe-2.5 me-2"
+              >{{ 'general.clear' | t }}</button>
+              {%- comment -%} Divider offset follows the close button size and margin. {%- endcomment -%}
+              <span class="absolute inset-y-0 inset-e-[calc(2.25rem+16px)] w-px bg-border peer-placeholder-shown:hidden" aria-hidden="true"></span>
+              <button
+                type="button"
+                commandfor="predictive-search"
+                command="close"
+                class="inline-flex items-center justify-center shrink-0 size-9 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-secondary cursor-pointer motion-safe:transition-[color,background-color,transform] motion-safe:active:scale-[0.97] me-2"
+                aria-label="{{ 'general.close' | t }}"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </form>
+        </s-live-form>
+
+        {% partial 'predictive-results' %}
+          <div class="relative flex-1 min-h-0">
+            <div id="predictive-search-listbox" role="listbox" aria-label="{{ 'search.results_heading' | t }}" class="h-full overflow-y-auto p-4 pb-20">
+              {% if search.performed and search.terms != blank %}
+                {% if search.results_count > 0 %}
+                  {%- assign has_products = false -%}
+                  {%- assign option_index = 0 -%}
+                  {%- assign product_count = 0 -%}
+                  {%- comment -%} The dialog is full-width on mobile, then 90vw capped at 720px; subtract p-4 and 4px grid gaps. {%- endcomment -%}
+                  {%- assign predictive_product_sizes = '(min-width: 800px) 169px, (min-width: 768px) calc((90vw - 44px) / 4), calc((100vw - 36px) / 2)' -%}
+                  {%- capture product_items -%}{%- endcapture -%}
+
+                  {%- for result in search.results -%}
+                    {%- if result.object_type == 'product' -%}
+                      {%- assign product_count = product_count | plus: 1 -%}
+                      {%- if product_count <= 8 -%}
+                        {%- assign has_products = true -%}
+                        {%- capture product_items -%}
+                          {{- product_items -}}
+                          <li id="ps-option-{{ option_index }}" role="option" aria-selected="false" data-ps-url="{{ result.url | escape }}">
+                            <s-view-event class="block" view-event-trigger="intersect" view-event-payload="{{ result | standard_event_data: 'view', context: 'dialog' | escape }}">
+                              {%- assign card_variant = result.selected_or_first_available_variant -%}
+                              {% block 'card', block.name: 't:blocks.product_card', url: result.url, aria_label: result.title, border_radius: 'rounded-card' %}
+                                <a href="{{ result.url | escape }}" class="relative block overflow-hidden rounded-[inherit]" aria-label="{{ result.title | escape }}">
+                                  {% block 'image', fallback_image: result.featured_image, aspect_ratio: 'aspect-square', alt: result.title, sizes: predictive_product_sizes, seed: product_count, attributes: 'loading="lazy"' %}{% endblock %}
+                                </a>
+                                <div class="flex flex-col gap-0.5">
+                                  {% block 'text', tag: 'h3', variant: 'sm', class: 'font-medium text-on-surface line-clamp-2' %}{{ result.title | escape }}{% endblock %}
+                                  {% block 'price', price: card_variant.price, compare_at_price: card_variant.compare_at_price, price_min: result.price_min, price_max: result.price_max, class: 'text-sm font-medium self-start group-[.text-center]/card:self-center group-[.text-end]/card:self-end' %}{% endblock %}
+                                </div>
+                              {% endblock %}
+                            </s-view-event>
+                          </li>
+                        {%- endcapture -%}
+                        {%- assign option_index = option_index | plus: 1 -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- if has_products -%}
+                    <div role="group" aria-labelledby="ps-heading-products">
+                      <h3 id="ps-heading-products" class="text-sm font-medium text-on-surface mb-3">
+                        {{ 'search.products_heading' | t }}
+                      </h3>
+                      <ul class="grid grid-cols-2 md:grid-cols-4 gap-x-1 gap-y-3">
+                        {{ product_items }}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+
+                  <div class="sr-only" data-ps-result-count="{{ search.results_count }}">
+                    {{ 'search.results_count_announcement' | t: count: search.results_count }}
+                  </div>
+                {% else %}
+                  {%- comment -%} Search terms are untrusted query input; escape before plain-text translation interpolation. {%- endcomment -%}
+                  {%- assign clean_search_terms = search.terms | strip_html | escape -%}
+                  <p class="text-on-surface-secondary text-sm py-8 text-center">
+                    {{ 'search.no_results' | t: terms: clean_search_terms }}
+                  </p>
+                  <div class="sr-only" data-ps-result-count="0">
+                    {{ 'search.no_results_announcement' | t: terms: clean_search_terms }}
+                  </div>
+                {% endif %}
+              {% else %}
+                {%- comment -%}
+                  Sheet 07 empty state: trending chips (edit the comma list in Theme content > search.trending_terms) fill the box and run a live search;
+                  without JavaScript each chip opens the search page. Below them, the house keepsakes with live thumbnails and prices.
+                {%- endcomment -%}
+                {%- assign trending_terms = 'search.trending_terms' | t | split: ',' -%}
+                <div class="flex flex-col gap-6">
+                  <div>
+                    <h3 class="m-0 mb-3 text-[11px] font-medium uppercase tracking-[0.18em] text-gilt">{{ 'search.trending_heading' | t }}</h3>
+                    <ul role="list" class="m-0 flex list-none flex-wrap gap-2 p-0">
+                      {%- for term in trending_terms -%}
+                        {%- assign term = term | strip -%}
+                        {%- if term != blank -%}
+                          <li><a href="{{ routes.search_url }}?q={{ term | url_encode }}" data-ps-chip="{{ term | escape }}" class="inline-flex min-h-10 items-center rounded-full border border-gilt/50 px-4 text-sm text-on-surface no-underline hover:border-gilt hover:text-gilt-bright motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ term | escape }}</a></li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                  {%- liquid
+                    assign popular_handles = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet,silahis-bamboo-desk-edition' | split: ','
+                    assign popular_index = 0
+                  -%}
+                  <div role="group" aria-labelledby="ps-heading-popular">
+                    <h3 id="ps-heading-popular" class="m-0 mb-3 text-[11px] font-medium uppercase tracking-[0.18em] text-gilt">{{ 'search.popular_heading' | t }}</h3>
+                    <ul class="m-0 grid list-none grid-cols-1 gap-2 p-0 md:grid-cols-2">
+                      {%- for handle in popular_handles -%}
+                        {%- assign pp = all_products[handle] -%}
+                        {%- if pp.id != nil and pp.available -%}
+                          <li id="ps-option-{{ popular_index }}" role="option" aria-selected="false" data-ps-url="{{ pp.url | escape }}">
+                            <a href="{{ pp.url }}" class="group/ps flex items-center gap-3 rounded-lg border border-gilt/25 p-2 no-underline hover:border-gilt/70 motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                              <span class="block size-16 shrink-0 overflow-hidden rounded-md bg-surface-secondary">
+                                {%- if pp.featured_image -%}{{ pp.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '64px', class: 'size-full object-cover', alt: '' }}{%- endif -%}
+                              </span>
+                              <span class="flex min-w-0 flex-col gap-0.5">
+                                <span class="font-heading text-base leading-tight text-on-surface group-hover/ps:text-gilt-bright line-clamp-2">{{ pp.title | escape }}</span>
+                                <span class="text-sm font-semibold tabular-nums text-gilt-bright">{%- assign pp_price = pp.price_min | money_without_trailing_zeros -%}{% if pp.price_varies %}{{ 'header.drawer_from' | t: price: pp_price }}{% else %}{{ pp_price }}{% endif %}</span>
+                              </span>
+                            </a>
+                          </li>
+                          {%- assign popular_index = popular_index | plus: 1 -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            {%- comment -%} Fade and link refresh with results, including the encoded native search destination. {%- endcomment -%}
+            {%- if search.performed and search.terms != blank and search.results_count > 0 -%}
+              {%- assign encoded_search_terms = search.terms | url_encode -%}
+              {%- assign view_all_results_url = routes.search_url | append: '?q=' | append: encoded_search_terms -%}
+              <div data-fade-overlay class="absolute bottom-0 inset-x-0 flex items-end justify-center px-4 pb-4 pt-20 bg-linear-to-t from-surface to-transparent pointer-events-none">
+                <div class="pointer-events-auto">
+                  {% block 'button', url: view_all_results_url, variant: 'button-primary', class: 'h-11 px-14 text-sm rounded-button' %}{{ 'search.view_all_results' | t }}{% endblock %}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {% endpartial %}
+      {% endblock %}
+
+      <script type="module" src="{{ 's-predictive-search.js' | asset_url }}"></script>
+      <script type="module">
+        // Trending chips: fill the search box and run the live search in place (links stay as the no-JS fallback).
+        document.addEventListener('click', (event) => {
+          const chip = event.target.closest('[data-ps-chip]');
+          const input = document.getElementById('predictive-search-input');
+          if (!chip || !input) return;
+          event.preventDefault();
+          input.value = chip.dataset.psChip;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.focus();
+        });
+      </script>
+      <script type="module" src="{{ 's-live-form.js' | asset_url }}"></script>
+      <script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+      <script type="module" src="{{ 'mh-pahina-addons.js' | asset_url }}"></script>
+
+      {%- comment -%} === CART DRAWER (commerce-critical) ===
+        This <s-cart> instance manages the drawer's cart UI via partial rendering.
+        Its id ("cart-drawer-items") and data-partials values are coupled to s-cart.js —
+        renaming breaks live quantity updates and header counters. cart-drawer-footer
+        is included so the footer refreshes with cart mutations (additional checkout buttons
+        depend on cart state). {%- endcomment -%}
+      {%- capture cart_drawer_content -%}
+        <s-cart class="block" id="cart-drawer-items" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
+          {% partial 'cart-drawer' %}
+          {%- comment -%} standard_event_data encodes the less-than character as <,
+            so a literal closing-script tag in cart line attributes (note,
+            line-item properties) cannot terminate this <script> early. {%- endcomment -%}
+          <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'dialog' }}</script>
+          {% if cart.item_count > 0 %}
+            {%- comment -%} Free shipping is built into every price, so every cart qualifies. {%- endcomment -%}
+            <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
+              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{{ 'mh.cart.qualified' | t }}</p>
+              <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C5A059,#D4B36E)]" aria-hidden="true"></span>
+            </div>
+            <div class="divide-y divide-border -mt-4">
+              {% for item in cart.items %}
+                {%- comment -%} Drawer images lazy — display:none until opened, 64px thumbs defer imperceptibly {%- endcomment -%}
+                {%- capture line_media -%}
+                  {% if item.image %}{% block 'image', fallback_image: item.image, sizes: '64px', widths: '64,128', alt: item.product.title, class: 'size-full object-contain', attributes: 'loading="lazy"' %}{% endblock %}{% endif %}
+                {%- endcapture -%}
+                {%- capture line_unit_price -%}
+                  {% block 'price', price: item.original_price, class: 'text-xs font-medium [&_span]:text-on-surface-secondary' %}{% endblock %}
+                {%- endcapture -%}
+                {%- assign remove_label = 'cart.remove' | t: title: item.product.title -%}
+                {%- capture line_remove_attributes -%}aria-label="{{ remove_label | escape }}" data-variant-id="{{ item.variant_id }}" data-line-key="{{ item.key | escape }}"{%- endcapture -%}
+                {%- capture line_remove_button -%}
+                  {% block 'button', commandfor: 'cart-drawer-items', command: '--remove', variant: 'button-ghost', class: 'size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt', attributes: line_remove_attributes %}<span class="inline-flex items-center justify-center shrink-0 size-4" aria-hidden="true">{{- 'icon-trash.svg' | inline_asset_content -}}</span>{% endblock %}
+                {%- endcapture -%}
+                {% render 'cart-line-item', item: item, cart_id: 'cart-drawer-items', compact: true, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button %}
+              {% endfor %}
+            </div>
+            {%- liquid
+              assign booklet_in_cart = false
+              for item in cart.items
+                if item.product.handle == 'pahina-memory-booklet'
+                  assign booklet_in_cart = true
+                endif
+              endfor
+              assign slide_handles = 'pahina-photo-slide-webar-photo,pahina-photo-slide-regular-photo,pahina-photo-slide-only' | split: ','
+            -%}
+            {%- if booklet_in_cart -%}
+              <fieldset class="mt-4 rounded-card border border-accent bg-surface-secondary px-3 py-3" data-pahina-addons>
+                <legend class="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ 'mh.slides.drawer_heading' | t }}</legend>
+                <div class="flex flex-col gap-1">
+                  {%- for h in slide_handles -%}
+                    {%- assign sp = all_products[h] -%}
+                    {%- if sp != blank and sp.available -%}
+                      {%- liquid
+                        assign sv = sp.selected_or_first_available_variant
+                        assign line_key = ''
+                        for item in cart.items
+                          if item.variant_id == sv.id and item.properties['Added from'] == 'Cart drawer'
+                            assign line_key = item.key
+                          endif
+                        endfor
+                        assign label_key = 'mh.slides.drawer_slide'
+                        if h contains 'webar'
+                          assign label_key = 'mh.slides.drawer_webar'
+                        elsif h contains 'regular'
+                          assign label_key = 'mh.slides.drawer_regular'
+                        endif
+                        assign sprice = sv.price | money_without_trailing_zeros
+                      -%}
+                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
+                        <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ sv.id }}" data-line-key="{{ line_key | escape }}"{% if line_key != '' %} checked{% endif %}>
+                        <span>{{ label_key | t: price: sprice }}</span>
+                      </label>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                <p class="m-0 mt-1 px-1 text-xs text-on-surface-secondary">{{ 'mh.slides.drawer_hint' | t }}</p>
+                <p class="m-0 mt-1 hidden px-1 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
+              </fieldset>
+            {%- endif -%}
+            {%- comment -%} One-tap extra Gunita: Living Memories pieces (magnet / printed photo, WebAR or Normal) when a Gunita set is in the cart. Reuses the Pahina add-on checkbox behaviour. {%- endcomment -%}
+            {%- liquid
+              assign gunita_in_cart = false
+              for item in cart.items
+                if item.product.handle == 'gunita-photo-magnets'
+                  assign gunita_in_cart = true
+                endif
+              endfor
+              assign gx_handles = 'gunita-extra-photo-magnet,gunita-living-memory-polaroid-print-upgrade' | split: ','
+            -%}
+            {%- if gunita_in_cart -%}
+              <fieldset class="mt-4 rounded-card border border-accent bg-surface-secondary px-3 py-3" data-pahina-addons>
+                <legend class="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ 'mh.gextras.drawer_heading' | t }}</legend>
+                <div class="flex flex-col gap-1">
+                  {%- for h in gx_handles -%}
+                    {%- assign gp = all_products[h] -%}
+                    {%- if gp == blank -%}{%- continue -%}{%- endif -%}
+                    {%- for gv in gp.variants -%}
+                      {%- unless gv.available -%}{%- continue -%}{%- endunless -%}
+                      {%- liquid
+                        assign gx_key = ''
+                        for item in cart.items
+                          if item.variant_id == gv.id and item.properties['Added from'] == 'Cart drawer'
+                            assign gx_key = item.key
+                          endif
+                        endfor
+                        assign gx_title = gp.title | remove: 'Gunita: Living Memories ' | remove: ' (Per Piece)'
+                        assign gx_price = gv.price | money_without_trailing_zeros
+                      -%}
+                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
+                        <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ gv.id }}" data-line-key="{{ gx_key | escape }}"{% if gx_key != '' %} checked{% endif %}>
+                        <span>{{ 'mh.gextras.drawer_item' | t: title: gx_title, variant: gv.title, price: gx_price }}</span>
+                      </label>
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </div>
+                <p class="m-0 mt-1 px-1 text-xs text-on-surface-secondary">{{ 'mh.gextras.drawer_hint' | t }}</p>
+                <p class="m-0 mt-1 hidden px-1 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
+              </fieldset>
+            {%- endif -%}
+            {%- comment -%} Hero keepsake switcher: open any hero keepsake's customization studio straight from the cart. {%- endcomment -%}
+            <div class="mt-4 rounded-card border border-border px-3 py-3">
+              <p class="m-0 mb-2 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ 'mh.switch.cart_heading' | t }}</p>
+              {% render 'mh-keepsake-switcher', compact: true %}
+            </div>
+            {%- comment -%} One-tap finishing touches: Rush, Gift Bag, Scented Card. Product handles are the store's add-on products; prices come from Admin. {%- endcomment -%}
+            {%- assign touch_handles = 'rush-priority-processing-24-48-hr-dispatch,marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card' | split: ',' -%}
+            <fieldset class="mt-4 rounded-card border border-border px-3 py-3" data-pahina-addons>
+              <legend class="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ 'mh.cart.touches_heading' | t }}</legend>
+              <div class="flex flex-col gap-1">
+                {%- for h in touch_handles -%}
+                  {%- assign tp = all_products[h] -%}
+                  {%- if tp != blank and tp.available -%}
+                    {%- liquid
+                      assign tv = tp.selected_or_first_available_variant
+                      assign t_key = ''
+                      for item in cart.items
+                        if item.product_id == tp.id
+                          assign t_key = item.key
+                          assign tv = item.variant
+                        endif
+                      endfor
+                      assign tprice = tv.price | money_without_trailing_zeros
+                      assign t_label = 'mh.cart.touch_card'
+                      if h contains 'rush'
+                        assign t_label = 'mh.cart.touch_rush'
+                      elsif h contains 'gift-bag'
+                        assign t_label = 'mh.cart.touch_bag'
+                      endif
+                    -%}
+                    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
+                      <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ tv.id }}" data-line-key="{{ t_key | escape }}"{% if t_key != '' %} checked{% endif %}>
+                      <span class="flex-1">{{ t_label | t }}</span>
+                      <span class="tabular-nums text-on-surface-secondary" data-addon-price>+{{ tprice }}</span>
+                    </label>
+                    {%- if tp.variants.size > 1 -%}
+                      {%- comment -%} Size & colour picker for multi-option touches (Gift Bag). Changing it swaps the bag in the cart when it's already added. {%- endcomment -%}
+                      <select class="mb-1 ms-8 h-9 rounded-full border border-border bg-surface px-3 text-[13px]" data-addon-variant aria-label="{{ 'mh.cart.touch_bag_pick' | t | escape }}">
+                        {%- for v in tp.variants -%}
+                          {%- if v.available -%}<option value="{{ v.id }}" data-price="+{{ v.price | money_without_trailing_zeros | escape }}"{% if v.id == tv.id %} selected{% endif %}>{{ v.title | replace: ' / ', ' · ' }} · {{ v.price | money_without_trailing_zeros }}</option>{%- endif -%}
+                        {%- endfor -%}
+                      </select>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <p class="m-0 mt-1 hidden px-1 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
+            </fieldset>
+          {% else %}
+            <p class="text-on-surface-secondary text-sm py-8 text-center">{{ 'cart.empty' | t }}</p>
+          {% endif %}
+          {% endpartial %}
+        </s-cart>
+      {%- endcapture -%}
+
+      {%- capture cart_drawer_footer -%}
+        {% partial 'cart-drawer-footer' %}
+        {% if cart.item_count > 0 %}
+          {%- comment -%} The footer has its own s-cart so discount input events and disclosure state stay locally owned while this pinned region refreshes. {%- endcomment -%}
+          <s-cart class="block" id="cart-drawer-summary" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
+            {% form 'cart', cart, class: 'flex flex-col gap-3' %}
+              {% render 'cart-discount-list', cart: cart %}
+              {%- comment -%} The note posts with the native cart form, so it saves when the buyer checks out. {%- endcomment -%}
+              <div class="flex flex-col gap-2">
+                <label for="cart-drawer-note" class="text-sm font-medium text-on-surface">{{ 'cart.drawer_note_label' | t }}</label>
+                <textarea name="note" id="cart-drawer-note" rows="2" class="w-full text-sm" placeholder="{{ 'cart.drawer_note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
+                <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }} <span class="text-gilt" aria-hidden="true">•</span> <span class="font-normal text-on-surface-secondary">{{ 'cart.free_shipping' | t }}</span></span>
+                <span class="text-base font-medium text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
+              </div>
+              {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-12 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
+              <p class="m-0 flex items-start gap-2 text-xs text-on-surface-secondary"><svg class="mt-0.5 size-3.5 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
+
+              {%- comment -%} Additional checkout buttons are server-rendered by Shopify when accelerated checkout methods are available. The platform class is required by Shopify's injected markup. {%- endcomment -%}
+              {% if additional_checkout_buttons %}
+                <div class="additional-checkout-buttons border-t border-border pt-3 [--shopify-accelerated-checkout-button-block-size:var(--spacing-touch-target)] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)] [--shopify-accelerated-checkout-button-box-shadow:none] [--shopify-accelerated-checkout-skeleton-background-color:var(--color-surface-secondary)]">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {% endif %}
+
+              {% render 'cart-discount-code', cart_id: 'cart-drawer-summary', input_id: 'cart-drawer-discount-input' %}
+            {% endform %}
+          </s-cart>
+        {% endif %}
+        {% endpartial %}
+      {%- endcapture -%}
+
+      {%- capture cart_drawer_header -%}
+        <div class="flex items-center shrink-0 ps-4 py-2">
+          <div class="flex items-center gap-2 flex-1">
+            <h2 id="cart-drawer-title" class="text-lg font-medium text-on-surface">{{ 'cart.title' | t }}</h2>
+            {%- comment -%} {% partial 'cart-drawer-count' %} is swapped with the drawer cart partials so the title badge stays in sync after cart mutations. {%- endcomment -%}
+            {% partial 'cart-drawer-count' %}
+              {% if cart.item_count > 0 %}
+                {%- comment -%} size-5.5 = 22px (5.5 * 4px base) {%- endcomment -%}
+                <span class="flex items-center justify-center text-xs font-medium bg-surface-secondary text-on-surface rounded-full size-5.5">{{ cart.item_count }}</span>
+              {% endif %}
+            {% endpartial %}
+          </div>
+          {%- capture cart_close_button_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
+          {% block 'button', commandfor: 'cart-drawer', command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt', autofocus: true, attributes: cart_close_button_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
+        </div>
+      {%- endcapture -%}
+      {% render 'cart-drawer',
+        header: cart_drawer_header,
+        content: cart_drawer_content,
+        footer: cart_drawer_footer,
+        attributes: 'aria-labelledby="cart-drawer-title"'
+      %}
+    {% endblock %}
+
+    <main class="flex-1" id="main-content" tabindex="-1" data-template="{{ request.page_type }}">
+      {{ content_for_layout }}
+    </main>
+
+    {% render 'sr-announcer' %}
+
+    {%- comment -%} Kamagong Nocturnal luxury footer: botanical scroll divider, centered logo stack, four link columns with newsletter, bottom bar with payment badges. Offscreen rendering can be skipped, so the intrinsic block-size hint reserves its space. {%- endcomment -%}
+    {%- liquid
+      assign footer_shop_url = routes.all_products_collection_url
+      assign footer_silahis_url = all_products['silahis-memory-lamp'].url | default: footer_shop_url
+      assign footer_gunita_url = all_products['gunita-photo-magnets'].url | default: all_products['gunita-photo-magnets'].url | default: footer_shop_url
+      assign footer_pahina_url = all_products['pahina-memory-booklet'].url | default: footer_shop_url
+      assign footer_addons_url = collections['keepsake-add-ons'].url | default: footer_shop_url
+      assign footer_story_url = pages['our-story-faq'].url | default: footer_shop_url
+      assign footer_contact_url = pages['contact'].url | default: '/pages/contact'
+      assign footer_shipping_url = shop.shipping_policy.url | default: pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      assign footer_privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
+      assign footer_email_url = 'mailto:' | append: shop.email
+    -%}
+    {% block 'footer', class: 'w-full scheme-night [content-visibility:auto] [contain-intrinsic-block-size:auto_var(--section-height,640px)] [--section-height:640px]' %}
+      <div class="text-sm">
+        {%- comment -%} Ornamental gold botanical scroll divider between the cream page and the espresso footer. {%- endcomment -%}
+        <div class="text-gilt" aria-hidden="true">
+          <svg class="block h-3 w-full" preserveAspectRatio="none"><defs><pattern id="footer-scroll-band" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h24" stroke="currentColor" stroke-width=".6" opacity=".6"/><path d="M12 1.5l3 4.5-3 4.5-3-4.5z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="0" cy="6" r="1" fill="currentColor"/></pattern></defs><rect width="100%" height="12" fill="url(#footer-scroll-band)"/></svg>
+        </div>
+
+        <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin pt-14 pb-8">
+          <div class="flex flex-col items-center gap-2 text-center">
+            {%- comment -%} Official Marahuyo Studio gold logo from Files (pick another image on this block to change it); the negative margins trim the file's built-in padding. {%- endcomment -%}
+            {%- assign footer_logo_src = images['marahuyo-logo-sunburst-gold.webp'] | image_url: width: 800 -%}
+            <a href="{{ routes.root_url }}" class="block w-56 md:w-64 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gilt">
+              <span class="block overflow-hidden" style="aspect-ratio: 882 / 625;">
+                {% block 'image', fallback_src: footer_logo_src, fallback_width: 1000, fallback_height: 1000, loading: 'lazy', sizes: '256px', alt: 'Marahuyo Studio', class: 'block h-auto w-[113.4%] max-w-none -ms-[6.8%] -mt-[18.7%]' %}{% endblock %}
+              </span>
+            </a>
+            {% block 'text', variant: 'sm', class: 'font-heading text-base italic text-on-surface-secondary' %}{{- 'footer.tagline' | t -}}{% endblock %}
+            <p class="m-0 mt-1 font-['Noto_Sans_Tagalog'] text-3xl leading-none text-gilt" lang="tl-Tglg" aria-label="{{ 'footer.baybayin_label' | t | escape }}">{{ 'footer.baybayin' | t }}</p>
+          </div>
+
+          <nav aria-label="{{ 'footer.nav_label' | t | escape }}" class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            <div class="flex flex-col gap-3">
+              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_keepsakes' | t -}}{% endblock %}
+              <ul role="list" class="flex flex-col">
+                <li>{% block 'link', url: footer_silahis_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_silahis' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_gunita_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_gunita' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_pahina_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_pahina' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_addons_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_addons' | t -}}{% endblock %}</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_about' | t -}}{% endblock %}
+              <ul role="list" class="flex flex-col">
+                <li>{% block 'link', url: footer_story_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_story' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_story_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_craft' | t -}}{% endblock %}</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_support' | t -}}{% endblock %}
+              <ul role="list" class="flex flex-col">
+                <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_privacy_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_privacy' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_contact_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
+              </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_connect' | t -}}{% endblock %}
+              <ul role="list" class="flex flex-col">
+                <li>{% block 'link', url: footer_email_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_email' | t -}}{% endblock %}</li>
+              </ul>
+              {%- form 'customer', id: 'footer-newsletter', class: 'mt-2' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p class="m-0 text-sm text-gilt" role="status">{{ 'footer.newsletter_success' | t }}</p>
+                {%- else -%}
+                  <label for="footer-newsletter-email" class="sr-only">{{ 'footer.newsletter_label' | t }}</label>
+                  <div class="flex items-center gap-2 rounded-full border border-gilt/50 bg-surface-secondary p-1 ps-4">
+                    <input id="footer-newsletter-email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'footer.newsletter_placeholder' | t | escape }}" class="h-9 min-w-0 flex-1 bg-transparent text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt">
+                    {% block 'button', type: 'submit', variant: 'button-primary', class: 'h-9 shrink-0 rounded-full px-5 text-sm font-semibold' %}{{- 'footer.newsletter_join' | t -}}{% endblock %}
+                  </div>
+                  {%- if form.errors -%}<p class="m-0 mt-2 text-xs text-on-surface-secondary" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+                {%- endif -%}
+              {%- endform -%}
+            </div>
+          </nav>
+
+          <div class="flex flex-col items-center gap-4 border-t border-gilt/40 pt-6 md:flex-row md:justify-between">
+            {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'footer.copyright' | t -}}{% endblock %}
+            <ul role="list" aria-label="{{ 'footer.payments_label' | t | escape }}" class="flex flex-wrap items-center justify-center gap-2">
+              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_gcash' | t -}}{% endblock %}</li>
+              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_maya' | t -}}{% endblock %}</li>
+              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_qrph' | t -}}{% endblock %}</li>
+              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold italic tracking-wide' %}{{- 'footer.pay_visa' | t -}}{% endblock %}</li>
+              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_mastercard' | t -}}{% endblock %}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    {% endblock %}
+
+    {% render 'notification-host' %}
+    {% render 'theme-scripts' %}
+    {% render 'command-polyfill' %}
+    {%- comment -%} Shared required-step checker for every customization form (assets/mh-step-guard.js). Messages: mh.cmp.guard_* in the locale file. {%- endcomment -%}
+    <script type="application/json" id="mh-guard-strings">{"alert":{{ 'mh.cmp.guard_alert' | t | json }},"named":{{ 'mh.cmp.guard_named' | t | json }},"one":{{ 'mh.cmp.guard_one' | t | json }},"many":{{ 'mh.cmp.guard_many' | t | json }}}</script>
+    <script src="{{ 'mh-step-guard.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,561 @@
+{%- comment -%} All collections page, organised by edition: a Diwa / Hiraya switch at the very top restyles and re-prices everything below it. Hero, the three heirlooms, the edition overview, then one region per category (Silahis with its Bamboo and Hardwood collections, Gunita, Pahina, add-ons). {%- endcomment -%}
+{%- liquid
+  assign silahis = all_products['silahis-memory-lamp']
+  assign bamboo = all_products['silahis-bamboo-memory-lamp']
+  if bamboo.id == nil or bamboo.available == false
+    assign bamboo = silahis
+  endif
+  assign gunita = all_products['gunita-photo-magnets']
+  assign pahina = all_products['pahina-memory-booklet']
+  assign addons = collections['keepsake-add-ons']
+  assign shop_all_url = routes.all_products_collection_url
+  assign silahis_fallback = images['marahuyo-silahis-couple-lamp.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-dark-hero.png?v=1797004125'
+  assign gunita_fallback = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702'
+  assign brand_logo = images['marahuyo-logo-sunburst-gold.webp']
+  assign pahina_fallback = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
+  assign silahis_url = silahis.url | default: shop_all_url
+  assign gunita_url = gunita.url | default: shop_all_url
+  assign pahina_url = pahina.url | default: shop_all_url
+
+  comment
+    Customize links preselect the edition (and the lamp collection) in each studio.
+  endcomment
+  assign silahis_studio_diwa = silahis_url | append: '?edition=diwa'
+  assign silahis_studio_hiraya = silahis_url | append: '?edition=hiraya'
+  assign bamboo_diwa = silahis_studio_diwa | append: '&collection=bamboo'
+  assign bamboo_hiraya = silahis_studio_hiraya | append: '&collection=bamboo'
+  assign hardwood_diwa = silahis_studio_diwa | append: '&collection=hardwood'
+  assign hardwood_hiraya = silahis_studio_hiraya | append: '&collection=hardwood'
+  assign gunita_custom_diwa = gunita_url | append: '?edition=diwa'
+  assign gunita_custom_hiraya = gunita_url | append: '?edition=hiraya'
+  assign pahina_custom_diwa = pahina_url | append: '?edition=diwa'
+  assign pahina_custom_hiraya = pahina_url | append: '?edition=hiraya'
+  assign silahis_studio_tala = silahis_url | append: '?edition=tala'
+  assign bamboo_tala = silahis_studio_tala | append: '&collection=bamboo'
+  assign hardwood_tala = silahis_studio_tala | append: '&collection=hardwood'
+  assign gunita_custom_tala = gunita_url | append: '?edition=tala'
+  assign pahina_custom_tala = pahina_url | append: '?edition=tala'
+
+  comment
+    Lowest live price per edition, read from variant titles (Hiraya vs everything else).
+  endcomment
+  assign hw_d = nil
+  assign hw_dc = nil
+  assign hw_h = nil
+  assign hw_hc = nil
+  for v in silahis.variants
+    if v.title contains 'Bamboo'
+      continue
+    endif
+    if v.title contains 'Hiraya'
+      if hw_h == nil or v.price < hw_h
+        assign hw_h = v.price
+        assign hw_hc = v.compare_at_price
+      endif
+    elsif hw_d == nil or v.price < hw_d
+      assign hw_d = v.price
+      assign hw_dc = v.compare_at_price
+    endif
+  endfor
+  assign bb_d = nil
+  assign bb_dc = nil
+  assign bb_h = nil
+  assign bb_hc = nil
+  for v in bamboo.variants
+    if v.title contains 'Hardwood'
+      continue
+    endif
+    if v.title contains 'Hiraya'
+      if bb_h == nil or v.price < bb_h
+        assign bb_h = v.price
+        assign bb_hc = v.compare_at_price
+      endif
+    elsif bb_d == nil or v.price < bb_d
+      assign bb_d = v.price
+      assign bb_dc = v.compare_at_price
+    endif
+  endfor
+  assign pa_d = nil
+  assign pa_h = nil
+  for v in pahina.variants
+    if v.title contains 'Hiraya'
+      if pa_h == nil or v.price < pa_h
+        assign pa_h = v.price
+      endif
+    elsif pa_d == nil or v.price < pa_d
+      assign pa_d = v.price
+    endif
+  endfor
+
+  comment
+    Tala (Plus): lowest live price from variants titled Tala. ew_tala turns on the third switch pill.
+  endcomment
+  assign hw_t = nil
+  assign bb_t = nil
+  assign pa_t = nil
+  for v in silahis.variants
+    unless v.title contains 'Tala'
+      continue
+    endunless
+    if v.title contains 'Bamboo'
+      if bb_t == nil or v.price < bb_t
+        assign bb_t = v.price
+      endif
+    elsif hw_t == nil or v.price < hw_t
+      assign hw_t = v.price
+    endif
+  endfor
+  for v in pahina.variants
+    if v.title contains 'Tala'
+      if pa_t == nil or v.price < pa_t
+        assign pa_t = v.price
+      endif
+    endif
+  endfor
+  assign ew_tala = false
+  if hw_t != nil
+    assign ew_tala = true
+  endif
+  if bb_t == nil
+    assign bb_t = hw_t
+  endif
+  if pa_t == nil
+    assign pa_t = pa_h
+  endif
+
+  assign media_sizes = '(min-width: 768px) 45vw, 92vw'
+  assign btn = 'inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold md:h-12 md:px-7'
+-%}
+
+{%- liquid
+  assign ew_bar = 'collections.editions.bar_label' | t
+  assign ew_d = 'collections.editions.diwa_pill' | t
+  assign ew_ds = 'collections.editions.diwa_pill_sub' | t
+  assign ew_h = 'collections.editions.hiraya_pill' | t
+  assign ew_hs = 'collections.editions.hiraya_pill_sub' | t
+  assign ew_f = 'collections.editions.float_label' | t
+  assign ew_sd = 'collections.editions.showing_diwa' | t
+  assign ew_sh = 'collections.editions.showing_hiraya' | t
+  assign ew_t = ''
+  assign ew_ts = ''
+  assign ew_st = ''
+  if ew_tala
+    assign ew_t = 'collections.editions.tala_pill' | t
+    assign ew_ts = 'collections.editions.tala_pill_sub' | t
+    assign ew_st = 'collections.editions.showing_tala' | t
+  endif
+-%}
+{% block 'edition-world', active: 'diwa', bar_label: ew_bar, diwa_label: ew_d, diwa_sub: ew_ds, hiraya_label: ew_h, hiraya_sub: ew_hs, float_label: ew_f, status_diwa: ew_sd, status_hiraya: ew_sh, tala_label: ew_t, tala_sub: ew_ts, status_tala: ew_st %}
+
+{%- comment -%} Collections directory, the first thing on the page: "Explore by Keepsake World" with world filter pills, a bento of the four keepsake worlds (Silahis, Gunita, Pahina, Add-Ons) with live prices, then a scrollable flow: the 5 bamboo bases (each opens the studio with that base chosen), a Diwa vs Hiraya chooser that switches the page edition and jumps to the edition explorer, and a Browse Full Catalog bar with a live variation count. Everything below it on the page is unchanged. {%- endcomment -%}
+{%- liquid
+  assign dir_gun_min = nil
+  for v in gunita.variants
+    if v.title contains 'Normal'
+      continue
+    endif
+    if dir_gun_min == nil or v.price < dir_gun_min
+      assign dir_gun_min = v.price
+    endif
+  endfor
+  assign dir_add_min = nil
+  for p in addons.products
+    if dir_add_min == nil or p.price_min < dir_add_min
+      assign dir_add_min = p.price_min
+    endif
+  endfor
+  assign dir_variants = 0
+  for p in collections.all.products
+    assign dir_variants = dir_variants | plus: p.variants.size
+  endfor
+  assign dir_pahina_url = pages['pahina-memory-booklet'].url | default: pahina_url
+  assign dir_addons_url = addons.url | default: shop_all_url
+  assign dir_studio = silahis_url | append: '?view=customize&collection=bamboo&base='
+  assign dir_img_sil = images['marahuyo-silahis-couple-lamp.png'] | image_url: width: 1400 | default: silahis_fallback
+  assign dir_img_gun = images['marahuyo-gunita-phone-scan.png'] | image_url: width: 900 | default: gunita_fallback
+  assign dir_img_pah = images['marahuyo-pahina-open-fan.png'] | image_url: width: 900 | default: pahina_fallback
+  assign dir_img_add = images['marahuyo-addons-hero.png'] | image_url: width: 900 | default: pahina_fallback
+  assign dir_pill = 'mh-dir-pill inline-flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-medium'
+  assign dir_tag = 'inline-flex items-center rounded-full border border-[#C9B79C] bg-[#F8F4EE] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C4A3E]'
+  assign dir_link = 'mh-dir-link inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8A5A2B] no-underline after:absolute after:inset-0 after:rounded-[18px]'
+  assign dir_card = 'mh-dir-card group relative isolate flex overflow-hidden rounded-[18px] border border-[#E3D6C2] bg-[#FFFDF9] shadow-[0_20px_40px_-34px_rgba(35,24,18,0.55)]'
+  comment
+    The 5 bamboo bases in their design order (1 Duyan → 5 Bakod). Photos: Files mh-v3-base-<name>.jpg (replace a file under the same name to update it), with the same files in theme assets as a fallback.
+  endcomment
+  assign dir_bases = 'duyan,bigkis,haligi,arko,bakod' | split: ','
+  comment
+    Lowest live Silahis price per edition, matched by variant title, for the Diwa · Tala · Hiraya bar.
+  endcomment
+  assign dir_t_diwa = nil
+  assign dir_t_tala = nil
+  assign dir_t_hiraya = nil
+  for v in silahis.variants
+    assign vt = v.title | downcase
+    if vt contains 'diwa'
+      if dir_t_diwa == nil or v.price < dir_t_diwa
+        assign dir_t_diwa = v.price
+      endif
+    elsif vt contains 'tala'
+      if dir_t_tala == nil or v.price < dir_t_tala
+        assign dir_t_tala = v.price
+      endif
+    elsif vt contains 'hiraya'
+      if dir_t_hiraya == nil or v.price < dir_t_hiraya
+        assign dir_t_hiraya = v.price
+      endif
+    endif
+  endfor
+-%}
+{% block 'container', padding: '', class: 'relative w-full bg-[#F8F4EE] text-[#2B1E16]', attributes: 'id="collections-directory" aria-labelledby="collections-directory-heading"' %}
+<div class="mh-dir mx-auto w-full max-w-page px-margin pt-7 pb-10 md:pt-10 md:pb-14">
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-2 text-center md:gap-2.5">
+    <p class="m-0 inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#8A6A3D] md:text-[11px]"><span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span>{{ 'collections.directory.eyebrow' | t }}<span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span></p>
+    <h1 id="collections-directory-heading" class="m-0 font-heading text-[2.1rem] leading-[1.08] text-balance text-[#2B1E16] md:text-5xl lg:text-[3.4rem]">{{ 'collections.directory.heading' | t }}</h1>
+    <p class="m-0 max-w-xl text-[13.5px] leading-relaxed text-[#5C4A3E] md:text-base">{{ 'collections.directory.sub' | t }}</p>
+  </div>
+
+  <div class="-mx-margin mt-4 overflow-x-auto px-margin [scrollbar-width:none] md:mt-5 [&::-webkit-scrollbar]:hidden">
+    <fieldset class="m-0 mx-auto flex w-max items-center gap-1.5 border-0 p-0 md:gap-2">
+      <legend class="sr-only">{{ 'collections.directory.filter_label' | t }}</legend>
+      <label class="{{ dir_pill }}"><input type="radio" name="mh-dir-world" value="all" class="sr-only" checked>{{ 'collections.directory.f_all' | t }}</label>
+      <label class="{{ dir_pill }}"><input type="radio" name="mh-dir-world" value="lamps" class="sr-only">{{ 'collections.directory.f_lamps' | t }}</label>
+      <label class="{{ dir_pill }}"><input type="radio" name="mh-dir-world" value="living" class="sr-only">{{ 'collections.directory.f_living' | t }}</label>
+      <label class="{{ dir_pill }}"><input type="radio" name="mh-dir-world" value="booklets" class="sr-only">{{ 'collections.directory.f_booklets' | t }}</label>
+      <label class="{{ dir_pill }}"><input type="radio" name="mh-dir-world" value="addons" class="sr-only">{{ 'collections.directory.f_addons' | t }}</label>
+      <a href="#edition-overview" class="{{ dir_pill }} no-underline">{{ 'collections.directory.f_tiers' | t }} <span class="ms-1" aria-hidden="true">↓</span></a>
+    </fieldset>
+  </div>
+
+  {%- comment -%} Bento of the four keepsake worlds. Choosing a world pill highlights its card and softens the others. {%- endcomment -%}
+  <div class="mt-5 grid gap-3 md:mt-6 md:grid-cols-2 md:gap-4 lg:grid-cols-[1.15fr_1fr_1fr] lg:grid-rows-[auto_auto]">
+    <article class="{{ dir_card }} flex-col md:row-span-2 lg:row-span-2" data-world="lamps">
+      <div class="relative aspect-[16/11] overflow-hidden bg-[#F5EFE6] md:aspect-auto md:min-h-[15rem] md:flex-1 lg:min-h-[17rem]">
+        {% block 'image', fallback_src: dir_img_sil, fallback_width: 1400, fallback_height: 1000, loading: 'eager', sizes: '(min-width: 1024px) 38vw, (min-width: 768px) 50vw, 92vw', alt: 'Silahis memory lamp with a husband and wife line-art portrait glowing on a wooden base', class: 'mh-dir-img size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex flex-col gap-2 p-4 md:p-5">
+        <h2 class="m-0 font-heading text-2xl leading-tight md:text-[1.9rem]"><a href="#collections-silahis" class="text-inherit no-underline">{{ silahis.title | default: 'Silahis: Memory Lamp' }}</a></h2>
+        <ul role="list" class="m-0 flex list-none items-center gap-3 p-0" aria-label="{{ 'collections.directory.stains_label' | t | escape }}">
+          <li class="flex items-center gap-1.5 text-[11px] text-[#5C4A3E]"><span class="size-4 rounded-full border border-black/10 bg-[#D9B98A]" aria-hidden="true"></span>{{ 'mh.studio.stain_natural' | t }}</li>
+          <li class="flex items-center gap-1.5 text-[11px] text-[#5C4A3E]"><span class="size-4 rounded-full border border-black/10 bg-[#A0623A]" aria-hidden="true"></span>{{ 'mh.studio.stain_narra' | t }}</li>
+          <li class="flex items-center gap-1.5 text-[11px] text-[#5C4A3E]"><span class="size-4 rounded-full border border-black/10 bg-[#3B2418]" aria-hidden="true"></span>{{ 'mh.studio.stain_espresso' | t }}</li>
+        </ul>
+        <p class="m-0 text-[13px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.sil_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ silahis.price_min | default: 119900 | money_without_trailing_zeros }}</p>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <span class="{{ dir_tag }}">{{ 'collections.directory.sil_tag' | t }}</span>
+          <a href="#collections-silahis" class="mh-dir-cta inline-flex h-10 items-center gap-2 rounded-full bg-[#C5A059] px-5 text-[13px] font-semibold text-[#2B1E16] no-underline">{{ 'collections.directory.sil_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="{{ dir_card }} md:col-span-1 lg:col-span-2 max-md:flex-row" data-world="living">
+      <div class="relative w-[42%] shrink-0 overflow-hidden bg-[#F5EFE6] lg:w-[46%]">
+        {% block 'image', fallback_src: dir_img_gun, fallback_width: 900, fallback_height: 700, loading: 'lazy', sizes: '(min-width: 1024px) 28vw, 42vw', alt: 'A phone scanning a Gunita photo to play its memory video', class: 'mh-dir-img absolute inset-0 size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-5">
+        <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memories' }}</h2>
+        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums md:text-[13px]">{{ 'collections.directory.gun_meta' | t }}{% if dir_gun_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_gun_min | money_without_trailing_zeros }}{% endif %}</p>
+        <span class="{{ dir_tag }} self-start">{{ 'collections.directory.gun_tag' | t }}</span>
+        <a href="{{ gunita_url }}" class="{{ dir_link }} mt-auto self-end pt-2">{{ 'collections.directory.gun_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+      </div>
+    </article>
+
+    <article class="{{ dir_card }} max-md:flex-row md:flex-col" data-world="booklets">
+      <div class="relative w-[42%] shrink-0 overflow-hidden bg-[#F5EFE6] md:aspect-[16/10] md:w-full">
+        {% block 'image', fallback_src: dir_img_pah, fallback_width: 900, fallback_height: 700, loading: 'lazy', sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 45vw, 42vw', alt: 'An open Pahina memory booklet fanning out its photo slides', class: 'mh-dir-img absolute inset-0 size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-4">
+        <h2 class="m-0 font-heading text-xl leading-tight">{{ pahina.title | default: 'Pahina: Memory Booklet' }}</h2>
+        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.pah_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ pahina.price_min | default: 149900 | money_without_trailing_zeros }}</p>
+        <div class="mt-auto flex items-center justify-between gap-2 pt-1.5">
+          <span class="{{ dir_tag }}">{{ 'collections.directory.pah_tag' | t }}</span>
+          <a href="{{ dir_pahina_url }}" class="{{ dir_link }}">{{ 'collections.directory.pah_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="{{ dir_card }} max-md:flex-row md:flex-col" data-world="addons">
+      <div class="relative w-[42%] shrink-0 overflow-hidden bg-[#F5EFE6] md:aspect-[16/10] md:w-full">
+        {% block 'image', fallback_src: dir_img_add, fallback_width: 900, fallback_height: 700, loading: 'lazy', sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 45vw, 42vw', alt: 'Marahuyo gift box with a scented card and keepsake add-ons', class: 'mh-dir-img absolute inset-0 size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-4">
+        <h2 class="m-0 font-heading text-xl leading-tight">{{ 'collections.directory.add_title' | t }}</h2>
+        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.add_meta' | t }}{% if dir_add_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_add_min | money_without_trailing_zeros }}{% endif %}</p>
+        <div class="mt-auto flex items-center justify-between gap-2 pt-1.5">
+          <span class="{{ dir_tag }}">{{ 'collections.directory.add_tag' | t }}</span>
+          <a href="{{ dir_addons_url }}" class="{{ dir_link }}">{{ 'collections.directory.add_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  {%- comment -%} Scrollable collections flow: bamboo bases, Diwa vs Hiraya, full catalog. {%- endcomment -%}
+  <div class="mt-4 grid gap-3 md:mt-5 md:gap-4 lg:grid-cols-12">
+    <section class="rounded-[18px] border border-[#E3D6C2] bg-[#F5EFE6] p-4 md:p-5 lg:col-span-7" aria-labelledby="dir-bases-heading">
+      <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <div>
+          <h2 id="dir-bases-heading" class="m-0 font-heading text-2xl leading-tight">{{ 'collections.directory.bases_heading' | t }}</h2>
+          <p class="m-0 text-[12.5px] text-[#5C4A3E]">{{ 'collections.directory.bases_sub' | t }}</p>
+        </div>
+        <p class="m-0 text-[11px] text-[#8A6A3D]">{{ 'collections.directory.bases_hint' | t }} <span aria-hidden="true">↔</span></p>
+      </div>
+      <ul role="list" class="-mx-4 mt-3 flex list-none snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] md:-mx-5 md:px-5">
+        {%- for b in dir_bases -%}
+          {%- assign bn = 'mh.studio.base_' | append: b -%}
+          {%- assign bs = 'mh.studio.base_' | append: b | append: '_sub' -%}
+          <li class="snap-start">
+            {%- liquid
+              assign bf = 'mh-v3-base-' | append: b | append: '.jpg'
+              if images[bf]
+                assign b_img = images[bf] | image_url: width: 420
+              else
+                assign b_img = bf | asset_url
+              endif
+            -%}
+            <a href="{{ dir_studio }}{{ b }}" class="mh-dir-base flex w-[8.25rem] flex-col overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#FFFDF9] text-center text-[#2B1E16] no-underline md:w-[9.25rem]">
+              <span class="block aspect-[100/86] overflow-hidden bg-[#F5EFE6]"><img src="{{ b_img }}" alt="{{ bn | t | escape }} {{ bs | t | escape }}" width="420" height="361" loading="lazy" class="mh-dir-img size-full object-cover object-bottom"></span>
+              <span class="flex flex-col gap-0.5 px-2 pt-2 pb-2.5">
+                <span class="text-[13px] font-semibold leading-tight"><span class="me-1 text-[10px] font-medium tabular-nums text-[#8A6A3D]">0{{ forloop.index }}</span>{{ bn | t }}</span>
+                <span class="text-[10.5px] leading-tight text-[#5C4A3E]">{{ bs | t }}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="m-0 mt-2 text-[11.5px] text-[#5C4A3E]">{{ 'collections.directory.hardwood_note' | t }} <a href="#collections-silahis" class="font-semibold text-[#8A5A2B]">{{ 'collections.directory.hardwood_link' | t }}</a></p>
+    </section>
+
+    <section class="flex flex-col rounded-[18px] border border-[#E3D6C2] bg-[#FFFDF9] p-4 md:p-5 lg:col-span-5" aria-labelledby="dir-tiers-heading">
+      <h2 id="dir-tiers-heading" class="m-0 text-center font-heading text-2xl leading-tight">{{ 'collections.directory.tiers_heading' | t }}</h2>
+      <p class="m-0 text-center text-[12.5px] text-[#5C4A3E]">{{ 'collections.directory.tiers_sub' | t }}</p>
+      {%- comment -%} Batch 04: the 3-tier packaging photo (Files: marahuyo-packaging-3tier-diwa-tala-hiraya.jpg), left to right Diwa · Tala · Hiraya, sitting above the matching tier buttons. {%- endcomment -%}
+      {%- assign dir_pack3 = images['marahuyo-packaging-3tier-diwa-tala-hiraya.jpg'] -%}
+      {%- if dir_pack3 -%}
+        {%- assign dir_pack3_alt = 'collections.directory.tiers_photo_alt' | t -%}
+        <a href="#edition-overview" class="mt-3 block overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#EFE6D8]" aria-label="{{ 'collections.directory.tiers_heading' | t | escape }}">
+          {{ dir_pack3 | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 1024px) 40vw, 92vw', loading: 'lazy', alt: dir_pack3_alt, class: 'block aspect-[16/9] w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-700 hover:scale-[1.03]' }}
+        </a>
+      {%- endif -%}
+      <div class="mt-2 grid flex-1 grid-cols-3 gap-1.5 md:gap-2">
+        <a href="#edition-overview" data-ew-proxy="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2B1E16] no-underline">
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em]">{{ 'collections.editions.diwa_title' | t }}</span>
+          <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.diwa_line' | t }}</span>
+          {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }}</span>{%- endif -%}
+        </a>
+        <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#D9C49A] bg-[#FBF6EC] px-2 py-3 text-center text-[#2B1E16] no-underline">
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#8A6A3D]">{{ 'collections.directory.tala_title' | t }}</span>
+          <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.tala_line' | t }}</span>
+          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }}</span>{%- endif -%}
+        </a>
+        <a href="#edition-overview" data-ew-proxy="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C5A059] bg-[#2B1E16] px-2 py-3 text-center text-[#F8F4EE] no-underline shadow-[0_0_0_1px_rgba(232,207,148,0.25),0_0_16px_-4px_rgba(201,164,92,0.6)]">
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#D4B36E]">{{ 'collections.editions.hiraya_title' | t }}</span>
+          <span class="text-[10.5px] leading-snug text-[#D8CFC2] md:text-[11px]">{{ 'collections.directory.hiraya_line' | t }}</span>
+          {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#E8CF94]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }}</span>{%- endif -%}
+        </a>
+      </div>
+      <p class="m-0 mt-2 text-center text-[10.5px] text-[#8A6A3D]">{{ 'collections.directory.tiers_note' | t }}</p>
+    </section>
+
+    <a href="{{ shop_all_url }}" class="mh-dir-catalog group relative flex items-center justify-between gap-4 overflow-hidden rounded-[18px] border border-[#C5A059] bg-[#2B1E16] px-5 py-4 text-[#F8F4EE] no-underline md:px-7 lg:col-span-12">
+      <span class="flex flex-col gap-0.5">
+        <span class="font-heading text-2xl leading-tight text-[#D4B36E] md:text-[1.75rem]">{{ 'collections.directory.catalog_title' | t }}</span>
+        <span class="text-[12.5px] text-[#D8CFC2]">{% if dir_variants > 0 %}{{ 'collections.directory.catalog_sub' | t: count: dir_variants }}{% else %}{{ 'collections.directory.catalog_sub_plain' | t }}{% endif %}</span>
+      </span>
+      <span class="grid size-11 shrink-0 place-items-center rounded-full border border-[#C5A059] text-[#D4B36E] motion-safe:transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+
+
+{%- comment -%} Compare Editions & What's Inside: the 3-tier showcase (Diwa · Tala · Hiraya) with keepsake pills and the Silahis base toggle. Content and prices: snippets/mh-edition-compare.liquid. {%- endcomment -%}
+<div class="w-full bg-surface-secondary">
+  {% render 'mh-edition-compare', id: 'edition-overview' %}
+</div>
+
+{%- comment -%} Silahis: the Bamboo and Hardwood collections as two tier cards. Prices, notes and Customize links follow the chosen edition. {%- endcomment -%}
+{% block 'container', padding: 'py-20', class: 'w-full bg-surface', attributes: 'id="collections-silahis" aria-labelledby="collections-silahis-heading"' %}
+  <div class="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-3 px-margin text-center">
+    {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{- 'collections.editions.silahis_eyebrow' | t -}}{% endblock %}
+    {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight text-balance md:text-6xl', attributes: 'id="collections-silahis-heading"' %}{{- 'collections.editions.silahis_heading' | t -}}{% endblock %}
+    {% block 'text', variant: 'lg', class: 'text-on-surface-secondary text-pretty' %}{{- 'collections.editions.silahis_sub' | t -}}{% endblock %}
+  </div>
+  <div class="mx-auto grid w-full max-w-page gap-5 px-margin md:grid-cols-2 md:gap-8">
+    <article class="mh-tier flex flex-col gap-4 p-3.5 md:gap-6 md:p-5">
+      <div data-tier-media class="relative aspect-[16/10] md:aspect-[4/3]">
+        {%- liquid
+          comment
+            Real Arko bamboo base photo (Files mh-v3-base-arko.jpg, theme asset as fallback); the bottom crop hides the design caption band.
+          endcomment
+          assign bamboo_photo = images['mh-v3-base-arko.jpg'] | default: bamboo.featured_image
+          assign bamboo_src = 'mh-v3-base-arko.jpg' | asset_url
+        -%}
+        {% block 'image', fallback_image: bamboo_photo, fallback_src: bamboo_src, fallback_width: 1000, fallback_height: 1000, seed: 21, sizes: media_sizes, loading: 'lazy', alt: 'Silahis lamp on the Arko bamboo arch base, engraved in Baybayin', class: 'size-full object-cover object-bottom' %}{% endblock %}
+      </div>
+      <div class="flex flex-col items-start gap-3 px-2 pb-3">
+        <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
+        {% block 'heading', tag: 'h3', variant: 'lg', class: 'text-3xl leading-tight md:text-4xl', attributes: 'data-tier-title' %}{{- 'collections.editions.bamboo_title' | t -}}{% endblock %}
+        {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.bamboo_body' | t -}}{% endblock %}
+        {% block 'text', class: 'text-xs font-semibold uppercase tracking-[0.15em] text-accent' %}{{- 'collections.editions.lights' | t -}}{% endblock %}
+        {%- if bb_d != nil -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_d, compare_at_price: bb_dc, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          <p class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_h, compare_at_price: bb_hc, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- if ew_tala -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_t, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.silahis_diwa_note' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="hiraya"' %}{{- 'collections.editions.silahis_hiraya_note' | t -}}{% endblock %}
+        {%- if ew_tala -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="tala"' %}{{- 'collections.editions.silahis_tala_note' | t -}}{% endblock %}
+        {%- endif -%}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {% block 'button', url: bamboo_diwa, variant: 'button-primary', attributes: 'data-only="diwa"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {% block 'button', url: bamboo_hiraya, variant: 'button-primary', attributes: 'data-only="hiraya"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- if ew_tala -%}
+          {% block 'button', url: bamboo_tala, variant: 'button-primary', attributes: 'data-only="tala"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+    <article class="mh-tier flex flex-col gap-4 p-3.5 md:gap-6 md:p-5">
+      <div data-tier-media class="relative aspect-[16/10] md:aspect-[4/3]">
+        {% block 'image', fallback_image: silahis.featured_image, seed: 22, sizes: media_sizes, loading: 'lazy', alt: 'Silahis lamp on a hardwood LED base', class: 'size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex flex-col items-start gap-3 px-2 pb-3">
+        <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
+        {% block 'heading', tag: 'h3', variant: 'lg', class: 'text-3xl leading-tight md:text-4xl', attributes: 'data-tier-title' %}{{- 'collections.editions.hardwood_title' | t -}}{% endblock %}
+        {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.hardwood_body' | t -}}{% endblock %}
+        {% block 'text', class: 'text-xs font-semibold uppercase tracking-[0.15em] text-accent' %}{{- 'collections.editions.lights' | t -}}{% endblock %}
+        {%- if hw_d != nil -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_d, compare_at_price: hw_dc, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          <p class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_h, compare_at_price: hw_hc, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- if ew_tala -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_t, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.silahis_diwa_note' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="hiraya"' %}{{- 'collections.editions.silahis_hiraya_note' | t -}}{% endblock %}
+        {%- if ew_tala -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="tala"' %}{{- 'collections.editions.silahis_tala_note' | t -}}{% endblock %}
+        {%- endif -%}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {% block 'button', url: hardwood_diwa, variant: 'button-primary', attributes: 'data-only="diwa"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {% block 'button', url: hardwood_hiraya, variant: 'button-primary', attributes: 'data-only="hiraya"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- if ew_tala -%}
+          {% block 'button', url: hardwood_tala, variant: 'button-primary', attributes: 'data-only="tala"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+  </div>
+{% endblock %}
+
+{%- comment -%} Gunita: one wide tier card, image start. {%- endcomment -%}
+{% block 'container', padding: 'py-20', class: 'w-full bg-surface-secondary', attributes: 'id="collections-gunita" aria-labelledby="collections-gunita-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin">
+    <article class="mh-tier grid items-center gap-4 p-3.5 md:grid-cols-2 md:gap-12 md:p-6">
+      <div data-tier-media class="relative aspect-[16/10] md:aspect-[4/3]">
+        {% block 'image', fallback_image: gunita.featured_image, seed: 31, sizes: media_sizes, loading: 'lazy', alt: 'Gunita photo magnets with a phone replaying one as video', class: 'size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex flex-col items-start gap-4 px-2 pb-3 md:pe-6">
+        {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{- 'collections.editions.gunita_eyebrow' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-4xl leading-tight md:text-5xl', attributes: 'id="collections-gunita-heading" data-tier-title' %}{{- 'collections.editions.gunita_heading' | t -}}{% endblock %}
+        <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
+        {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.gunita_body' | t -}}{% endblock %}
+        {%- if gunita -%}
+          <p class="m-0 flex items-baseline gap-2"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: gunita.price_min, compare_at_price: gunita.compare_at_price_min, class: 'text-xl font-semibold' %}{% endblock %}</p>
+        {%- endif -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.gunita_diwa_note' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="hiraya"' %}{{- 'collections.editions.gunita_hiraya_note' | t -}}{% endblock %}
+        {%- if ew_tala -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="tala"' %}{{- 'collections.editions.gunita_tala_note' | t -}}{% endblock %}
+        {%- endif -%}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {% block 'button', url: gunita_custom_diwa, variant: 'button-primary', attributes: 'data-only="diwa"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {% block 'button', url: gunita_custom_hiraya, variant: 'button-primary', attributes: 'data-only="hiraya"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- if ew_tala -%}
+          {% block 'button', url: gunita_custom_tala, variant: 'button-primary', attributes: 'data-only="tala"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- endif -%}
+          {% block 'button', url: '/collections/gunita-photo-magnets', variant: 'button-secondary', class: btn %}{{- 'collections.editions.gunita_magnets_link' | t -}}{% endblock %}
+          {% block 'button', url: '/collections/gunita-photo-prints', variant: 'button-secondary', class: btn %}{{- 'collections.editions.gunita_prints_link' | t -}}{% endblock %}
+        </div>
+      </div>
+    </article>
+  </div>
+{% endblock %}
+
+{%- comment -%} Pahina: one wide tier card, image end. {%- endcomment -%}
+{% block 'container', padding: 'py-20', class: 'w-full bg-surface', attributes: 'id="collections-pahina" aria-labelledby="collections-pahina-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin">
+    <article class="mh-tier grid items-center gap-4 p-3.5 md:grid-cols-2 md:gap-12 md:p-6">
+      <div data-tier-media class="relative aspect-[16/10] md:aspect-[4/3] md:order-2">
+        {% block 'image', fallback_image: pahina.featured_image, seed: 41, sizes: media_sizes, loading: 'lazy', alt: 'Pahina palm-sized memory booklet with photo slides', class: 'size-full object-cover' %}{% endblock %}
+      </div>
+      <div class="flex flex-col items-start gap-4 px-2 pb-3 md:ps-6">
+        {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{- 'collections.editions.pahina_eyebrow' | t -}}{% endblock %}
+        {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-4xl leading-tight md:text-5xl', attributes: 'id="collections-pahina-heading" data-tier-title' %}{{- 'collections.editions.pahina_heading' | t -}}{% endblock %}
+        <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
+        {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.pahina_body' | t -}}{% endblock %}
+        {%- if pa_d != nil -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          <p class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- if ew_tala -%}
+          <p class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.pahina_diwa_note' | t -}}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="hiraya"' %}{{- 'collections.editions.pahina_hiraya_note' | t -}}{% endblock %}
+        {%- if ew_tala -%}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="tala"' %}{{- 'collections.editions.pahina_tala_note' | t -}}{% endblock %}
+        {%- endif -%}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {% block 'button', url: pahina_custom_diwa, variant: 'button-primary', attributes: 'data-only="diwa"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {% block 'button', url: pahina_custom_hiraya, variant: 'button-primary', attributes: 'data-only="hiraya"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- if ew_tala -%}
+          {% block 'button', url: pahina_custom_tala, variant: 'button-primary', attributes: 'data-only="tala"', class: btn %}{{- 'collections.editions.customize' | t -}}{% endblock %}
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+  </div>
+{% endblock %}
+
+{%- comment -%} Add-ons: the same for either edition, so plain cards. {%- endcomment -%}
+{%- if addons.products.size > 0 -%}
+{% block 'container', padding: 'py-20', class: 'w-full bg-surface-secondary', attributes: 'id="collections-addons" aria-labelledby="collections-addons-heading"' %}
+  <div class="mx-auto w-full max-w-page px-margin">
+    <div class="mb-10 flex flex-col items-center gap-3 text-center">
+      {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{- 'collections.editions.addons_eyebrow' | t -}}{% endblock %}
+      {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight text-balance', attributes: 'id="collections-addons-heading"' %}{{- 'collections.editions.addons_heading' | t -}}{% endblock %}
+      {% block 'text', class: 'text-on-surface-secondary' %}{{- 'collections.editions.addons_sub' | t -}}{% endblock %}
+    </div>
+    <ul role="list" class="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-5 p-0 md:gap-x-6 md:gap-y-8 lg:grid-cols-4 stagger-fade-in">
+      {% for product in addons.products limit: 8 %}
+        <li>
+          {% block 'card', block.name: 't:blocks.product_card', url: product.url, aria_label: product.title, border_radius: 'rounded-[16px]', class: 'group/prod flex h-full flex-col gap-3 border border-gilt/50 bg-surface p-2.5 pb-4' %}
+            <a href="{{ product.url | escape }}" class="relative block aspect-square overflow-hidden rounded-[12px]" aria-label="{{ product.title | escape }}">
+              {%- if product.featured_image != blank -%}
+                {% block 'image', fallback_image: product.featured_image, sizes: '(min-width: 1024px) 22vw, 45vw', attributes: 'loading="lazy"', alt: product.title, class: 'size-full object-cover' %}{% endblock %}
+              {%- else -%}
+                <span class="scheme-night flex size-full items-center justify-center bg-interactive p-6">
+                  {%- if brand_logo -%}{{ brand_logo | image_url: width: 300 | image_tag: class: 'w-2/3 opacity-90', alt: '', loading: 'lazy' }}{%- endif -%}
+                </span>
+              {%- endif -%}
+            </a>
+            <div class="flex flex-col gap-1 px-1.5">
+              {% block 'text', tag: 'h3', class: 'font-heading text-xl leading-tight text-on-surface line-clamp-2' %}{{ product.title | escape }}{% endblock %}
+              {% block 'price', price: product.price, compare_at_price: product.compare_at_price, class: 'text-sm font-medium self-start' %}{% endblock %}
+            </div>
+          {% endblock %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="mt-10 flex justify-center">
+      {% block 'button', url: addons.url, variant: 'button-outline', class: btn %}{{- 'collections.editions.addons_view_all' | t -}}{% endblock %}
+    </div>
+  </div>
+{% endblock %}
+{%- endif -%}
+
+{% endblock %}

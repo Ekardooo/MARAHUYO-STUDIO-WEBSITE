@@ -1,0 +1,32 @@
+{
+  "current": {
+    "color_palette": {
+      "surface": "#F8F4EE",
+      "on_surface": "#2B1E16",
+      "surface_2": "#F1EADF",
+      "accent": "#A65A3A",
+      "interactive": "#C5A059"
+    },
+    "type_primary_font": "plus_jakarta_sans_n4",
+    "type_heading_font": "cormorant_n5",
+    "border_radius_buttons": "pill",
+    "border_radius_cards": "rounded",
+    "border_radius_forms": "rounded",
+    "color_deep": "#2B1E16",
+    "color_ivory": "#F8F4EE",
+    "color_gold": "#C5A059",
+    "color_gold_hover": "#D6B77A",
+    "gold_hairline_opacity": 35,
+    "color_text_body_light": "#5C4A3E",
+    "color_text_heading_dark": "#F8F4EE",
+    "color_text_body_dark": "#D8CFC2",
+    "glow_sinag": "#FFF4DC",
+    "glow_aninag": "#F4A950",
+    "glow_tanglaw": "#F5F9FF",
+    "show_filigree": true,
+    "filigree_size": "md",
+    "filigree_opacity": 0.8,
+    "announcement_bg": "#C5A059",
+    "announcement_text": "#2B1E16"
+  }
+}

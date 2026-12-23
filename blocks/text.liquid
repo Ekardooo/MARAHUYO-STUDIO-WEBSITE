@@ -1,0 +1,73 @@
+{% doc %}
+  Renders body text with three visual sizes. The template can retain a heading tag for card titles without changing the visual text style.
+  Body content is composed via `{{ content }}`. Tailwind utilities use the
+  stock Tailwind sizes and the merchant-configurable font families.
+  The variant selects a size; class supplies additional styling.
+
+  @param {string} [tag] - HTML element. Default: p.
+  @param {string} [class] - Additional Tailwind utilities appended after the typography utilities.
+  @param {string} [attributes] - Additional HTML attributes passed through to the root element.
+
+  @category typography
+  @renders h1|h2|h3|h4|h5|h6|p|span
+
+  @example
+  {% block 'text' %}Example text{% endblock %}
+{% enddoc -%}
+
+{%- liquid
+  assign variant = variant | default: 'md'
+  assign tag     = tag     | default: 'p'
+  assign color   = color
+
+  case variant
+    when 'lg'
+      assign typography_class = 'font-body text-lg text-pretty'
+    when 'sm'
+      assign typography_class = 'font-body text-sm text-pretty'
+    else
+      assign typography_class = 'font-body text-base text-pretty'
+  endcase
+
+  if class != blank
+    assign full_class = typography_class | append: ' ' | append: class
+  else
+    assign full_class = typography_class
+  endif
+-%}
+
+<{{ tag }} class="{{ full_class }}"{% if color != blank %} style="color: {{ color }}"{% endif %}{% if attributes != blank %} {{ attributes }}{% endif %}>{{ content }}</{{ tag }}>
+
+{%- schema %}
+{
+  "name": "t:blocks.text",
+  "settings": [
+    {
+      "type": "color",
+      "id": "color",
+      "label": "t:general.color",
+      "placeholder": "t:general.default"
+    },
+    {
+      "type": "select",
+      "id": "variant",
+      "label": "t:general.size",
+      "default": "md",
+      "options": [
+        {
+          "value": "lg",
+          "label": "t:variants.typography_size.l"
+        },
+        {
+          "value": "md",
+          "label": "t:variants.typography_size.m"
+        },
+        {
+          "value": "sm",
+          "label": "t:variants.typography_size.s"
+        }
+      ]
+    }
+  ]
+}
+{% endschema -%}

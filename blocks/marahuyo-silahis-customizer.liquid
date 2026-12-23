@@ -1,0 +1,857 @@
+{% doc %}
+  Marahuyo Silahis Customizer: the Silahis Memory Lamp personalization studio (products/silahis-memory-lamp?view=customize).
+  The lamp preview is strictly 2D and true to size: the 148 × 198 mm plaque (Ø150 mm circle) and all 5 Bamboo + 3 Hardwood
+  bases share one real millimetre scale. Only the edition packaging backdrop behind it is 3D.
+  Images come from the Theme Customizer pickers below; empty pickers fall back to the matching Shopify Files.
+  The required-step gate lives in snippets/mh-studio-kit.liquid.
+
+  @param {string} [id] - Stable block id, so the Theme Customizer settings stay attached to this studio.
+
+  @category product
+  @renders form
+{% enddoc -%}
+{%- liquid
+  assign img_caleb = block.settings.sample_caleb_img | default: images['marahuyo-lineart-mom-son.jpg']
+  assign img_julius = block.settings.sample_julius_img | default: images['marahuyo-lineart-couple.jpg']
+  assign img_bg_diwa = block.settings.bg_diwa | default: images['marahuyo-pack-diwa-kraft.png']
+  assign img_bg_tala = block.settings.bg_tala | default: images['marahuyo-pack-tala-box.png']
+  assign img_bg_hiraya = block.settings.bg_hiraya | default: images['marahuyo-pack-hiraya-box.png']
+  assign img_sw_natural = block.settings.swatch_clear | default: images['silahis-swatch-clear-natural.png']
+  assign img_sw_narra = block.settings.swatch_narra | default: images['silahis-swatch-warm-narra.png']
+  assign img_sw_espresso = block.settings.swatch_espresso | default: images['silahis-swatch-kamagong-espresso.png']
+  assign art_mom = img_caleb | image_url: width: 900 | default: ''
+  assign art_couple = img_julius | image_url: width: 900 | default: ''
+  assign scene_diwa = img_bg_diwa | image_url: width: 1600 | default: ''
+  assign scene_tala = img_bg_tala | image_url: width: 1600 | default: ''
+  assign scene_hiraya = img_bg_hiraya | image_url: width: 1600 | default: ''
+  assign pack_diwa = img_bg_diwa | image_url: width: 520 | default: ''
+  assign pack_tala = img_bg_tala | image_url: width: 520 | default: ''
+  assign pack_hiraya = img_bg_hiraya | image_url: width: 520 | default: ''
+  comment
+    True-to-size bases: key:file:width mm:height mm. Every base PNG is drawn at 4 px/mm on a shared 225 × 119 mm canvas,
+    with the base's underside on a common line 25.25 mm above the canvas bottom.
+  endcomment
+  assign mm_bases = 'arko:bamboo-arko:180:42,duyan:bamboo-duyan:185:70,bigkis:bamboo-bigkis:195:71,haligi:bamboo-haligi:140:45,bakod:bamboo-bakod:195:85,rect:hardwood-classic-rect:150:40,oval:hardwood-large-oval:150:40,round:hardwood-round-pedestal:140:45' | split: ','
+  assign mm_stains = 'natural:clear-natural,narra:warm-narra,espresso:kamagong-espresso' | split: ','
+  assign first_variant = product.selected_or_first_available_variant
+  comment
+    Tala (Plus) is the middle edition between Diwa and Hiraya. Its card shows only when the product has a Tala variant.
+  endcomment
+  assign has_tala = false
+  for v in product.variants
+    assign vo1 = v.option1 | downcase
+    if vo1 contains 'tala'
+      assign has_tala = true
+      break
+    endif
+  endfor
+  comment
+    v4: Bamboo and Hardwood are separate Silahis products. The studio loads both so shoppers can switch
+    collection in place; Bamboo stays "coming soon" until its product exists.
+  endcomment
+  assign hardwood_product = all_products['silahis-memory-lamp']
+  if hardwood_product == blank or hardwood_product.id == nil
+    assign hardwood_product = product
+  endif
+  assign bamboo_product = all_products['silahis-bamboo-memory-lamp']
+  comment
+    Dec 2026: Bamboo and Hardwood merged into one Silahis product whose second option is Base (Bamboo / Hardwood).
+    When the old Bamboo product is unavailable, both studio collections read the merged product and the variant is picked by base.
+  endcomment
+  assign base_merged = false
+  if bamboo_product.id == nil or bamboo_product.available == false
+    for v in hardwood_product.variants
+      if v.option2 == 'Bamboo'
+        assign base_merged = true
+        break
+      endif
+    endfor
+    if base_merged
+      assign bamboo_product = hardwood_product
+    endif
+  endif
+  assign has_bamboo = false
+  if bamboo_product.id != nil and bamboo_product.available
+    assign has_bamboo = true
+  endif
+  assign start_collection = 'hardwood'
+  if has_bamboo
+    assign start_collection = 'bamboo'
+  endif
+  if product.handle == 'silahis-memory-lamp'
+    assign start_collection = 'hardwood'
+  endif
+-%}
+{%- comment -%}
+  Silahis Customization Studio (open with ?view=customize on the Silahis product).
+  Left: intro and photo upload. Centre: live lamp preview (shape, layout text, light, base shape, base engraving).
+  Right: numbered option panels and the summary card. Everything posts natively to the cart with line item
+  properties, so the reference photo travels with the order. Edition plus Collection (Base: Bamboo / Hardwood) pick the
+  real variant; light colour and acrylic shape travel as line item properties. Older products that still use a Light Color
+  option are matched by light position instead.
+{%- endcomment -%}
+{% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-studio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="hiraya" data-studio data-glow="sinag" data-shape="arch" data-layout="name" data-collection="{{ start_collection }}" data-base="{% if start_collection == 'bamboo' %}arko{% else %}rect{% endif %}" data-stain="natural" data-room="night" data-engrave="baybayin" novalidate>
+  <input type="hidden" name="form_type" value="product">
+  <input type="hidden" name="utf8" value="✓">
+  <input type="hidden" name="id" value="{{ first_variant.id }}" data-studio-variant>
+  <input type="hidden" name="quantity" value="1">
+  <input type="hidden" name="properties[Configured Item]" value="" data-prop="title">
+  <input type="hidden" name="properties[Collection]" value="" data-prop="collection">
+  <input type="hidden" name="properties[Base Design]" value="" data-prop="base">
+  <input type="hidden" name="properties[Stain Finish]" value="" data-prop="stain">
+  <input type="hidden" name="properties[Acrylic Shape]" value="" data-prop="shape">
+  <input type="hidden" name="properties[Light Color]" value="" data-prop="light">
+  <input type="hidden" name="properties[Acrylic Layout]" value="" data-prop="layout">
+  <input type="hidden" name="properties[Base Engraving]" value="" data-prop="engrave">
+  <input type="hidden" name="properties[_Edit URL]" value="" data-prop="edit">
+  <script type="application/json" data-studio-variants>{"money":{{ shop.money_format | json }},"hasBamboo":{{ has_bamboo | json }}
+    {%- for p in (1..2) -%}
+      {%- if p == 1 -%}{%- assign sp = hardwood_product -%}{%- assign sk = 'hardwood' -%}{%- else -%}{%- assign sp = bamboo_product -%}{%- assign sk = 'bamboo' -%}{%- endif -%}
+      {%- if sp.id != nil -%}
+        {%- assign o1v = sp.options_with_values[0].values | map: 'name' -%}{%- assign o2v = sp.options_with_values[1].values | map: 'name' -%}
+        ,{{ sk | json }}:{"url":{{ sp.url | json }},"o1":{{ o1v | json }},"o2":{{ o2v | json }},"variants":[{%- for v in sp.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"o3":{{ v.option3 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+      {%- endif -%}
+    {%- endfor -%}}</script>
+
+  {%- comment -%} Live order title bar: Edition: Collection: Base: Stain: Light, with the live price. Sticky on phones. {%- endcomment -%}
+  <div class="mh-ck-bar" aria-live="polite">
+    <div class="min-w-0">
+      <span class="mh-ck-bar__kicker">{{ 'mh.studio.order_label' | t }}</span>
+      <h2 class="mh-ck-bar__title" data-order-title>{{ 'mh.studio.ed_hiraya' | t }}</h2>
+    </div>
+    <span class="mh-ck-bar__price" data-bar-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+  </div>
+
+  {%- comment -%} STAGE: live lamp model over the edition packaging scene, quick light + room pills, inclusions tray. {%- endcomment -%}
+  <div class="mh-ck-stage">
+      <div class="relative flex min-h-0 flex-1 flex-col">
+      <div class="mh-hud">
+        <div class="mh-hud__pills" role="group" aria-label="{{ 'mh.studio.step_light' | t | escape }}">
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="sinag" aria-pressed="true"><span class="mh-hud__dot bg-[#FFB347]" aria-hidden="true"></span>{{ 'mh.ck.light_amber' | t }}</button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="tanglaw" aria-pressed="false"><span class="mh-hud__dot bg-[#F5F9FF]" aria-hidden="true"></span>{{ 'mh.ck.light_white' | t }}</button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="bahaghari" aria-pressed="false"><span class="mh-hud__dot bg-[#7CE8FF]" aria-hidden="true"></span>{{ 'mh.ck.light_blue' | t }}</button>
+        </div>
+        <button type="button" class="mh-hud__room" aria-pressed="false" data-room-toggle>{{ 'mh.studio.view_day' | t }}</button>
+      </div>
+      <div class="mh-stage mh-scene relative flex min-h-[260px] flex-1 flex-col items-center justify-end overflow-hidden rounded-card px-[12%] pb-[10%] pt-[8%]" aria-label="{{ 'mh.studio.preview_label' | t | escape }}" role="img" data-stage>
+        <span class="mh-scene__bg mh-scene__bg--diwa" aria-hidden="true"></span>
+        <span class="mh-scene__bg mh-scene__bg--hiraya" aria-hidden="true"></span>
+        <span class="mh-scene__bg mh-scene__bg--tala" aria-hidden="true"></span>
+        <span class="mh-scene__shade" aria-hidden="true"></span>
+        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_hiraya' | t }}</span>
+        {%- comment -%} True-to-size preview: --mm (px per millimetre) is set by script so the plaque and every base share one real scale. {%- endcomment -%}
+        <div class="mh-mm" data-mm>
+          <div class="mh-panel relative flex w-full items-center justify-center overflow-hidden" data-panel>
+            <img src="{{ art_mom }}" alt="" class="mh-art size-full object-contain" data-art width="900" height="1125">
+            <div class="mh-overlay pointer-events-none absolute inset-x-0 bottom-[6%] flex flex-col items-center gap-1 px-4 text-center" data-overlay>
+              <p class="m-0 font-heading text-[clamp(1rem,3.2vw,1.9rem)] italic leading-tight" data-out-name>{{ 'mh.studio.default_name' | t }}</p>
+              <p class="m-0 hidden max-w-[85%] font-heading text-[clamp(.75rem,1.8vw,1rem)] italic leading-snug" data-out-quote></p>
+              <svg class="hidden h-6 w-32" viewBox="0 0 128 24" fill="currentColor" aria-hidden="true" data-out-spotify><circle cx="12" cy="12" r="10"/><rect x="28" y="9" width="3" height="6" rx="1.5"/><rect x="35" y="4" width="3" height="16" rx="1.5"/><rect x="42" y="7" width="3" height="10" rx="1.5"/><rect x="49" y="2" width="3" height="20" rx="1.5"/><rect x="56" y="8" width="3" height="8" rx="1.5"/><rect x="63" y="5" width="3" height="14" rx="1.5"/><rect x="70" y="10" width="3" height="4" rx="1.5"/><rect x="77" y="3" width="3" height="18" rx="1.5"/><rect x="84" y="7" width="3" height="10" rx="1.5"/><rect x="91" y="9" width="3" height="6" rx="1.5"/><rect x="98" y="4" width="3" height="16" rx="1.5"/><rect x="105" y="8" width="3" height="8" rx="1.5"/><rect x="112" y="6" width="3" height="12" rx="1.5"/></svg>
+            </div>
+            <p class="m-0 hidden px-6 text-center font-heading text-[clamp(1.25rem,4vw,2.5rem)] italic leading-tight" data-out-textonly>{{ 'mh.studio.default_text' | t }}</p>
+          </div>
+          <div class="mh-mm__basewrap" data-base-el>
+            {%- for b in mm_bases -%}{%- assign bp = b | split: ':' -%}{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign bf = 'silahis-base-' | append: bp[1] | append: '-' | append: sp[1] | append: '.png' -%}{%- if images[bf] -%}<img src="{{ images[bf] | image_url: width: 900 }}" alt="" width="900" height="476" loading="lazy" draggable="false" class="mh-mm__base" data-k="{{ bp[0] }}-{{ sp[0] }}">{%- endif -%}{%- endfor -%}{%- endfor -%}
+            <span class="mh-engrave truncate" data-out-base>{{ 'footer.baybayin' | t }}</span>
+          </div>
+        </div>
+        <span class="mh-mm__scale" data-mm-scale aria-live="polite"></span>
+      </div>
+      </div>
+      {%- comment -%} Edition inclusions tray: the list swaps with the edition and each item pops in. Bonus items are highlighted. {%- endcomment -%}
+      <div class="rounded-card border border-border bg-surface p-3" data-tray>
+        <div class="mb-2 flex items-center justify-between gap-3">
+          <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' }}</span>
+          <span class="rounded-full bg-[#C5A059] px-3 py-0.5 text-xs font-semibold text-[#2B1E16] tabular-nums" data-tray-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+        </div>
+        <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0" data-tray-list>
+          {%- render 'mh-inclusions', keepsake: 'sil', edition: 'diwa', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="diwa"' -%}
+          {%- render 'mh-inclusions', keepsake: 'sil', edition: 'hiraya', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="hiraya"' -%}
+          {%- if has_tala -%}{%- render 'mh-inclusions', keepsake: 'sil', edition: 'tala', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="tala" hidden' -%}{%- endif -%}
+        </ul>
+      </div>
+      <p class="sr-only" aria-live="polite" data-summary-line></p>
+  </div>
+
+  {%- comment -%} RIGHT: numbered option panels. Option cards are radios styled with has-checked. {%- endcomment -%}
+  {%- assign card = 'flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent motion-safe:transition-colors' -%}
+  {%- assign chip = 'flex cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
+  {%- assign legend = 'mb-2 flex items-center gap-2 font-heading text-lg' -%}
+  {%- comment -%} CONTROL DECK: tabs on phones, every group stacked in a fitted column on desktop. {%- endcomment -%}
+  <div class="mh-ck-deck">
+    {% render 'mh-studio-head' %}
+    <div class="mh-ck-panels">
+    <div class="mh-ck-group" data-upload-zone data-ck-required-box>
+      <h2 class="mh-ck-group__title">{{ 'mh.studio.upload_title' | t }}</h2>
+      <label for="mh-photo" class="mt-3 flex cursor-pointer items-center gap-3 rounded-card border border-dashed border-accent bg-surface p-4 text-sm hover:bg-[rgba(200,162,82,0.08)]">
+        <span class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-secondary text-xl" aria-hidden="true" data-upload-thumb><svg class="mh-upload-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span>
+        <span class="flex flex-col"><span class="font-medium" data-upload-name>{{ 'mh.studio.upload_drop' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.upload_hint' | t }}</span></span>
+      </label>
+      <input id="mh-photo" type="file" name="properties[Reference Photo]" accept="image/jpeg,image/png,image/heic,image/webp" class="sr-only" data-upload-input data-required data-required-msg="{{ 'mh.studio.upload_required' | t | escape }}" aria-describedby="mh-photo-error">
+      <p class="mt-2 mb-0 hidden text-xs text-on-surface-secondary" role="status" data-vector-status data-working="{{ 'mh.studio.vector_working' | t | escape }}" data-done="{{ 'mh.studio.vector_done' | t | escape }}" data-fail="{{ 'mh.studio.vector_fail' | t | escape }}"></p>
+      <p id="mh-photo-error" class="mt-2 hidden text-sm text-sale" role="alert" data-upload-error>{{ 'mh.studio.upload_required' | t }}</p>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs" role="group" aria-label="{{ 'mh.studio.sample_label' | t | escape }}">
+        <span class="w-full text-on-surface-secondary">{{ 'mh.studio.sample_label' | t }}</span>
+        <button type="button" class="rounded-full border border-border px-3 py-1.5 aria-pressed:border-accent aria-pressed:bg-[rgba(200,162,82,0.12)]" aria-pressed="true" data-sample="{{ art_mom }}">{{ 'mh.studio.sample_mom' | t }}</button>
+        <button type="button" class="rounded-full border border-border px-3 py-1.5 aria-pressed:border-accent aria-pressed:bg-[rgba(200,162,82,0.12)]" aria-pressed="false" data-sample="{{ art_couple }}">{{ 'mh.studio.sample_couple' | t }}</button>
+      </div>
+    </div>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_edition' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_edition' | t }}</p>
+      <div class="mh-ck-edcards grid gap-2 {% if has_tala %}grid-cols-1 sm:grid-cols-3{% else %}grid-cols-2{% endif %}">
+        <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="diwa" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_simula' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_simula_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="diwa"></b><i data-ed-bamboo="diwa"></i></span></span><img src="{{ pack_diwa }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
+        {%- if has_tala -%}
+        <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_tala' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_tala_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="tala"></b><i data-ed-bamboo="tala"></i></span></span><img src="{{ pack_tala }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
+        {%- endif -%}
+        <label class="{{ card }} relative mh-ed-best mh-opt mh-opt--ed"><span class="absolute -top-2 end-2 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2B1E16]">{% if has_tala %}{{ 'mh.studio.best_value' | t }}{% else %}{{ 'mh.studio.most_popular' | t }}{% endif %}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
+      </div>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_light' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_light' | t }}</p>
+      <div class="mh-ck-tiles grid grid-cols-3 gap-2">
+        <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="sinag" class="sr-only" checked data-opt="glow"><span class="size-3 rounded-full bg-[#FFB347] shadow-[0_0_8px_#FFB347]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.sinag' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'sinag' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="tanglaw" class="sr-only" data-opt="glow"><span class="size-3 rounded-full border border-border bg-[#F5F9FF] shadow-[0_0_8px_#cfe0ff]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.tanglaw' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'tanglaw' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="bahaghari" class="sr-only" data-opt="glow"><span class="size-3 rounded-full bg-[#7CE8FF] shadow-[0_0_10px_#7CE8FF]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.bahaghari' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'bahaghari' %}</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_layout' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_layout' | t }}</p>
+      <div class="mh-ck-layouts grid gap-2">
+        <label class="{{ card }} mh-opt mh-opt--layout"><input type="radio" name="mh_layout" value="image" class="sr-only" data-opt="layout"><span class="font-semibold" data-label>{{ 'mh.studio.layout_image' | t }}</span><span class="ms-auto text-xs text-on-surface-secondary">{{ 'mh.studio.layout_image_sub' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'layout', v: 'image' %}</span></label>
+        <label class="{{ card }} mh-opt mh-opt--layout"><input type="radio" name="mh_layout" value="name" class="sr-only" checked data-opt="layout"><span class="font-semibold" data-label>{{ 'mh.studio.layout_name' | t }}</span><span class="ms-auto text-xs text-on-surface-secondary">{{ 'mh.studio.layout_name_sub' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'layout', v: 'name' %}</span></label>
+        <label class="{{ card }} mh-opt mh-opt--layout"><input type="radio" name="mh_layout" value="quote" class="sr-only" data-opt="layout"><span class="font-semibold" data-label>{{ 'mh.studio.layout_quote' | t }}</span><span class="ms-auto text-xs text-on-surface-secondary">{{ 'mh.studio.layout_quote_sub' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'layout', v: 'quote' %}</span></label>
+        <label class="{{ card }} mh-opt mh-opt--layout"><input type="radio" name="mh_layout" value="spotify" class="sr-only" data-opt="layout"><span class="font-semibold" data-label>{{ 'mh.studio.layout_spotify' | t }}</span><span class="ms-auto text-xs text-on-surface-secondary">{{ 'mh.studio.layout_spotify_sub' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'layout', v: 'spotify' %}</span></label>
+        <label class="{{ card }} mh-opt mh-opt--layout"><input type="radio" name="mh_layout" value="text" class="sr-only" data-opt="layout"><span class="font-semibold" data-label>{{ 'mh.studio.layout_text' | t }}</span><span class="ms-auto text-xs text-on-surface-secondary">{{ 'mh.studio.layout_text_sub' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'layout', v: 'text' %}</span></label>
+      </div>
+      <div class="mt-3 flex flex-col gap-2" data-show-for="name">
+        <label for="mh-name" class="text-xs font-semibold">{{ 'mh.studio.field_name' | t }}</label>
+        <input id="mh-name" type="text" name="properties[Name / Title]" maxlength="40" class="w-full" placeholder="{{ 'mh.studio.default_name' | t | escape }}" data-live="name" data-required data-required-msg="{{ 'mh.ck.text_required' | t | escape }}">
+      </div>
+      <div class="mt-3 hidden flex-col gap-2" data-show-for="quote">
+        <label for="mh-quote" class="text-xs font-semibold">{{ 'mh.studio.field_quote' | t }}</label>
+        <textarea id="mh-quote" name="properties[Quote]" maxlength="120" rows="2" class="w-full" placeholder="{{ 'mh.studio.quote_placeholder' | t | escape }}" data-live="quote" disabled data-required data-required-msg="{{ 'mh.ck.text_required' | t | escape }}"></textarea>
+      </div>
+      <div class="mt-3 hidden flex-col gap-2" data-show-for="spotify">
+        <label for="mh-spotify" class="text-xs font-semibold">{{ 'mh.studio.field_spotify' | t }}</label>
+        <input id="mh-spotify" type="url" name="properties[Spotify Link]" class="w-full" placeholder="https://open.spotify.com/track/…" disabled data-required data-required-msg="{{ 'mh.ck.text_required' | t | escape }}">
+      </div>
+      <div class="mt-3 hidden flex-col gap-2" data-show-for="text">
+        <label for="mh-text" class="text-xs font-semibold">{{ 'mh.studio.field_text' | t }}</label>
+        <textarea id="mh-text" name="properties[Custom Text]" maxlength="120" rows="2" class="w-full" placeholder="{{ 'mh.studio.default_text' | t | escape }}" data-live="textonly" disabled data-required data-required-msg="{{ 'mh.ck.text_required' | t | escape }}"></textarea>
+      </div>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_shape' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_shape' | t }}</p>
+      <div class="mh-ck-tiles grid grid-cols-4 gap-2">
+        <label class="{{ chip }} mh-opt mh-opt--shape"><input type="radio" name="mh_shape" value="arch" class="sr-only" checked data-opt="shape"><span class="h-4 w-3 rounded-t-full border border-current" aria-hidden="true"></span><span data-label>{{ 'mh.studio.shape_arch' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'shape', v: 'arch' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--shape"><input type="radio" name="mh_shape" value="rrect" class="sr-only" data-opt="shape"><span class="h-4 w-3 rounded-[3px] border border-current" aria-hidden="true"></span><span data-label>{{ 'mh.studio.shape_rrect' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'shape', v: 'rrect' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--shape"><input type="radio" name="mh_shape" value="circle" class="sr-only" data-opt="shape"><span class="size-4 rounded-full border border-current" aria-hidden="true"></span><span data-label>{{ 'mh.studio.shape_circle' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'shape', v: 'circle' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--shape"><input type="radio" name="mh_shape" value="silhouette" class="sr-only" data-opt="shape"><span class="h-4 w-4 rounded-[40%_60%_55%_45%] border border-dashed border-current" aria-hidden="true"></span><span data-label>{{ 'mh.studio.shape_silhouette' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'shape', v: 'silhouette' %}</span></label>
+      </div>
+      <p class="mt-2 mb-0 text-xs text-on-surface-secondary" data-shape-size>{{ 'mh.studio.size_arch' | t }}</p>
+      <p class="mt-1 mb-0 text-xs text-on-surface-secondary">{{ 'mh.studio.silhouette_note' | t }}</p>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_base' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_base' | t }}</p>
+      <div class="mb-3 grid grid-cols-2 gap-2">
+        <label class="{{ chip }} has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50"><input type="radio" name="mh_collection" value="bamboo" class="sr-only" data-opt="collection" {% if start_collection == 'bamboo' %}checked{% endif %} {% unless has_bamboo %}disabled{% endunless %}><span data-label data-full="{{ 'mh.studio.col_bamboo' | t | escape }}">{{ 'mh.studio.col_bamboo_short' | t }}</span>{% if has_bamboo %}<span class="mh-bb-delta" data-bamboo-delta></span>{% endif %}{% unless has_bamboo %}<span class="text-[10px] text-on-surface-secondary">· {{ 'mh.studio.col_soon' | t }}</span>{% endunless %}</label>
+        <label class="{{ chip }}"><input type="radio" name="mh_collection" value="hardwood" class="sr-only" data-opt="collection" {% if start_collection == 'hardwood' %}checked{% endif %}><span data-label data-full="{{ 'mh.studio.col_hardwood' | t | escape }}">{{ 'mh.studio.col_hardwood_short' | t }}</span></label>
+      </div>
+      {%- assign swatch = 'flex cursor-pointer flex-col items-center gap-1.5 rounded-card border border-border bg-surface p-2 text-center text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(184,144,71,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
+      <div class="grid grid-cols-3 gap-2 sm:grid-cols-5" data-bases-for="bamboo">
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="arko" class="sr-only" data-opt="base" {% if start_collection == 'bamboo' %}checked{% endif %}><span class="font-semibold" data-label>{{ 'mh.studio.base_arko' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_arko_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-arko-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="duyan" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_duyan' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_duyan_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-duyan-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="bigkis" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_bigkis' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_bigkis_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-bigkis-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="haligi" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_haligi' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_haligi_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-haligi-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="bakod" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_bakod' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_bakod_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-bakod-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+      </div>
+      <div class="grid grid-cols-3 gap-2" data-bases-for="hardwood">
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="rect" class="sr-only" data-opt="base" {% if start_collection == 'hardwood' %}checked{% endif %}><span class="font-semibold" data-label>{{ 'mh.studio.base_rect' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_rect_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-hardwood-classic-rect-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="oval" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_oval' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_oval_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-hardwood-large-oval-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="round" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_round' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_round_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-hardwood-round-pedestal-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.step_stain' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_stain' | t }}</p>
+      <div class="mh-ck-tiles mh-ck-tiles--wood grid grid-cols-3 gap-2">
+        <label class="{{ chip }} mh-opt mh-opt--stain"><input type="radio" name="mh_stain" value="natural" class="sr-only" checked data-opt="stain"><span class="size-3 rounded-full bg-[#E3C9A0] ring-1 ring-[#2B1E16]/20" aria-hidden="true"></span><span data-label>{{ 'mh.studio.stain_natural' | t }}</span><span class="mh-opt-art mh-opt-swatch">{%- if img_sw_natural != blank -%}{{ img_sw_natural | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'mh-ck-art', kind: 'stain', v: 'natural' %}{%- endif -%}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--stain"><input type="radio" name="mh_stain" value="narra" class="sr-only" data-opt="stain"><span class="size-3 rounded-full bg-[#A0552E]" aria-hidden="true"></span><span data-label>{{ 'mh.studio.stain_narra' | t }}</span><span class="mh-opt-art mh-opt-swatch">{%- if img_sw_narra != blank -%}{{ img_sw_narra | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'mh-ck-art', kind: 'stain', v: 'narra' %}{%- endif -%}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--stain"><input type="radio" name="mh_stain" value="espresso" class="sr-only" data-opt="stain"><span class="size-3 rounded-full bg-[#3A2418]" aria-hidden="true"></span><span data-label>{{ 'mh.studio.stain_espresso' | t }}</span><span class="mh-opt-art mh-opt-swatch">{%- if img_sw_espresso != blank -%}{{ img_sw_espresso | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}{% render 'mh-ck-art', kind: 'stain', v: 'espresso' %}{%- endif -%}</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
+      <legend class="sr-only">{{ 'mh.studio.engrave_label' | t }}</legend>
+      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.engrave_label' | t }}</p>
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="baybayin" class="sr-only" checked data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_baybayin' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'baybayin' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="custombaybayin" class="sr-only" data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_custombaybayin' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'custombaybayin' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="customtext" class="sr-only" data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_customtext' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'customtext' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="spotify" class="sr-only" data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_spotify' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'spotify' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="logo" class="sr-only" data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_logo' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'logo' %}</span></label>
+        <label class="{{ chip }} mh-opt mh-opt--engrave"><input type="radio" name="mh_engrave" value="silahis" class="sr-only" data-opt="engrave"><span data-label>{{ 'mh.studio.engrave_silahis' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'engrave', v: 'silahis' %}</span></label>
+      </div>
+      <div class="mt-3 hidden flex-col gap-2" data-engrave-field>
+        <label for="mh-base-text" class="text-xs font-semibold">{{ 'mh.studio.field_base' | t }}</label>
+        <input id="mh-base-text" type="text" name="properties[Base Engraving Text]" maxlength="32" class="w-full" placeholder="{{ 'mh.studio.base_placeholder' | t | escape }}" data-live="base" disabled data-required data-required-msg="{{ 'mh.ck.text_required' | t | escape }}">
+        <p class="m-0 text-xs text-on-surface-secondary" data-baybayin-hint>{{ 'mh.studio.baybayin_hint' | t }}</p>
+      </div>
+    </fieldset>
+    <div class="mh-ck-group flex flex-col gap-2" data-ck-optional>
+      <label for="mh-liham" class="text-sm font-semibold">{{ 'mh.studio.liham_label' | t }}</label>
+      <textarea id="mh-liham" name="properties[Liham ng Alaala]" rows="3" maxlength="400" class="w-full rounded-card" placeholder="{{ 'mh.studio.liham_placeholder' | t | escape }}"></textarea>
+      <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.studio.liham_hint' | t }}</p>
+    </div>
+    </div>
+    <div class="mh-ck-cta">
+      <p class="mh-ck-sum" aria-live="polite" data-ck-sum data-empty="{{ 'mh.ck.summary_empty' | t | escape }}"></p>
+      <div class="mh-ck-cta__extra mb-2 flex flex-wrap items-baseline gap-2 tabular-nums">
+        <span class="font-heading text-2xl" data-out-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+        <s class="text-sm text-on-surface-secondary" data-out-compare>{{ 'mh.sil.compare' | t }}</s>
+        <span class="ms-auto rounded-full border border-border px-3 py-1 text-xs">{{ 'mh.common.free_shipping' | t }}</span>
+      </div>
+      <p class="mh-ck-hint">{{ 'mh.ck.locked_hint' | t }}</p>
+      <div class="mh-ck-actions">
+      <button type="submit" class="mh-ck-submit flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-6 text-base font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60" data-studio-submit data-ck-submit {% unless product.available %}disabled{% endunless %}>
+        {%- if product.available -%}
+          <span data-ck-ready>{{ 'mh.ck.add' | t }}<span class="sr-only"> · <span data-btn-price>{{ first_variant.price | money_without_trailing_zeros }}</span></span></span>
+          <span data-ck-locked>{{ 'mh.ck.add' | t }}</span>
+        {%- else -%}{{ 'mh.studio.unavailable' | t }}{%- endif -%}
+      </button>
+      <button type="submit" name="return_to" value="/checkout" class="mh-ck-submit mh-ck-submit--checkout flex h-12 items-center justify-center gap-2 rounded-full px-4 disabled:cursor-not-allowed disabled:opacity-60" data-ck-submit data-ck-checkout {% unless product.available %}disabled{% endunless %}>{{ 'mh.ck.checkout_now' | t }}</button>
+      </div>
+      <p class="mh-ck-gate" role="alert" hidden data-ck-gate data-default="{{ 'mh.studio.upload_required' | t | escape }}" data-step-msg="{{ 'mh.ck.gate_step' | t | escape }}"></p>
+      <p class="mt-2 mb-0 hidden text-sm text-sale" role="alert" data-studio-error></p>
+    </div>
+  </div>
+</form>
+</s-view-event>
+
+<script type="application/json" data-studio-strings>{"scale_note":{{ 'mh.studio.scale_note' | t | json }},"base_names":{"arko":{{ 'mh.studio.base_arko' | t | json }},"duyan":{{ 'mh.studio.base_duyan' | t | json }},"bigkis":{{ 'mh.studio.base_bigkis' | t | json }},"haligi":{{ 'mh.studio.base_haligi' | t | json }},"bakod":{{ 'mh.studio.base_bakod' | t | json }},"rect":{{ 'mh.studio.base_rect' | t | json }},"oval":{{ 'mh.studio.base_oval' | t | json }},"round":{{ 'mh.studio.base_round' | t | json }}},"size_arch":{{ 'mh.studio.size_arch' | t | json }},"size_circle":{{ 'mh.studio.size_circle' | t | json }},"size_landscape":{{ 'mh.studio.size_landscape' | t | json }},"size_silhouette":{{ 'mh.studio.size_silhouette' | t | json }},"baybayin_preset":{{ 'footer.baybayin' | t | json }},"logo":{{ 'footer.brand_name' | t | json }},"silahis":{{ 'mh.studio.engrave_silahis_out' | t | json }},"spotify":{{ 'mh.studio.engrave_spotify_out' | t | json }},"name":{{ 'mh.studio.default_name' | t | json }},"text":{{ 'mh.studio.default_text' | t | json }},"quote":{{ 'mh.studio.quote_placeholder' | t | json }},"upload_required":{{ 'mh.studio.upload_required' | t | json }},"error":{{ 'cart.update_error' | t | json }},"unavailable":{{ 'mh.studio.unavailable' | t | json }},"cmp_simula":{{ 'mh.sil.compare' | t | json }},"cmp_hiraya":{{ 'mh.studio.compare_hiraya' | t | json }},"size_rrect":{{ 'mh.studio.size_rrect' | t | json }},"tray_diwa":{{ 'mh.studio.tray_title' | t: edition: 'Diwa' | json }},"tray_hiraya":{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' | json }},"tray_tala":{{ 'mh.studio.tray_title' | t: edition: 'Tala' | json }},"cmp_tala":{{ 'mh.studio.compare_tala' | t: price: '%P%' | json }},"bb_plus":{{ 'mh.studio.bamboo_plus' | t: price: '%P%' | json }},"bb_free":{{ 'mh.studio.bamboo_free' | t | json }},"view_day":{{ 'mh.studio.view_day' | t | json }},"view_night":{{ 'mh.studio.view_night' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }}}</script>
+<style>
+  [data-studio] .mh-stage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); color: var(--mh-glow, #FFE2A8); }
+  [data-studio][data-glow="sinag"] { --mh-glow: #FFD58A; --mh-glow-soft: rgba(255,200,110,.45); --mh-art: invert(1) sepia(1) saturate(2.6) hue-rotate(-12deg) brightness(1.08); }
+  [data-studio][data-glow="tanglaw"] { --mh-glow: #F2F7FF; --mh-glow-soft: rgba(210,228,255,.45); --mh-art: invert(1) brightness(1.15); }
+  [data-studio][data-glow="bahaghari"] { --mh-glow: #BFF3FF; --mh-glow-soft: rgba(124,232,255,.45); --mh-art: invert(1) sepia(1) saturate(3) hue-rotate(150deg) brightness(1.1); }
+  [data-studio] .mh-panel { aspect-ratio: 3 / 4; max-height: 74%; width: auto; height: 74%; border: 1px solid var(--mh-glow-soft); background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: 0 0 40px var(--mh-glow-soft), inset 0 0 30px rgba(255,255,255,.04); transition: border-radius .5s ease, aspect-ratio .5s ease, box-shadow .5s ease; color: var(--mh-glow); text-shadow: 0 0 8px var(--mh-glow-soft); }
+  [data-studio][data-shape="arch"] .mh-panel { border-radius: 999px 999px 6px 6px; }
+  [data-studio][data-shape="circle"] .mh-panel { aspect-ratio: 1; border-radius: 9999px; height: 62%; }
+  [data-studio][data-shape="rrect"] .mh-panel { border-radius: 28px; }
+  [data-studio][data-shape="silhouette"] .mh-panel { border-radius: 46% 54% 40% 60% / 58% 50% 50% 42%; }
+  [data-studio] .mh-art { filter: var(--mh-art) drop-shadow(0 0 3px var(--mh-glow-soft)); mix-blend-mode: screen; transition: filter .5s ease; padding: 6% 6% 18%; }
+  [data-studio][data-layout="image"] .mh-art { padding-bottom: 6%; }
+  [data-studio][data-photo="1"] .mh-art { filter: grayscale(1) contrast(1.5) brightness(1.05) sepia(.5) drop-shadow(0 0 3px var(--mh-glow-soft)); opacity: .85; }
+  [data-studio][data-glow="tanglaw"][data-photo="1"] .mh-art { filter: grayscale(1) contrast(1.5) brightness(1.1); }
+  [data-studio][data-glow="bahaghari"] .mh-overlay, [data-studio][data-glow="bahaghari"] [data-out-textonly] { color: #BFF3FF; }
+  [data-studio][data-layout="text"] .mh-art, [data-studio][data-layout="text"] .mh-overlay { display: none; }
+  [data-studio][data-layout="text"] [data-out-textonly] { display: block; }
+  [data-studio] .mh-base { width: 82%; height: 12%; background: linear-gradient(180deg, #a8764a 0%, #8a5a34 45%, #6b4426 100%); border-radius: 6px; box-shadow: 0 -6px 24px var(--mh-glow-soft), 0 10px 20px rgba(0,0,0,.45); transition: all .5s ease; }
+  [data-studio] .mh-stage::before { content: ""; position: absolute; inset: 0 0 18% 0; pointer-events: none; background: radial-gradient(48% 46% at 50% 48%, var(--mh-glow-soft), transparent 70%); transition: background .6s ease; }
+  [data-studio] .mh-base::after { content: ""; position: absolute; inset: 0 0 55% 0; border-radius: inherit; pointer-events: none; background: linear-gradient(to bottom, var(--mh-glow-soft), transparent); mix-blend-mode: soft-light; }
+  [data-studio][data-base="oval"] .mh-base { border-radius: 9999px; }
+  [data-studio][data-base="round"] .mh-base { width: 52%; height: 14%; border-radius: 50% / 40%; }
+  [data-studio] .mh-engrave { color: #3b2414; font-size: clamp(.7rem, 1.7vw, 1rem); text-shadow: 0 1px 0 rgba(255,220,170,.35); font-family: 'Noto Sans Tagalog', var(--font-heading, serif); letter-spacing: .04em; }
+  /* v4 bases: bamboo designs are drawn in CSS; stains tint only the base. */
+  [data-studio][data-collection="bamboo"] .mh-base { background: repeating-linear-gradient(90deg, transparent 0 23%, rgba(90,60,25,.35) 23% 24.2%, transparent 24.2% 49%), linear-gradient(180deg, #e9cf98 0%, #cfa968 50%, #a98146 100%); }
+  [data-studio][data-base="arko"] .mh-base { width: 78%; height: 13%; border-radius: 999px 999px 8px 8px; }
+  [data-studio][data-base="duyan"] .mh-base { width: 70%; height: 9%; border-radius: 999px; margin-bottom: 6%; }
+  [data-studio][data-base="duyan"] .mh-base::before { content: ""; position: absolute; left: 14%; right: 14%; top: 70%; height: 90%; background: linear-gradient(60deg, transparent 46%, #a98146 46% 54%, transparent 54%), linear-gradient(-60deg, transparent 46%, #a98146 46% 54%, transparent 54%); }
+  [data-studio][data-base="bigkis"] .mh-base { width: 72%; height: 16%; border-radius: 10px; background: repeating-linear-gradient(90deg, #8a5a2c 0 3%, transparent 3% 30%, #8a5a2c 30% 33%, transparent 33% 63%, #8a5a2c 63% 66%, transparent 66% 97%, #8a5a2c 97% 100%), linear-gradient(180deg, #e9cf98 0 31%, #b08848 31% 34%, #ddbd82 34% 66%, #b08848 66% 69%, #cfa968 69% 100%); }
+  [data-studio][data-base="haligi"] .mh-base { width: 44%; height: 17%; border-radius: 10px / 22%; background: linear-gradient(180deg, transparent 30%, rgba(90,60,25,.45) 30% 34%, transparent 34% 68%, rgba(90,60,25,.45) 68% 72%, transparent 72%), linear-gradient(90deg, #a98146, #e9cf98 45%, #a98146); }
+  [data-studio][data-base="bakod"] .mh-base { width: 82%; height: 15%; border-radius: 4px; background: repeating-linear-gradient(90deg, #d8b97f 0 8%, #a98146 8% 9.5%, #e5c88e 9.5% 17.5%, #8a6334 17.5% 19%), linear-gradient(#cfa968, #cfa968); }
+  [data-studio][data-stain="narra"] .mh-base { filter: brightness(.82) sepia(.45) saturate(1.4); }
+  [data-studio][data-stain="espresso"] .mh-base { filter: brightness(.5) sepia(.55) contrast(1.15); }
+  [data-studio][data-stain="espresso"] .mh-engrave { color: #e9d3a8; text-shadow: none; }
+  [data-studio][data-base="duyan"] .mh-engrave, [data-studio][data-base="haligi"] .mh-engrave { font-size: .6rem; }
+  [data-studio][data-collection="bamboo"] [data-bases-for="hardwood"], [data-studio][data-collection="hardwood"] [data-bases-for="bamboo"] { display: none; }
+  /* Day view: a sunlit room; the glow softens. */
+  [data-studio][data-room="day"] .mh-stage { background: radial-gradient(120% 80% at 50% 30%, #fffaf0 0%, #f3ece0 60%, #e6dccb 100%); }
+  [data-studio][data-room="day"] .mh-stage::before { opacity: .35; }
+  [data-studio][data-room="day"] .mh-panel { box-shadow: 0 10px 30px rgba(35,24,18,.15); background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.25)); }
+  [data-studio][data-room="day"] .mh-art { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.2) brightness(.6); }
+  [data-studio][data-room="day"] .mh-overlay, [data-studio][data-room="day"] [data-out-textonly] { color: #2B1E16; text-shadow: none; }
+  /* Swatches mirror the base silhouettes. */
+  .mh-swatch { display: block; width: 44px; height: 22px; position: relative; background: linear-gradient(180deg, #e9cf98, #a98146); border-radius: 4px; }
+  .mh-swatch[data-swatch="arko"] { border-radius: 999px 999px 4px 4px; height: 16px; margin-top: 6px; }
+  .mh-swatch[data-swatch="duyan"] { height: 8px; border-radius: 999px; margin-bottom: 14px; box-shadow: 10px 9px 0 -3px #a98146, -10px 9px 0 -3px #a98146; }
+  .mh-swatch[data-swatch="bigkis"] { background: linear-gradient(180deg, #e9cf98 0 31%, #8a5a2c 31% 37%, #ddbd82 37% 63%, #8a5a2c 63% 69%, #cfa968 69%); }
+  .mh-swatch[data-swatch="haligi"] { width: 22px; border-radius: 6px / 30%; background: linear-gradient(180deg, transparent 45%, #8a5a2c 45% 55%, transparent 55%), linear-gradient(90deg, #a98146, #e9cf98, #a98146); }
+  .mh-swatch[data-swatch="bakod"] { background: repeating-linear-gradient(90deg, #e5c88e 0 5px, #8a6334 5px 6px); }
+  .mh-swatch[data-swatch="rect"] { background: linear-gradient(180deg, #a8764a, #6b4426); height: 14px; margin-top: 8px; }
+  .mh-swatch[data-swatch="oval"] { background: linear-gradient(180deg, #a8764a, #6b4426); height: 14px; margin-top: 8px; border-radius: 999px; }
+  .mh-swatch[data-swatch="round"] { background: linear-gradient(180deg, #a8764a, #6b4426); width: 28px; height: 18px; border-radius: 50% / 40%; margin-top: 4px; }
+  [data-studio] .mh-inc { animation: mh-pop .25s ease both; }
+  @keyframes mh-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { [data-studio] * { animation: none !important; transition: none !important; } }
+  /* ==== 2D blueprint studio (19 Dec 2026): artwork under every option, all repainted live from the chosen stain, wood and light ==== */
+  [data-studio] { --w1: #EED8AE; --w2: #D7B47E; --w3: #A27A45; --we: #5A3A1C; --lt: #FFB347; }
+  [data-studio][data-stain="narra"] { --w1: #C9845A; --w2: #A0552E; --w3: #6B3216; --we: #2E1206; }
+  [data-studio][data-stain="espresso"] { --w1: #6E4D38; --w2: #3F281B; --w3: #20130C; --we: #E9D3A8; }
+  [data-studio][data-glow="tanglaw"] { --lt: #C9D8F0; }
+  [data-studio][data-glow="bahaghari"] { --lt: #3FC9EC; }
+  .mh-opt { flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; justify-content: flex-start !important; gap: .25rem !important; text-align: center; }
+  .mh-opt > .ms-auto { margin-inline-start: 0 !important; }
+  .mh-opt--ed, .mh-opt--layout { text-align: start; }
+  .mh-opt-art { flex: none; width: 100%; order: 99; display: flex; justify-content: center; margin-top: .35rem; padding: .35rem; border-radius: 10px; background: linear-gradient(180deg, #FBF7EF, #F1E8DA); pointer-events: none; }
+  .mh-opt--light .mh-opt-art, .mh-opt--shape .mh-opt-art, .mh-opt--layout .mh-opt-art { background: radial-gradient(90% 80% at 50% 40%, #3A2619, #1A0F0A); }
+  .mh-opt--light, .mh-opt--shape, .mh-opt--stain, .mh-opt--engrave { border-radius: 14px !important; flex-direction: column; justify-content: flex-start; padding: .5rem !important; text-align: center; }
+  .mh-opt--light .mh-opt-art, .mh-opt--shape .mh-opt-art { margin-top: .15rem; }
+  .mh-art-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .mh-art-svg--tall { max-height: 84px; }
+  .mh-opt--base .mh-art-svg, .mh-opt--stain .mh-art-svg, .mh-opt--engrave .mh-art-svg { max-height: 48px; }
+  .mh-art-svg * { transition: fill .45s ease, stroke .45s ease, opacity .3s ease; }
+  .mh-art-svg .a-w1 { fill: var(--w1); } .mh-art-svg .a-w2 { fill: var(--w2); } .mh-art-svg .a-w3f { fill: var(--w3); }
+  .mh-art-svg .a-grain { fill: none; stroke: var(--w3); stroke-width: .8; opacity: .55; stroke-linecap: round; }
+  .mh-art-svg .a-node, .mh-art-svg .a-strip { fill: none; stroke: var(--w3); stroke-width: 1.4; opacity: .75; }
+  .mh-art-svg .a-band { fill: none; stroke: var(--w3); stroke-width: 4; }
+  .mh-art-svg .a-leg { fill: none; stroke: var(--w2); stroke-width: 4; stroke-linecap: round; }
+  .mh-art-svg .a-hi { fill: none; stroke: #fff; stroke-width: 1.2; opacity: .35; }
+  .mh-art-svg .a-slot { fill: #1A0F0A; opacity: .7; }
+  .mh-art-svg .a-shadow { fill: #000; opacity: .12; }
+  .mh-art-svg .a-acr { fill: color-mix(in srgb, var(--lt) 16%, transparent); stroke: var(--lt); stroke-width: 1.4; filter: drop-shadow(0 0 3px var(--lt)); }
+  .mh-art-svg .a-acr--dash { stroke-dasharray: 3 2; }
+  .mh-art-svg .a-line, .mh-art-svg .a-text { fill: none; stroke: var(--lt); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .mh-art-svg .a-text--bold { stroke-width: 2.6; }
+  .mh-art-svg .a-fill { fill: var(--lt); }
+  .mh-art-svg .a-halo { fill: var(--lt); opacity: .22; filter: blur(6px); }
+  .mh-art-svg .a-ledline { stroke: var(--lt); stroke-width: 1.5; filter: drop-shadow(0 0 2px var(--lt)); }
+  .mh-art-svg .a-eng { fill: var(--we); font-size: 11px; text-anchor: middle; font-family: var(--font-body, sans-serif); letter-spacing: .04em; opacity: .9; }
+  .mh-art-svg .a-eng--bay { font-family: 'Noto Sans Tagalog', var(--font-heading, serif); font-size: 13px; }
+  .mh-art-svg .a-eng--serif { font-family: var(--font-heading, serif); font-style: italic; font-size: 13px; }
+  .mh-art-svg .a-engline { fill: none; stroke: var(--we); stroke-width: 1.4; stroke-linecap: round; opacity: .9; }
+  .mh-art-svg .a-engfill { fill: var(--we); opacity: .9; }
+  /* Stain swatches show bamboo strips or hardwood grain to match the chosen wood. */
+  .mh-art-svg .a-bam { display: none; }
+  [data-studio][data-collection="bamboo"] .mh-art-svg .a-bam { display: inline; }
+  [data-studio][data-collection="bamboo"] .mh-art-svg .a-hw { display: none; }
+  .mh-opt-photo { order: 98; flex: none; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin-top: .45rem; }
+  .mh-opt--ed { flex-direction: column; align-items: stretch !important; }
+  .mh-ck-layouts { grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); }
+  .mh-ck-layouts .mh-art-svg--tall { max-height: 64px; }
+  .mh-ck-layouts .mh-opt { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .mh-ck-layouts .mh-opt > .ms-auto { margin-inline-start: 0 !important; }
+  .mh-opt:has(:checked) .mh-opt-art { box-shadow: inset 0 0 0 1.5px #C5A059; }
+  /* Main preview: the base is the same 2D blueprint as the option it came from. */
+  [data-studio] .mh-base { background: none !important; box-shadow: none !important; height: auto !important; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)) !important; }
+  [data-studio] .mh-base::before, [data-studio] .mh-base::after { display: none !important; }
+  [data-studio] .mh-base .mh-art-svg--main { display: none; }
+  [data-studio][data-base="rect"] .mh-base [data-art-base="rect"], [data-studio][data-base="oval"] .mh-base [data-art-base="oval"], [data-studio][data-base="round"] .mh-base [data-art-base="round"], [data-studio][data-base="arko"] .mh-base [data-art-base="arko"], [data-studio][data-base="duyan"] .mh-base [data-art-base="duyan"], [data-studio][data-base="bigkis"] .mh-base [data-art-base="bigkis"], [data-studio][data-base="haligi"] .mh-base [data-art-base="haligi"], [data-studio][data-base="bakod"] .mh-base [data-art-base="bakod"] { display: block; }
+  [data-studio] .mh-base .mh-engrave { position: absolute; inset-inline: 8%; top: 64%; transform: translateY(-50%); text-align: center; color: var(--we) !important; text-shadow: none; }
+  [data-studio][data-base="haligi"] .mh-base .mh-engrave { top: 58%; }
+  [data-studio][data-base="duyan"] .mh-base .mh-engrave { top: 48%; }
+  @media (prefers-reduced-motion: reduce) { .mh-art-svg * { transition: none; } }
+</style>
+<script>
+  (() => {
+    const form = document.getElementById('mh-studio');
+    if (!form) return;
+    const $ = (s) => form.querySelector(s);
+    const data = JSON.parse(form.querySelector('[data-studio-variants]').textContent);
+    const str = JSON.parse(document.querySelector('[data-studio-strings]').textContent);
+    const glowOrder = ['sinag', 'tanglaw', 'bahaghari'];
+    const money = (cents) => {
+      const n = (cents / 100).toFixed(cents % 100 ? 2 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      const fmt = data.money || ''; return fmt.indexOf('amount') > -1 ? fmt.replace(/\{\{\s*\w+\s*\}\}/, n) : '₱' + n;
+    };
+
+    // Latin to Baybayin (modern, with the krus-kudlit virama for final consonants).
+    const C = { b:'ᜊ', k:'ᜃ', c:'ᜃ', q:'ᜃ', d:'ᜇ', r:'ᜇ', g:'ᜄ', h:'ᜑ', l:'ᜎ', m:'ᜋ', n:'ᜈ', ŋ:'ᜅ', p:'ᜉ', f:'ᜉ', v:'ᜊ', s:'ᜐ', z:'ᜐ', x:'ᜃ᜔ᜐ', t:'ᜆ', w:'ᜏ', y:'ᜌ', j:'ᜌ' };
+    const V = { a:'ᜀ', e:'ᜁ', i:'ᜁ', o:'ᜂ', u:'ᜂ' };
+    const toBaybayin = (txt) => {
+      const s = txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ng/g, 'ŋ');
+      let out = '';
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i], nx = s[i + 1];
+        if (V[ch]) { out += V[ch]; continue; }
+        if (C[ch]) {
+          if (nx === 'a') { out += C[ch]; i++; }
+          else if (nx === 'e' || nx === 'i') { out += C[ch] + 'ᜒ'; i++; }
+          else if (nx === 'o' || nx === 'u') { out += C[ch] + 'ᜓ'; i++; }
+          else { out += C[ch] + '᜔'; }
+          continue;
+        }
+        out += /\s/.test(ch) ? ' ' : (/[0-9.,·&\-]/.test(ch) ? ch : '');
+      }
+      return out;
+    };
+
+    const checked = (n) => (form.querySelector('input[name="' + n + '"]:checked') || form.querySelector('input[name="' + n + '"][data-ck-default]') || {}).value;
+    const label = (n) => { const r = form.querySelector('input[name="' + n + '"]:checked'); const l = r && r.closest('label').querySelector('[data-label]'); return l ? l.textContent.trim() : ''; };
+
+    // Editions are matched by name (Diwa / Tala / Hiraya), so the option order in Admin doesn't matter.
+    const edKey = () => { const v = String(checked('mh_edition') || 'hiraya').toLowerCase(); return v === '0' || v === 'simula' ? 'diwa' : (v === '1' ? 'hiraya' : v); };
+    const edOf = (o1) => { const t = String(o1 || '').toLowerCase(); return t.includes('tala') ? 'tala' : (t.includes('hiraya') ? 'hiraya' : (t.includes('diwa') || t.includes('simula') ? 'diwa' : '')); };
+    const priceFor = (ek, col) => { const st = data[col] || data.hardwood; if (!st) return null; const vs = st.variants.filter((x) => edOf(x.o1) === ek && (!/^(bamboo|hardwood)$/i.test(x.o2 || '') || (x.o2 || '').toLowerCase() === col)); return vs.length ? Math.min.apply(null, vs.map((x) => x.price)) : null; };
+    // Edition cards: live price for the chosen base, and what Bamboo costs in that edition (+₱100, or free in Hiraya).
+    const edMeta = () => {
+      const col = checked('mh_collection') || 'hardwood';
+      ['diwa', 'tala', 'hiraya'].forEach((ek) => {
+        const pe = $('[data-ed-price="' + ek + '"]'); const be = $('[data-ed-bamboo="' + ek + '"]');
+        const p = priceFor(ek, col); if (pe) pe.textContent = p != null ? money(p) : '';
+        const hw = priceFor(ek, 'hardwood'), bb = priceFor(ek, 'bamboo');
+        let note = '';
+        if (hw != null && bb != null && data.hasBamboo) note = bb > hw ? str.bb_plus.replace('%P%', money(bb - hw)) : str.bb_free;
+        if (be) { be.textContent = note; be.classList.toggle('is-free', !!note && bb <= hw); }
+      });
+      const bd = $('[data-bamboo-delta]');
+      if (bd) { const ek = edKey(); const hw = priceFor(ek, 'hardwood'), bb = priceFor(ek, 'bamboo'); bd.textContent = hw != null && bb != null ? (bb > hw ? '+' + money(bb - hw) : str.bb_free) : ''; bd.classList.toggle('is-free', hw != null && bb != null && bb <= hw); }
+    };
+    const pickVariant = () => {
+      const ek = edKey();
+      const g = glowOrder.indexOf(checked('mh_light'));
+      const set = data[checked('mh_collection')] || data.hardwood;
+      if (!set) return;
+      const wantSil = checked('mh_shape') === 'silhouette';
+      const shapeOk = (x) => !x.o3 || /silhouette/i.test(x.o3) === wantSil;
+      const byBase = set.variants.some((x) => /^(bamboo|hardwood)$/i.test(x.o2 || ''));
+      const want = checked('mh_collection') || 'hardwood';
+      // Base Finish variants (Clear Natural / Honey Oak / Dark Walnut) follow the stain choice.
+      const byFinish = set.variants.some((x) => /natural|oak|walnut/i.test(x.o2 || ''));
+      const finish = ({ natural: 'clear natural', narra: 'honey oak', espresso: 'dark walnut' })[checked('mh_stain') || 'natural'];
+      const optOk = (x) => byFinish ? (x.o2 || '').toLowerCase() === finish : (byBase ? (x.o2 || '').toLowerCase() === want : (set.o2.length === 0 || set.o2.indexOf(x.o2) === g));
+      const v = set.variants.find((x) => edOf(x.o1) === ek && optOk(x) && shapeOk(x))
+        || set.variants.find((x) => edOf(x.o1) === ek && optOk(x)) || set.variants[0];
+      edMeta();
+      if (!v) return;
+      $('[data-studio-variant]').value = v.id;
+      $('[data-out-price]').textContent = money(v.price);
+      $('[data-tray-price]').textContent = money(v.price);
+      const bp = $('[data-bar-price]'); if (bp) bp.textContent = money(v.price);
+      const bt = $('[data-btn-price]'); if (bt) bt.textContent = money(v.price);
+      const cmp = $('[data-out-compare]');
+      if (v.compare > v.price) cmp.textContent = money(v.compare);
+      else if (ek === 'tala') { const th = priceFor('hiraya', checked('mh_collection') || 'hardwood'); cmp.textContent = th != null && th > v.price ? str.cmp_tala.replace('%P%', money(th - v.price)) : str.cmp_hiraya; }
+      else cmp.textContent = ek === 'hiraya' ? str.cmp_hiraya : str.cmp_simula;
+      const btn = $('[data-studio-submit]');
+      if (btn && !v.available) btn.disabled = true;
+      else if (btn && btn.dataset.ready) btn.disabled = false;
+    };
+
+    const update = () => {
+      const collection = checked('mh_collection') || 'hardwood';
+      // Keep the base inside the chosen collection.
+      // A base from the other collection is cleared, so the customer picks one that fits.
+      const baseRadio = form.querySelector('input[name="mh_base"]:checked');
+      if (baseRadio && !baseRadio.closest('[data-bases-for="' + collection + '"]')) baseRadio.checked = false;
+      const baseNow = form.querySelector('input[name="mh_base"]:checked') || form.querySelector('[data-bases-for="' + collection + '"] input[name="mh_base"]');
+      const layout = checked('mh_layout'), shape = checked('mh_shape'), base = baseNow ? baseNow.value : '', eng = checked('mh_engrave');
+      const stain = checked('mh_stain') || 'natural';
+      const edition = edKey();
+      Object.assign(form.dataset, { glow: checked('mh_light'), layout, shape, base, engrave: eng, collection, stain, edition });
+      form.dataset.scene = edition;
+      const sceneTag = $('[data-scene-tag]'); if (sceneTag) sceneTag.textContent = str['scene_' + edition];
+      const photoIn = $('[data-upload-input]'); if (photoIn) photoIn.toggleAttribute('data-required', layout !== 'text');
+
+      // Live order title: Edition: Collection: Base: Stain: Light.
+      const colEl = form.querySelector('input[name="mh_collection"]:checked');
+      const colName = colEl ? colEl.closest('label').querySelector('[data-label]').dataset.full : '';
+      const lightName = label('mh_light').split(' · ')[0];
+      const title = [edition.charAt(0).toUpperCase() + edition.slice(1), colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
+      $('[data-order-title]').textContent = title;
+      $('[data-prop="title"]').value = title;
+      $('[data-prop="collection"]').value = colName;
+      $('[data-prop="stain"]').value = label('mh_stain');
+      const lightProp = $('[data-prop="light"]'); if (lightProp) lightProp.value = lightName;
+      const set = data[collection] || data.hardwood;
+      if (set && set.url) {
+        const q = new URLSearchParams({ view: 'customize', edition, collection, base, stain, light: checked('mh_light'), shape });
+        $('[data-prop="edit"]').value = set.url + '?' + q.toString();
+      }
+
+      // Inclusions tray: show the chosen edition's items; they pop in when the edition changes.
+      if (form.dataset.trayFor !== edition) {
+        form.dataset.trayFor = edition;
+        $('[data-tray-title]').textContent = str['tray_' + edition];
+        form.querySelectorAll('[data-inc]').forEach((li) => {
+          const on = li.dataset.inc === edition;
+          li.hidden = !on;
+          if (on) { li.style.animation = 'none'; void li.offsetWidth; li.style.animation = ''; }
+        });
+      }
+      form.querySelectorAll('[data-show-for]').forEach((el) => {
+        const on = el.dataset.showFor === layout;
+        el.classList.toggle('hidden', !on); el.classList.toggle('flex', on);
+        el.querySelectorAll('input,textarea').forEach((f) => (f.disabled = !on));
+      });
+      const name = $('#mh-name').value.trim() || str.name;
+      const quote = $('#mh-quote').value.trim() || str.quote;
+      $('[data-out-name]').textContent = name;
+      $('[data-out-name]').classList.toggle('hidden', layout !== 'name');
+      $('[data-out-quote]').textContent = quote;
+      $('[data-out-quote]').classList.toggle('hidden', layout !== 'quote');
+      $('[data-out-spotify]').classList.toggle('hidden', layout !== 'spotify');
+      $('[data-out-textonly]').textContent = $('#mh-text').value.trim() || str.text;
+      $('[data-shape-size]').textContent = str['size_' + shape] || '';
+
+      const field = $('[data-engrave-field]'), baseIn = $('#mh-base-text');
+      const needsText = eng === 'custombaybayin' || eng === 'customtext';
+      field.classList.toggle('hidden', !needsText); field.classList.toggle('flex', needsText); baseIn.disabled = !needsText;
+      $('[data-baybayin-hint]').classList.toggle('hidden', eng !== 'custombaybayin');
+      const typed = baseIn.value.trim();
+      const out = $('[data-out-base]');
+      out.style.fontFamily = (eng === 'baybayin' || eng === 'custombaybayin') ? "'Noto Sans Tagalog', serif" : '';
+      out.textContent = {
+        baybayin: str.baybayin_preset,
+        custombaybayin: typed ? toBaybayin(typed) : str.baybayin_preset,
+        customtext: typed || str.name,
+        spotify: str.spotify,
+        logo: str.logo,
+        silahis: str.silahis,
+      }[eng] || '';
+
+      $('[data-prop="shape"]').value = label('mh_shape');
+      $('[data-prop="layout"]').value = label('mh_layout');
+      $('[data-prop="base"]').value = label('mh_base');
+      let engVal = label('mh_engrave');
+      if (eng === 'custombaybayin' && typed) engVal += ': ' + typed + ' (' + toBaybayin(typed) + ')';
+      $('[data-prop="engrave"]').value = engVal;
+      $('[data-summary-line]').textContent = [label('mh_edition') || edKey(), label('mh_light'), label('mh_shape'), label('mh_layout'), label('mh_base'), label('mh_stain'), label('mh_engrave')].filter(Boolean).join(' · ');
+      pickVariant();
+      form.dispatchEvent(new Event('mh:gate'));
+    };
+    form.querySelectorAll('input[name="mh_edition"]').forEach((r) => { const n = r.closest('label').querySelector('.font-semibold'); if (n) n.setAttribute('data-label', ''); });
+
+    form.addEventListener('change', update);
+    form.addEventListener('input', (e) => { if (e.target.matches('[data-live]')) update(); });
+
+    // Photo to line-art converter (difference-of-Gaussians edges, runs on the shopper's device; nothing is uploaded until Add to cart).
+    const toLineArt = (src) => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const max = 720, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * sc)), h = Math.max(1, Math.round(img.naturalHeight * sc)), n = w * h;
+          const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const cx = cv.getContext('2d', { willReadFrequently: true });
+          cx.drawImage(img, 0, 0, w, h);
+          const id = cx.getImageData(0, 0, w, h), p = id.data;
+          let g = new Float32Array(n), lo = 1, hi = 0;
+          for (let i = 0; i < n; i++) { const v = (0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2]) / 255; g[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+          const span = Math.max(0.05, hi - lo); for (let i = 0; i < n; i++) g[i] = (g[i] - lo) / span;
+          const blur = (src, r, passes) => {
+            let a = Float32Array.from(src), b = new Float32Array(n);
+            for (let k = 0; k < passes; k++) {
+              for (let y = 0; y < h; y++) { let acc = 0; const row = y * w; for (let x = -r; x <= r; x++) acc += a[row + Math.min(w - 1, Math.max(0, x))];
+                for (let x = 0; x < w; x++) { b[row + x] = acc / (2 * r + 1); acc += a[row + Math.min(w - 1, x + r + 1)] - a[row + Math.max(0, x - r)]; } }
+              for (let x = 0; x < w; x++) { let acc = 0; for (let y = -r; y <= r; y++) acc += b[Math.min(h - 1, Math.max(0, y)) * w + x];
+                for (let y = 0; y < h; y++) { a[y * w + x] = acc / (2 * r + 1); acc += b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x]; } }
+            }
+            return a;
+          };
+          const r1 = Math.max(1, Math.round(w / 480)), g1 = blur(g, r1, 2), g2 = blur(g, r1 * 3, 2);
+          for (let i = 0; i < n; i++) {
+            const d = g1[i] - g2[i];
+            let v = d < -0.012 ? Math.max(0, 1 + (d + 0.012) * 28) : 1;
+            v = v < 0.55 ? 0 : v < 0.85 ? (v - 0.55) / 0.3 : 1;
+            const c = Math.round(v * 255); p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = c; p[i * 4 + 3] = 255;
+          }
+          cx.putImageData(id, 0, 0);
+          resolve(cv.toDataURL('image/png'));
+        } catch (e) { reject(e); }
+      };
+      img.onerror = reject;
+      img.src = src;
+    });
+
+    // Samples and upload preview.
+    const art = $('[data-art]');
+    form.querySelectorAll('[data-sample]').forEach((b) => b.addEventListener('click', () => {
+      if (!b.dataset.sample) return;
+      form.querySelectorAll('[data-sample]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      art.src = b.dataset.sample; form.dataset.photo = '0'; form.dataset.vector = '0';
+    }));
+    const fileIn = $('[data-upload-input]');
+    fileIn.addEventListener('change', () => {
+      const f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      $('[data-upload-name]').textContent = f.name;
+      $('[data-upload-error]').classList.add('hidden');
+      const url = URL.createObjectURL(f);
+      art.src = url; form.dataset.photo = '1';
+      // Photo to line art: the upload is redrawn in the browser as fine outline art and placed on the acrylic.
+      const vs = $('[data-vector-status]');
+      if (vs) { vs.textContent = vs.dataset.working; vs.classList.remove('hidden'); }
+      toLineArt(url).then((line) => {
+        if (fileIn.files[0] !== f) return;
+        art.src = line; form.dataset.photo = '0'; form.dataset.vector = '1';
+        if (vs) vs.textContent = vs.dataset.done;
+      }).catch(() => { if (vs) vs.textContent = vs.dataset.fail; });
+      $('[data-upload-thumb]').innerHTML = '<img src="' + url + '" alt="" class="size-full object-cover">';
+      form.querySelectorAll('[data-sample]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    });
+
+    form.addEventListener('submit', (e) => {
+      const needsPhoto = checked('mh_layout') !== 'text';
+      if (needsPhoto && !(fileIn.files && fileIn.files.length)) {
+        e.preventDefault();
+        const err = $('[data-upload-error]');
+        err.textContent = str.upload_required; err.classList.remove('hidden');
+        $('[data-upload-zone]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      update();
+    });
+
+    // Pre-select choices passed from a clicked card, e.g. ?view=customize&edition=hiraya&collection=bamboo&base=arko.
+    const params = new URLSearchParams(window.location.search);
+    const pick = (name, val) => {
+      if (!val) return;
+      const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(String(val).toLowerCase()) + '"]');
+      if (r && !r.disabled) { r.checked = true; r.setAttribute('data-ck-picked', ''); }
+    };
+    const edParam = (params.get('edition') || '').toLowerCase();
+    if (edParam === 'hiraya' || edParam === 'tala' || edParam === 'diwa') pick('mh_edition', edParam);
+    else if (edParam === 'simula') pick('mh_edition', 'diwa');
+    pick('mh_collection', params.get('collection'));
+    pick('mh_base', params.get('base'));
+    pick('mh_stain', params.get('stain'));
+    pick('mh_shape', params.get('shape'));
+    const lightAlias = { 'soft-amber': 'sinag', amber: 'sinag', white: 'tanglaw', 'ice-blue': 'bahaghari', blue: 'bahaghari' };
+    const lp = (params.get('light') || '').toLowerCase();
+    pick('mh_light', lightAlias[lp] || lp);
+    const baseParam = params.get('base') ? form.querySelector('input[name="mh_base"]:checked') : null;
+    if (baseParam) { const holder = baseParam.closest('[data-bases-for]'); if (holder) pick('mh_collection', holder.dataset.basesFor); }
+
+    // Day / Night room view.
+    const roomBtn = $('[data-room-toggle]');
+    roomBtn.addEventListener('click', () => {
+      const day = form.dataset.room !== 'day';
+      form.dataset.room = day ? 'day' : 'night';
+      roomBtn.setAttribute('aria-pressed', String(day));
+      roomBtn.textContent = day ? str.view_night : str.view_day;
+    });
+
+    const btn = $('[data-studio-submit]');
+    if (btn && !btn.disabled) btn.dataset.ready = '1';
+    update();
+  })();
+</script>
+<style>
+  /* ===== True-to-size 2D lamp (real millimetres). Plaque 148 × 198 mm (circle Ø150 mm); bases from the asset pack.
+     Only the edition packaging backdrop behind is 3D. --mm = pixels per millimetre, one scale for everything. ===== */
+  [data-studio] { --pw: 148; --ph: 198; --bw: 150; --bh: 40; --ey: 19; }
+  [data-studio][data-shape="circle"] { --pw: 150; --ph: 150; }
+  [data-studio][data-base="arko"] { --bw: 180; --bh: 42; --ey: 20; }
+  [data-studio][data-base="duyan"] { --bw: 185; --bh: 70; --ey: 22; }
+  [data-studio][data-base="bigkis"] { --bw: 195; --bh: 71; --ey: 30; }
+  [data-studio][data-base="haligi"] { --bw: 140; --bh: 45; --ey: 20; }
+  [data-studio][data-base="bakod"] { --bw: 195; --bh: 85; --ey: 17; }
+  [data-studio][data-base="rect"] { --bw: 150; --bh: 40; --ey: 19; }
+  [data-studio][data-base="oval"] { --bw: 150; --bh: 40; --ey: 19; }
+  [data-studio][data-base="round"] { --bw: 140; --bh: 45; --ey: 20; }
+  [data-studio] .mh-stage { padding: 7% 4% 5% !important; justify-content: flex-end !important; }
+  [data-studio] .mh-mm { position: relative; z-index: 2; flex: none; width: calc(225 * var(--mm, 1.4px)); height: calc((var(--ph) + var(--bh) + 20.25) * var(--mm, 1.4px)); transition: height .35s ease; }
+  [data-studio] .mh-mm .mh-panel { position: absolute !important; top: 0; left: 50%; transform: translateX(-50%); width: calc(var(--pw) * var(--mm, 1.4px)) !important; height: calc(var(--ph) * var(--mm, 1.4px)) !important; max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; transition: width .35s ease, height .35s ease; }
+  [data-studio] .mh-mm__basewrap { position: absolute; left: 0; bottom: 0; z-index: 3; width: 100%; height: calc(119 * var(--mm, 1.4px)); pointer-events: none; }
+  [data-studio] .mh-mm__base { display: none; position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 calc(-3 * var(--mm, 1.4px)) calc(10 * var(--mm, 1.4px)) var(--mh-glow-soft)); }
+  [data-studio][data-base="arko"][data-stain="natural"] .mh-mm__base[data-k="arko-natural"],
+  [data-studio][data-base="arko"][data-stain="narra"] .mh-mm__base[data-k="arko-narra"],
+  [data-studio][data-base="arko"][data-stain="espresso"] .mh-mm__base[data-k="arko-espresso"],
+  [data-studio][data-base="duyan"][data-stain="natural"] .mh-mm__base[data-k="duyan-natural"],
+  [data-studio][data-base="duyan"][data-stain="narra"] .mh-mm__base[data-k="duyan-narra"],
+  [data-studio][data-base="duyan"][data-stain="espresso"] .mh-mm__base[data-k="duyan-espresso"],
+  [data-studio][data-base="bigkis"][data-stain="natural"] .mh-mm__base[data-k="bigkis-natural"],
+  [data-studio][data-base="bigkis"][data-stain="narra"] .mh-mm__base[data-k="bigkis-narra"],
+  [data-studio][data-base="bigkis"][data-stain="espresso"] .mh-mm__base[data-k="bigkis-espresso"],
+  [data-studio][data-base="haligi"][data-stain="natural"] .mh-mm__base[data-k="haligi-natural"],
+  [data-studio][data-base="haligi"][data-stain="narra"] .mh-mm__base[data-k="haligi-narra"],
+  [data-studio][data-base="haligi"][data-stain="espresso"] .mh-mm__base[data-k="haligi-espresso"],
+  [data-studio][data-base="bakod"][data-stain="natural"] .mh-mm__base[data-k="bakod-natural"],
+  [data-studio][data-base="bakod"][data-stain="narra"] .mh-mm__base[data-k="bakod-narra"],
+  [data-studio][data-base="bakod"][data-stain="espresso"] .mh-mm__base[data-k="bakod-espresso"],
+  [data-studio][data-base="rect"][data-stain="natural"] .mh-mm__base[data-k="rect-natural"],
+  [data-studio][data-base="rect"][data-stain="narra"] .mh-mm__base[data-k="rect-narra"],
+  [data-studio][data-base="rect"][data-stain="espresso"] .mh-mm__base[data-k="rect-espresso"],
+  [data-studio][data-base="oval"][data-stain="natural"] .mh-mm__base[data-k="oval-natural"],
+  [data-studio][data-base="oval"][data-stain="narra"] .mh-mm__base[data-k="oval-narra"],
+  [data-studio][data-base="oval"][data-stain="espresso"] .mh-mm__base[data-k="oval-espresso"],
+  [data-studio][data-base="round"][data-stain="natural"] .mh-mm__base[data-k="round-natural"],
+  [data-studio][data-base="round"][data-stain="narra"] .mh-mm__base[data-k="round-narra"],
+  [data-studio][data-base="round"][data-stain="espresso"] .mh-mm__base[data-k="round-espresso"] { display: block; }
+  [data-studio] .mh-mm .mh-engrave { position: absolute; left: 50%; bottom: calc((25.25 + var(--ey)) * var(--mm, 1.4px)); transform: translate(-50%, 50%); max-width: calc(var(--bw) * .66 * var(--mm, 1.4px)); font-size: max(9px, calc(7 * var(--mm, 1.4px))) !important; font-weight: 600; line-height: 1.1; text-align: center; color: #4a2e18 !important; text-shadow: 0 1px 0 rgba(255,236,200,.45); right: auto; top: auto; }
+  [data-studio][data-stain="espresso"] .mh-mm .mh-engrave { color: #e9d3a8 !important; }
+  [data-studio] .mh-mm__scale { position: absolute; z-index: 4; right: 10px; bottom: 8px; max-width: 60%; text-align: end; padding: 3px 9px; border-radius: 9999px; background: rgba(26,15,10,.55); color: #F5EFE6; font-size: 10.5px; letter-spacing: .02em; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  [data-studio][data-room="day"] .mh-mm__scale { background: rgba(252,251,247,.8); color: #2B1E16; }
+  /* Option pictures: base thumbnails and wood swatches follow the chosen stain. */
+  [data-studio] .mh-opt-thumbs { display: block; width: 100%; }
+  [data-studio] .mh-opt-thumb { display: none; width: 100%; height: auto; aspect-ratio: 406 / 322; object-fit: contain; }
+  [data-studio][data-stain="natural"] .mh-opt-thumb[data-s="natural"], [data-studio][data-stain="narra"] .mh-opt-thumb[data-s="narra"], [data-studio][data-stain="espresso"] .mh-opt-thumb[data-s="espresso"] { display: block; }
+  [data-studio] .mh-opt-swatch img { display: block; width: 100%; height: 44px; object-fit: cover; border-radius: 8px; }
+  /* True-size text on the acrylic: a name is engraved about 8 mm tall, a quote about 5 mm, custom text about 11 mm. */
+  [data-studio] .mh-mm .mh-overlay { bottom: calc(7 * var(--mm, 1.4px)) !important; gap: calc(1.5 * var(--mm, 1.4px)) !important; padding: 0 calc(10 * var(--mm, 1.4px)) !important; }
+  [data-studio] .mh-mm [data-out-name] { font-size: max(9px, calc(8 * var(--mm, 1.4px))) !important; line-height: 1.1 !important; max-width: 100%; text-wrap: balance; overflow-wrap: anywhere; }
+  [data-studio] .mh-mm [data-out-quote] { font-size: max(8px, calc(5 * var(--mm, 1.4px))) !important; line-height: 1.25 !important; text-wrap: balance; }
+  [data-studio] .mh-mm [data-out-spotify] { width: calc(60 * var(--mm, 1.4px)) !important; height: calc(11 * var(--mm, 1.4px)) !important; }
+  [data-studio] .mh-mm [data-out-textonly] { font-size: max(10px, calc(11 * var(--mm, 1.4px))) !important; padding: 0 calc(12 * var(--mm, 1.4px)) !important; text-wrap: balance; overflow-wrap: anywhere; }
+  /* The sample line art has its own arch outline and caption. Fill the plaque so its outline sits on the acrylic edge, and crop its caption so only the shopper's text shows. */
+  [data-studio]:not([data-photo="1"]) .mh-mm .mh-art { padding: 0 !important; object-fit: cover; object-position: 50% 0; transform: scale(1.1); transform-origin: 50% 2%; clip-path: inset(0 0 13% 0); }
+  [data-studio][data-photo="1"] .mh-mm .mh-art { padding: 5% 6% 17% !important; }
+  [data-studio][data-layout="image"]:not([data-photo="1"]) .mh-mm .mh-art { clip-path: inset(0 0 13% 0); }
+  /* Option cards: badge clear of the title, prices and pictures aligned. */
+  [data-studio] .mh-ed-best { padding-top: 1.15rem !important; }
+  [data-studio] .mh-ed-best > span.absolute { top: -.6rem !important; inset-inline-end: .6rem !important; }
+  [data-studio] .mh-ck-edcards > label { height: 100%; }
+  [data-studio] .mh-upload-ico { width: 22px; height: 22px; color: #C5A059; }
+  /* Clear acrylic (20 Dec 2026): nothing between the artwork and the scene may isolate blending, or the inverted art's black ground shows as a solid slab. */
+  [data-studio] .mh-mm { z-index: auto !important; isolation: auto !important; }
+  [data-studio] .mh-mm .mh-panel.mh-panel { left: 0 !important; right: 0 !important; transform: none !important; margin: 0 auto !important; isolation: auto; background: linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 38%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06) 100%) !important; border-color: rgba(255,255,255,.28) !important; }
+  [data-studio]:not([data-room="day"]) .mh-mm .mh-art { mix-blend-mode: screen !important; }
+  [data-studio][data-room="night"] .mh-scene__shade { background: radial-gradient(65% 60% at 50% 55%, rgba(18,12,9,.25), rgba(10,7,5,.7)) !important; }
+</style>
+<script>
+  (() => {
+    const form = document.getElementById('mh-studio');
+    const stage = form && form.querySelector('[data-stage]');
+    const box = form && form.querySelector('[data-mm]');
+    if (!form || !stage || !box) return;
+    const str = JSON.parse((form.ownerDocument.querySelector('[data-studio-strings]') || {}).textContent || '{}');
+    const MAX_H = 198 + 85 + 20.25; // tallest plaque + tallest base: one fixed scale, so switching shows real size differences
+    const fit = () => {
+      const cs = getComputedStyle(stage);
+      const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const mm = Math.max(0.6, Math.min(w / 225, h / MAX_H));
+      form.style.setProperty('--mm', mm.toFixed(3) + 'px');
+    };
+    const note = () => {
+      const el = form.querySelector('[data-mm-scale]');
+      if (!el || !str.scale_note) return;
+      const fs = getComputedStyle(form);
+      const pw = fs.getPropertyValue('--pw').trim(), ph = fs.getPropertyValue('--ph').trim();
+      const bw = fs.getPropertyValue('--bw').trim(), bh = fs.getPropertyValue('--bh').trim();
+      const plaque = form.dataset.shape === 'circle' ? 'Ø' + pw + ' mm' : pw + ' × ' + ph + ' mm';
+      const base = ((str.base_names || {})[form.dataset.base] || '') + ' ' + bw + ' × ' + bh + ' mm';
+      el.textContent = str.scale_note.replace('__P__', plaque).replace('__B__', base.trim());
+    };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
+    form.addEventListener('change', () => requestAnimationFrame(note));
+    fit(); note();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Silahis Customizer",
+  "settings": [
+    { "type": "header", "content": "Edition packaging backdrops (3D)" },
+    { "type": "image_picker", "id": "bg_diwa", "label": "Diwa backdrop" },
+    { "type": "image_picker", "id": "bg_tala", "label": "Tala backdrop" },
+    { "type": "image_picker", "id": "bg_hiraya", "label": "Hiraya backdrop" },
+    { "type": "header", "content": "Sample line art (2D, transparent)" },
+    { "type": "image_picker", "id": "sample_caleb_img", "label": "Mom and son sample" },
+    { "type": "image_picker", "id": "sample_julius_img", "label": "Husband and wife sample" },
+    { "type": "header", "content": "Wood stain swatches (2D)" },
+    { "type": "image_picker", "id": "swatch_clear", "label": "Clear Natural Satin" },
+    { "type": "image_picker", "id": "swatch_narra", "label": "Warm Narra" },
+    { "type": "image_picker", "id": "swatch_espresso", "label": "Kamagong Espresso" }
+  ],
+  "presets": [{ "name": "Silahis Customizer" }]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{%- doc -%}
+  Symmetrical gold filigree flourishes for the four corners of a framed region or card.
+  The parent must be `relative`. Visibility, size, and opacity default to Theme settings > Marahuyo brand;
+  pass a param only to override one usage.
+
+  @param {boolean} [show] - Override the global "Show filigree corners" setting.
+  @param {string} [size] - sm, md, or lg. Defaults to the global filigree size.
+  @param {number} [opacity] - 0.2 to 1. Defaults to the global filigree opacity.
+  @param {string} [inset] - edge, tight, or loose distance from the corner. Default: loose.
+
+  @example
+  {% render 'marahuyo-filigree' %}
+  {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
+{%- enddoc -%}
+{%- liquid
+  assign show_corners = settings.show_filigree
+  if show != nil
+    assign show_corners = show
+  endif
+  assign size = size | default: settings.filigree_size | default: 'md'
+  assign opacity = opacity | default: settings.filigree_opacity | default: 0.75
+  assign inset = inset | default: 'loose'
+
+  case size
+    when 'sm'
+      assign size_class = 'size-7'
+    when 'lg'
+      assign size_class = 'size-16'
+    else
+      assign size_class = 'size-11'
+  endcase
+
+  case inset
+    when 'edge'
+      assign y_top = 'top-1.5'
+      assign y_bottom = 'bottom-1.5'
+      assign x_start = 'start-1.5'
+      assign x_end = 'end-1.5'
+    when 'tight'
+      assign y_top = 'top-3'
+      assign y_bottom = 'bottom-3'
+      assign x_start = 'start-3'
+      assign x_end = 'end-3'
+    else
+      assign y_top = 'top-6'
+      assign y_bottom = 'bottom-6'
+      assign x_start = 'start-6'
+      assign x_end = 'end-6'
+  endcase
+-%}
+{%- if show_corners -%}
+  {%- comment -%} One flourish drawn for the top-start corner; the others are mirrors, so all four stay symmetrical. {%- endcomment -%}
+  <span class="pointer-events-none absolute inset-0 z-10 text-gilt" style="opacity: {{ opacity }}" aria-hidden="true">
+    {%- for i in (1..4) -%}
+      {%- liquid
+        case i
+          when 1
+            assign pos = y_top | append: ' ' | append: x_start | append: ' rtl:-scale-x-100'
+          when 2
+            assign pos = y_top | append: ' ' | append: x_end | append: ' -scale-x-100 rtl:scale-x-100'
+          when 3
+            assign pos = y_bottom | append: ' ' | append: x_start | append: ' -scale-y-100 rtl:-scale-x-100'
+          when 4
+            assign pos = y_bottom | append: ' ' | append: x_end | append: ' -scale-100 rtl:scale-x-100'
+        endcase
+      -%}
+      <svg class="absolute {{ size_class }} {{ pos }}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 40V12C2 6.5 6.5 2 12 2h28"/>
+        <path d="M40 2c3.3 0 5.5 1.8 5.5 4.2 0 1.8-1.4 2.9-2.8 2.4-1.1-.4-1.3-1.7-.5-2.4"/>
+        <path d="M2 40c0 3.3 1.8 5.5 4.2 5.5 1.8 0 2.9-1.4 2.4-2.8-.4-1.1-1.7-1.3-2.4-.5"/>
+        <path d="M8 30V15c0-3.9 3.1-7 7-7h15" opacity=".55"/>
+        <path d="M7 7c5.5.6 9.4 4.5 10 10-5.5-.6-9.4-4.5-10-10z"/>
+        <path d="M17 17c1.6 2.6 4.3 3.8 7 3.2M17 17c2.6 1.6 3.8 4.3 3.2 7" opacity=".7"/>
+        <circle cx="24.6" cy="20.1" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="20.1" cy="24.6" r="1" fill="currentColor" stroke="none"/>
+        <circle cx="31" cy="8" r=".9" fill="currentColor" stroke="none"/>
+        <circle cx="8" cy="31" r=".9" fill="currentColor" stroke="none"/>
+      </svg>
+    {%- endfor -%}
+  </span>
+{%- endif -%}

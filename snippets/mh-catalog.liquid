@@ -1,0 +1,315 @@
+{%- comment -%}
+  Unified product catalog: Filter, Sort and Grid Density toolbar plus the product grid, shared by the Shop,
+  every collection page, Keepsake Add-Ons and search results. Render it inside the caller's paginate tag.
+  Filters (category, edition, price, availability), sorting and the grid density all run in the browser over the
+  products on the page; the chosen density per screen size is remembered on the shopper's device.
+
+  @param {array} items - Products (or search results) to list
+  @param {string} uid - Unique id for this catalog on the page
+  @param {boolean} [skip_slides] - Leave out Pahina photo slide products (they have their own strip)
+  @param {string} [best_url] - Same listing sorted by best selling, used for the Best Selling sort
+  @param {string} [heading] - Visually hidden heading for the grid
+  @param {string} [exclude] - Comma-separated product handles to leave out (e.g. products featured above the grid)
+{%- endcomment -%}
+{%- liquid
+  comment
+    Tala (Plus) appears in the Edition filter once any listed keepsake has a Tala edition (Silahis today).
+  endcomment
+  assign cat_has_tala = false
+  for v in all_products['silahis-memory-lamp'].variants
+    assign cv = v.option1 | downcase
+    if cv contains 'tala'
+      assign cat_has_tala = true
+      break
+    endif
+  endfor
+-%}
+{%- liquid
+  assign u = uid | default: 'cat'
+  assign nf = 'mh-none-' | append: u
+  assign pop = 'mh-cat-pop absolute start-0 top-[calc(100%+6px)] z-30 hidden min-w-[13rem] rounded-[14px] border border-[#E3D6C2] bg-[#FFFDF9] p-2 shadow-[0_24px_40px_-24px_rgba(35,24,18,0.45)]'
+  assign trig = 'mh-cat-trig inline-flex h-9 cursor-pointer list-none items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-medium [&::-webkit-details-marker]:hidden'
+  assign opt = 'mh-cat-opt flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-[10px] px-2.5 text-[13px]'
+  assign chip = 'mh-cat-sheet-chip inline-flex min-h-10 cursor-pointer items-center rounded-full border px-4 text-[13px] font-medium'
+  assign check = '<span class="mh-cat-tick" aria-hidden="true">✓</span>'
+  assign chev = '<svg viewBox="0 0 12 12" class="size-3 opacity-70" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  assign cats = 'all,lamps,living,booklets,addons' | split: ','
+  assign prices = 'p1,p2,p3,p4' | split: ','
+  assign sorts = 'featured,best,low,high,new,cat' | split: ','
+-%}
+<mh-catalog class="mh-cat block" data-dm="2" data-dt="3" data-dd="4" data-best-url="{{ best_url | escape }}"
+  data-t-one="{{ 'mh.cat.items_one' | t | escape }}" data-t-other="{{ 'mh.cat.items_other' | t | escape }}" data-t-show="{{ 'mh.cat.show' | t | escape }}" data-t-found="{{ 'mh.cat.found' | t | escape }}" data-t-all="{{ 'mh.cat.all' | t | escape }}" data-t-in="{{ 'mh.cat.in_stock' | t | escape }}" data-t-remove="{{ 'mh.cat.remove' | t | escape }}">
+  <script>(function(e){try{var g=JSON.parse(localStorage.getItem('mh-grid-density')||'{}');if(g.m)e.dataset.dm=g.m;if(g.t)e.dataset.dt=g.t;if(g.d)e.dataset.dd=g.d;}catch(_){}})(document.currentScript.parentElement);</script>
+
+  {%- comment -%} Toolbar: phones get Filter & Sort (bottom sheet) and a 1/2 column toggle; tablets and up get the inline bar. {%- endcomment -%}
+  <div class="mh-cat-bar relative z-20 -mx-margin mb-3 border-y border-[#E3D6C2] bg-[#F5EFE6]/95 px-margin py-2 backdrop-blur md:mb-4">
+    <div class="flex items-center gap-2 md:hidden">
+      <button type="button" class="mh-cat-trig inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold" data-cat-open-sheet>
+        <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        {{ 'mh.cat.filter_sort' | t }}<span class="mh-cat-badge" data-cat-badge hidden></span>
+      </button>
+      <span class="ms-auto text-[12px] tabular-nums text-[#5C4A3E]" data-cat-count aria-live="polite"></span>
+      <div class="mh-cat-dens inline-flex rounded-full border border-[#D9CBB4] bg-[#FFFDF9] p-0.5" role="group" aria-label="{{ 'mh.cat.grid_label' | t | escape }}">
+        <button type="button" class="mh-cat-dbtn mh-cat-dtxt" data-grid-bp="m" data-cols="1" aria-label="{{ 'mh.cat.cols_one' | t | escape }}">{{ 'mh.cat.col_1' | t }}</button>
+        <button type="button" class="mh-cat-dbtn mh-cat-dtxt" data-grid-bp="m" data-cols="2" aria-label="{{ 'mh.cat.cols' | t: n: 2 | escape }}">{{ 'mh.cat.col_2' | t }}</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 max-md:hidden" data-cat-inline>
+      <div class="flex min-w-0 flex-wrap items-center gap-1.5 lg:gap-2">
+        <details class="mh-cat-dd relative">
+          <summary class="{{ trig }}">{{ 'mh.cat.category' | t }}: <span class="mh-cat-val" data-cat-val="cat">{{ 'mh.cat.all' | t }}</span>{{ chev }}</summary>
+          <div class="{{ pop }}" role="group" aria-label="{{ 'mh.cat.category' | t | escape }}">
+            {%- for c in cats -%}{%- assign k = 'mh.cat.c_' | append: c -%}
+              <label class="{{ opt }}"><span>{{ k | t }}</span><input type="radio" class="sr-only" form="{{ nf }}" name="cat-d-{{ u }}" data-f="cat" value="{{ c }}"{% if c == 'all' %} checked{% endif %}>{{ check }}</label>
+            {%- endfor -%}
+          </div>
+        </details>
+        <details class="mh-cat-dd relative">
+          <summary class="{{ trig }}">{{ 'mh.cat.edition' | t }}: <span class="mh-cat-val" data-cat-val="ed">{{ 'mh.cat.all' | t }}</span>{{ chev }}</summary>
+          <div class="{{ pop }}" role="group" aria-label="{{ 'mh.cat.edition' | t | escape }}">
+            <label class="{{ opt }}"><span>{{ 'mh.cat.e_diwa' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="diwa">{{ check }}</label>
+            {%- if cat_has_tala -%}<label class="{{ opt }}"><span>{{ 'mh.cat.e_tala' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="tala">{{ check }}</label>{%- endif -%}
+            <label class="{{ opt }}"><span>{{ 'mh.cat.e_hiraya' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="hiraya">{{ check }}</label>
+          </div>
+        </details>
+        <details class="mh-cat-dd relative">
+          <summary class="{{ trig }}">{{ 'mh.cat.price' | t }}: <span class="mh-cat-val" data-cat-val="price">{{ 'mh.cat.all' | t }}</span>{{ chev }}</summary>
+          <div class="{{ pop }}" role="group" aria-label="{{ 'mh.cat.price' | t | escape }}">
+            {%- for p in prices -%}{%- assign k = 'mh.cat.' | append: p -%}
+              <label class="{{ opt }}"><span>{{ k | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="price" value="{{ p }}">{{ check }}</label>
+            {%- endfor -%}
+          </div>
+        </details>
+        <details class="mh-cat-dd relative">
+          <summary class="{{ trig }}">{{ 'mh.cat.availability' | t }}: <span class="mh-cat-val" data-cat-val="avail">{{ 'mh.cat.all' | t }}</span>{{ chev }}</summary>
+          <div class="{{ pop }}" role="group" aria-label="{{ 'mh.cat.availability' | t | escape }}">
+            <label class="{{ opt }}"><span>{{ 'mh.cat.in_stock' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="avail" value="1">{{ check }}</label>
+          </div>
+        </details>
+        <div class="flex flex-wrap items-center gap-1.5 empty:hidden" data-cat-chips></div>
+      </div>
+      <div class="ms-auto flex shrink-0 items-center gap-2 lg:gap-3">
+        <span class="text-[12.5px] tabular-nums text-[#5C4A3E]" data-cat-count aria-live="polite"></span>
+        <details class="mh-cat-dd relative">
+          <summary class="{{ trig }} bg-[#FFFDF9]">{{ 'mh.cat.sort_label' | t }} <span class="font-semibold" data-cat-val="sort"></span>{{ chev }}</summary>
+          <div class="{{ pop }} start-auto end-0" role="group" aria-label="{{ 'mh.cat.sort' | t | escape }}">
+            {%- for s in sorts -%}{%- assign k = 'mh.cat.s_' | append: s -%}
+              <label class="{{ opt }}"><span>{{ k | t }}</span><input type="radio" class="sr-only" form="{{ nf }}" name="sort-d-{{ u }}" data-f="sort" value="{{ s }}"{% if s == 'featured' %} checked{% endif %}>{{ check }}</label>
+            {%- endfor -%}
+          </div>
+        </details>
+        <div class="mh-cat-dens inline-flex rounded-full border border-[#D9CBB4] bg-[#FFFDF9] p-0.5 lg:hidden" role="group" aria-label="{{ 'mh.cat.grid_label' | t | escape }}">
+          {%- for n in (2..4) -%}
+            <button type="button" class="mh-cat-dbtn mh-cat-dnum" data-grid-bp="t" data-cols="{{ n }}" aria-label="{{ 'mh.cat.cols' | t: n: n | escape }}">{{ n }}</button>
+          {%- endfor -%}
+        </div>
+        <div class="mh-cat-dens inline-flex rounded-full border border-[#D9CBB4] bg-[#FFFDF9] p-0.5 max-lg:hidden" role="group" aria-label="{{ 'mh.cat.grid_label' | t | escape }}">
+          {%- assign dcols = '3,4,6' | split: ',' -%}
+          {%- for nn in dcols -%}{%- assign n = nn | plus: 0 -%}
+            <button type="button" class="mh-cat-dbtn" data-grid-bp="d" data-cols="{{ n }}" aria-label="{{ 'mh.cat.cols' | t: n: n | escape }}"><svg viewBox="0 0 16 16" aria-hidden="true">{%- if n == 6 -%}{%- for r in (0..1) -%}{%- for i in (0..2) -%}<rect x="{{ i | times: 4.8 | plus: 1.4 }}" y="{{ r | times: 6.5 | plus: 1.5 }}" width="3.6" height="5.5" rx=".8"/>{%- endfor -%}{%- endfor -%}{%- else -%}{%- assign w = 14.0 | minus: n | plus: 1 | divided_by: n -%}{%- for i in (1..n) -%}{%- assign x = i | minus: 1 | times: w | plus: i -%}<rect x="{{ x | round: 2 }}" y="2" width="{{ w | round: 2 }}" height="12" rx="1"/>{%- endfor -%}{%- endif -%}</svg></button>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3 flex flex-wrap items-center gap-1.5 empty:hidden md:hidden" data-cat-chips></div>
+
+  {%- comment -%} Phones: Filter & Sort bottom sheet. {%- endcomment -%}
+  <dialog class="mh-cat-sheet" data-cat-sheet aria-labelledby="mh-sheet-title-{{ u }}">
+    <div class="flex max-h-[85dvh] flex-col">
+      <div class="mx-auto mt-2 h-1 w-10 rounded-full bg-[#C9A45C]/50" aria-hidden="true"></div>
+      <div class="flex items-center justify-between border-b border-[#C9A45C]/25 px-5 py-3">
+        <div><h2 id="mh-sheet-title-{{ u }}" class="m-0 font-heading text-2xl text-[#F8F4EE]">{{ 'mh.cat.filter_sort' | t }}</h2><p class="m-0 text-[12px] text-[#D8CFC2]" data-cat-found></p></div>
+        <button type="button" class="grid size-10 place-items-center rounded-full text-[#E8CF94]" data-cat-close-sheet aria-label="{{ 'mh.cat.close' | t | escape }}"><svg viewBox="0 0 20 20" class="size-5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="flex flex-col gap-5 overflow-y-auto px-5 py-4">
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.category' | t }}</legend>
+          <div class="flex flex-wrap gap-2">{%- for c in cats -%}{%- assign k = 'mh.cat.c_' | append: c -%}<label class="{{ chip }}"><input type="radio" class="sr-only" form="{{ nf }}" name="cat-m-{{ u }}" data-f="cat" value="{{ c }}"{% if c == 'all' %} checked{% endif %}>{{ k | t }}</label>{%- endfor -%}</div>
+        </fieldset>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.edition' | t }}</legend>
+          <div class="flex flex-wrap gap-2">
+            <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="diwa">{{ 'mh.cat.e_diwa' | t }}</label>
+            {%- if cat_has_tala -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="tala">{{ 'mh.cat.e_tala' | t }}</label>{%- endif -%}
+            <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="hiraya">{{ 'mh.cat.e_hiraya' | t }}</label>
+          </div>
+        </fieldset>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.price' | t }}</legend>
+          <div class="flex flex-wrap gap-2">{%- for p in prices -%}{%- assign k = 'mh.cat.' | append: p -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="price" value="{{ p }}">{{ k | t }}</label>{%- endfor -%}</div>
+        </fieldset>
+        <label class="flex cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-[#C9A45C]/30 bg-white/5 px-4 py-3 text-[14px] text-[#F8F4EE]">
+          <span>{{ 'mh.cat.availability' | t }} · {{ 'mh.cat.in_stock' | t }}</span>
+          <input type="checkbox" class="mh-cat-switch" form="{{ nf }}" data-f="avail" value="1">
+        </label>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.sort' | t }}</legend>
+          <div class="flex flex-col">{%- for s in sorts -%}{%- assign k = 'mh.cat.s_' | append: s -%}<label class="mh-cat-radio flex min-h-10 cursor-pointer items-center gap-3 text-[14px] text-[#EDE4D6]"><input type="radio" class="mh-cat-dot" form="{{ nf }}" name="sort-m-{{ u }}" data-f="sort" value="{{ s }}"{% if s == 'featured' %} checked{% endif %}>{{ k | t }}</label>{%- endfor -%}</div>
+        </fieldset>
+      </div>
+      <div class="flex items-center gap-3 border-t border-[#C9A45C]/25 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <button type="button" class="h-11 rounded-full px-4 text-[13px] font-semibold text-[#E8CF94] underline underline-offset-4" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
+        <button type="button" class="ms-auto inline-flex h-11 flex-1 items-center justify-center rounded-full bg-[#C9A45C] px-6 text-[14px] font-semibold text-[#2B1E16]" data-cat-close-sheet data-cat-show></button>
+      </div>
+    </div>
+  </dialog>
+
+  {%- if heading != blank -%}<h2 class="sr-only">{{ heading }}</h2>{%- endif -%}
+  <ul role="list" class="mh-cat-grid m-0 list-none p-0" data-cat-grid>
+    {%- assign shown = 0 -%}
+    {%- for item in items -%}
+      {%- if skip_slides and item.handle contains 'pahina-photo-slide' -%}{%- continue -%}{%- endif -%}
+      {%- if exclude != blank and exclude contains item.handle -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}
+      {%- if item.object_type == 'product' or item.variants -%}
+        {%- liquid
+          assign p = item
+          assign handles = p.collections | map: 'handle' | join: ','
+          assign cat = 'addons'
+          if handles contains 'keepsake-add-ons'
+            assign cat = 'addons'
+          elsif p.handle contains 'silahis'
+            assign cat = 'lamps'
+          elsif p.handle contains 'gunita'
+            assign cat = 'living'
+          elsif p.handle contains 'pahina' and p.handle contains 'slide'
+            assign cat = 'addons'
+          elsif p.handle contains 'pahina'
+            assign cat = 'booklets'
+          endif
+          assign eds = ''
+          for o in p.options_with_values
+            assign on = o.name | downcase
+            if on == 'edition'
+              assign ov = o.values | join: ' ' | downcase
+              if ov contains 'diwa'
+                assign eds = eds | append: 'diwa '
+              endif
+              if ov contains 'tala'
+                assign eds = eds | append: 'tala '
+              endif
+              if ov contains 'hiraya'
+                assign eds = eds | append: 'hiraya '
+              endif
+            endif
+          endfor
+          assign eds = eds | strip
+          assign cat_key = 'mh.cat.one_' | append: cat
+          assign cat_one = cat_key | t
+          assign card_url = p.url
+          if p.template_suffix == 'pahina'
+            assign card_url = pages['pahina-memory-booklet'].url | default: p.url
+          endif
+          assign act = 'add'
+          assign act_url = p.url
+          if cat != 'addons'
+            assign act = 'personalize'
+            case p.handle
+              when 'silahis-memory-lamp'
+                assign act_url = p.url | append: '?view=customize'
+              when 'gunita-photo-magnets'
+                assign act_url = p.url | append: '?view=gunita-studio'
+            endcase
+          elsif p.has_only_default_variant == false
+            assign act = 'options'
+          endif
+          if p.available == false
+            assign act = 'soldout'
+          endif
+          assign soon = false
+          if p.tags contains 'coming-soon'
+            assign soon = true
+            assign act = 'soon'
+            assign act_url = p.url
+          endif
+          if forloop.index <= 4
+            assign ld = 'eager'
+          else
+            assign ld = 'lazy'
+          endif
+          assign v1 = p.selected_or_first_available_variant
+          assign created = p.created_at | date: '%s'
+          assign t_low = p.title | downcase | escape
+        -%}
+        <li class="mh-cat-item" data-cat="{{ cat }}" data-ed="{{ eds }}" data-price="{% if soon %}99999999{% else %}{{ p.price_min }}{% endif %}" data-avail="{% if p.available %}1{% else %}0{% endif %}" data-new="{{ created }}" data-i="{{ forloop.index }}" data-pid="{{ p.id }}" data-title="{{ t_low }}" data-catname="{{ cat_one | downcase | escape }}">
+          <s-view-event class="block h-full" view-event-trigger="intersect" view-event-payload="{{ p | standard_event_data: 'view', context: 'collection' | escape }}">
+          <article class="mh-cat-card">
+            <a href="{{ card_url }}" class="mh-cat-media" tabindex="-1" aria-hidden="true">
+              {%- if p.featured_image -%}
+                {{ p.featured_image | image_url: width: 900 | image_tag: widths: '240,360,480,640,900', sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw', loading: ld, alt: '', class: 'size-full object-cover' }}
+              {%- elsif soon -%}
+                {% render 'mh-soon-art', title: p.title %}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'size-full bg-[#F5EFE6] fill-[#C9B79C]' }}
+              {%- endif -%}
+              {%- if soon -%}<span class="mh-cat-flag mh-cat-flag--soon">{{ 'mh.soon.badge' | t }}</span>{%- elsif p.available == false -%}<span class="mh-cat-flag">{{ 'mh.cat.sold_out' | t }}</span>{%- endif -%}
+            </a>
+            <div class="mh-cat-body">
+              <h3 class="mh-cat-title font-heading"><a href="{{ card_url }}">{{ p.title | escape }}</a></h3>
+              <p class="mh-cat-sub">
+                {%- if eds == 'diwa tala hiraya' -%}{{ 'mh.cat.all_editions' | t }} · {% elsif eds == 'diwa hiraya' %}{{ 'mh.cat.both_editions' | t }} · {% elsif eds == 'hiraya' %}{{ 'mh.cat.e_hiraya' | t }} · {% elsif eds == 'diwa' %}{{ 'mh.cat.e_diwa' | t }} · {% endif -%}
+                {{ cat_one }}
+              </p>
+              {%- assign desc = p.description | strip_html | strip_newlines | truncatewords: 16 -%}
+              {%- if desc != blank -%}<p class="mh-cat-desc">{{ desc }}</p>{%- endif -%}
+              <div class="mh-cat-foot">
+                {%- if soon -%}<p class="mh-cat-price mh-cat-price--soon">{{ 'mh.soon.price' | t }}</p>{%- else -%}
+                <p class="mh-cat-price">
+                  {%- if p.price_varies -%}<span class="mh-cat-from">{{ 'collections.showcase.from_label' | t }}</span> {% endif -%}
+                  {{ p.price_min | money_without_trailing_zeros }}
+                  {%- if p.compare_at_price_min > p.price_min -%} <s class="mh-cat-was">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}
+                </p>
+                {%- endif -%}
+                {%- assign big_key = 'mh.cat.big_' | append: cat -%}
+                {%- for slot in (1..2) -%}
+                {%- if slot == 2 -%}</div><div class="mh-cat-big">{%- endif -%}
+                {%- case act -%}
+                  {%- when 'personalize' -%}
+                    <a href="{{ act_url }}" class="mh-cat-btn"><span class="mh-cat-lbl-s">{{ 'mh.cat.personalize' | t }}</span><span class="mh-cat-lbl-l">{{ big_key | t }} <span aria-hidden="true">→</span></span></a>
+                  {%- when 'options' -%}
+                    <a href="{{ p.url }}" class="mh-cat-btn"><span class="mh-cat-lbl-s">{{ 'mh.cat.options' | t }}</span><span class="mh-cat-lbl-l">{{ 'mh.cat.options' | t }} <span aria-hidden="true">→</span></span></a>
+                  {%- when 'soon' -%}
+                    <a href="{{ act_url }}" class="mh-cat-btn mh-cat-btn--soon"><span class="mh-cat-lbl-s">{{ 'mh.soon.notify_short' | t }}</span><span class="mh-cat-lbl-l">{{ 'mh.soon.notify_short' | t }} <span aria-hidden="true">→</span></span></a>
+                  {%- when 'soldout' -%}
+                    <span class="mh-cat-btn is-off" aria-disabled="true">{{ 'mh.cat.sold_out' | t }}</span>
+                  {%- else -%}
+                    <s-product-form class="mh-cat-qa block" data-product-form data-product-id="{{ p.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+                      <form action="{{ routes.cart_add_url }}" method="post">
+                        <input type="hidden" name="form_type" value="product">
+                        <input type="hidden" name="quantity" value="1">
+                        <input type="hidden" name="id" value="{{ v1.id }}">
+                        <button type="submit" name="add" class="mh-cat-btn" aria-describedby="mh-err-{{ u }}-{{ p.id }}-{{ slot }}"><span class="mh-cat-lbl-s">{{ 'mh.cat.quick_add' | t }}</span><span class="mh-cat-lbl-l">{{ 'mh.cat.add' | t }}</span></button>
+                      </form>
+                      <p id="mh-err-{{ u }}-{{ p.id }}-{{ slot }}" data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[11px] text-sale"></p>
+                    </s-product-form>
+                {%- endcase -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </article>
+          </s-view-event>
+        </li>
+      {%- else -%}
+        {%- liquid
+          assign r_img = item.featured_image | default: item.image
+        -%}
+        <li class="mh-cat-item" data-cat="other" data-ed="" data-price="" data-avail="1" data-new="0" data-i="{{ forloop.index }}" data-title="{{ item.title | downcase | escape }}" data-catname="zz">
+          <article class="mh-cat-card">
+            <a href="{{ item.url }}" class="mh-cat-media" tabindex="-1" aria-hidden="true">
+              {%- if r_img -%}{{ r_img | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', class: 'size-full object-cover' }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'size-full bg-[#F5EFE6] fill-[#C9B79C]' }}{%- endif -%}
+            </a>
+            <div class="mh-cat-body">
+              <h3 class="mh-cat-title font-heading"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+              <div class="mh-cat-foot"><span></span><a href="{{ item.url }}" class="mh-cat-btn"><span class="mh-cat-lbl-s">{{ 'mh.cat.read' | t }}</span><span class="mh-cat-lbl-l">{{ 'mh.cat.read' | t }}</span></a></div>
+            </div>
+          </article>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+  <div class="flex flex-col items-center gap-3 py-12 text-center" data-cat-empty hidden>
+    <p class="m-0 font-heading text-2xl text-[#2B1E16]">{{ 'mh.cat.empty' | t }}</p>
+    <button type="button" class="inline-flex h-11 items-center rounded-full border border-[#C9A45C] px-6 text-[13px] font-semibold text-[#2B1E16]" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
+  </div>
+</mh-catalog>
+<script type="module" src="{{ 'mh-catalog.js' | asset_url }}"></script>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>

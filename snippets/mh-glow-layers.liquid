@@ -1,0 +1,33 @@
+{% doc %}
+  Glow layers for a lit Silahis lamp photo. Drop inside a positioned image frame
+  (after the image). Only the acrylic glass and the air around it take the light
+  colour; a mask stops the tint at the top of the wooden base, and the base only
+  gets a soft light spill on its top edge, so the wood keeps its real colour.
+
+  The active light comes from the nearest `[data-glow]` ancestor (sinag,
+  tanglaw, bahaghari) or from a checked `#glow-sinag|tanglaw|bahaghari` radio
+  inside a `.mh-glow-scope` ancestor. Render once per page.
+
+  @param {string} [base_line] - Where the wooden base starts, as a percentage of the frame height, e.g. '79%'.
+
+  @example
+  <div class="relative">
+    <img ...>
+    {% render 'mh-glow-layers', base_line: '79%' %}
+  </div>
+{% enddoc %}
+{%- assign mh_base_line = base_line | default: '78%' -%}
+<style>
+  .mh-glow-layer { position: absolute; pointer-events: none; transition: background-color .7s cubic-bezier(.2,.7,.2,1), opacity .7s cubic-bezier(.2,.7,.2,1); }
+  .mh-glow-glass, .mh-glow-bloom { inset: 0; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--mh-base-line) - 3%), transparent var(--mh-base-line)); mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--mh-base-line) - 3%), transparent var(--mh-base-line)); }
+  .mh-glow-glass { mix-blend-mode: color; background-color: #ffa63a; opacity: .55; }
+  .mh-glow-bloom { mix-blend-mode: screen; background: radial-gradient(55% 50% at 52% 42%, var(--mh-bloom, rgba(255,186,100,.22)), transparent 72%); }
+  .mh-glow-spill { inset-inline: 0; top: calc(var(--mh-base-line) - 1%); height: 10%; mix-blend-mode: soft-light; background-color: transparent; background-image: linear-gradient(to bottom, var(--mh-spill, rgba(255,205,130,.75)), transparent); }
+  [data-glow="tanglaw"] .mh-glow-glass, .mh-glow-scope:has(#glow-tanglaw:checked) .mh-glow-glass { background-color: #eef3fb; opacity: .92; }
+  [data-glow="tanglaw"], .mh-glow-scope:has(#glow-tanglaw:checked) { --mh-bloom: rgba(236,243,255,.2); --mh-spill: rgba(255,255,255,.7); }
+  [data-glow="bahaghari"] .mh-glow-glass, .mh-glow-scope:has(#glow-bahaghari:checked) .mh-glow-glass { opacity: .8; background-color: #7ce8ff; }
+  [data-glow="bahaghari"], .mh-glow-scope:has(#glow-bahaghari:checked) { --mh-bloom: rgba(124,232,255,.22); --mh-spill: rgba(150,230,255,.65); }
+</style>
+<span class="mh-glow-layer mh-glow-glass" style="--mh-base-line: {{ mh_base_line }}" aria-hidden="true"></span>
+<span class="mh-glow-layer mh-glow-bloom" style="--mh-base-line: {{ mh_base_line }}" aria-hidden="true"></span>
+<span class="mh-glow-layer mh-glow-spill" style="--mh-base-line: {{ mh_base_line }}" aria-hidden="true"></span>
