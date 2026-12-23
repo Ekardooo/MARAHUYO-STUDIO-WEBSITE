@@ -73,10 +73,10 @@
           <h2 class="mh-sh-title font-heading"><a href="{{ info }}">{{ p.title | escape }}</a></h2>
           <p class="mh-sh-text">{{ kb | t }}</p>
           <div class="mh-sh-eds">
-            {%- if d_min -%}<span class="mh-sh-ed"><span>{{ 'mh.cat.e_diwa' | t }}</span><b>{{ d_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
-            {%- if t_min -%}<span class="mh-sh-ed is-t"><span>{{ 'mh.cat.e_tala' | t }}</span><b>{{ t_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
-            {%- if h_min -%}<span class="mh-sh-ed is-h"><span>{{ 'mh.cat.e_hiraya' | t }}{% if t_min %} · {{ 'mh.tier.best' | t }}{% endif %}</span><b>{{ h_min | money_without_trailing_zeros }}</b></span>{%- endif -%}
-            {%- unless d_min or h_min -%}<span class="mh-sh-ed"><b>{{ p.price_min | money_without_trailing_zeros }}</b></span>{%- endunless -%}
+            {%- if d_min -%}<span class="mh-sh-ed"><span>{{ 'mh.cat.e_diwa' | t }}</span><b>{{ d_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: d_min, match: 'diwa' %}</span>{%- endif -%}
+            {%- if t_min -%}<span class="mh-sh-ed is-t"><span>{{ 'mh.cat.e_tala' | t }}</span><b>{{ t_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: t_min, match: 'tala' %}</span>{%- endif -%}
+            {%- if h_min -%}<span class="mh-sh-ed is-h"><span>{{ 'mh.cat.e_hiraya' | t }}{% if t_min %} · {{ 'mh.tier.best' | t }}{% endif %}</span><b>{{ h_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: h_min, match: 'hiraya' %}</span>{%- endif -%}
+            {%- unless d_min or h_min -%}<span class="mh-sh-ed"><b>{{ p.price_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: p.price_min %}</span>{%- endunless -%}
           </div>
           <div class="mh-sh-acts">
             <a href="{{ go }}" class="mh-sh-btn">{{ kc | t }} <span aria-hidden="true">→</span></a>

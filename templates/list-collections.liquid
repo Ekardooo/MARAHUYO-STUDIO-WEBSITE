@@ -249,7 +249,7 @@
           <li class="flex items-center gap-1.5 text-[11px] text-[#5C4A3E]"><span class="size-4 rounded-full border border-black/10 bg-[#A0623A]" aria-hidden="true"></span>{{ 'mh.studio.stain_narra' | t }}</li>
           <li class="flex items-center gap-1.5 text-[11px] text-[#5C4A3E]"><span class="size-4 rounded-full border border-black/10 bg-[#3B2418]" aria-hidden="true"></span>{{ 'mh.studio.stain_espresso' | t }}</li>
         </ul>
-        <p class="m-0 text-[13px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.sil_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ silahis.price_min | default: 119900 | money_without_trailing_zeros }}</p>
+        <p class="m-0 text-[13px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.sil_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ silahis.price_min | default: 119900 | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: silahis.price_min %}</p>
         <div class="flex items-center justify-between gap-3 pt-1">
           <span class="{{ dir_tag }}">{{ 'collections.directory.sil_tag' | t }}</span>
           <a href="#collections-silahis" class="mh-dir-cta inline-flex h-10 items-center gap-2 rounded-full bg-[#C5A059] px-5 text-[13px] font-semibold text-[#2B1E16] no-underline">{{ 'collections.directory.sil_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
@@ -263,7 +263,7 @@
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-5">
         <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memories' }}</h2>
-        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums md:text-[13px]">{{ 'collections.directory.gun_meta' | t }}{% if dir_gun_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_gun_min | money_without_trailing_zeros }}{% endif %}</p>
+        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums md:text-[13px]">{{ 'collections.directory.gun_meta' | t }}{% if dir_gun_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_gun_min | money_without_trailing_zeros }} {% render 'mh-was', product: gunita, price: dir_gun_min %}{% endif %}</p>
         <span class="{{ dir_tag }} self-start">{{ 'collections.directory.gun_tag' | t }}</span>
         <a href="{{ gunita_url }}" class="{{ dir_link }} mt-auto self-end pt-2">{{ 'collections.directory.gun_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
       </div>
@@ -275,7 +275,7 @@
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-4">
         <h2 class="m-0 font-heading text-xl leading-tight">{{ pahina.title | default: 'Pahina: Memory Booklet' }}</h2>
-        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.pah_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ pahina.price_min | default: 149900 | money_without_trailing_zeros }}</p>
+        <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.pah_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ pahina.price_min | default: 149900 | money_without_trailing_zeros }} {% render 'mh-was', product: pahina, price: pahina.price_min %}</p>
         <div class="mt-auto flex items-center justify-between gap-2 pt-1.5">
           <span class="{{ dir_tag }}">{{ 'collections.directory.pah_tag' | t }}</span>
           <a href="{{ dir_pahina_url }}" class="{{ dir_link }}">{{ 'collections.directory.pah_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
@@ -349,17 +349,17 @@
         <a href="#edition-overview" data-ew-proxy="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2B1E16] no-underline">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em]">{{ 'collections.editions.diwa_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.diwa_line' | t }}</span>
-          {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }}</span>{%- endif -%}
+          {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_diwa, match: 'diwa' %}</span>{%- endif -%}
         </a>
         <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#D9C49A] bg-[#FBF6EC] px-2 py-3 text-center text-[#2B1E16] no-underline">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#8A6A3D]">{{ 'collections.directory.tala_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.tala_line' | t }}</span>
-          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }}</span>{%- endif -%}
+          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_tala, match: 'tala' %}</span>{%- endif -%}
         </a>
         <a href="#edition-overview" data-ew-proxy="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C5A059] bg-[#2B1E16] px-2 py-3 text-center text-[#F8F4EE] no-underline shadow-[0_0_0_1px_rgba(232,207,148,0.25),0_0_16px_-4px_rgba(201,164,92,0.6)]">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#D4B36E]">{{ 'collections.editions.hiraya_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#D8CFC2] md:text-[11px]">{{ 'collections.directory.hiraya_line' | t }}</span>
-          {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#E8CF94]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }}</span>{%- endif -%}
+          {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#E8CF94]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_hiraya, match: 'hiraya' %}</span>{%- endif -%}
         </a>
       </div>
       <p class="m-0 mt-2 text-center text-[10.5px] text-[#8A6A3D]">{{ 'collections.directory.tiers_note' | t }}</p>

@@ -72,6 +72,10 @@
               {% else %}
                 {%- liquid
                   assign row_current = link.current
+                  assign row_title = link.title
+                  if link.url contains 'silahis' or link.url contains 'memory-lamp'
+                    assign row_title = 'header.nav_lamp' | t
+                  endif
                   if link.url == routes.root_url
                     assign row_current = false
                     if request.page_type == 'index'
@@ -80,7 +84,7 @@
                   endif
                 -%}
                 <a href="{{ link.url }}" class="{{ link_row }}{% if row_current %} text-gilt-bright{% endif %}"{% if row_current %} aria-current="page"{% endif %}>
-                  <span>{{ link.title | escape }}</span>
+                  <span>{{ row_title | escape }}</span>
                   <span class="size-1.5 shrink-0 rotate-45 bg-gilt/50 group-hover/row:bg-gilt" aria-hidden="true"></span>
                 </a>
               {% endif %}

@@ -1,9 +1,41 @@
 /* Size and layout touch-ups on the current pages. Loaded after styles.min.css, so removing this file restores the
    earlier look. Header tabs are in mh-tabs.css. */
 
-/* Promise bar: fills its row evenly, whatever the number of promises. */
-.mh-trust ul { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; }
-@media (min-width: 48rem) { .mh-trust ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .mh-trust li { justify-content: center; } }
+/* Promise bar: three short promises in the heading font, a gold hairline on top, small gold diamonds between. */
+.mh-trust { border-top: 1px solid rgb(197 160 89 / .7); background: linear-gradient(180deg, #34251B, #1F150F); box-shadow: inset 0 3px 0 -2px rgb(232 207 148 / .35), 0 -14px 34px -18px rgb(0 0 0 / .7); }
+.mh-trust ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.mh-trust li { position: relative; display: flex; min-width: 0; align-items: center; justify-content: center; padding-inline: .5rem; text-align: center; }
+.mh-trust li + li::before { content: ""; position: absolute; left: -3px; width: 6px; height: 6px; rotate: 45deg; background: linear-gradient(135deg, #F6E3B4, #A97F38); }
+.mh-trust li .mh-promise {
+  margin: 0; font-family: var(--font-heading); font-size: clamp(13.5px, 11px + .7vw, 19px) !important; font-weight: 500; line-height: 1.15; letter-spacing: .02em; text-wrap: balance;
+  color: transparent; background: linear-gradient(100deg, #E8CF94 40%, #FFF8E4 50%, #E8CF94 60%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mh-trust li .mh-promise { animation: mh-glint 1.8s .8s ease-in-out 2 both; }
+  .mh-trust li:nth-child(2) .mh-promise { animation-delay: 1.1s; }
+  .mh-trust li:nth-child(3) .mh-promise { animation-delay: 1.4s; }
+}
+@media (forced-colors: active) { .mh-trust li .mh-promise { color: CanvasText; background: none; } }
+@keyframes mh-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Sale prices: the old price is struck through by a line that draws itself (snippets/mh-was.liquid). */
+.mh-was { position: relative; display: inline-block; margin-inline-start: .35em; font-family: var(--font-body); font-size: max(.8em, 12px); font-weight: 400; letter-spacing: 0; text-decoration: none; white-space: nowrap; opacity: .85; font-variant-numeric: tabular-nums; }
+.mh-was::after { content: ""; position: absolute; inset-inline: -2px; top: 52%; height: 1px; background: #B4502F; transform-origin: 0 50%; rotate: -4deg; }
+:is(.scheme-night, .mh-sticky-cta, .is-hiraya, .is-h) .mh-was::after { background: #F0A27E; }
+.mh-save { display: inline-block; margin-inline-start: .55em; padding: .32em .7em; border-radius: 99px; background: linear-gradient(110deg, #C5A059 30%, #F6E3B4 50%, #C5A059 70%) 100% 0 / 260% 100%; font-family: var(--font-body); font-size: 12px; font-weight: 700; line-height: 1.1; letter-spacing: .01em; color: #2B1E16; white-space: nowrap; vertical-align: middle; }
+.mh-kp-price { font-variant-numeric: lining-nums tabular-nums; }
+.mh-kp-price > span:first-child { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem) !important; }
+.mh-kp-price .mh-was { margin-inline-start: 0; font-size: 1.1rem; }
+.mh-kp-price:has(.mh-was) > span[aria-hidden] { display: none; }
+.mh-kp-price:has(.mh-was) > span:last-child { flex-basis: 100%; }
+.mh-kp-price .mh-save { margin-inline-start: 0; align-self: center; }
+.mh-sh-ed b { white-space: nowrap; }
+.mh-sh-acts { flex-wrap: wrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .mh-was::after { animation: mh-strike .5s .5s ease-out both; }
+  .mh-save { animation: mh-glint 1.2s 1s ease-out both; }
+}
+@keyframes mh-strike { from { transform: scaleX(0); } }
 
 /* Home: three keepsakes side by side */
 .mh-worlds__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

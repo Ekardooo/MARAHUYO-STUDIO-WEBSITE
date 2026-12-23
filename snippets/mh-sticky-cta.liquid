@@ -7,6 +7,8 @@
   @param {string} name - Keepsake name shown on the left, e.g. "Silahis: Memory Lamp".
   @param {string} price - Formatted starting price, e.g. "₱1,245".
   @param {string} url - Studio URL the button opens.
+  @param {product} [product] - Pass with cents to show a crossed-out compare-at price.
+  @param {number} [cents] - The starting price in cents.
   @param {string} [label] - Button text. Defaults to mh.sticky.cta ("Personalize My Order").
 
   @example
@@ -19,7 +21,7 @@
   <div class="mh-sticky-cta__in">
     <div class="min-w-0 flex-1 leading-tight">
       <p class="m-0 truncate font-heading text-[15px] text-[#F5EFE6]">{{ name | escape }}</p>
-      {%- if price != blank -%}<p class="m-0 text-[12px] tabular-nums text-[#D4B36E]">{{ 'mh.sticky.from' | t: price: price }}</p>{%- endif -%}
+      {%- if price != blank -%}<p class="m-0 text-[12px] tabular-nums text-[#D4B36E]">{{ 'mh.sticky.from' | t: price: price }}{% if product %} {% render 'mh-was', product: product, price: cents %}{% endif %}</p>{%- endif -%}
     </div>
     <a href="{{ url }}" class="mh-sticky-cta__btn">{{ sc_label }} <span aria-hidden="true" class="rtl:rotate-180">→</span></a>
   </div>

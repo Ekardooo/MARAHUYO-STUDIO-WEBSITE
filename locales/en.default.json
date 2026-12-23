@@ -410,6 +410,7 @@
     "nav_collections": "Collections",
     "nav_shop": "Shop",
     "nav_promos": "Promos",
+    "nav_lamp": "Memory Lamp",
     "peek": {
       "sil": "Your photo in line art, lit from a wooden base.",
       "sil_cta": "Personalize",
@@ -657,7 +658,7 @@
     "worlds": {
       "overline": "The Collection",
       "heading": "Three Keepsakes, Three Worlds",
-      "body": "One glows through the evening. One plays back the moments you miss. One tells your story slide by slide. Each is handcrafted to order, with a 24-hour artist proof before we begin.",
+      "body": "One glows through the evening. One plays back the moments you miss. One tells your story slide by slide. Each is personalized for you and made to order.",
       "range": "{{ min }} – {{ max }}",
       "sil_label": "01 · Light",
       "sil_title": "Silahis: Memory Lamp",
@@ -750,8 +751,8 @@
     },
     "trust": {
       "ship_title": "Free Nationwide Shipping",
-      "made_title": "24-Hour Artist Proof",
-      "custom_title": "Artisan-Crafted Quality",
+      "made_title": "Personalized Keepsakes",
+      "custom_title": "Made to Order",
       "premium_title": "Premium Experience",
       "quality_title": "Quality Products"
     },
@@ -1111,9 +1112,13 @@
     "item_3": "Custom Made",
     "item_4": "Exclusive Premium Experience",
     "item_5": "Quality Products",
-    "promo": "Free Nationwide Shipping  •  24-Hour Artist Proof  •  Handcrafted Keepsakes"
+    "promo": "Free Nationwide Shipping  •  Personalized Keepsakes  •  Made to Order"
   },
   "mh": {
+    "sale": {
+      "was": "Regular price",
+      "off": "{{ amount }} off"
+    },
     "v5": {
       "dim_label": "Room light",
       "dim_bright": "Bright room",
@@ -1128,7 +1133,7 @@
       "style_3": "Minimalist",
       "style_3_note": "Just a few clean lines, quiet and modern.",
       "yours_step_1": "Upload your photo in the studio",
-      "yours_step_2": "Approve your 24-hour artist proof",
+      "yours_step_2": "Approve your design proof",
       "yours_step_3": "We handcraft it and ship it free nationwide",
       "yours_cta": "Start Designing",
       "g_eyebrow": "Six Print Styles",
@@ -1795,7 +1800,7 @@
       "line_1": "Where memories",
       "line_2": "find forever.",
       "p1": "Marahuyo Studio is a Filipino keepsake brand built on memory and love, made to turn your most meaningful photos and videos into keepsakes you can hold.",
-      "p2": "We believe memories shouldn't fade into digital archives. Every Silahis lamp, Gunita living memory photo, and Pahina memory booklet is made to order, with a 24-hour artist proof and free nationwide shipping.",
+      "p2": "We believe memories shouldn't fade into digital archives. Every Silahis lamp, Gunita living memory photo, and Pahina memory booklet is personalized and made to order, with free nationwide shipping.",
       "cta": "Learn More",
       "promise_1": "Filipino Keepsake Craft",
       "promise_2": "Made to Order",

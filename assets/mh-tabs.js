@@ -1,5 +1,5 @@
-// Header tabs: glides the lamp light between tabs (and from one page to the next), plays each tab's icon,
-// folds the icons away on scroll, and moves the preview card. The tabs are plain links without this file.
+// Header tabs: glides the lamp light between tabs (and from one page to the next), plays the gold glint on a tap,
+// and moves the preview card. The tabs are plain links without this file.
 const nav = document.querySelector('.mh-rail');
 const list = nav?.querySelector('ul');
 const lamp = nav?.querySelector('.mh-rail-lamp');
@@ -71,31 +71,6 @@ if (nav && list && lamp) {
   }
   list.addEventListener('pointerleave', () => !nav.querySelector('[data-mh-peek][data-open]') && place(current));
   list.addEventListener('focusout', (e) => !list.contains(e.relatedTarget) && place(current));
-
-  // Icons fold away after a little scrolling. The header keeps its space, so the page never jumps.
-  if (!nav.hasAttribute('data-slim')) {
-    const header = nav.closest('.sticky');
-    let slim = false;
-    const check = () => {
-      const next = slim ? scrollY > 24 : scrollY > 110;
-      if (next === slim) return;
-      slim = next;
-      nav.toggleAttribute('data-slim', slim);
-      if (header) {
-        header.classList.add('mh-hdr-keep');
-        header.style.marginBottom = slim ? 'var(--mh-rail-fold, 0px)' : '';
-      }
-    };
-    const icon = nav.querySelector('.mh-ti');
-    if (icon && header) {
-      const link = links[0];
-      const full = link.offsetHeight;
-      const fold = Math.max(0, full - Math.max(38, full - icon.offsetHeight - 4));
-      header.style.setProperty('--mh-rail-fold', `${fold}px`);
-    }
-    addEventListener('scroll', check, { passive: true });
-    check();
-  }
 
   // Preview card, for a mouse on a wide screen.
   const peek = nav.querySelector('[data-mh-peek]');

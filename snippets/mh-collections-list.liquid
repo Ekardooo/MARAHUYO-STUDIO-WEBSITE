@@ -24,24 +24,28 @@
           assign w_url = cl_sil.url | default: routes.collections_url
           assign w_img = images['marahuyo-silahis-couple-lamp.png']
           assign w_price = cl_sil.price_min
+          assign w_prod = cl_sil
           assign w_title = 'header.mega.sil_title' | t
           assign w_meta = 'header.mega.sil_meta' | t
         when 'gun'
           assign w_url = cl_gun.url | default: routes.collections_url
           assign w_img = images['marahuyo-gunita-phone-scan.png']
           assign w_price = cl_gun.price_min
+          assign w_prod = cl_gun
           assign w_title = 'header.mega.gun_title' | t
           assign w_meta = 'header.mega.gun_meta' | t
         when 'pah'
           assign w_url = cl_pah_url | default: routes.collections_url
           assign w_img = images['marahuyo-pahina-open-fan.png']
           assign w_price = cl_pah.price_min
+          assign w_prod = cl_pah
           assign w_title = 'header.mega.pah_title' | t
           assign w_meta = 'header.mega.pah_meta' | t
         else
           assign w_url = cl_add.url | default: routes.collections_url
           assign w_img = images['marahuyo-addons-hero.png']
           assign w_price = cl_add_min
+          assign w_prod = nil
           assign w_title = 'header.mega.add_title' | t
           assign w_meta = 'header.mega.add_meta' | t
       endcase
@@ -53,7 +57,7 @@
         <span class="mh-cl__txt">
           <span class="mh-cl__title">{{ w_title }}</span>
           <span class="mh-cl__meta">{{ w_meta }}</span>
-          {%- if w_price -%}<span class="mh-cl__price">{{ 'header.mega.from' | t: price: w_money }}</span>{%- endif -%}
+          {%- if w_price -%}<span class="mh-cl__price">{{ 'header.mega.from' | t: price: w_money }}{% if w_prod %} {% render 'mh-was', product: w_prod, price: w_price %}{% endif %}</span>{%- endif -%}
         </span>
         <span class="mh-cl__go" aria-hidden="true">→</span>
       </a>

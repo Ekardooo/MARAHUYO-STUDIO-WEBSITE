@@ -27,6 +27,7 @@
             assign k_url = pk_sil.url
             assign k_img = images['marahuyo-silahis-couple-lamp.png']
             assign k_price = pk_sil.price_min
+            assign w_prod = pk_sil
             assign k_title = 'header.mega.sil_title' | t
             assign k_note = 'header.peek.sil' | t
             assign k_cta = 'header.peek.sil_cta' | t
@@ -35,6 +36,7 @@
             assign k_url = pk_gun.url
             assign k_img = images['marahuyo-gunita-phone-scan.png']
             assign k_price = pk_gun.price_min
+            assign w_prod = pk_gun
             assign k_title = 'header.mega.gun_title' | t
             assign k_note = 'header.peek.gun' | t
             assign k_cta = 'header.peek.gun_cta' | t
@@ -43,6 +45,7 @@
             assign k_url = pages['pahina-memory-booklet'].url | default: pk_pah.url
             assign k_img = images['marahuyo-pahina-open-fan.png']
             assign k_price = pk_pah.price_min
+            assign w_prod = pk_pah
             assign k_title = 'header.mega.pah_title' | t
             assign k_note = 'header.peek.pah' | t
             assign k_cta = 'header.peek.pah_cta' | t
@@ -51,6 +54,7 @@
             assign k_url = pk_add.url
             assign k_img = images['marahuyo-addons-hero.png']
             assign k_price = pk_add_min
+            assign w_prod = nil
             assign k_title = 'header.mega.add_title' | t
             assign k_note = 'header.peek.add' | t
             assign k_cta = 'header.peek.add_cta' | t
@@ -73,7 +77,7 @@
             <p class="mh-peek__title">{{ k_title }}</p>
             <p class="mh-peek__note">{{ k_note }}</p>
             <p class="mh-peek__row">
-              {%- if k_price -%}{%- assign k_money = k_price | money_without_trailing_zeros -%}<span>{{ 'header.mega.from' | t: price: k_money }}</span>{%- endif -%}
+              {%- if k_price -%}{%- assign k_money = k_price | money_without_trailing_zeros -%}<span>{{ 'header.mega.from' | t: price: k_money }}{% if w_prod %} {% render 'mh-was', product: w_prod, price: k_price %}{% endif %}</span>{%- endif -%}
               <a class="mh-peek__cta" href="{{ k_url2 }}" tabindex="-1">{{ k_cta }}</a>
             </p>
           </div>

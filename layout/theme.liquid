@@ -25,12 +25,6 @@
 
   <body class="flex flex-col min-h-svh bg-surface text-on-surface font-body antialiased">
     {% render 'skip-link' %}
-    {%- comment -%} Gold announcement bar: one pre-launch promo line in its own text block so it can be reworded; bar background and text colour are the container's and text block's colour settings. Wraps on very narrow phones. {%- endcomment -%}
-    {% block 'container', tag: 'div', background: settings.announcement_bg, attributes: 'role="region" aria-label="Store announcement"' %}
-      <div class="mx-auto flex min-h-[30px] w-full max-w-page items-center justify-center px-margin py-1 text-center md:h-[28px] md:min-h-0 md:py-0">
-        {% block 'text', variant: 'sm', color: settings.announcement_text, class: 'text-[10.5px] font-medium leading-tight tracking-[0.02em] tabular-nums md:text-xs md:tracking-[0.04em]' %}{{- 'announcement.promo' | t -}}{% endblock %}
-      </div>
-    {% endblock %}
     {% block 'header', class: 'sticky top-0 z-40 scheme-night [--scheme-night-bg:var(--color-header)] !bg-header/90 backdrop-blur-md backdrop-saturate-150 border-b border-gilt/25 [--icon-stroke-width:1.5]' %}
       {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
       {%- comment -%} Two-tier gallery header: utility icons, centred logo and account/cart on top; the navigation rail sits on its own row below on desktop. {%- endcomment -%}
@@ -186,14 +180,14 @@
           {%- comment -%} Collections and Shop always follow Home: when the Main menu doesn't carry them, these two tabs are added here. {%- endcomment -%}
           {%- capture rail_core_tabs -%}
             {%- unless rail_has_collections -%}
-              <li class="shrink-0" data-mega-trigger><a href="{{ routes.collections_url }}" class="mh-tab-link" data-tab="collections" aria-haspopup="true"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{% render 'mh-tab-icon', kind: 'collections' %}{{ 'header.nav_collections' | t }}</a></li>
+              <li class="shrink-0" data-mega-trigger><a href="{{ routes.collections_url }}" class="mh-tab-link" data-tab="collections" aria-haspopup="true"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{{ 'header.nav_collections' | t }}</a></li>
             {%- endunless -%}
             {%- unless rail_has_shop -%}
-              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="mh-tab-link" data-tab="shop"{% if request.path == routes.all_products_collection_url and template.suffix != 'promos' %} aria-current="page"{% endif %}>{% render 'mh-tab-icon', kind: 'shop' %}{{ 'header.nav_shop' | t }}</a></li>
+              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="mh-tab-link" data-tab="shop"{% if request.path == routes.all_products_collection_url and template.suffix != 'promos' %} aria-current="page"{% endif %}>{{ 'header.nav_shop' | t }}</a></li>
             {%- endunless -%}
           {%- endcapture -%}
           {%- unless rail_has_home -%}
-            <li class="shrink-0"><a href="{{ routes.root_url }}" class="mh-tab-link" data-tab="home"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{% render 'mh-tab-icon', kind: 'home' %}{{ 'header.nav_home' | t }}</a></li>
+            <li class="shrink-0"><a href="{{ routes.root_url }}" class="mh-tab-link" data-tab="home"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>{{ 'header.nav_home' | t }}</a></li>
             {{- rail_core_tabs -}}
           {%- endunless -%}
           {%- liquid
@@ -234,7 +228,7 @@
             assign rail_key_url = '/collections/' | append: rail_key
           -%}
           {%- capture rail_promos_tab -%}
-            <li class="shrink-0"><a href="{{ rail_promos_url }}" class="mh-tab-link" data-tab="promos"{% if template.suffix == 'promos' %} aria-current="page"{% endif %}>{% render 'mh-tab-icon', kind: 'promos' %}{{ 'header.nav_promos' | t }}</a></li>
+            <li class="shrink-0"><a href="{{ rail_promos_url }}" class="mh-tab-link" data-tab="promos"{% if template.suffix == 'promos' %} aria-current="page"{% endif %}>{{ 'header.nav_promos' | t }}</a></li>
           {%- endcapture -%}
           {%- for link in rail_menu.links -%}
             {%- liquid
@@ -276,10 +270,21 @@
               if template.suffix == 'promos' and rail_kind == 'shop'
                 assign rail_current = false
               endif
+              assign rail_title = link.title
+              if rail_kind == 'silahis'
+                assign rail_title = 'header.nav_lamp' | t
+              endif
+              comment
+                Gunita has no tab of its own; shoppers reach it from Home, Shop, Collections and the Menu drawer.
+                Delete the next three lines to bring its tab back.
+              endcomment
+              if rail_kind == 'gunita'
+                continue
+              endif
             -%}
             {%- comment -%} Promos sits right before Our Story, or last when the menu has no story page. {%- endcomment -%}
             {%- if rail_kind == 'story' and rail_promos_done == false -%}{{- rail_promos_tab -}}{%- assign rail_promos_done = true -%}{%- endif -%}
-            <li class="shrink-0"{% if rail_kind == 'collections' %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="mh-tab-link" data-tab="{{ rail_kind }}"{% if rail_kind == 'collections' %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{% render 'mh-tab-icon', kind: rail_kind %}{{ link.title | escape }}</a></li>
+            <li class="shrink-0"{% if rail_kind == 'collections' %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="mh-tab-link" data-tab="{{ rail_kind }}"{% if rail_kind == 'collections' %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{{ rail_title | escape }}</a></li>
             {%- if link.url == routes.root_url -%}{{- rail_core_tabs -}}{%- endif -%}
           {%- endfor -%}
           {%- unless rail_promos_done -%}{{- rail_promos_tab -}}{%- endunless -%}
@@ -455,7 +460,7 @@
                               </span>
                               <span class="flex min-w-0 flex-col gap-0.5">
                                 <span class="font-heading text-base leading-tight text-on-surface group-hover/ps:text-gilt-bright line-clamp-2">{{ pp.title | escape }}</span>
-                                <span class="text-sm font-semibold tabular-nums text-gilt-bright">{%- assign pp_price = pp.price_min | money_without_trailing_zeros -%}{% if pp.price_varies %}{{ 'header.drawer_from' | t: price: pp_price }}{% else %}{{ pp_price }}{% endif %}</span>
+                                <span class="text-sm font-semibold tabular-nums text-gilt-bright">{%- assign pp_price = pp.price_min | money_without_trailing_zeros -%}{% if pp.price_varies %}{{ 'header.drawer_from' | t: price: pp_price }}{% else %}{{ pp_price }}{% endif %} {% render 'mh-was', product: pp, price: pp.price_min %}</span>
                               </span>
                             </a>
                           </li>

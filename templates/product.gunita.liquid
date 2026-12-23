@@ -58,6 +58,7 @@
     {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{ 'mh.gshow.intro' | t }}{% endblock %}
     <p class="mh-kp-price" data-price>
       {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.gshow.from' | t: price: price_from }}{% endblock %}
+      {% render 'mh-was', product: g_src, price: from_price, save: true %}
       <span class="text-gilt" aria-hidden="true">•</span>
       {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{ 'mh.common.free_shipping' | t }}{% endblock %}
     </p>
@@ -118,7 +119,7 @@
   {% block 'text', class: 'leading-relaxed text-on-night-secondary' %}{{ 'mh.gshow.close_body' | t }}{% endblock %}
   {% block 'button', url: studio_url, variant: 'button-primary', class: 'inline-flex h-13 items-center gap-2 rounded-full px-8 text-sm font-semibold' %}{{- 'mh.gshow.cta' | t -}} <span aria-hidden="true">→</span>{% endblock %}
 </div>
-{% render 'mh-sticky-cta', name: g_src.title, price: price_from, url: studio_url %}
+{% render 'mh-sticky-cta', name: g_src.title, price: price_from, url: studio_url, product: g_src, cents: from_price %}
 {% endblock %}
 
 <style>

@@ -273,7 +273,7 @@
       </header>
       {%- if cmp_show_sil -%}
       <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_d | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_d_bb | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span data-b="hw">{{ sil_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_d, match: 'diwa', save: true %}</span><span data-b="bb">{{ sil_d_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_d_bb, match: 'diwa', save: true %}</span></p>
         {%- assign bbd = sil_d_bb | minus: sil_d | money_without_trailing_zeros -%}<p class="mh-cmp-badge">{{ 'mh.cmp.bamboo_plus' | t | replace: '%A%', bbd }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
@@ -286,7 +286,7 @@
       {%- endif -%}
       {%- if cmp_show_gun -%}
       <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_d | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_d, match: 'diwa', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_diwa' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
@@ -299,7 +299,7 @@
       {%- endif -%}
       {%- if cmp_show_pah -%}
       <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_d | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_d, match: 'diwa', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_diwa' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
@@ -319,7 +319,7 @@
       </header>
       {%- if cmp_show_sil -%}
       <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_t | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_t_bb | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span data-b="hw">{{ sil_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_t, match: 'tala', save: true %}</span><span data-b="bb">{{ sil_t_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_t_bb, match: 'tala', save: true %}</span></p>
         {%- assign bbd = sil_t_bb | minus: sil_t | money_without_trailing_zeros -%}<p class="mh-cmp-badge">{{ 'mh.cmp.bamboo_plus' | t | replace: '%A%', bbd }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
@@ -334,7 +334,7 @@
       {%- endif -%}
       {%- if cmp_show_gun -%}
       <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_t | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_t, match: 'tala', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_tala' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
@@ -348,7 +348,7 @@
       {%- endif -%}
       {%- if cmp_show_pah -%}
       <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_t | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_t, match: 'tala', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_tala' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
@@ -370,7 +370,7 @@
       </header>
       {%- if cmp_show_sil -%}
       <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_h | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_h_bb | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span data-b="hw">{{ sil_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_h, match: 'hiraya', save: true %}</span><span data-b="bb">{{ sil_h_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_h_bb, match: 'hiraya', save: true %}</span></p>
         {%- assign bbs = sil_d_bb | minus: sil_d | money_without_trailing_zeros -%}<p class="mh-cmp-badge is-free">{{ 'mh.cmp.bamboo_free' | t | replace: '%A%', bbs }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>
@@ -383,7 +383,7 @@
       {%- endif -%}
       {%- if cmp_show_gun -%}
       <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_h | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_h, match: 'hiraya', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_hiraya' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>
@@ -396,7 +396,7 @@
       {%- endif -%}
       {%- if cmp_show_pah -%}
       <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_h | money_without_trailing_zeros }}</span></p>
+        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ pah_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_h, match: 'hiraya', save: true %}</span></p>
         <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_hiraya' | t }}</p>
         <div class="mh-cmp-media">
           <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>

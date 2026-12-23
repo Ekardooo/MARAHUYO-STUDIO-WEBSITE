@@ -75,16 +75,22 @@
               assign k = 'silahis'
               assign k_title = kh_sil_title
               assign k_price = kh_sil_price
+              assign k_prod = kh_sil
+              assign k_cents = kh_sil.price_min
               assign k_url = order_url
             when 2
               assign k = 'gunita'
               assign k_title = kh_gun_title
               assign k_price = gunita_min
+              assign k_prod = kh_gun
+              assign k_cents = gunita_from
               assign k_url = kh_gun_url
             else
               assign k = 'pahina'
               assign k_title = kh_pah_title
               assign k_price = kh_pah_price
+              assign k_prod = kh_pah
+              assign k_cents = kh_pah.price_min
               assign k_url = kh_pah_url
           endcase
           assign kh_heading = 'home.khero.' | append: k | append: '_heading'
@@ -120,7 +126,7 @@
 
             <div class="mh-kh__cta-row flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
               {% block 'button', url: k_url, variant: 'button-primary', class: kh_cta %}{{- kh_cta_key | strip | t -}}<span class="{{ kh_arrow }}" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
-              <p class="m-0 text-sm tabular-nums text-[#EDE4D6]">{{ 'home.cards01b.from' | t: price: k_price }}</p>
+              <p class="m-0 text-sm tabular-nums text-[#EDE4D6]">{{ 'home.cards01b.from' | t: price: k_price }} {% render 'mh-was', product: k_prod, price: k_cents, save: true %}</p>
             </div>
           </div>
 
@@ -185,14 +191,20 @@
                 assign k = 'silahis'
                 assign th = kh_th_sil
                 assign kp = kh_sil_price
+                assign k_prod = kh_sil
+                assign k_cents = kh_sil.price_min
               when 2
                 assign k = 'gunita'
                 assign th = kh_th_gun
                 assign kp = gunita_min
+                assign k_prod = kh_gun
+                assign k_cents = gunita_from
               else
                 assign k = 'pahina'
                 assign th = kh_th_pah
                 assign kp = kh_pah_price
+                assign k_prod = kh_pah
+                assign k_cents = kh_pah.price_min
             endcase
             assign tn = 'home.khero.' | append: k | append: '_tab'
             assign ts = 'home.khero.' | append: k | append: '_tab_sub'
@@ -202,7 +214,7 @@
             <span class="mh-kh__card-txt">
               <span class="mh-kh__card-num">0{{ i }}</span>
               <span class="mh-kh__card-name">{{ tn | t }}</span>
-              <span class="mh-kh__card-sub">{{ ts | t }}{% if kp != blank %} · {{ kp }}{% endif %}</span>
+              <span class="mh-kh__card-sub">{{ ts | t }}{% if kp != blank %} · {{ kp }} {% render 'mh-was', product: k_prod, price: k_cents %}{% endif %}</span>
             </span>
             <span class="mh-kh__prog-track" aria-hidden="true"><span class="mh-kh__prog"></span></span>
           </button>
@@ -223,28 +235,13 @@
 {%- liquid
   assign img_card_pahina = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
 -%}
-{%- comment -%} Brand promises: one slim row pinned to the bottom of the screen on every device (see .mh-trust in config/styles.css), so all four show from the first view as shoppers scroll. Icon above label on phones, side by side from tablet up. {%- endcomment -%}
+{%- comment -%} Brand promises: one slim row pinned to the bottom of the screen on every device. Words only, in the heading font with a thin gold frame and a slow glint (see .mh-trust in assets/mh-refresh.css). {%- endcomment -%}
 {% block 'container', padding: '', class: 'scheme-night' %}
-  <div class="mh-trust border-t border-gilt/60 bg-[#2B1E16]/95 backdrop-blur-md backdrop-saturate-150">
+  <div class="mh-trust">
     <ul role="list" class="mx-auto m-0 grid w-full max-w-page list-none grid-cols-3 items-center p-0 px-1.5 sm:px-margin">
-      <li class="flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 text-center md:flex-row md:gap-2.5">
-        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
-          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>
-        </span>
-        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.ship_title' | t -}}{% endblock %}
-      </li>
-      <li class="flex min-w-0 flex-col items-center justify-center gap-1 border-s border-gilt/25 px-0.5 text-center md:flex-row md:gap-2.5">
-        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
-          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-        </span>
-        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.made_title' | t -}}{% endblock %}
-      </li>
-      <li class="flex min-w-0 flex-col items-center justify-center gap-1 border-s border-gilt/25 px-0.5 text-center md:flex-row md:gap-2.5">
-        <span class="inline-flex size-4 shrink-0 items-center justify-center text-gilt md:size-5" aria-hidden="true">
-          <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L9 19l-5 1 1-5z"/><path d="M14 6l4 4"/></svg>
-        </span>
-        {% block 'text', tag: 'h3', variant: 'sm', class: 'm-0 text-balance text-[#F8F4EE]' %}{{- 'home.trust.custom_title' | t -}}{% endblock %}
-      </li>
+      <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.ship_title' | t -}}{% endblock %}</li>
+      <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.made_title' | t -}}{% endblock %}</li>
+      <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.custom_title' | t -}}{% endblock %}</li>
     </ul>
   </div>
 {% endblock %}
@@ -278,6 +275,9 @@
   assign w_pah_img = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1000 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
   assign w_cta = 'inline-flex h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold active:scale-[0.97] motion-safe:transition-transform'
 -%}
+{%- capture w_sil_was -%}{% render 'mh-was', product: w_sil, save: true %}{%- endcapture -%}
+{%- capture w_gun_was -%}{% render 'mh-was', product: w_gun, save: true %}{%- endcapture -%}
+{%- capture w_pah_was -%}{% render 'mh-was', product: w_pah, save: true %}{%- endcapture -%}
 {% block 'container', padding: '', class: 'mh-worlds bg-surface text-on-surface', attributes: 'id="two-worlds" aria-labelledby="home-worlds-heading"' %}
   <div class="mx-auto flex max-w-2xl flex-col items-center gap-3 px-margin pt-16 pb-10 text-center md:pt-24 md:pb-14">
     {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.overline' | t -}}{% endblock %}
@@ -296,7 +296,7 @@
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.sil_title' | t -}}{% endblock %}
           {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-gilt-bright' %}{{- 'home.worlds.sil_tagline' | t -}}{% endblock %}
           {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.sil_body' | t -}}{% endblock %}
-          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_sil_price }}</p>
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{% if w_sil_was != blank %}{{ 'home.cards01b.from' | t: price: w_sil_min }} {{ w_sil_was }}{% else %}{{ w_sil_price }}{% endif %}</p>
         </div>
         {% block 'button', url: w_sil_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.sil_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
@@ -311,7 +311,7 @@
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.gun_title' | t -}}{% endblock %}
           {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.gun_tagline' | t -}}{% endblock %}
           {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.gun_body' | t -}}{% endblock %}
-          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_gun_price }}</p>
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{% if w_gun_was != blank %}{{ 'home.cards01b.from' | t: price: w_gun_min }} {{ w_gun_was }}{% else %}{{ w_gun_price }}{% endif %}</p>
         </div>
         {% block 'button', url: w_gun_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.gun_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
@@ -326,7 +326,7 @@
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.pah_title' | t -}}{% endblock %}
           {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
           {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.pah_body' | t -}}{% endblock %}
-          <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_pah_price }}</p>
+          <p class="m-0 text-base font-semibold tabular-nums" data-price>{% if w_pah_was != blank %}{{ 'home.cards01b.from' | t: price: w_pah_min }} {{ w_pah_was }}{% else %}{{ w_pah_price }}{% endif %}</p>
         </div>
         {% block 'button', url: w_pah_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.pah_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
