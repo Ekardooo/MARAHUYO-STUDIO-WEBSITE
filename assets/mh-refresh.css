@@ -1,0 +1,66 @@
+/* Size and layout touch-ups on the current pages. Loaded after styles.min.css, so removing this file restores the
+   earlier look. Header tabs are in mh-tabs.css. */
+
+/* Promise bar: fills its row evenly, whatever the number of promises. */
+.mh-trust ul { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; }
+@media (min-width: 48rem) { .mh-trust ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .mh-trust li { justify-content: center; } }
+
+/* Home: three keepsakes side by side */
+.mh-worlds__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mh-worlds__row > * { min-width: 0; }
+.mh-world--pah { background: #E9DBC5; }
+.mh-world__in { display: flex; height: 100%; flex-direction: column; align-items: center; gap: 1.6rem; padding: 3.5rem 2rem; text-align: center; }
+.mh-world__copy { display: flex; flex: 1; flex-direction: column; align-items: center; gap: .6rem; }
+.mh-world__copy > [data-price] { margin-top: auto !important; padding-top: .5rem; }
+.mh-world__copy h3 { font-size: clamp(1.8rem, 2.5vw, 2.35rem) !important; }
+.mh-world__arch { position: relative; width: min(100%, 18rem); aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid #C5A059; border-radius: 999px 999px 14px 14px; padding: .45rem; }
+.mh-world__arch img { width: 100%; height: 100%; border-radius: 999px 999px 10px 10px; object-fit: cover; transition: transform .9s ease, filter .8s ease, object-position .9s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mh-world--sil img { filter: brightness(.62); }
+  .mh-world--sil:hover img, .mh-world--sil:focus-within img { filter: brightness(1.12); }
+  .mh-world--sil .mh-world__arch { transition: box-shadow .8s; }
+  .mh-world--sil:hover .mh-world__arch { box-shadow: 0 0 60px -6px rgb(232 190 105 / .55); }
+  .mh-world--gun .mh-world__arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%, rgb(246 227 180 / .8) 50%, transparent 54%); transform: translateY(-60%); }
+  .mh-world--gun:hover .mh-world__arch::after { transform: translateY(60%); transition: transform 1.2s ease-in-out; }
+  .mh-world--pah img { object-position: 25% 50%; }
+  .mh-world--pah:hover img { object-position: 85% 50%; }
+}
+@media (max-width: 47.99rem) {
+  .mh-worlds__row { grid-template-columns: repeat(3, 82vw); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .mh-worlds__row::-webkit-scrollbar { display: none; }
+  .mh-worlds__row > * { scroll-snap-align: center; }
+  .mh-world__in { gap: 1.25rem; padding: 2.25rem 1.4rem; }
+  .mh-world__arch { width: 13.5rem; }
+}
+
+/* Collections: five bamboo bases fill the box, two on top and three below */
+@media (min-width: 64rem) {
+  .mh-dir [aria-labelledby="dir-bases-heading"] > ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mh-dir [aria-labelledby="dir-bases-heading"] > ul > li { grid-column: span 2; }
+  .mh-dir [aria-labelledby="dir-bases-heading"] > ul > li:nth-child(-n + 2) { grid-column: span 3; }
+  .mh-dir [aria-labelledby="dir-bases-heading"] > ul > li:nth-child(-n + 2) a > span:first-child { aspect-ratio: 16 / 9; }
+}
+/* The base photos carry a caption band at the bottom; crop it off everywhere */
+.mh-ew .mh-tier [data-tier-media] img[src*="base-arko"] { transform: scale(1.18); transform-origin: 50% 0; }
+#collections-silahis, #collections-gunita, #collections-pahina { padding-block: 3.5rem !important; }
+#collections-silahis > div:first-child { margin-bottom: 2rem; }
+
+/* Hiraya's bamboo note was dark on dark */
+.mh-cmp-card .mh-cmp-badge.is-free { background: #E8CF94 !important; color: #2B1E16 !important; }
+
+/* Keepsake heroes: slightly larger words, and the photo leans gently toward the cursor's side */
+@media (min-width: 64rem) {
+  .mh-kp-copy .mh-kp-title { font-size: clamp(3rem, 4.5vw, 4.4rem) !important; line-height: 1.02 !important; }
+  .mh-kp-copy .mh-kp-tagline { font-size: 1.6rem !important; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mh-kp-stage img { transition: transform 1.4s cubic-bezier(.2, .7, .3, 1); }
+  .mh-kp-stage:hover img { transform: scale(1.035); }
+}
+
+/* Phones: hidden filter radios stuck out of their row and let the whole Collections page slide sideways */
+.mh-dir > div:has(> fieldset) { position: relative; }
+
+/* Home hero: letters like y and g lost their tails, and on phones the headline touched the header */
+.mh-kh__title, .mh-kh__title span { padding-bottom: .16em; margin-bottom: -.16em; }
+@media (max-width: 47.99rem) { .mh-kh .mh-kh__copy { margin-top: 0 !important; padding-top: 1rem !important; } }

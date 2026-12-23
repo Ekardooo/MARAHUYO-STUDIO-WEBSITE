@@ -12,11 +12,11 @@
     if v.title contains 'Normal'
       continue
     endif
-    if v.option1 contains 'Diwa'
+    if v.title contains 'Diwa'
       if min_diwa == 0 or v.price < min_diwa
         assign min_diwa = v.price
       endif
-    elsif v.option1 contains 'Hiraya'
+    elsif v.title contains 'Hiraya'
       if min_hiraya == 0 or v.price < min_hiraya
         assign min_hiraya = v.price
       endif
@@ -25,6 +25,9 @@
   assign from_price = min_diwa
   if min_hiraya > 0 and min_hiraya < from_price or from_price == 0
     assign from_price = min_hiraya
+  endif
+  if from_price == 0
+    assign from_price = g_src.price_min
   endif
   assign price_from = from_price | default: product.price | money_without_trailing_zeros
 

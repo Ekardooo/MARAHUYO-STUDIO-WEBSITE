@@ -250,7 +250,7 @@
 {% endblock %}
 
 {%- comment -%} The older 3-tab showcase (snippets/mh-home-3tab.liquid) was replaced on 23 Dec 2026 by the v5 "Two Keepsakes, Two Worlds" split below; the snippet is kept for reference. {%- endcomment -%}
-{%- comment -%} "Two Keepsakes, Two Worlds" (v5, 23 Dec 2026): Silahis on espresso (left), Gunita on cream (right), then a Pahina strip so the third keepsake stays on home. Price ranges are read live from Admin. Copy: home.worlds.* {%- endcomment -%}
+{%- comment -%} "Three Keepsakes, Three Worlds": Silahis on espresso, Gunita on cream, Pahina on kraft, side by side (a swipe row on phones). Layout: assets/mh-refresh.css. Price ranges are read live from Admin. Copy: home.worlds.* {%- endcomment -%}
 {%- liquid
   assign w_sil = all_products['silahis-memory-lamp']
   assign w_gun = all_products['gunita-photo-magnets']
@@ -285,13 +285,13 @@
     {% block 'text', class: 'max-w-xl text-on-surface-secondary' %}{{- 'home.worlds.body' | t -}}{% endblock %}
   </div>
 
-  <div class="grid md:grid-cols-2">
-    {% block 'container', padding: '', class: 'scheme-night bg-surface text-on-surface' %}
-      <div class="flex h-full flex-col items-center gap-8 px-margin py-16 text-center md:py-20 lg:px-16">
-        <div class="w-full max-w-xs overflow-hidden rounded-t-full border border-gilt/60 p-2">
-          {% block 'image', fallback_src: img_card_silahis, fallback_width: 1600, fallback_height: 2000, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Silahis memory lamp glowing with a husband and wife line-art acrylic portrait', class: 'aspect-[4/5] w-full rounded-t-full object-cover' %}{% endblock %}
+  <div class="mh-worlds__row">
+    {% block 'container', padding: '', class: 'mh-world mh-world--sil scheme-night', attributes: 'data-world="silahis"' %}
+      <div class="mh-world__in">
+        <div class="mh-world__arch">
+          {% block 'image', fallback_src: img_card_silahis, fallback_width: 1600, fallback_height: 2000, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Silahis memory lamp glowing with a husband and wife line-art acrylic portrait', class: 'size-full object-cover' %}{% endblock %}
         </div>
-        <div class="flex flex-col items-center gap-3">
+        <div class="mh-world__copy">
           {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'home.worlds.sil_label' | t -}}{% endblock %}
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.sil_title' | t -}}{% endblock %}
           {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-gilt-bright' %}{{- 'home.worlds.sil_tagline' | t -}}{% endblock %}
@@ -301,12 +301,12 @@
         {% block 'button', url: w_sil_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.sil_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
     {% endblock %}
-    {% block 'container', padding: '', class: 'bg-surface-secondary text-on-surface' %}
-      <div class="flex h-full flex-col items-center gap-8 px-margin py-16 text-center md:py-20 lg:px-16">
-        <div class="w-full max-w-xs overflow-hidden rounded-t-full border border-accent/40 p-2">
-          {% block 'image', fallback_src: w_gun_img, fallback_width: 1400, fallback_height: 1050, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Gunita living memory photo magnets on a fridge', class: 'aspect-[4/5] w-full rounded-t-full object-cover' %}{% endblock %}
+    {% block 'container', padding: '', class: 'mh-world mh-world--gun bg-surface-secondary text-on-surface', attributes: 'data-world="gunita"' %}
+      <div class="mh-world__in">
+        <div class="mh-world__arch">
+          {% block 'image', fallback_src: w_gun_img, fallback_width: 1400, fallback_height: 1050, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Gunita living memory photo magnets on a fridge', class: 'size-full object-cover' %}{% endblock %}
         </div>
-        <div class="flex flex-col items-center gap-3">
+        <div class="mh-world__copy">
           {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.gun_label' | t -}}{% endblock %}
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.gun_title' | t -}}{% endblock %}
           {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.gun_tagline' | t -}}{% endblock %}
@@ -316,27 +316,23 @@
         {% block 'button', url: w_gun_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.gun_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
     {% endblock %}
-  </div>
-
-  {% block 'container', padding: '', class: 'bg-surface text-on-surface border-t border-accent/30' %}
-    <div class="mx-auto grid w-full max-w-page items-center gap-8 px-margin py-14 md:grid-cols-12 md:py-16">
-      <div class="md:col-span-5">
-        {% block 'image', fallback_src: w_pah_img, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 768px) 32rem, 90vw', alt: 'Pahina memory booklet with its photo slides pulled out', class: 'aspect-[3/2] w-full rounded-card object-cover' %}{% endblock %}
-      </div>
-      <div class="flex flex-col items-start gap-3 md:col-span-7 md:ps-6">
-        {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.pah_label' | t -}}{% endblock %}
-        {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.pah_title' | t -}}{% endblock %}
-        {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
-        {% block 'text', class: 'max-w-lg text-on-surface-secondary' %}{{- 'home.worlds.pah_body' | t -}}{% endblock %}
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
-          {% block 'button', url: w_pah_url, variant: 'button-outline', class: w_cta %}{{- 'home.worlds.pah_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
+    {% block 'container', padding: '', class: 'mh-world mh-world--pah text-on-surface', attributes: 'data-world="pahina"' %}
+      <div class="mh-world__in">
+        <div class="mh-world__arch">
+          {% block 'image', fallback_src: w_pah_img, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Pahina memory booklet with its photo slides pulled out', class: 'size-full object-cover' %}{% endblock %}
+        </div>
+        <div class="mh-world__copy">
+          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.pah_label' | t -}}{% endblock %}
+          {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.pah_title' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
+          {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.pah_body' | t -}}{% endblock %}
           <p class="m-0 text-base font-semibold tabular-nums" data-price>{{ w_pah_price }}</p>
         </div>
+        {% block 'button', url: w_pah_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.pah_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
-    </div>
-  {% endblock %}
+    {% endblock %}
+  </div>
 {% endblock %}
-
 
 {%- comment -%} Screen 5, "Compare Editions & What's Inside": the 3-tier showcase (Diwa · Tala · Hiraya) with keepsake pills and the Silahis base toggle. Replaces the old two-tab unboxing story. Content and live prices: snippets/mh-edition-compare.liquid. {%- endcomment -%}
 <div class="w-full bg-[#F5EFE6]">

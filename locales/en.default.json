@@ -409,6 +409,20 @@
     "nav_home": "Home",
     "nav_collections": "Collections",
     "nav_shop": "Shop",
+    "nav_promos": "Promos",
+    "peek": {
+      "sil": "Your photo in line art, lit from a wooden base.",
+      "sil_cta": "Personalize",
+      "gun": "Point a phone camera and the photo plays.",
+      "gun_cta": "Personalize",
+      "pah": "Photo slides that pull out one by one.",
+      "pah_cta": "Personalize",
+      "add": "Small touches that finish the gift.",
+      "add_cta": "See add-ons",
+      "promo_title": "Promos",
+      "promo": "Every offer running right now, in one place.",
+      "promo_cta": "See promos"
+    },
     "tabs_label": "Store sections",
     "tabs_more": "Scroll for more tabs"
   },
@@ -642,8 +656,8 @@
   "home": {
     "worlds": {
       "overline": "The Collection",
-      "heading": "Two Keepsakes, Two Worlds",
-      "body": "One glows through the evening. One plays back the moments you miss. Both are handcrafted to order, with a 24-hour artist proof before we begin.",
+      "heading": "Three Keepsakes, Three Worlds",
+      "body": "One glows through the evening. One plays back the moments you miss. One tells your story slide by slide. Each is handcrafted to order, with a 24-hour artist proof before we begin.",
       "range": "{{ min }} – {{ max }}",
       "sil_label": "01 · Light",
       "sil_title": "Silahis: Memory Lamp",
@@ -2134,6 +2148,33 @@
     "cartcfg": {
       "edit": "Edit Choices",
       "photo_alt": "Your uploaded reference photo"
+    },
+    "promos": {
+      "title": "Promos",
+      "sub": "Every offer running right now, in one place.",
+      "tags_label": "Current offers",
+      "ship_big": "Free",
+      "ship_title": "nationwide shipping",
+      "ship_body": "Anywhere in the Philippines.",
+      "ship_cta": "Shop keepsakes",
+      "hiraya_big": "+{{ amount }}",
+      "hiraya_title": "from Tala to Hiraya",
+      "hiraya_body": "Our fullest Silahis box, and the bamboo base costs nothing extra.",
+      "hiraya_cta": "Compare editions",
+      "voucher_title": "thank-you code",
+      "voucher_body": "Look for the MARAHUYO99 tag in your package. It is for your next keepsake.",
+      "voucher_cta": "Use my code",
+      "small_big": "From {{ price }}",
+      "small_title": "little extras",
+      "small_body": "Cards, prints and slides that finish a gift.",
+      "small_cta": "See the extras",
+      "sale_heading": "Reduced right now",
+      "sale_sub": "Pick an edition, then personalize it.",
+      "edition": "{{ name }} edition",
+      "save": "Save {{ amount }}",
+      "personalize": "Personalize",
+      "extras_heading": "Little extras under {{ amount }}",
+      "all_addons": "See all add-ons"
     },
     "voucher": {
       "eyebrow": "MARAHUYO99",

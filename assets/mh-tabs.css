@@ -1,0 +1,116 @@
+/* Header tabs: icons with their own little animation, a lamp light that glides to the tab you point at,
+   and a preview card. Markup: layout/theme.liquid, snippets/mh-tab-icon.liquid, snippets/mh-tab-peek.liquid. */
+.mh-rail { --rail-gold: #C5A059; --rail-bright: #E8CF94; --rail-ease: cubic-bezier(.3, 1.35, .5, 1); --rail-icon: 28px; }
+.mh-rail > ul { position: relative; }
+@media (min-width: 48rem) { .mh-rail > ul { column-gap: clamp(0rem, .9vw - .5rem, .5rem) !important; padding-inline: .25rem !important; } }
+@media (max-width: 47.99rem) {
+  .mh-rail .mh-tab-link { font-size: 12px !important; }
+  /* The phone home page used to hide the tabs */
+  body:has(mh-keepsake-hero) .mh-rail { display: block; }
+  .mh-rail > ul { column-gap: .35rem !important; padding-inline: .6rem 2.5rem !important; }
+}
+
+.mh-rail .mh-tab-link {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  min-height: 44px; padding: 7px 10px 10px; border-radius: 10px; white-space: nowrap; text-decoration: none;
+  font-size: clamp(11.5px, 6.5px + .4vw, 12.5px) !important; font-weight: 500; line-height: 1.2; letter-spacing: .06em !important; text-transform: uppercase;
+  color: #D8CFC2; transition: color .25s, transform .2s;
+}
+.mh-rail .mh-tab-link:hover, .mh-rail .mh-tab-link:focus-visible, .mh-rail .mh-tab-link[aria-current="page"] { color: var(--rail-bright); }
+.mh-rail .mh-tab-link:active { transform: scale(.95); }
+.mh-rail .mh-tab-link:focus-visible { outline: 2px solid var(--rail-gold); outline-offset: -3px; }
+.mh-rail .mh-tab-link::after {
+  content: ""; position: absolute; inset-inline: 10px; bottom: 3px; height: 2.5px; border-radius: 9px; background: var(--rail-gold); opacity: 0;
+}
+.mh-rail .mh-tab-link[aria-current="page"]::after { opacity: 1; }
+.mh-rail[data-ready] .mh-tab-link::after { display: none; }
+
+/* The lamp: a gold base under the tab with light rising from it. */
+.mh-rail-lamp { position: absolute; z-index: 0; inset-block: 0; left: 0; width: 100px; margin: 0; pointer-events: none; opacity: 0; transition: transform .55s var(--rail-ease), width .45s ease, opacity .3s; }
+.mh-rail[data-ready] .mh-rail-lamp { opacity: 1; }
+.mh-rail-lamp::before { content: ""; position: absolute; inset: 0 -6px 4px; background: radial-gradient(60% 95% at 50% 100%, rgb(232 190 105 / .42), rgb(232 190 105 / .12) 55%, transparent 75%); }
+.mh-rail-lamp::after { content: ""; position: absolute; inset-inline: 8px; bottom: 3px; height: 3px; border-radius: 9px; background: linear-gradient(90deg, var(--rail-gold), #F6E3B4, var(--rail-gold)); box-shadow: 0 0 12px 1px rgb(232 190 105 / .7); }
+.mh-rail-lamp[data-instant] { transition: none; }
+
+/* Icons. They fold away once the page is scrolled, so the header stays slim. */
+.mh-ti { display: block; width: var(--rail-icon); height: var(--rail-icon); margin-bottom: 4px; transition: height .3s ease, margin .3s ease, opacity .2s, transform .3s; }
+.mh-ti svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mh-ti :is(path, rect, g, circle) { transform-box: fill-box; transform-origin: center; }
+.mh-rail[data-slim] .mh-ti { height: 0; margin-bottom: 0; opacity: 0; transform: translateY(-8px) scale(.6); }
+.mh-rail[data-slim] .mh-tab-link { min-height: 38px; }
+.mh-hdr-keep { transition: margin-bottom .3s ease; }
+
+.mh-ti--home .p1, .mh-ti--silahis .p1 { fill: #F2C462; fill-opacity: 0; stroke-opacity: 0; transition: fill-opacity .4s; }
+.mh-ti--home .p1 { stroke-opacity: 1; }
+.mh-ti--shop .p3, .mh-ti--gunita .p2, .mh-ti--promos .p2, .mh-ti--story .p1 { fill: currentColor; fill-opacity: 0; transition: fill-opacity .3s; }
+.mh-ti--pahina .p1 { fill: #2A1B13; }
+.mh-ti--pahina path.p1 { fill: none; }
+.mh-ti--pahina .p2, .mh-ti--pahina .p3 { fill: #2A1B13; transition: transform .45s var(--rail-ease); }
+.mh-ti--gunita .p3, .mh-ti--gunita .p4 { opacity: .45; }
+.mh-ti--addons .p2 { opacity: 0; }
+.mh-ti--promos .p1 { transform-origin: 50% 0; }
+.mh-ti--addons .p1 { transform-origin: 10% 100%; transition: transform .35s var(--rail-ease); }
+.mh-ti--collections rect { transition: transform .5s var(--rail-ease); }
+
+.mh-tab-link:is(:hover, :focus-visible, [aria-current="page"], .is-playing) :is(.mh-ti--home, .mh-ti--silahis) .p1 { fill-opacity: .55; }
+.mh-tab-link:is(:hover, :focus-visible, [aria-current="page"], .is-playing) :is(.mh-ti--shop .p3, .mh-ti--gunita .p2, .mh-ti--promos .p2, .mh-ti--story .p1) { fill-opacity: .9; }
+.mh-tab-link:is(:hover, :focus-visible, [aria-current="page"], .is-playing) .mh-ti--pahina .p2 { transform: translateX(4px); }
+.mh-tab-link:is(:hover, :focus-visible, [aria-current="page"], .is-playing) .mh-ti--pahina .p3 { transform: translateX(8px); }
+.mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--collections .p1 { transform: translateX(13px); }
+.mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--collections .p2 { transform: translateY(13px); }
+.mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--collections .p3 { transform: translateX(-13px); }
+.mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--collections .p4 { transform: translateY(-13px); }
+.mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--addons .p1 { transform: translateY(-3px) rotate(-9deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--home .p1 { animation: mh-ti-flicker .7s steps(1); }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--silahis .p1 { animation: mh-ti-flicker .8s .45s steps(1) backwards; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--silahis .p2 { stroke-dasharray: 46; animation: mh-ti-draw .7s ease-out; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--silahis .p3 { animation: mh-ti-beat .6s .7s; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--shop .p1 { animation: mh-ti-lift .5s ease; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--shop .p2 { transform-origin: 50% 100%; animation: mh-ti-squash .5s ease; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--shop .p3 { animation: mh-ti-drop .55s ease; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--gunita .p2 { animation: mh-ti-beat .5s; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--gunita .p3 { animation: mh-ti-wave .8s 2; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--gunita .p4 { animation: mh-ti-wave .8s .18s 2; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--addons .p2 { animation: mh-ti-sparks .7s ease-out; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--promos .p1 { animation: mh-ti-swing 1.3s ease-out; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--story .p1 { animation: mh-ti-beat .5s 2; }
+  .mh-tab-link:is(:hover, :focus-visible, .is-playing) .mh-ti--other .p1 { animation: mh-ti-beat .5s; }
+}
+@keyframes mh-ti-flicker { 0% { fill-opacity: 0; } 18% { fill-opacity: .6; } 30% { fill-opacity: .08; } 48% { fill-opacity: .7; } 60% { fill-opacity: .25; } 72% { fill-opacity: .8; } }
+@keyframes mh-ti-draw { from { stroke-dashoffset: 46; } to { stroke-dashoffset: 0; } }
+@keyframes mh-ti-beat { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.28); } 70% { transform: scale(.92); } }
+@keyframes mh-ti-lift { 40% { transform: translateY(-3px); } }
+@keyframes mh-ti-squash { 35% { transform: scale(1.06, .9); } 65% { transform: scale(.96, 1.05); } }
+@keyframes mh-ti-drop { 0% { transform: translateY(-14px); opacity: 0; } 60% { transform: translateY(2px); opacity: 1; } }
+@keyframes mh-ti-wave { 0% { opacity: 0; transform: translate(-3px, 3px) scale(.7); } 45% { opacity: 1; } 100% { opacity: .45; transform: none; } }
+@keyframes mh-ti-sparks { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes mh-ti-swing { 0% { transform: rotate(0); } 18% { transform: rotate(20deg); } 38% { transform: rotate(-15deg); } 58% { transform: rotate(9deg); } 78% { transform: rotate(-4deg); } }
+
+/* Preview card */
+.mh-peek { position: absolute; z-index: 41; top: 100%; left: 0; width: 20rem; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s, visibility 0s linear .2s, transform .45s cubic-bezier(.25, .9, .3, 1); }
+.mh-peek[data-open] { visibility: visible; opacity: 1; pointer-events: auto; transition-delay: 0s; }
+.mh-peek__card { position: relative; display: grid; overflow: hidden; border: 1px solid rgb(197 160 89 / .35); border-top: 0; border-radius: 0 0 18px 18px; background: #2B1E16; box-shadow: 0 30px 60px -28px rgb(0 0 0 / .8); }
+.mh-peek__pane { grid-area: 1 / 1; display: flex; flex-direction: column; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s linear .3s; }
+.mh-peek__pane[data-on] { visibility: visible; opacity: 1; transition-delay: 0s; }
+.mh-peek__photo { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #1A110C; }
+.mh-peek__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 1.2s ease, filter 1s ease; }
+.mh-peek__pane[data-on] img { transform: none; }
+.mh-peek__pane--silahis img { filter: brightness(.22); }
+.mh-peek__pane--silahis[data-on] img { filter: none; }
+.mh-peek__pane--pahina img { transform: translateX(-9%) scale(1.2); }
+.mh-peek__pane--gunita .mh-peek__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 44%, rgb(246 227 180 / .75) 50%, transparent 56%); transform: translateY(-60%); }
+.mh-peek__pane--gunita[data-on] .mh-peek__photo::after { transform: translateY(60%); transition: transform 1.1s .15s ease-in-out; }
+.mh-peek__text { padding: .8rem 1rem 1rem; }
+.mh-peek__text p { margin: 0; }
+.mh-peek__title { font-family: var(--font-heading); font-size: 1.3rem; line-height: 1.2; color: #F8F4EE; }
+.mh-peek__note { margin-top: .2rem !important; font-size: .82rem; line-height: 1.45; color: #D8CFC2; }
+.mh-peek__row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .7rem !important; font-size: .85rem; color: #E8CF94; }
+.mh-peek__cta { display: inline-flex; min-height: 36px; align-items: center; margin-inline-start: auto; border-radius: 99px; background: #C5A059; padding: 0 1rem; font-weight: 600; color: #2B1E16; text-decoration: none; }
+.mh-peek__cta:hover { background: #E8CF94; }
+@media (max-width: 63.99rem) { .mh-peek { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-rail-lamp, .mh-ti, .mh-ti *, .mh-peek, .mh-peek *, .mh-peek__photo::after, .mh-hdr-keep, .mh-tab-link { transition: none !important; animation: none !important; }
+}
