@@ -660,6 +660,8 @@
       "heading": "Three Keepsakes, Three Worlds",
       "body": "One glows through the evening. One plays back the moments you miss. One tells your story slide by slide. Each is personalized for you and made to order.",
       "range": "{{ min }} – {{ max }}",
+      "editions": "Every keepsake comes in three editions: Diwa, Tala and Hiraya.",
+      "editions_cta": "Compare editions",
       "sil_label": "01 · Light",
       "sil_title": "Silahis: Memory Lamp",
       "sil_tagline": "Bawat alaala, may tahanan.",

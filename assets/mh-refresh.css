@@ -65,6 +65,35 @@
   .mh-world__arch { width: 13.5rem; }
 }
 
+/* The 2026 sun logo */
+.mh-logo-header { display: block; width: auto; height: 46px; }
+.mh-logo-footer { display: block; width: 13rem; height: auto; }
+
+/* The Menu drawer is cream, so its small links need dark text */
+#mobile-nav-drawer .text-on-night-secondary { color: #5C4A3E; }
+#mobile-nav-drawer a.text-on-night-secondary:hover { color: #8A5A2B; }
+
+/* Home: link to the editions, and a review form that opens on tap */
+.mh-worlds__more { margin: 0; padding: 1.4rem 1.25rem; text-align: center; font-size: .95rem; }
+.mh-worlds__more a { display: inline-block; padding-block: .5rem; font-weight: 600; color: #8A5A2B; text-underline-offset: 4px; }
+.mh-wall--short { height: 24rem; }
+.mh-rev__btn { display: inline-flex; min-height: 48px; align-items: center; border-radius: 99px; background: #C5A059; padding: 0 1.6rem; font-weight: 600; color: #2B1E16; cursor: pointer; list-style: none; }
+.mh-rev__btn::-webkit-details-marker { display: none; }
+.mh-rev__btn:hover { background: #E8CF94; }
+.mh-rev__btn:focus-visible { outline: 2px solid #E8CF94; outline-offset: 3px; }
+.mh-rev[open] .mh-rev__btn { margin-bottom: 1.25rem; }
+@media (max-width: 47.99rem) { .mh-wall--short { height: 19rem; } }
+
+/* Keepsake pages on phones: name, price and buttons first, then the photo, then the details */
+@media (max-width: 63.99rem) {
+  .mh-kp-grid { gap: .7rem; }
+  .mh-kp-copy { display: contents; }
+  .mh-kp-grid > .mh-kp-visual { order: 1; margin-top: .5rem; }
+  .mh-kp-copy > * { position: relative; z-index: 1; justify-self: start; }
+  .mh-kp-copy > .mh-kp-ctas { justify-self: stretch; }
+  .mh-kp-copy > :is(.mh-kp-tagline + p, .mh-kp-checks) { order: 2; }
+}
+
 /* Collections: five bamboo bases fill the box, two on top and three below */
 @media (min-width: 64rem) {
   .mh-dir [aria-labelledby="dir-bases-heading"] > ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }

@@ -332,12 +332,9 @@
       </div>
     {% endblock %}
   </div>
+  {%- comment -%} The full Compare Editions section lives on each keepsake page and on Collections. {%- endcomment -%}
+  <p class="mh-worlds__more">{{ 'home.worlds.editions' | t }} <a href="{{ routes.collections_url }}#edition-overview">{{ 'home.worlds.editions_cta' | t }}</a></p>
 {% endblock %}
-
-{%- comment -%} Screen 5, "Compare Editions & What's Inside": the 3-tier showcase (Diwa · Tala · Hiraya) with keepsake pills and the Silahis base toggle. Replaces the old two-tab unboxing story. Content and live prices: snippets/mh-edition-compare.liquid. {%- endcomment -%}
-<div class="w-full bg-[#F5EFE6]">
-  {% render 'mh-edition-compare', id: 'home-editions' %}
-</div>
 
 {%- comment -%} Occasion finder, the craft story with 3 steps that hold for every keepsake, and a compact add-on strip with Quick add. These replace the Silahis-only Made Slowly, Choose Your Glow, Engraved in Light and Finishing Touches (glow and anatomy now live on the Memory Lamp page). {%- endcomment -%}
 {% render 'mh-home-occasions' %}
@@ -353,7 +350,7 @@
   assign img_rev_5 = images['marahuyo-unbox-4-reveal.png'] | image_url: width: 700 | default: img_card_silahis
 -%}
 {% block 'container', padding: '', class: 'relative isolate overflow-hidden scheme-night bg-[radial-gradient(ellipse_at_15%_0%,#4A3424_0%,#2B1E16_50%,#1F150F_100%)]', attributes: 'id="reviews" aria-labelledby="home-reviews-heading"' %}
-  <div class="mx-auto w-full max-w-page px-margin py-20 md:py-24">
+  <div class="mx-auto w-full max-w-page px-margin py-14 md:py-16">
     <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
       {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.28em] text-gilt' %}{{- 'mh.reviews.overline' | t -}}{% endblock %}
       {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-4xl leading-[1.05] md:text-6xl', attributes: 'id="home-reviews-heading"' %}{{- 'mh.reviews.title_lead' | t }} <em class="text-gilt-bright">{{ 'mh.reviews.title_accent' | t -}}</em>{% endblock %}
@@ -364,7 +361,7 @@
 
     <div class="mt-14 grid items-start gap-10 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        {% block 'review-wall', class: 'h-[34rem] md:h-[42rem]' %}
+        {% block 'review-wall', class: 'mh-wall--short' %}
           <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
             {% block 'image', fallback_src: img_rev_1, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Silahis memory lamp glowing warmly beside its gift box', class: 'aspect-[4/5] w-full object-cover' %}{% endblock %}
           </figure>
@@ -404,42 +401,19 @@
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl text-gilt-bright' %}{{- 'mh.reviews.form_title' | t -}}{% endblock %}
           {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{- 'mh.reviews.form_body' | t -}}{% endblock %}
         </div>
-        {% block 'review-form' %}{% endblock %}
+        {%- comment -%} The form opens on tap. It also opens by itself after sending, so the thank-you or error message shows. {%- endcomment -%}
+        <details class="mh-rev" id="mh-review-open">
+          <summary class="mh-rev__btn">{{ 'mh.reviews.empty_cta' | t }}</summary>
+          {% block 'review-form' %}{% endblock %}
+        </details>
+        <script>
+          (() => {
+            const box = document.getElementById('mh-review-open');
+            if (box.querySelector('[role="status"], [role="alert"]')) box.open = true;
+            document.querySelectorAll('a[href="#mh-review-form"]').forEach((a) => a.addEventListener('click', () => { box.open = true; }));
+          })();
+        </script>
       </div>
     </div>
   </div>
 {% endblock %}
-
-{%- comment -%} Explore Product Collection (19 Dec 2026): the last band on home. Its button opens the Collections menu panel on every device. Copy: home.explore.* {%- endcomment -%}
-<section class="mh-explore" aria-labelledby="mh-explore-h">
-  <span class="mh-explore__sun" aria-hidden="true"><i></i>{%- render 'marahuyo-sunburst', class: 'mh-explore__mark' -%}<i></i></span>
-  <p class="mh-explore__kick">{{ 'home.explore.eyebrow' | t }}</p>
-  <h2 id="mh-explore-h" class="mh-explore__h">{{ 'home.explore.heading' | t }}</h2>
-  <p class="mh-explore__body">{{ 'home.explore.body' | t }}</p>
-  <button type="button" class="mh-explore__btn" commandfor="mh-collections-drawer" command="show-modal" aria-haspopup="dialog">{{ 'home.explore.cta' | t }} <span aria-hidden="true">→</span></button>
-</section>
-<style>
-  .mh-explore { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 44px 20px 56px; background: #F5EFE6; border-top: 1px solid rgb(184 144 71 / .25); }
-  .mh-explore__sun { display: flex; align-items: center; gap: 10px; width: 170px; color: #C5A059; }
-  .mh-explore__sun > i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(184,144,71,.7)); }
-  .mh-explore__sun > i:last-child { background: linear-gradient(90deg, rgba(184,144,71,.7), transparent); }
-  .mh-explore__mark { flex: none; width: 58px; height: 20px; }
-  .mh-explore__kick { margin: 4px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #A07A35; }
-  .mh-explore__h { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.1; color: #2B1E16; text-wrap: balance; }
-  .mh-explore__body { margin: 0; max-width: 36ch; font-size: .95rem; line-height: 1.5; color: #5C4A3D; }
-  .mh-explore__btn { margin-top: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 28px; border-radius: 999px; border: 0; background: linear-gradient(90deg, #A8853F, #E8CF94 55%, #C9A45C); color: #2B1E16; font-size: .95rem; font-weight: 600; cursor: pointer; box-shadow: 0 12px 26px -14px rgba(35,24,18,.6); transition: transform .25s, box-shadow .25s; }
-  .mh-explore__btn:hover { transform: translateY(-1px); box-shadow: 0 16px 30px -14px rgba(35,24,18,.7); }
-  .mh-explore__btn:focus-visible { outline: 2px solid #2B1E16; outline-offset: 3px; }
-  @media (max-width: 47.99rem) { .mh-explore { padding-bottom: 110px; } .mh-explore__btn { width: 100%; max-width: 22rem; } }
-  @media (prefers-reduced-motion: reduce) { .mh-explore__btn { transition: none; } }
-</style>
-{%- capture coll_close_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
-{%- capture coll_close -%}
-  {% block 'button', commandfor: 'mh-collections-drawer', command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:opacity-70', autofocus: true, attributes: coll_close_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
-{%- endcapture -%}
-{%- capture coll_content -%}
-  <p class="m-0 mb-4 text-sm text-on-surface-secondary">{{ 'home.explore.drawer_body' | t }}</p>
-  {% render 'mh-collections-list' %}
-{%- endcapture -%}
-{%- assign coll_title = 'home.explore.drawer_title' | t -%}
-{% render 'drawer', id: 'mh-collections-drawer', position: 'left', title: coll_title, content: coll_content, close_button: coll_close, close_on_navigate: true, class: 'bg-surface' %}

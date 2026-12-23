@@ -5,7 +5,6 @@
     assign product_title = 'mh_gift.eyebrow' | t
   endif
   assign current_variant = product.selected_or_first_available_variant
-  assign brand_logo = images['marahuyo-logo-sunburst-gold.webp']
   assign product_form_error_id = 'gift-form-error-' | append: product.id
 -%}
 
@@ -23,11 +22,7 @@
         <span class="pointer-events-none absolute inset-3 rounded-[16px] border border-gilt/30" aria-hidden="true"></span>
         <div class="relative flex h-full flex-col justify-between">
           <div class="flex items-start justify-between gap-4">
-            {%- if brand_logo -%}
-              {{ brand_logo | image_url: width: 400 | image_tag: class: 'h-14 w-auto -my-2 md:h-16', alt: shop.name, loading: 'eager' }}
-            {%- else -%}
-              <span class="font-heading text-2xl text-on-surface">{{ shop.name }}</span>
-            {%- endif -%}
+            {% render 'mh-logo', class: 'h-14 w-auto md:h-16', alt: 'Marahuyo' %}
             <span class="text-[10px] uppercase tracking-[0.2em] text-gilt">{{ 'mh_gift.card_label' | t }}</span>
           </div>
           <div class="flex items-end justify-between gap-4">

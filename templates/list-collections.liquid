@@ -11,7 +11,6 @@
   assign shop_all_url = routes.all_products_collection_url
   assign silahis_fallback = images['marahuyo-silahis-couple-lamp.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-dark-hero.png?v=1797004125'
   assign gunita_fallback = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702'
-  assign brand_logo = images['marahuyo-logo-sunburst-gold.webp']
   assign pahina_fallback = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
   assign silahis_url = silahis.url | default: shop_all_url
   assign gunita_url = gunita.url | default: shop_all_url
@@ -549,7 +548,7 @@
                 {% block 'image', fallback_image: product.featured_image, sizes: '(min-width: 1024px) 22vw, 45vw', attributes: 'loading="lazy"', alt: product.title, class: 'size-full object-cover' %}{% endblock %}
               {%- else -%}
                 <span class="scheme-night flex size-full items-center justify-center bg-interactive p-6">
-                  {%- if brand_logo -%}{{ brand_logo | image_url: width: 300 | image_tag: class: 'w-2/3 opacity-90', alt: '', loading: 'lazy' }}{%- endif -%}
+                  {% render 'mh-logo', class: 'w-2/3 opacity-90', loading: 'lazy' %}
                 </span>
               {%- endif -%}
             </a>
