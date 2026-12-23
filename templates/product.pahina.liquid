@@ -266,7 +266,6 @@
     const update = () => {
       const key = ['diwa', 'tala', 'hiraya'].includes(checked('mh_edition')) ? checked('mh_edition') : 'diwa';
       const ed = key === 'hiraya' ? 1 : 0;
-      const oi = Math.max(0, data.o1.findIndex((n) => String(n).toLowerCase().includes(key)));
       const edName = key.charAt(0).toUpperCase() + key.slice(1);
       const included = SLIDES[key];
       const extra = extraCount();
@@ -290,7 +289,8 @@
       const vid = $('[data-p-video]');
       vid.classList.toggle('hidden', ed !== 1); vid.classList.toggle('flex', ed === 1); $('#mh-p-video').disabled = ed !== 1;
       $('[data-p-includes]').textContent = str['inc_' + key] || str.inc_diwa;
-      const v = data.variants.find((x) => data.o1.indexOf(x.o1) === oi && (data.o2.length === 0 || parseInt(x.o2, 10) === included)) || data.variants.find((x) => data.o1.indexOf(x.o1) === oi) || data.variants[0];
+      const own = data.variants.filter((x) => String(x.o1).toLowerCase().includes(key));
+      const v = own.find((x) => !x.o2 || parseInt(x.o2, 10) === included) || own[0] || data.variants[0];
       if (v) {
         $('[data-p-variant]').value = v.id;
         const total = v.price + (data.extra ? data.extra.price * extra : 0);

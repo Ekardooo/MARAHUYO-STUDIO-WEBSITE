@@ -2248,7 +2248,7 @@
       "required": "Required",
       "optional": "Optional",
       "chosen": "Chosen ✓",
-      "choose_msg": "Please choose your {{ group }} to continue.",
+      "choose_msg": "Please complete “{{ group }}” to continue.",
       "gate_step": "Please fill out or pick “__STEP__” first to proceed.",
       "locked_hint": "Complete every Required choice to add to cart or check out. Your personal note is optional.",
       "text_required": "Please fill in the text for your chosen design.",

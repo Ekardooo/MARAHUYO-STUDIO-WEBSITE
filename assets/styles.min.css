@@ -3152,19 +3152,19 @@
     font-size: 2rem;
   }
   .text-\[9px\] {
-    font-size: 9px;
+    font-size: 12px;
   }
   .text-\[10\.5px\] {
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .text-\[10px\] {
-    font-size: 10px;
+    font-size: 12px;
   }
   .text-\[11\.5px\] {
-    font-size: 11.5px;
+    font-size: 12px;
   }
   .text-\[11px\] {
-    font-size: 11px;
+    font-size: 12px;
   }
   .text-\[12\.5px\] {
     font-size: 12.5px;
@@ -3413,7 +3413,7 @@
     color: #8A5A2B;
   }
   .text-\[\#8A6A3D\] {
-    color: #8A6A3D;
+    color: #6B4E1E;
   }
   .text-\[\#8a7a68\] {
     color: #8a7a68;
@@ -3422,7 +3422,7 @@
     color: #24160F;
   }
   .text-\[\#A8853F\] {
-    color: #A8853F;
+    color: #6B4E1E;
   }
   .text-\[\#B88A2E\] {
     color: #B88A2E;
@@ -6384,7 +6384,7 @@
   }
   .md\:text-\[11px\] {
     @media (width >= 48rem) {
-      font-size: 11px;
+      font-size: 12px;
     }
   }
   .md\:text-\[13px\] {
@@ -8398,7 +8398,7 @@ mh-hero-stage:not([data-playing]) .mh-medal[aria-pressed="true"] .mh-medal__ring
     color: var(--color-gilt-bright);
   }
   .mh-stage__cap-line {
-    font-size: 11.5px;
+    font-size: 12px;
     line-height: 1.3;
     color: #EDE4D6;
   }
@@ -8456,7 +8456,7 @@ body:has(.mh-trust) {
   height: var(--mh-trust-h);
 }
 .mh-trust li h3 {
-  font-size: 10.5px !important;
+  font-size: 12px !important;
   line-height: 1.2;
 }
 @media (min-width: 48rem) {
@@ -9527,7 +9527,7 @@ main .min-h-\[28rem\] {
 .mh-kh__scene .mh-kp-pill {
   min-height: 2rem;
   padding: 0 .7rem;
-  font-size: .72rem;
+  font-size: 12px;
 }
 @media (min-width: 48rem) {
   .mh-kh__scene {
@@ -9848,7 +9848,7 @@ main .min-h-\[28rem\] {
   line-height: 1.15;
 }
 .mh-kh__card-num {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .16em;
   color: #C9A45C;
@@ -9862,7 +9862,7 @@ main .min-h-\[28rem\] {
   text-overflow: ellipsis;
 }
 .mh-kh__card-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: rgb(237 228 214 / .7);
   white-space: nowrap;
   overflow: hidden;
@@ -9980,7 +9980,7 @@ main .min-h-\[28rem\] {
   .mh-kh .mh-kh__scene .mh-kp-pill {
     min-height: 1.85rem;
     padding: 0 .6rem;
-    font-size: .7rem;
+    font-size: 12px;
   }
   .mh-kh .mh-kh__orbs {
     inset-inline-end: 12px;
@@ -10207,7 +10207,7 @@ main .min-h-\[28rem\] {
     border-inline-start: 0 !important;
   }
   .mh-trust li h3 {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 }
 .mh-kh .mh-kh__chip {
@@ -10445,7 +10445,7 @@ main .min-h-\[28rem\] {
   border: 1px solid rgb(184 144 71 / .55);
   background: rgb(27 18 12 / .78);
   padding: .25rem .65rem;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #E8CF94;
   backdrop-filter: blur(4px);
@@ -10862,13 +10862,13 @@ main .min-h-\[28rem\] {
   border: 1px solid #E3D6C2;
   background: #F5EFE6;
   padding: .3rem .75rem;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #5C4A3E;
 }
 .mh-pdp-fact::before {
   content: "✓";
-  color: #A8853F;
+  color: #6B4E1E;
   font-weight: 700;
 }
 .mh-pdp-edt {
@@ -10918,7 +10918,7 @@ main .min-h-\[28rem\] {
   background: rgb(35 24 18 / .78);
   color: #F3E6C9;
   padding: .2rem .6rem;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   backdrop-filter: blur(4px);
 }
@@ -10932,7 +10932,7 @@ main .min-h-\[28rem\] {
   position: absolute;
   inset-inline-start: 0;
   top: .05rem;
-  font-size: 10px;
+  font-size: 12px;
   color: #C9A45C;
 }
 .mh-pdp-ed-btn {
@@ -10977,7 +10977,7 @@ main .min-h-\[28rem\] {
   background: #C9A45C;
   color: #2B1E16;
   padding: .22rem .7rem;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -10992,7 +10992,7 @@ main .min-h-\[28rem\] {
   border-radius: 999px;
   border: 1px dashed #CDBB9E;
   padding: .2rem .65rem;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #7A5A2E;
 }
@@ -11049,7 +11049,7 @@ main .min-h-\[28rem\] {
   content: "+";
   font-size: 1.2rem;
   font-weight: 400;
-  color: #A8853F;
+  color: #6B4E1E;
   transition: transform .25s;
 }
 .mh-pdp-acc details[open] summary::after {
@@ -11188,7 +11188,7 @@ main .min-h-\[28rem\] {
   border: 1px solid #CDBB9E;
   background: #FFFDF9;
   padding-inline: .6rem;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #2B1E16;
   text-decoration: none;
@@ -11266,7 +11266,7 @@ main .min-h-\[28rem\] {
   background: #C9A45C;
   color: #2B1E16;
   padding: .1rem .5rem;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -11278,7 +11278,7 @@ main .min-h-\[28rem\] {
   line-height: 1;
 }
 .mh-tl__sub {
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -11298,7 +11298,7 @@ main .min-h-\[28rem\] {
   border-radius: 999px;
   border: 1px dashed #CDBB9E;
   padding: .05rem .45rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   color: #7A5A2E;
   line-height: 1.5;
@@ -11408,11 +11408,11 @@ main .min-h-\[28rem\] {
 }
 .mh-sh-tag {
   margin: 0;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #A8853F;
+  color: #6B4E1E;
 }
 .mh-sh-title {
   margin: 0;
@@ -11451,7 +11451,7 @@ main .min-h-\[28rem\] {
   border: 1px solid #E3D6C2;
   background: #F5EFE6;
   padding: .2rem .6rem;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -11625,7 +11625,7 @@ details[open] > .mh-cat-pop {
   background: #F5EFE6;
 }
 .mh-cat-opt .mh-cat-tick {
-  color: #A8853F;
+  color: #6B4E1E;
   opacity: 0;
   font-weight: 700;
 }
@@ -11647,7 +11647,7 @@ details[open] > .mh-cat-pop {
   border-radius: 999px;
   background: #C9A45C;
   color: #2B1E16;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   padding-inline: .25rem;
 }
@@ -11657,7 +11657,7 @@ details[open] > .mh-cat-pop {
   width: 2rem;
   height: 2rem;
   border-radius: 999px;
-  color: #8A6A3D;
+  color: #6B4E1E;
   transition: background-color .25s, color .25s;
 }
 .mh-cat-dbtn svg {
@@ -11798,7 +11798,7 @@ details[open] > .mh-cat-pop {
   width: auto;
   height: 1.9rem;
   padding-inline: .7rem;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #5C4A3E;
 }
@@ -11853,7 +11853,7 @@ details[open] > .mh-cat-pop {
   border-radius: 999px;
   background: #2B1E16;
   color: #F8F4EE;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   padding: .2rem .55rem;
 }
@@ -11883,11 +11883,11 @@ details[open] > .mh-cat-pop {
 }
 .mh-cat-sub {
   margin: 0;
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: #8A6A3D;
+  color: #6B4E1E;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -11937,7 +11937,7 @@ details[open] > .mh-cat-pop {
   background: #FFFDF9;
   color: #2B1E16;
   padding-inline: .7rem;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -12074,7 +12074,7 @@ details[open] > .mh-cat-pop {
   .mh-cat[data-dt="4"] .mh-cat-btn {
     height: 1.75rem;
     padding-inline: .5rem;
-    font-size: 10.5px;
+    font-size: 12px;
   }
 }
 @media (min-width: 64rem) {
@@ -12123,7 +12123,7 @@ details[open] > .mh-cat-pop {
     letter-spacing: .08em;
   }
   .mh-cat[data-dd="6"] .mh-cat-price {
-    font-size: .78rem;
+    font-size: 12px;
   }
   .mh-cat[data-dd="6"] .mh-cat-foot {
     padding-top: .3rem;
@@ -12132,7 +12132,7 @@ details[open] > .mh-cat-pop {
   .mh-cat[data-dd="6"] .mh-cat-btn {
     height: 1.6rem;
     padding-inline: .45rem;
-    font-size: 9.5px;
+    font-size: 12px;
     border-radius: 6px;
   }
 }
@@ -12169,11 +12169,11 @@ details[open] > .mh-cat-pop {
 }
 .mh-cmp-eyebrow {
   margin: 0 0 .25rem;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: #A8853F;
+  color: #6B4E1E;
 }
 .mh-cmp-title {
   margin: 0;
@@ -12275,7 +12275,7 @@ details[open] > .mh-cat-pop {
 }
 .mh-cmp-base__lbl {
   margin-inline-end: .4rem;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -12335,7 +12335,7 @@ details[open] > .mh-cat-pop {
   font-size: 12.5px;
 }
 .mh-cmp-tab__p {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   opacity: .85;
 }
@@ -12396,7 +12396,7 @@ details[open] > .mh-cat-pop {
   border-radius: 999px;
   background: linear-gradient(90deg, #A8853F, #E8CF94, #C9A45C);
   color: var(--cmp-esp);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -12420,7 +12420,7 @@ details[open] > .mh-cat-pop {
 }
 .mh-cmp-level {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -12442,7 +12442,7 @@ details[open] > .mh-cat-pop {
   margin: .4rem 0 0;
   padding: .2rem .6rem;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   background: rgba(201,164,92,.16);
   color: #7A5E28;
@@ -12511,7 +12511,7 @@ details[open] > .mh-cat-pop {
 .mh-cmp-th__cap {
   display: block;
   margin-top: .2rem;
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.15;
   opacity: .8;
 }
@@ -12591,7 +12591,7 @@ details[open] > .mh-cat-pop {
 .mh-cmp-note {
   margin: .9rem 0 0;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   opacity: .65;
 }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -12608,7 +12608,7 @@ details[open] > .mh-cat-pop {
     font-size: 12px;
   }
   .mh-cmp-ribbon {
-    font-size: 9.5px;
+    font-size: 12px;
     padding: .25rem .6rem;
   }
 }
@@ -12648,7 +12648,7 @@ details[open] > .mh-cat-pop {
     gap: .3rem .5rem;
   }
   .mh-cmp-tab__n {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -12767,7 +12767,7 @@ details[open] > .mh-cat-pop {
   border-radius: 999px;
   background: var(--mh-err);
   color: #fff;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 .mh-guard-banner {
@@ -12882,7 +12882,7 @@ details[open] > .mh-cat-pop {
     padding-inline: 1rem 2.25rem !important;
   }
   .mh-rail > ul a {
-    font-size: 11px !important;
+    font-size: 12px !important;
     letter-spacing: .1em !important;
   }
   .mh-rail > span[aria-hidden="true"] {

@@ -125,3 +125,16 @@
 /* Home hero: letters like y and g lost their tails, and on phones the headline touched the header */
 .mh-kh__title, .mh-kh__title span { padding-bottom: .16em; margin-bottom: -.16em; }
 @media (max-width: 47.99rem) { .mh-kh .mh-kh__copy { margin-top: 0 !important; padding-top: 1rem !important; } }
+
+/* Easier reading: no text under 12px, and no faint gold or terracotta words on cream */
+:is(.text-\[9px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .md\:text-\[11px\]) { font-size: 12px; }
+.text-\[\#6B4E1E\] { color: #6B4E1E; }
+.text-accent:where(:not(.scheme-night, .scheme-night *)) { color: #8A4527; }
+.mh-occ__tag, .mh-band--linen .mh-band__kick, .mh-band--cream .mh-band__kick { color: #6B4E1E; }
+.mh-was, .mh-was s { opacity: 1 !important; }
+.mh-soon-art__kick { font-size: 12px !important; }
+.mh-slide .px-3 { color: #5C4A3E; }
+.mh-btn-ink { color: #2C1E16 !important; border-color: #6B4E1E !important; }
+
+/* Pahina page: one price per edition, centered under the booklet */
+.mh-proof--pah .mh-proof__plist--row[data-show-count] { justify-content: center; grid-template-columns: minmax(0, 15rem); }
