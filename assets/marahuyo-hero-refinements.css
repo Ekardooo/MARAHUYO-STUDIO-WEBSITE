@@ -887,5 +887,5 @@
   .mh-kh .mh-kh__rail { flex: 1 1 auto; justify-content: space-between; }
   .mh-kh .mh-kh__card { flex: 1 1 0; justify-content: center; padding-inline: 4px; }
   .mh-kh .mh-kh__card-sub { display: none !important; }
-  .mh-kh .mh-kh__card-name { font-size: 11px; letter-spacing: .1em; }
+  .mh-kh .mh-kh__card-name { font-size: 12px; letter-spacing: .1em; }
 }

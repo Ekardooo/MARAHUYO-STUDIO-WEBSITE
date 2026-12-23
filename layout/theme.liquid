@@ -50,16 +50,7 @@
         </div>
 
         <div class="flex items-center justify-center">
-          {%- comment -%} Official Marahuyo Studio logo (gold, transparent) from Files; negative margins trim the file's built-in padding. Replace the file in Files under the same name to update it. Without it, the sunburst emblem and text wordmark show instead. {%- endcomment -%}
-          {%- assign official_logo = images['marahuyo-logo-sunburst-gold.webp'] -%}
-          {% block 'logo', image: official_logo, class: 'gap-3 text-on-surface [&_img]:-mt-[12px] [&_img]:-mb-[15px] [&_img]:-mx-[4px] md:[&_img]:-mt-[14px] md:[&_img]:-mb-[18px] md:[&_img]:-mx-[5px] [&_img]:max-md:!h-[64px]', emblem_fallback: true, height: 86 %}
-            {%- unless official_logo -%}
-            <span class="flex flex-col font-heading text-xl leading-[1.05] font-medium">
-              {% block 'text', tag: 'span', class: 'font-heading text-xl leading-[1.05] text-on-surface' %}{{- 'header.wordmark' | t -}}{% endblock %}
-              {% block 'text', tag: 'span', class: 'font-heading text-xl leading-[1.05] text-on-surface' %}{{- 'header.wordmark_sub' | t -}}{% endblock %}
-            </span>
-            {%- endunless -%}
-          {% endblock %}
+          <a href="{{ routes.root_url }}" class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{% render 'mh-logo', class: 'mh-logo-header', alt: 'Marahuyo' %}</a>
         </div>
 
         {%- capture mobile_nav_close_button -%}
@@ -444,7 +435,7 @@
                     </ul>
                   </div>
                   {%- liquid
-                    assign popular_handles = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet,silahis-bamboo-desk-edition' | split: ','
+                    assign popular_handles = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet' | split: ','
                     assign popular_index = 0
                   -%}
                   <div role="group" aria-labelledby="ps-heading-popular">
@@ -750,7 +741,17 @@
       assign footer_addons_url = collections['keepsake-add-ons'].url | default: footer_shop_url
       assign footer_story_url = pages['our-story-faq'].url | default: footer_shop_url
       assign footer_contact_url = pages['contact'].url | default: '/pages/contact'
-      assign footer_shipping_url = shop.shipping_policy.url | default: pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      comment
+        Shopify's own policies win once they are filled in under Settings > Policies. Until then the links open the
+        policy templates in this theme (page.shipping-policy, page.refund-policy, page.terms), which work on any page.
+      endcomment
+      assign policy_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      assign policy_shipping = policy_base | append: '?view=shipping-policy'
+      assign policy_refund = policy_base | append: '?view=refund-policy'
+      assign policy_terms = policy_base | append: '?view=terms'
+      assign footer_shipping_url = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: policy_shipping
+      assign footer_refund_url = shop.refund_policy.url | default: pages['refund-policy'].url | default: policy_refund
+      assign footer_terms_url = shop.terms_of_service.url | default: pages['terms'].url | default: policy_terms
       assign footer_privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
       assign footer_email_url = 'mailto:' | append: shop.email
     -%}
@@ -763,13 +764,7 @@
 
         <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin pt-14 pb-8">
           <div class="flex flex-col items-center gap-2 text-center">
-            {%- comment -%} Official Marahuyo Studio gold logo from Files (pick another image on this block to change it); the negative margins trim the file's built-in padding. {%- endcomment -%}
-            {%- assign footer_logo_src = images['marahuyo-logo-sunburst-gold.webp'] | image_url: width: 800 -%}
-            <a href="{{ routes.root_url }}" class="block w-56 md:w-64 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gilt">
-              <span class="block overflow-hidden" style="aspect-ratio: 882 / 625;">
-                {% block 'image', fallback_src: footer_logo_src, fallback_width: 1000, fallback_height: 1000, loading: 'lazy', sizes: '256px', alt: 'Marahuyo Studio', class: 'block h-auto w-[113.4%] max-w-none -ms-[6.8%] -mt-[18.7%]' %}{% endblock %}
-              </span>
-            </a>
+            <a href="{{ routes.root_url }}" class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gilt">{% render 'mh-logo', class: 'mh-logo-footer', alt: 'Marahuyo', loading: 'lazy' %}</a>
             {% block 'text', variant: 'sm', class: 'font-heading text-base italic text-on-surface-secondary' %}{{- 'footer.tagline' | t -}}{% endblock %}
             <p class="m-0 mt-1 font-['Noto_Sans_Tagalog'] text-3xl leading-none text-gilt" lang="tl-Tglg" aria-label="{{ 'footer.baybayin_label' | t | escape }}">{{ 'footer.baybayin' | t }}</p>
           </div>
@@ -795,6 +790,8 @@
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_support' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_refund_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_terms_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_privacy_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_privacy' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_contact_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
               </ul>

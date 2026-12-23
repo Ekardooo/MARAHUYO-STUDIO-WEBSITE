@@ -1,0 +1,35 @@
+{%- comment -%}
+  Refunds & Remakes (page template suffix "refund-policy"). The footer opens this until Shopify's own policy is filled in under
+  Settings > Policies, which then takes over. Keep both texts the same.
+{%- endcomment -%}
+{%- capture policy_body -%}
+  {%- liquid
+    assign pol_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+    assign pol_shipping_view = pol_base | append: '?view=shipping-policy'
+    assign pol_refund_view = pol_base | append: '?view=refund-policy'
+    assign pol_shipping = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: pol_shipping_view
+    assign pol_refund = shop.refund_policy.url | default: pages['refund-policy'].url | default: pol_refund_view
+    assign pol_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
+    assign pol_contact = pages['contact'].url | default: '/pages/contact'
+  -%}
+    <h2>If it arrives damaged, faulty or wrong</h2>
+    <p>Message us within 7 days of receiving it, with your order number and clear photos of the item and its box. We will remake it and send it again free. If we can't remake it, or can't do so within 30 days, we give you a full refund. You don't pay for shipping either way.</p>
+    <h2>What counts as our mistake</h2>
+    <ul>
+      <li>The piece is broken, cracked, or doesn't work when it arrives.</li>
+      <li>The name, date, text, photo, edition, shape or color is different from your order.</li>
+      <li>Something that should be in the box is missing.</li>
+      <li>A Gunita or Pahina photo doesn't play its video on a phone with a working camera and internet.</li>
+    </ul>
+    <h2>What we can't take back</h2>
+    <p>Because each piece carries your own photo and words, we can't accept returns for a change of mind. We also can't remake for free if the piece matches the photo, spelling and choices you sent us. Please check these carefully before you pay. If you notice a mistake later, message us anyway. If we haven't started that part yet, we will fix it free.</p>
+    <h2>Canceling an order</h2>
+    <p>You can cancel for a full refund any time before we start making your keepsake. Once we have started, we can't refund the work and materials already used, but we will tell you honestly how far along it is.</p>
+    <h2>How refunds are paid</h2>
+    <p>We send refunds back through the way you paid, once we agree that a refund is due. How soon you see the money depends on your bank or e-wallet.</p>
+    <h2>How to reach us</h2>
+    <p>Use our <a href="{{ pol_contact }}">Contact Us</a> page or email <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>. Include your order number so we can help faster.</p>
+    <h2>Your rights</h2>
+    <p>Nothing on this page takes away your rights under the Consumer Act of the Philippines (Republic Act No. 7394).</p>
+{%- endcapture -%}
+{% render 'mh-policy', title: "Refunds &amp; Remakes", lead: "Every piece is made for one person. Here is what happens when something is not right.", body: policy_body %}

@@ -11,7 +11,6 @@
   assign shop_all_url = routes.all_products_collection_url
   assign silahis_fallback = images['marahuyo-silahis-couple-lamp.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-silahis-dark-hero.png?v=1797004125'
   assign gunita_fallback = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702'
-  assign brand_logo = images['marahuyo-logo-sunburst-gold.webp']
   assign pahina_fallback = images['marahuyo-pahina-open-fan.png'] | image_url: width: 1600 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
   assign silahis_url = silahis.url | default: shop_all_url
   assign gunita_url = gunita.url | default: shop_all_url
@@ -87,12 +86,13 @@
   endfor
   assign pa_d = nil
   assign pa_h = nil
+  comment
+    Pahina's slide count is fixed by edition: Diwa 6, Tala 9, Hiraya 12.
+  endcomment
   for v in pahina.variants
-    if v.title contains 'Hiraya'
-      if pa_h == nil or v.price < pa_h
-        assign pa_h = v.price
-      endif
-    elsif pa_d == nil or v.price < pa_d
+    if v.title contains 'Hiraya' and v.title contains '12 Slides'
+      assign pa_h = v.price
+    elsif v.title contains 'Diwa' and v.title contains '6 Slides'
       assign pa_d = v.price
     endif
   endfor
@@ -116,10 +116,8 @@
     endif
   endfor
   for v in pahina.variants
-    if v.title contains 'Tala'
-      if pa_t == nil or v.price < pa_t
-        assign pa_t = v.price
-      endif
+    if v.title contains 'Tala' and v.title contains '9 Slides'
+      assign pa_t = v.price
     endif
   endfor
   assign ew_tala = false
@@ -174,10 +172,6 @@
       assign dir_add_min = p.price_min
     endif
   endfor
-  assign dir_variants = 0
-  for p in collections.all.products
-    assign dir_variants = dir_variants | plus: p.variants.size
-  endfor
   assign dir_pahina_url = pages['pahina-memory-booklet'].url | default: pahina_url
   assign dir_addons_url = addons.url | default: shop_all_url
   assign dir_studio = silahis_url | append: '?view=customize&collection=bamboo&base='
@@ -219,7 +213,7 @@
 {% block 'container', padding: '', class: 'relative w-full bg-[#F8F4EE] text-[#2B1E16]', attributes: 'id="collections-directory" aria-labelledby="collections-directory-heading"' %}
 <div class="mh-dir mx-auto w-full max-w-page px-margin pt-7 pb-10 md:pt-10 md:pb-14">
   <div class="mx-auto flex max-w-3xl flex-col items-center gap-2 text-center md:gap-2.5">
-    <p class="m-0 inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#8A6A3D] md:text-[11px]"><span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span>{{ 'collections.directory.eyebrow' | t }}<span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span></p>
+    <p class="m-0 inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#6B4E1E] md:text-[11px]"><span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span>{{ 'collections.directory.eyebrow' | t }}<span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span></p>
     <h1 id="collections-directory-heading" class="m-0 font-heading text-[2.1rem] leading-[1.08] text-balance text-[#2B1E16] md:text-5xl lg:text-[3.4rem]">{{ 'collections.directory.heading' | t }}</h1>
     <p class="m-0 max-w-xl text-[13.5px] leading-relaxed text-[#5C4A3E] md:text-base">{{ 'collections.directory.sub' | t }}</p>
   </div>
@@ -306,7 +300,7 @@
           <h2 id="dir-bases-heading" class="m-0 font-heading text-2xl leading-tight">{{ 'collections.directory.bases_heading' | t }}</h2>
           <p class="m-0 text-[12.5px] text-[#5C4A3E]">{{ 'collections.directory.bases_sub' | t }}</p>
         </div>
-        <p class="m-0 text-[11px] text-[#8A6A3D]">{{ 'collections.directory.bases_hint' | t }} <span aria-hidden="true">↔</span></p>
+        <p class="m-0 text-[11px] text-[#6B4E1E]">{{ 'collections.directory.bases_hint' | t }} <span aria-hidden="true">↔</span></p>
       </div>
       <ul role="list" class="-mx-4 mt-3 flex list-none snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] md:-mx-5 md:px-5">
         {%- for b in dir_bases -%}
@@ -324,7 +318,7 @@
             <a href="{{ dir_studio }}{{ b }}" class="mh-dir-base flex w-[8.25rem] flex-col overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#FFFDF9] text-center text-[#2B1E16] no-underline md:w-[9.25rem]">
               <span class="block aspect-[100/86] overflow-hidden bg-[#F5EFE6]"><img src="{{ b_img }}" alt="{{ bn | t | escape }} {{ bs | t | escape }}" width="420" height="361" loading="lazy" class="mh-dir-img size-full object-cover object-bottom"></span>
               <span class="flex flex-col gap-0.5 px-2 pt-2 pb-2.5">
-                <span class="text-[13px] font-semibold leading-tight"><span class="me-1 text-[10px] font-medium tabular-nums text-[#8A6A3D]">0{{ forloop.index }}</span>{{ bn | t }}</span>
+                <span class="text-[13px] font-semibold leading-tight"><span class="me-1 text-[10px] font-medium tabular-nums text-[#6B4E1E]">0{{ forloop.index }}</span>{{ bn | t }}</span>
                 <span class="text-[10.5px] leading-tight text-[#5C4A3E]">{{ bs | t }}</span>
               </span>
             </a>
@@ -352,7 +346,7 @@
           {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_diwa, match: 'diwa' %}</span>{%- endif -%}
         </a>
         <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#D9C49A] bg-[#FBF6EC] px-2 py-3 text-center text-[#2B1E16] no-underline">
-          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#8A6A3D]">{{ 'collections.directory.tala_title' | t }}</span>
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#6B4E1E]">{{ 'collections.directory.tala_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.tala_line' | t }}</span>
           {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_tala, match: 'tala' %}</span>{%- endif -%}
         </a>
@@ -362,13 +356,13 @@
           {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#E8CF94]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_hiraya, match: 'hiraya' %}</span>{%- endif -%}
         </a>
       </div>
-      <p class="m-0 mt-2 text-center text-[10.5px] text-[#8A6A3D]">{{ 'collections.directory.tiers_note' | t }}</p>
+      <p class="m-0 mt-2 text-center text-[10.5px] text-[#6B4E1E]">{{ 'collections.directory.tiers_note' | t }}</p>
     </section>
 
     <a href="{{ shop_all_url }}" class="mh-dir-catalog group relative flex items-center justify-between gap-4 overflow-hidden rounded-[18px] border border-[#C5A059] bg-[#2B1E16] px-5 py-4 text-[#F8F4EE] no-underline md:px-7 lg:col-span-12">
       <span class="flex flex-col gap-0.5">
         <span class="font-heading text-2xl leading-tight text-[#D4B36E] md:text-[1.75rem]">{{ 'collections.directory.catalog_title' | t }}</span>
-        <span class="text-[12.5px] text-[#D8CFC2]">{% if dir_variants > 0 %}{{ 'collections.directory.catalog_sub' | t: count: dir_variants }}{% else %}{{ 'collections.directory.catalog_sub_plain' | t }}{% endif %}</span>
+        <span class="text-[12.5px] text-[#D8CFC2]">{{ 'collections.directory.catalog_sub_plain' | t }}</span>
       </span>
       <span class="grid size-11 shrink-0 place-items-center rounded-full border border-[#C5A059] text-[#D4B36E] motion-safe:transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true">→</span>
     </a>
@@ -508,10 +502,10 @@
         <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
         {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.pahina_body' | t -}}{% endblock %}
         {%- if pa_d != nil -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_d, match: 'diwa', save: true %}</div>
-          <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_h, match: 'hiraya', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="diwa">{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_d, match: 'diwa', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="hiraya">{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_h, match: 'hiraya', save: true %}</div>
           {%- if ew_tala -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_t, match: 'tala', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="tala">{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_t, match: 'tala', save: true %}</div>
           {%- endif -%}
         {%- endif -%}
         {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.pahina_diwa_note' | t -}}{% endblock %}
@@ -549,7 +543,7 @@
                 {% block 'image', fallback_image: product.featured_image, sizes: '(min-width: 1024px) 22vw, 45vw', attributes: 'loading="lazy"', alt: product.title, class: 'size-full object-cover' %}{% endblock %}
               {%- else -%}
                 <span class="scheme-night flex size-full items-center justify-center bg-interactive p-6">
-                  {%- if brand_logo -%}{{ brand_logo | image_url: width: 300 | image_tag: class: 'w-2/3 opacity-90', alt: '', loading: 'lazy' }}{%- endif -%}
+                  {% render 'mh-logo', class: 'w-2/3 opacity-90', loading: 'lazy' %}
                 </span>
               {%- endif -%}
             </a>
@@ -562,7 +556,7 @@
       {% endfor %}
     </ul>
     <div class="mt-10 flex justify-center">
-      {% block 'button', url: addons.url, variant: 'button-outline', class: btn %}{{- 'collections.editions.addons_view_all' | t -}}{% endblock %}
+      {%- assign btn_ink = btn | append: ' mh-btn-ink' -%}{% block 'button', url: addons.url, variant: 'button-outline', class: btn_ink %}{{- 'collections.editions.addons_view_all' | t -}}{% endblock %}
     </div>
   </div>
 {% endblock %}

@@ -1,0 +1,46 @@
+{%- comment -%}
+  Terms of Service (page template suffix "terms"). The footer opens this until Shopify's own policy is filled in under
+  Settings > Policies, which then takes over. Keep both texts the same.
+{%- endcomment -%}
+{%- capture policy_body -%}
+  {%- liquid
+    assign pol_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+    assign pol_shipping_view = pol_base | append: '?view=shipping-policy'
+    assign pol_refund_view = pol_base | append: '?view=refund-policy'
+    assign pol_shipping = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: pol_shipping_view
+    assign pol_refund = shop.refund_policy.url | default: pages['refund-policy'].url | default: pol_refund_view
+    assign pol_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
+    assign pol_contact = pages['contact'].url | default: '/pages/contact'
+  -%}
+    <h2>Who we are</h2>
+    <p>Marahuyo Studio is owned and operated by Marahuyo Online Store, a business registered in the Philippines. When you order here, your agreement is with Marahuyo Online Store.</p>
+    <h2>Your order</h2>
+    <p>Every keepsake is made to order from the photos, videos, words and choices you send. Please check names, dates, spelling and photos before you pay, because we make the piece exactly from them. The preview in our studio shows your choices. The finished drawing, wood grain, stain and printed colors can look a little different from your screen.</p>
+    <h2>Prices and payment</h2>
+    <ul>
+      <li>All prices are in Philippine pesos.</li>
+      <li>We start making your order after your payment is confirmed. We don't offer cash on delivery.</li>
+      <li>If we ever make an obvious mistake in a price, we will message you before we make anything, and you can choose to go ahead or cancel for a full refund.</li>
+    </ul>
+    <h2>Your photos and videos</h2>
+    <ul>
+      <li>You keep all rights to what you upload.</li>
+      <li>Please send only photos and videos you own or have permission to use, and make sure the people in them are okay with it. For children, a parent or guardian should agree.</li>
+      <li>We use your files only to make your order. We never post your keepsake or your photos without asking you first.</li>
+      <li>Videos can be up to 30 seconds and 50 MB each.</li>
+    </ul>
+    <p>Our <a href="{{ pol_privacy }}">Privacy Policy</a> explains how we handle your information.</p>
+    <h2>What we can't make</h2>
+    <p>We can say no to an order that is unlawful, hateful, sexual, or that copies someone else's brand or artwork without permission. If that happens, we refund you in full.</p>
+    <h2>Living videos</h2>
+    <p>Gunita and Pahina videos play through a phone's camera and web browser, so they need a working camera and an internet connection.</p>
+    <h2>Vouchers and promos</h2>
+    <p>A voucher or promo follows the conditions shown with it. It can't be exchanged for cash.</p>
+    <h2>Delivery, refunds and remakes</h2>
+    <p>See our <a href="{{ pol_shipping }}">Shipping Policy</a> and <a href="{{ pol_refund }}">Refunds &amp; Remakes</a> pages. They are part of these terms.</p>
+    <h2>Our designs</h2>
+    <p>The Marahuyo name, logo, product designs and photos on this site belong to us. Please don't copy or sell them.</p>
+    <h2>Changes and law</h2>
+    <p>We may update these terms. The version on this page when you order is the one that applies to that order. Philippine law applies, and nothing here takes away your rights as a consumer.</p>
+{%- endcapture -%}
+{% render 'mh-policy', title: "Terms of Service", lead: "The simple rules for ordering from us.", body: policy_body %}

@@ -1,0 +1,16 @@
+{% doc %}
+  The 2026 Marahuyo logo (sun emblem over the name) in gold and cream for dark backgrounds,
+  or gold and brown for light ones. To change them, replace assets/mh-logo-dark.svg and assets/mh-logo-light.svg.
+
+  @param {boolean} [on_light] - Use the version for light backgrounds.
+  @param {string} [class] - Classes for the image; set its size here.
+  @param {string} [alt] - Alternative text. Leave out when the link around it already has a label.
+  @param {string} [loading] - "eager" (default) or "lazy".
+
+  @example
+  {% render 'mh-logo', class: 'mh-logo-header', alt: 'Marahuyo' %}
+{% enddoc %}
+{%- assign logo_file = 'mh-logo-dark.svg' -%}
+{%- if on_light -%}{%- assign logo_file = 'mh-logo-light.svg' -%}{%- endif -%}
+{%- assign logo_loading = loading | default: 'eager' -%}
+<img src="{{ logo_file | asset_url }}" alt="{{ alt | escape }}" width="2506" height="1616" loading="{{ logo_loading }}" class="{{ class }}">

@@ -216,7 +216,7 @@
             assign act = 'soldout'
           endif
           assign soon = false
-          if p.tags contains 'coming-soon'
+          if p.tags contains 'coming-soon' or p.handle == 'silahis-bamboo-desk-edition'
             assign soon = true
             assign act = 'soon'
             assign act_url = p.url

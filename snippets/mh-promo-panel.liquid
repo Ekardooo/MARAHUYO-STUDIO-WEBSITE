@@ -1,0 +1,33 @@
+{% doc %}
+  One offer on the Promos page: a tall photo panel that opens wide when pointed at, with the price dropping from the
+  old amount. Motion: assets/mh-promos.js. Styles: assets/mh-promos.css.
+
+  @param {string} url - Where the panel leads.
+  @param {string} title - Product name.
+  @param {number} price - Current price in cents.
+  @param {number} was - Real compare-at price in cents.
+  @param {image} [image] - Photo.
+  @param {string} [note] - Small line under the name, e.g. "Diwa edition".
+  @param {boolean} [open] - Open from the start.
+{% enddoc %}
+{%- liquid
+  assign pp_now = price | money_without_trailing_zeros
+  assign pp_was = was | money_without_trailing_zeros
+  assign pp_save = was | minus: price | money_without_trailing_zeros
+-%}
+<li class="mh-deal"{% if open %} data-on{% endif %}>
+  <a href="{{ url }}">
+    {%- if image -%}{{ image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: '', widths: '480,800,1200', sizes: '(min-width: 64rem) 44rem, 84vw' }}{%- endif -%}
+    <span class="mh-deal__seal"><i aria-hidden="true"></i><span>{{ 'mh.promos.save_word' | t }} <b>{{ pp_save }}</b></span></span>
+    <span class="mh-deal__info">
+      <span class="mh-deal__name">{{ title | escape }}</span>
+      {%- if note -%}<span class="mh-deal__note">{{ note }}</span>{%- endif -%}
+      <span class="mh-deal__more"><span class="mh-deal__fold">
+        <s><span class="sr-only">{{ 'mh.sale.was' | t }} </span>{{ pp_was }}</s>
+        <span class="sr-only">{{ pp_now }}</span>
+        <strong aria-hidden="true" data-from="{{ was | divided_by: 100 }}" data-to="{{ price | divided_by: 100 }}">{{ pp_now }}</strong>
+        <em>{{ 'mh.promos.personalize' | t }}</em>
+      </span></span>
+    </span>
+  </a>
+</li>

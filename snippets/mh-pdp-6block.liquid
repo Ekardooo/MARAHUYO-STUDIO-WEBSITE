@@ -1,7 +1,7 @@
 {%- doc -%}
   Unified 6-block system for the three keepsake menu pages (Memory Lamp, Living Memories, Memory Booklet).
   Block 1 is each page's own hero; this snippet renders blocks 2–6 in the same order and style on every device:
-  2. Signature interactive proof: Silahis "Choose your glow" · Gunita living video vs still photo · Pahina 6/9/12 slide count
+  2. Signature interactive proof: Silahis "Choose your glow" · Gunita living video vs still photo · Pahina edition and its slides (6, 9 or 12)
   3. What goes into it: three anatomy cards
   4. Compact 3-tier editions (shared Compare Editions, locked to this keepsake)
   5. Complete your keepsake: three add-ons with Quick add
@@ -88,7 +88,7 @@
             </div>
           </div>
 
-          {%- comment -%} v5 "Make it truly yours.": artwork styles, then the order-to-proof steps. Style icons are simple drawings, never other acrylic designs. Copy: mh.v5.yours_* {%- endcomment -%}
+          {%- comment -%} v5 "Make it truly yours.": artwork styles, then the ordering steps. Style icons are simple drawings, never other acrylic designs. Copy: mh.v5.yours_* {%- endcomment -%}
           <div class="mh-yours">
             <div class="mh-band__head">
               <p class="mh-u6__step">{{ 'mh.v5.yours_eyebrow' | t }}</p>
@@ -118,9 +118,9 @@
           </div>
 
         {%- when 'gun' -%}
-          {%- comment -%} v5 Gunita proof (23 Dec 2026): six print styles on one family photo, a waveform toggle that shows the living video playing (no app, right in the browser) or the still print, and live "from" prices per set format. Copy: mh.v5.g_* {%- endcomment -%}
+          {%- comment -%} v5 Gunita proof (23 Dec 2026): the studio's five photo templates on one family photo, a waveform toggle that shows the living video playing (no app, right in the browser) or the still print, and live "from" prices per set format. Copy: mh.v5.g_* {%- endcomment -%}
           {%- liquid
-            assign g_styles = 'classic,mini,square,film,wallet,arch' | split: ','
+            assign g_styles = 'classic,gold,film,spotify,bleed' | split: ','
             assign g_std = nil
             assign g_lrg = nil
             for v in pp.variants
@@ -196,10 +196,11 @@
           <div class="mh-proof mh-proof--pah" data-slide-switch>
             <fieldset class="mh-proof__opts mh-proof__opts--row">
               <legend class="sr-only">{{ 'mh.u6.pah_legend' | t }}</legend>
+              {%- comment -%} Each edition has one slide count: Diwa 6, Tala 9, Hiraya 12. {%- endcomment -%}
               {%- for c in counts -%}
                 <label class="mh-proof__opt mh-proof__opt--count">
                   <input type="radio" name="u6-slides-{{ uid }}" value="{{ c }}" class="sr-only" data-count="{{ c }}"{% if c == '12' %} checked{% endif %}>
-                  <b>{{ c }}</b><span>{{ 'mh.u6.pah_count' | t: count: c }}</span>
+                  <b>{{ eds[forloop.index0] }}</b><span>{{ 'mh.u6.pah_count' | t: count: c }}</span>
                 </label>
               {%- endfor -%}
             </fieldset>
@@ -230,11 +231,10 @@
             </div>
             {%- for c in counts -%}
               <ul role="list" class="mh-proof__plist mh-proof__plist--row" data-show-count="{{ c }}">
-                {%- for e in eds -%}
+                {%- assign e = eds[forloop.index0] -%}
                   {%- assign vp = nil -%}{%- assign slabel = c | append: ' Slides' -%}
                   {%- for v in pp.variants -%}{%- if v.option1 contains e and v.option2 == slabel -%}{%- assign vp = v.price -%}{%- endif -%}{%- endfor -%}
-                  {%- if vp -%}<li><span>{{ e }}</span><b>{{ vp | money_without_trailing_zeros }}</b></li>{%- endif -%}
-                {%- endfor -%}
+                  {%- if vp -%}<li><span>{{ e }}, {{ 'mh.u6.pah_count' | t: count: c }}</span><b>{{ vp | money_without_trailing_zeros }}</b></li>{%- endif -%}
               </ul>
             {%- endfor -%}
             <a href="{{ go }}" class="mh-u6__cta">{{ 'mh.u6.personalize' | t }} <span aria-hidden="true">→</span></a>

@@ -1,0 +1,38 @@
+{%- comment -%}
+  Shipping Policy (page template suffix "shipping-policy"). The footer opens this until Shopify's own policy is filled in under
+  Settings > Policies, which then takes over. Keep both texts the same.
+{%- endcomment -%}
+{%- capture policy_body -%}
+  {%- liquid
+    assign pol_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+    assign pol_shipping_view = pol_base | append: '?view=shipping-policy'
+    assign pol_refund_view = pol_base | append: '?view=refund-policy'
+    assign pol_shipping = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: pol_shipping_view
+    assign pol_refund = shop.refund_policy.url | default: pages['refund-policy'].url | default: pol_refund_view
+    assign pol_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
+    assign pol_contact = pages['contact'].url | default: '/pages/contact'
+  -%}
+    <h2>Shipping is free</h2>
+    <p>Standard shipping is free anywhere in the Philippines, on every order. There are only two cases with an extra fee: rush air or bus cargo, and forwarding to a remote island. We tell you the exact fee first, and we only go ahead once you agree.</p>
+    <h2>How long it takes</h2>
+    <ul>
+      <li>Making your keepsake: 7 to 10 business days after your payment is confirmed and we have your photos and details.</li>
+      <li>Delivery: 3 to 7 days after it leaves our studio.</li>
+      <li>Together, most orders arrive in about two to three weeks. Each product page shows estimated dates.</li>
+    </ul>
+    <h2>Rush orders</h2>
+    <p>Rush Priority Processing is a paid add-on. Your order moves to the front of the queue and leaves our studio within 24 to 48 hours, counted from when your payment is confirmed and we have all your photos and details. It speeds up the making, not the courier, so delivery time still applies.</p>
+    <h2>Things that can add time</h2>
+    <ul>
+      <li>Photos, videos or details that are missing, unclear, or need to be sent again.</li>
+      <li>Holidays, storms, and courier delays, which are outside our control.</li>
+    </ul>
+    <p>If something will take longer than we said, we will message you.</p>
+    <h2>Your address</h2>
+    <p>Please check your full address and mobile number before you pay. If you spot a mistake, message us right away and we can fix it any time before the parcel is handed to the courier. If a parcel comes back because the address was wrong or nobody could receive it, we will ask you to cover the cost of sending it again.</p>
+    <h2>If your parcel is late, damaged or missing</h2>
+    <p>Message us and we will follow it up with the courier. If it arrives damaged or never arrives, see our <a href="{{ pol_refund }}">Refunds &amp; Remakes</a> page. We make it right.</p>
+    <h2>Where we deliver</h2>
+    <p>We deliver within the Philippines for now.</p>
+{%- endcapture -%}
+{% render 'mh-policy', title: "Shipping Policy", lead: "How long your keepsake takes, and what delivery costs.", body: policy_body %}

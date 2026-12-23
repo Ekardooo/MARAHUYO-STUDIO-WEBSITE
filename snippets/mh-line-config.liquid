@@ -37,9 +37,22 @@
   {%- liquid
     assign up = nil
     for v in item.product.variants
-      if v.title contains 'Hiraya' and v.option2 == item.variant.option2 and v.option3 == item.variant.option3
-        assign up = v
-        break
+      if v.title contains 'Hiraya' and v.available
+        comment
+          Match the same size or base. Pahina's slides are fixed by edition, so its Hiraya is always the 12-slide booklet.
+        endcomment
+        assign up_ok = false
+        if v.title contains 'Slides'
+          if v.title contains '12 Slides'
+            assign up_ok = true
+          endif
+        elsif v.option1 == item.variant.option1 or v.option2 == item.variant.option2
+          assign up_ok = true
+        endif
+        if up_ok
+          assign up = v
+          break
+        endif
       endif
     endfor
   -%}

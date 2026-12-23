@@ -1,7 +1,9 @@
 {%- comment -%}
   Promos tab (/collections/all?view=promos). It needs no page in Admin. Every offer is read from the live catalog:
   a tag or a card only shows while its offer is true, so nothing here goes stale. Copy: mh.promos.*
-  Layout and motion: assets/mh-promos.css and assets/mh-promos.js.
+  Scene: a dark room with one lamp. The shopper pulls the cord, the lamp comes on and the offers light up.
+  It lights by itself after a few seconds, and starts lit when animations are turned off or JavaScript is missing.
+  Layout and motion: assets/mh-promos.css, assets/mh-promos.js and snippets/mh-promo-panel.liquid.
 {%- endcomment -%}
 {%- liquid
   assign pm_sil = all_products['silahis-memory-lamp']
@@ -38,41 +40,43 @@
   assign voucher_url = pages['marahuyo99'].url
   assign peso99 = 9900 | money_without_trailing_zeros
 -%}
-{{ 'mh-promos.css' | asset_url | stylesheet_tag }}
-{% block 'container', class: 'mh-pm scheme-night relative overflow-hidden', padding: '', attributes: 'aria-labelledby="promos-heading"' %}
-  <div class="mh-pm__head">
-    {% block 'heading', tag: 'h1', variant: 'xl', class: 'mh-pm__title text-gilt', attributes: 'id="promos-heading"' %}{{ 'mh.promos.title' | t }}{% endblock %}
-    {% block 'text', class: 'text-on-night-secondary' %}{{ 'mh.promos.sub' | t }}{% endblock %}
-  </div>
-  <div class="mh-pm__line" data-mh-tags>
-    <svg class="mh-pm__cord" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q600 74 1200 6" fill="none" stroke="#C5A059" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-    <ul role="list" aria-label="{{ 'mh.promos.tags_label' | t | escape }}">
-      <li class="mh-pm__tag"><a href="{{ pm_all }}">
-        <strong>{{ 'mh.promos.ship_big' | t }}</strong><b>{{ 'mh.promos.ship_title' | t }}</b><span>{{ 'mh.promos.ship_body' | t }}</span><em>{{ 'mh.promos.ship_cta' | t }}</em>
-      </a></li>
-      {%- if show_hiraya -%}
-        <li class="mh-pm__tag mh-pm__tag--gold"><a href="{{ routes.collections_url }}#edition-overview">
-          <strong>{{ 'mh.promos.hiraya_big' | t: amount: hira_step }}</strong><b>{{ 'mh.promos.hiraya_title' | t }}</b><span>{{ 'mh.promos.hiraya_body' | t }}</span><em>{{ 'mh.promos.hiraya_cta' | t }}</em>
-        </a></li>
-      {%- endif -%}
-      <li class="mh-pm__tag">{% if voucher_url != blank %}<a href="{{ voucher_url }}">{% else %}<div>{% endif %}
-        <strong>{{ peso99 }}</strong><b>{{ 'mh.promos.voucher_title' | t }}</b><span>{{ 'mh.promos.voucher_body' | t }}</span>
-        {%- if voucher_url != blank -%}<em>{{ 'mh.promos.voucher_cta' | t }}</em></a>{%- else -%}</div>{%- endif -%}
-      </li>
-      {%- if small_min -%}
-        {%- assign small_money = small_min | money_without_trailing_zeros -%}
-        <li class="mh-pm__tag mh-pm__tag--wood"><a href="#promo-extras">
-          <strong>{{ 'mh.promos.small_big' | t: price: small_money }}</strong><b>{{ 'mh.promos.small_title' | t }}</b><span>{{ 'mh.promos.small_body' | t }}</span><em>{{ 'mh.promos.small_cta' | t }}</em>
-        </a></li>
-      {%- endif -%}
-    </ul>
-  </div>
-{% endblock %}
 
-{%- comment -%} One card per Silahis edition, then one per other product. Only variants with a real "compare at" price in Admin show. {%- endcomment -%}
+{%- comment -%} One panel per Silahis edition, then one per other product. Only variants with a real "compare at" price in Admin show. {%- endcomment -%}
+{%- assign pm_max = 0 -%}
+{%- assign pm_first = true -%}
 {%- capture sale_cards -%}
   {%- assign pm_eds = 'Diwa,Tala,Hiraya' | split: ',' -%}
   {%- assign pm_photos = 'marahuyo-packaging-diwa-basic-solo.jpg,marahuyo-packaging-tala-plus-solo.jpg,marahuyo-packaging-hiraya-premium-solo.jpg' | split: ',' -%}
+  {%- for p in collection.products -%}
+    {%- liquid
+      assign best = nil
+      assign p_img = p.featured_image
+      case p.handle
+        when 'silahis-memory-lamp', 'silahis-bamboo-desk-edition'
+          continue
+        when 'gunita-photo-magnets'
+          assign p_img = images['marahuyo-gunita-living-magnets.png'] | default: p_img
+        when 'pahina-memory-booklet'
+          assign p_img = images['marahuyo-pahina-open-fan.png'] | default: p_img
+      endcase
+      for v in p.variants
+        if v.available and v.compare_at_price > v.price
+          if best == nil or v.price < best.price
+            assign best = v
+          endif
+        endif
+      endfor
+      if best
+        assign s_cut = best.compare_at_price | minus: best.price
+        if s_cut > pm_max
+          assign pm_max = s_cut
+        endif
+        render 'mh-promo-panel', url: p.url, title: p.title, price: best.price, was: best.compare_at_price, image: p_img
+      endif
+    -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture lamp_cards -%}
   {%- for ed in pm_eds -%}
     {%- liquid
       assign best = nil
@@ -83,55 +87,90 @@
           endif
         endif
       endfor
-    -%}
-    {%- if best -%}
-      {%- liquid
+      if best
+        assign s_cut = best.compare_at_price | minus: best.price
+        if s_cut > pm_max
+          assign pm_max = s_cut
+        endif
         assign s_file = pm_photos[forloop.index0]
         assign s_img = images[s_file] | default: pm_sil.featured_image
-        assign s_save = best.compare_at_price | minus: best.price | money_without_trailing_zeros
         assign ed_down = ed | downcase
         assign s_name = 'mh.promos.edition' | t: name: ed
-      -%}
-      <li class="mh-pm__card"><a href="{{ pm_sil.url }}?view=customize&edition={{ ed_down }}">
-        <span class="mh-pm__photo">{%- if s_img -%}{{ s_img | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', widths: '320,560,800', sizes: '(min-width: 64rem) 24rem, 90vw' }}{%- endif -%}<i>{{ 'mh.promos.save' | t: amount: s_save }}</i></span>
-        <span class="mh-pm__info"><b>{{ pm_sil.title | escape }}</b><small>{{ s_name }}</small>
-        <span class="mh-pm__price"><strong>{{ best.price | money_without_trailing_zeros }}</strong> <s>{{ best.compare_at_price | money_without_trailing_zeros }}</s><em>{{ 'mh.promos.personalize' | t }}</em></span></span>
-      </a></li>
-    {%- endif -%}
-  {%- endfor -%}
-  {%- for p in collection.products -%}
-    {%- if p.handle == 'silahis-memory-lamp' -%}{%- continue -%}{%- endif -%}
-    {%- liquid
-      assign best = nil
-      for v in p.variants
-        if v.available and v.compare_at_price > v.price
-          if best == nil or v.price < best.price
-            assign best = v
-          endif
-        endif
-      endfor
+        assign s_url = pm_sil.url | append: '?view=customize&edition=' | append: ed_down
+        render 'mh-promo-panel', url: s_url, title: pm_sil.title, note: s_name, price: best.price, was: best.compare_at_price, image: s_img, open: pm_first
+        assign pm_first = false
+      endif
     -%}
-    {%- if best -%}
-      {%- assign s_save = best.compare_at_price | minus: best.price | money_without_trailing_zeros -%}
-      <li class="mh-pm__card"><a href="{{ p.url }}">
-        <span class="mh-pm__photo">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', widths: '320,560,800', sizes: '(min-width: 64rem) 24rem, 90vw' }}{%- endif -%}<i>{{ 'mh.promos.save' | t: amount: s_save }}</i></span>
-        <span class="mh-pm__info"><b>{{ p.title | escape }}</b>
-        <span class="mh-pm__price"><strong>{{ best.price | money_without_trailing_zeros }}</strong> <s>{{ best.compare_at_price | money_without_trailing_zeros }}</s><em>{{ 'mh.promos.personalize' | t }}</em></span></span>
-      </a></li>
-    {%- endif -%}
   {%- endfor -%}
 {%- endcapture -%}
-{%- if sale_cards contains 'mh-pm__card' -%}
-  {% block 'container', class: 'bg-surface', padding: 'py-14 md:py-16', attributes: 'aria-labelledby="promo-sale-heading"' %}
+{%- assign sale_cards = lamp_cards | append: sale_cards -%}
+{%- assign pm_max_money = pm_max | money_without_trailing_zeros -%}
+
+{{ 'mh-promos.css' | asset_url | stylesheet_tag }}
+{% block 'container', class: 'mh-room scheme-night', padding: '', attributes: 'data-mh-room data-lit aria-labelledby="promos-heading"' %}
+  <div class="mh-room__photo" aria-hidden="true">
+    {%- assign room_img = images['marahuyo-hero-mom-son-lamp.png'] -%}
+    {%- if room_img -%}{{ room_img | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', alt: '', widths: '800,1200,1800', sizes: '(min-width: 64rem) 75vw, 150vw' }}{%- endif -%}
+    <span class="mh-room__glow"></span>
+    <span class="mh-room__dark"></span>
+  </div>
+  <canvas class="mh-room__embers" aria-hidden="true"></canvas>
+  <div class="mh-room__copy">
+    <h1 id="promos-heading" class="mh-room__title">
+      {%- if pm_max > 0 -%}
+        <span>{{ 'mh.promos.up_to' | t }}</span> <b>{{ pm_max_money }}</b> <span>{{ 'mh.promos.off_word' | t }}</span>
+      {%- else -%}<b>{{ 'mh.promos.title' | t }}</b>{%- endif -%}
+    </h1>
+    <p class="mh-room__say"><span class="is-off">{{ 'mh.promos.room_dark' | t }}</span><span class="is-on">{{ 'mh.promos.room_lit' | t }}</span></p>
+    <a class="mh-room__go" href="{% if pm_max > 0 %}#promo-sale{% else %}#promo-gifts{% endif %}">{{ 'mh.promos.room_cta' | t }}</a>
+  </div>
+  <button type="button" class="mh-room__cord" data-mh-cord aria-pressed="true" aria-label="{{ 'mh.promos.cord' | t | escape }}" hidden><i></i><span aria-hidden="true">{{ 'mh.promos.cord_hint' | t }}</span></button>
+{% endblock %}
+
+{%- if pm_max > 0 -%}
+  {% block 'container', class: 'mh-deals bg-surface', padding: 'py-14 md:py-20', attributes: 'id="promo-sale" aria-labelledby="promo-sale-heading"' %}
     <div class="mx-auto w-full max-w-page px-margin">
       <div class="mh-pm__sec">
-        {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight md:text-5xl', attributes: 'id="promo-sale-heading"' %}{{ 'mh.promos.sale_heading' | t }}{% endblock %}
+        {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight md:text-6xl', attributes: 'id="promo-sale-heading"' %}{{ 'mh.promos.sale_heading' | t }}{% endblock %}
         {% block 'text', class: 'text-on-surface-secondary' %}{{ 'mh.promos.sale_sub' | t }}{% endblock %}
       </div>
-      <ul role="list" class="mh-pm__grid">{{ sale_cards }}</ul>
+      <ul role="list" class="mh-deals__row" data-mh-deals>{{ sale_cards }}</ul>
     </div>
   {% endblock %}
 {%- endif -%}
+
+{% block 'container', class: 'mh-pm scheme-night relative overflow-hidden', padding: '', attributes: 'id="promo-gifts" aria-labelledby="promo-gifts-heading"' %}
+  <div class="mh-pm__head">
+    {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight text-gilt md:text-6xl', attributes: 'id="promo-gifts-heading"' %}{{ 'mh.promos.gifts_heading' | t }}{% endblock %}
+  </div>
+  <div class="mh-pm__line" data-mh-tags>
+    <svg class="mh-pm__cord" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q600 74 1200 6" fill="none" stroke="#C5A059" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <ul role="list" aria-label="{{ 'mh.promos.tags_label' | t | escape }}">
+      <li class="mh-pm__tag"><a href="{{ pm_all }}">
+        {%- if images['marahuyo-addons-hero.png'] -%}{{ images['marahuyo-addons-hero.png'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', widths: '260,500', sizes: '16rem' }}{%- endif -%}
+        <strong>{{ 'mh.promos.ship_big' | t }}</strong><b>{{ 'mh.promos.ship_title' | t }}</b><span>{{ 'mh.promos.ship_body' | t }}</span><em>{{ 'mh.promos.ship_cta' | t }}</em>
+      </a></li>
+      {%- if show_hiraya -%}
+        <li class="mh-pm__tag mh-pm__tag--gold"><a href="{{ routes.collections_url }}#edition-overview">
+        {%- if images['marahuyo-packaging-hiraya-premium-solo.jpg'] -%}{{ images['marahuyo-packaging-hiraya-premium-solo.jpg'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', widths: '260,500', sizes: '16rem' }}{%- endif -%}
+          <strong>{{ 'mh.promos.hiraya_big' | t: amount: hira_step }}</strong><b>{{ 'mh.promos.hiraya_title' | t }}</b><span>{{ 'mh.promos.hiraya_body' | t }}</span><em>{{ 'mh.promos.hiraya_cta' | t }}</em>
+        </a></li>
+      {%- endif -%}
+      <li class="mh-pm__tag">{% if voucher_url != blank %}<a href="{{ voucher_url }}">{% else %}<div>{% endif %}
+        {%- if images['marahuyo-unbox-5-glowing.png'] -%}{{ images['marahuyo-unbox-5-glowing.png'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', widths: '260,500', sizes: '16rem' }}{%- endif -%}
+        <strong>{{ peso99 }}</strong><b>{{ 'mh.promos.voucher_title' | t }}</b><span>{{ 'mh.promos.voucher_body' | t }}</span>
+        {%- if voucher_url != blank -%}<em>{{ 'mh.promos.voucher_cta' | t }}</em></a>{%- else -%}</div>{%- endif -%}
+      </li>
+      {%- if small_min -%}
+        {%- assign small_money = small_min | money_without_trailing_zeros -%}
+        <li class="mh-pm__tag mh-pm__tag--wood"><a href="#promo-extras">
+        {%- if images['marahuyo-addon-scented-card.png'] -%}{{ images['marahuyo-addon-scented-card.png'] | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', widths: '260,500', sizes: '16rem' }}{%- endif -%}
+          <strong>{{ 'mh.promos.small_big' | t: price: small_money }}</strong><b>{{ 'mh.promos.small_title' | t }}</b><span>{{ 'mh.promos.small_body' | t }}</span><em>{{ 'mh.promos.small_cta' | t }}</em>
+        </a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+{% endblock %}
 
 {%- if small_min -%}
   {% block 'container', class: 'bg-surface-secondary', padding: 'py-14 md:py-16', attributes: 'id="promo-extras" aria-labelledby="promo-extras-heading"' %}

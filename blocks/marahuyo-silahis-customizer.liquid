@@ -56,22 +56,20 @@
   assign bamboo_product = all_products['silahis-bamboo-memory-lamp']
   comment
     Dec 2026: Bamboo and Hardwood merged into one Silahis product whose second option is Base (Bamboo / Hardwood).
-    When the old Bamboo product is unavailable, both studio collections read the merged product and the variant is picked by base.
+    The merged product always wins: a leftover Bamboo product with no variants would leave the price at the hardwood price.
   endcomment
   assign base_merged = false
-  if bamboo_product.id == nil or bamboo_product.available == false
-    for v in hardwood_product.variants
-      if v.option2 == 'Bamboo'
-        assign base_merged = true
-        break
-      endif
-    endfor
-    if base_merged
-      assign bamboo_product = hardwood_product
+  for v in hardwood_product.variants
+    if v.option2 == 'Bamboo'
+      assign base_merged = true
+      break
     endif
+  endfor
+  if base_merged
+    assign bamboo_product = hardwood_product
   endif
   assign has_bamboo = false
-  if bamboo_product.id != nil and bamboo_product.available
+  if bamboo_product.id != nil and bamboo_product.available and bamboo_product.variants.size > 0
     assign has_bamboo = true
   endif
   assign start_collection = 'hardwood'
@@ -422,7 +420,7 @@
   .mh-art-svg .a-fill { fill: var(--lt); }
   .mh-art-svg .a-halo { fill: var(--lt); opacity: .22; filter: blur(6px); }
   .mh-art-svg .a-ledline { stroke: var(--lt); stroke-width: 1.5; filter: drop-shadow(0 0 2px var(--lt)); }
-  .mh-art-svg .a-eng { fill: var(--we); font-size: 11px; text-anchor: middle; font-family: var(--font-body, sans-serif); letter-spacing: .04em; opacity: .9; }
+  .mh-art-svg .a-eng { fill: var(--we); font-size: 12px; text-anchor: middle; font-family: var(--font-body, sans-serif); letter-spacing: .04em; opacity: .9; }
   .mh-art-svg .a-eng--bay { font-family: 'Noto Sans Tagalog', var(--font-heading, serif); font-size: 13px; }
   .mh-art-svg .a-eng--serif { font-family: var(--font-heading, serif); font-style: italic; font-size: 13px; }
   .mh-art-svg .a-engline { fill: none; stroke: var(--we); stroke-width: 1.4; stroke-linecap: round; opacity: .9; }
@@ -777,7 +775,7 @@
   [data-studio][data-base="round"][data-stain="espresso"] .mh-mm__base[data-k="round-espresso"] { display: block; }
   [data-studio] .mh-mm .mh-engrave { position: absolute; left: 50%; bottom: calc((25.25 + var(--ey)) * var(--mm, 1.4px)); transform: translate(-50%, 50%); max-width: calc(var(--bw) * .66 * var(--mm, 1.4px)); font-size: max(9px, calc(7 * var(--mm, 1.4px))) !important; font-weight: 600; line-height: 1.1; text-align: center; color: #4a2e18 !important; text-shadow: 0 1px 0 rgba(255,236,200,.45); right: auto; top: auto; }
   [data-studio][data-stain="espresso"] .mh-mm .mh-engrave { color: #e9d3a8 !important; }
-  [data-studio] .mh-mm__scale { position: absolute; z-index: 4; right: 10px; bottom: 8px; max-width: 60%; text-align: end; padding: 3px 9px; border-radius: 9999px; background: rgba(26,15,10,.55); color: #F5EFE6; font-size: 10.5px; letter-spacing: .02em; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  [data-studio] .mh-mm__scale { position: absolute; z-index: 4; right: 10px; bottom: 8px; max-width: 60%; text-align: end; padding: 3px 9px; border-radius: 9999px; background: rgba(26,15,10,.55); color: #F5EFE6; font-size: 12px; letter-spacing: .02em; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   [data-studio][data-room="day"] .mh-mm__scale { background: rgba(252,251,247,.8); color: #2B1E16; }
   /* Option pictures: base thumbnails and wood swatches follow the chosen stain. */
   [data-studio] .mh-opt-thumbs { display: block; width: 100%; }

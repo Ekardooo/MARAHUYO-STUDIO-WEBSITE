@@ -69,7 +69,7 @@
 .mh-3t__cap {
   position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px);
   padding: 3px 9px; border-radius: 999px; background: rgba(20,12,8,.7); color: #FCFBF7;
-  font-size: 10.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
 .mh-3t__swap { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: zoom-in; }
@@ -78,14 +78,14 @@
 
 /* Copy */
 .mh-3t__copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.mh-3t__kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--kick); }
+.mh-3t__kicker { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--kick); }
 .mh-3t__tagline { margin: 0 0 6px; font-family: var(--font-heading, "Cormorant Garamond", serif); font-style: italic; font-weight: 500; font-size: clamp(1.55rem, 6.2vw, 3rem); line-height: 1.08; color: var(--ink); text-wrap: balance; }
 .mh-3t__purpose { margin: 0 0 10px; max-width: 46ch; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .mh-3t__fns { display: none; margin: 0 0 10px; padding: 0; list-style: none; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; }
 .mh-3t__fns li { display: inline-flex; align-items: center; gap: 6px; }
 .mh-3t__dot { width: 5px; height: 5px; border-radius: 50%; background: #C9A45C; flex: none; }
 .mh-3t__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 0 0 12px; padding: 0; list-style: none; }
-.mh-3t__chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--pill); font-size: 11px; font-weight: 500; line-height: 1.2; }
+.mh-3t__chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--pill); font-size: 12px; font-weight: 500; line-height: 1.2; }
 .mh-3t__cta-row { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
 .mh-3t__cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 340px; height: 46px; padding: 0 24px;
@@ -135,7 +135,7 @@
   .mh-3t__media { grid-template-columns: 1.3fr .85fr; grid-template-rows: 1fr 1fr; height: clamp(300px, 46dvh, 440px); }
   .mh-3t__photo, .mh-3t__photo.is-main { aspect-ratio: auto; height: 100%; }
   .mh-3t__photo.is-main { grid-column: 1; grid-row: 1 / 3; }
-  .mh-3t__photo:not(.is-main) .mh-3t__cap { font-size: 10px; }
+  .mh-3t__photo:not(.is-main) .mh-3t__cap { font-size: 12px; }
 }
 
 /* Desktop: the whole band fits one screen */

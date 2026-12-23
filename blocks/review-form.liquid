@@ -45,12 +45,12 @@
         <label class="flex flex-col gap-2"><span class="{{ lbl }}">{{ 'mh.reviews.keepsake' | t }}</span>
           <select class="{{ field }} cursor-pointer" name="contact[Keepsake]" required>
             <option value="Silahis Memory Lamp">{{ 'mh.reviews.opt_silahis' | t }}</option>
-            <option value="Gunita Living Memory Magnets">{{ 'mh.reviews.opt_gunita' | t }}</option>
+            <option value="Gunita: Living Memories">{{ 'mh.reviews.opt_gunita' | t }}</option>
             <option value="Pahina Memory Booklet">{{ 'mh.reviews.opt_pahina' | t }}</option>
             <option value="Add-on">{{ 'mh.reviews.opt_addon' | t }}</option>
           </select>
         </label>
-        <label class="flex flex-col gap-2"><span class="{{ lbl }}">{{ 'mh.reviews.occasion' | t }}</span><input class="{{ field }}" type="text" name="contact[Occasion]" placeholder="{{ 'mh.reviews.occasion_ph' | t | escape }}"></label>
+        <label class="flex flex-col gap-2"><span class="{{ lbl }}">{{ 'mh.reviews.occasion' | t }}</span><input class="{{ field }}" type="text" name="contact[Occasion]" placeholder="{{ 'mh.reviews.occasion_ph' | t }}"></label>
       </div>
       <label class="flex flex-col gap-2"><span class="{{ lbl }}">{{ 'mh.reviews.story' | t }}</span><textarea class="{{ field }} min-h-32 resize-y" name="contact[body]" placeholder="{{ 'mh.reviews.story_ph' | t | escape }}" required></textarea></label>
       <button type="submit" class="group inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-7 font-semibold text-[#F8F4EE] hover:bg-[#3C2A1F] motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color]">

@@ -21,7 +21,8 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign mh_meta_fallback = 'general.meta_description' | t
+  assign og_description = page_description | default: shop.description | default: mh_meta_fallback
 
   assign og_image = page_image
   assign og_image_alt = nil
@@ -90,7 +91,8 @@
   >
 {%- endif -%}
 
-{%- if request.page_type == 'product' -%}
+{%- comment -%} A keepsake that is not on sale yet publishes no price to search engines. {%- endcomment -%}
+{%- if request.page_type == 'product' and product.handle != 'silahis-bamboo-desk-edition' -%}
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>

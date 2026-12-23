@@ -13,11 +13,10 @@
   <body class="flex min-h-svh flex-col bg-surface font-body text-on-surface antialiased">
     {% render 'skip-link' %}
     {%- comment -%} Branded espresso band above the redemption card: logo linking home plus the brand line. {%- endcomment -%}
-    {%- assign brand_logo = images['marahuyo-logo-sunburst-gold.webp'] -%}
     {% block 'container', tag: 'header', class: 'scheme-night relative flex flex-col items-center gap-2 border-b border-gilt/40 px-margin py-6 text-center' %}
       {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
       <a href="{{ routes.root_url }}" class="inline-flex focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" aria-label="{{ shop.name | escape }}">
-        {%- if brand_logo -%}{{ brand_logo | image_url: width: 400 | image_tag: class: 'h-16 w-auto', alt: shop.name }}{%- else -%}<span class="font-heading text-3xl">{{ shop.name }}</span>{%- endif -%}
+        {% render 'mh-logo', class: 'h-16 w-auto' %}
       </a>
       {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh_gift.received_eyebrow' | t -}}{% endblock %}
       {% block 'text', class: 'font-heading text-2xl italic text-on-night-secondary' %}{{- 'mh_gift.card_line' | t -}}{% endblock %}

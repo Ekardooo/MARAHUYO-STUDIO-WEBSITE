@@ -1,3 +1,19 @@
+{%- comment -%}
+  Not on sale yet: the Silahis Bamboo Scroll (desk edition), and any product tagged coming-soon, shows the
+  launch-signup page instead of a price and Add to cart. To open it for orders, remove the tag and the handle here
+  and in snippets/mh-catalog.liquid and snippets/mh-pdp-flow.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign not_yet = false
+  if product.tags contains 'coming-soon' or product.handle == 'silahis-bamboo-desk-edition'
+    assign not_yet = true
+  endif
+-%}
+{%- if not_yet -%}
+{% block 'container', class: 'w-full' %}
+{% render 'mh-soon-page', product: product %}
+{% endblock %}
+{%- else -%}
 {% block 'container', class: 'w-full max-w-page mx-auto px-margin pt-8 md:pt-12' %}
   {%- assign product_title = product.title -%}
   {%- if product_title == blank -%}
@@ -186,19 +202,37 @@
           <input type="hidden" name="id" value="{{ current_variant.id }}">
 
           {%- comment -%} Personalisation notes travel with the line item as properties; s-product-form forwards text properties only. {%- endcomment -%}
+          {%- liquid
+            comment
+              Only products we personalize ask for details: engraved pieces ask for the text and notes, photo pieces ask
+              for notes. Gift bags, adapters, plain bases and services show neither.
+            endcomment
+            assign ask_engraving = false
+            assign ask_notes = false
+            if product.handle contains 'engraved' or product.handle contains 'himig' or product.handle contains 'lakbay' or product.handle contains 'tanda'
+              assign ask_engraving = true
+              assign ask_notes = true
+            elsif product.handle contains 'photo' or product.handle contains 'polaroid'
+              assign ask_notes = true
+            endif
+          -%}
+          {%- if ask_notes -%}
           <fieldset class="mt-6 mb-6 flex flex-col gap-4 rounded-[20px] border border-gilt/50 bg-surface-secondary p-5">
             <legend class="sr-only">{{ 'product.pdp.personalize_heading' | t }}</legend>
             {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight', attributes: 'aria-hidden="true"' %}{{- 'product.pdp.personalize_heading' | t -}}{% endblock %}
+            {%- if ask_engraving -%}
             <div class="flex flex-col gap-1.5">
               <label for="pdp-engraving-{{ product.id }}" class="text-sm font-medium">{{ 'product.pdp.engraving_label' | t }}</label>
               <input id="pdp-engraving-{{ product.id }}" type="text" name="properties[Engraving]" maxlength="60" placeholder="{{ 'product.pdp.engraving_placeholder' | t | escape }}" class="h-11 rounded-input border border-border bg-surface px-4 text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
             </div>
+            {%- endif -%}
             <div class="flex flex-col gap-1.5">
-              <label for="pdp-notes-{{ product.id }}" class="text-sm font-medium">{{ 'product.pdp.notes_label' | t }}</label>
-              <textarea id="pdp-notes-{{ product.id }}" name="properties[Photo & engraving notes]" rows="3" placeholder="{{ 'product.pdp.notes_placeholder' | t | escape }}" class="rounded-input border border-border bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"></textarea>
+              <label for="pdp-notes-{{ product.id }}" class="text-sm font-medium">{% if ask_engraving %}{{ 'product.pdp.notes_label' | t }}{% else %}{{ 'product.pdp.photo_notes_label' | t }}{% endif %}</label>
+              <textarea id="pdp-notes-{{ product.id }}" name="properties[Photo & engraving notes]" rows="3" placeholder="{% if ask_engraving %}{{ 'product.pdp.notes_placeholder' | t | escape }}{% else %}{{ 'product.pdp.photo_notes_placeholder' | t | escape }}{% endif %}" class="rounded-input border border-border bg-surface px-4 py-3 text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"></textarea>
             </div>
-            {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'product.pdp.personalize_hint' | t -}}{% endblock %}
+            {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{%- if ask_engraving -%}{{- 'product.pdp.personalize_hint' | t -}}{%- else -%}{{- 'product.pdp.photo_hint' | t -}}{%- endif -%}{% endblock %}
           </fieldset>
+          {%- endif -%}
 
           <div class="flex items-center gap-4 mb-6">
             <div class="shrink-0">
@@ -256,6 +290,7 @@
             </div>
           </details>
         {% endif %}
+        {%- if product.handle contains 'engraved' or product.handle contains 'himig' or product.handle contains 'lakbay' -%}
         <details class="group border-b border-gilt/50">
           <summary class="flex min-h-touch-target cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
             {% block 'text', tag: 'h3', class: 'font-heading text-xl' %}{{- 'product.pdp.tab_proof' | t -}}{% endblock %}
@@ -263,6 +298,7 @@
           </summary>
           <div class="pb-5">{% block 'text', variant: 'sm', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'product.pdp.tab_proof_body' | t -}}{% endblock %}</div>
         </details>
+        {%- endif -%}
         <details class="group border-b border-gilt/50">
           <summary class="flex min-h-touch-target cursor-pointer list-none items-center justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
             {% block 'text', tag: 'h3', class: 'font-heading text-xl' %}{{- 'product.pdp.tab_shipping' | t -}}{% endblock %}
@@ -282,4 +318,5 @@
 {%- comment -%} Shared landing flow: ordering & delivery, details, reviews, more like this, add-ons (snippets/mh-pdp-flow). {%- endcomment -%}
 {%- if product -%}
   {% render 'mh-pdp-flow', product: product %}
+{%- endif -%}
 {%- endif -%}

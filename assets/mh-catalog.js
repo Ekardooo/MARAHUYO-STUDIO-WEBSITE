@@ -1,7 +1,7 @@
 // <mh-catalog>: filter (category, edition, price, availability), sort and grid density for a product grid.
 // Desktop/tablet controls and the phone bottom sheet share one state. Density is saved per screen size
 // (phone / tablet / desktop) in localStorage under "mh-grid-density".
-const PRICE = { p1: [0, 10000], p2: [10000, 70000], p3: [70000, 130000], p4: [130000, Infinity] };
+const PRICE = { p1: [0, 10000], p2: [10000, 70000], p3: [70000, 160000], p4: [160000, Infinity] };
 
 if (!customElements.get('mh-catalog')) {
   customElements.define('mh-catalog', class extends HTMLElement {

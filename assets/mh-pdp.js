@@ -29,7 +29,8 @@ if (!customElements.get('mh-pdp')) {
       const fmt = (d, opts) => new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC' }, opts)).format(d);
       const n = (k) => Number(box.dataset[k]);
       const madeMax = addBiz(today, n('makeMax'));
-      const arriveMin = addDays(addBiz(today, n('makeMin')), n('shipMin'));
+      // Both ends of the arrival window count from the finish date, so it can never start before the piece is made.
+      const arriveMin = addDays(madeMax, n('shipMin'));
       const arriveMax = addDays(madeMax, n('shipMax'));
       const short = { month: 'short', day: 'numeric' };
       const set = (sel, txt) => { const el = box.querySelector(sel); if (el) el.textContent = txt; };
