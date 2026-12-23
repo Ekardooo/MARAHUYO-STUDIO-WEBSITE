@@ -1,0 +1,37 @@
+{% doc %}
+  Crossed-out "before" price, shown right after a current price. It reads Shopify's own Compare-at price
+  (Products > product > Pricing), so it appears once a real compare-at price is filled in and disappears when
+  it is cleared. Prints nothing when there is no higher compare-at price. Styles: assets/mh-refresh.css.
+
+  @param {product} product - The product the current price belongs to.
+  @param {number} [price] - The current price shown, in cents. Defaults to product.price_min.
+  @param {string} [match] - Only look at variants whose title contains this word, e.g. "tala".
+  @param {boolean} [save] - Also show a small "₱500 off" badge.
+
+  @example
+  {% render 'mh-was', product: product, price: product.price_min, save: true %}
+{% enddoc %}
+{%- liquid
+  assign now_price = price | default: product.price_min
+  assign was_price = 0
+  for v in product.variants
+    if match != blank
+      assign v_title = v.title | downcase
+      unless v_title contains match
+        continue
+      endunless
+    endif
+    if v.price == now_price and v.compare_at_price != blank
+      if v.compare_at_price > now_price
+        if was_price == 0 or v.compare_at_price < was_price
+          assign was_price = v.compare_at_price
+        endif
+      endif
+    endif
+  endfor
+-%}
+{%- if was_price > 0 -%}
+  {%- assign was_off = was_price | minus: now_price | money_without_trailing_zeros -%}
+  <s class="mh-was"><span class="sr-only">{{ 'mh.sale.was' | t }} </span>{{ was_price | money_without_trailing_zeros }}</s>
+  {%- if save %}<span class="mh-save">{{ 'mh.sale.off' | t: amount: was_off }}</span>{% endif -%}
+{%- endif -%}

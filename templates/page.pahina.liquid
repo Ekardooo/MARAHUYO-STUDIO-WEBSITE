@@ -54,6 +54,7 @@
       {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{- 'mh.pahina.intro' | t -}}{% endblock %}
       <p class="mh-kp-price" data-price>
         {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.pahina.from_price' | t: price: price_diwa }}{% endblock %}
+        {% render 'mh-was', product: pahina_p, price: min_diwa, save: true %}
         <span class="text-gilt" aria-hidden="true">•</span>
         {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{- 'mh.common.free_shipping' | t -}}{% endblock %}
       </p>
@@ -145,4 +146,4 @@
 
 {%- comment -%} Pinned Personalize My Order bar on phones and tablets (shared snippet). {%- endcomment -%}
 {%- assign pah_name = 'mh.pahina.sticky_name' | t -%}
-{% render 'mh-sticky-cta', name: pah_name, price: price_diwa, url: pahina_product_url %}
+{% render 'mh-sticky-cta', name: pah_name, price: price_diwa, url: pahina_product_url, product: pahina_p, cents: min_diwa %}

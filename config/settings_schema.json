@@ -114,18 +114,6 @@
       },
       {
         "type": "color",
-        "id": "announcement_bg",
-        "label": "t:settings.announcement_bg",
-        "default": "#C9A45C"
-      },
-      {
-        "type": "color",
-        "id": "announcement_text",
-        "label": "t:settings.announcement_text",
-        "default": "#170F0A"
-      },
-      {
-        "type": "color",
         "id": "color_deep",
         "label": "t:settings.color_deep",
         "default": "#1F150F"

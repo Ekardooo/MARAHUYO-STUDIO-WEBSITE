@@ -25,8 +25,6 @@
     "glow_tanglaw": "#F5F9FF",
     "show_filigree": true,
     "filigree_size": "md",
-    "filigree_opacity": 0.8,
-    "announcement_bg": "#C5A059",
-    "announcement_text": "#2B1E16"
+    "filigree_opacity": 0.8
   }
 }

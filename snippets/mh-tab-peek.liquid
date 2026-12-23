@@ -1,0 +1,88 @@
+{%- comment -%}
+  Small preview card for the keepsake, add-ons and promos tabs (laptops with a mouse only). One card glides under the
+  tab the shopper points at; assets/mh-tabs.js moves it. The tab itself still opens its page, so phones, keyboards
+  and shoppers without JavaScript lose nothing. Prices are read live. Copy: header.mega.* and header.peek.*
+{%- endcomment -%}
+{%- liquid
+  assign pk_sil = all_products['silahis-memory-lamp']
+  assign pk_gun = all_products['gunita-photo-magnets']
+  assign pk_pah = all_products['pahina-memory-booklet']
+  assign pk_add = collections['keepsake-add-ons']
+  assign pk_add_min = nil
+  for p in pk_add.products
+    if pk_add_min == nil or p.price_min < pk_add_min
+      assign pk_add_min = p.price_min
+    endif
+  endfor
+  assign pk_kinds = 'silahis,gunita,pahina,addons,promos' | split: ','
+-%}
+<div class="mh-peek" data-mh-peek inert>
+  <div class="mh-peek__card">
+    {%- for k in pk_kinds -%}
+      {%- liquid
+        assign k_price = nil
+        assign k_url2 = nil
+        case k
+          when 'silahis'
+            assign k_url = pk_sil.url
+            assign k_img = images['marahuyo-silahis-couple-lamp.png']
+            assign k_price = pk_sil.price_min
+            assign w_prod = pk_sil
+            assign k_title = 'header.mega.sil_title' | t
+            assign k_note = 'header.peek.sil' | t
+            assign k_cta = 'header.peek.sil_cta' | t
+            assign k_url2 = pk_sil.url | append: '?view=customize'
+          when 'gunita'
+            assign k_url = pk_gun.url
+            assign k_img = images['marahuyo-gunita-phone-scan.png']
+            assign k_price = pk_gun.price_min
+            assign w_prod = pk_gun
+            assign k_title = 'header.mega.gun_title' | t
+            assign k_note = 'header.peek.gun' | t
+            assign k_cta = 'header.peek.gun_cta' | t
+            assign k_url2 = pk_gun.url | append: '?view=gunita-studio'
+          when 'pahina'
+            assign k_url = pages['pahina-memory-booklet'].url | default: pk_pah.url
+            assign k_img = images['marahuyo-pahina-open-fan.png']
+            assign k_price = pk_pah.price_min
+            assign w_prod = pk_pah
+            assign k_title = 'header.mega.pah_title' | t
+            assign k_note = 'header.peek.pah' | t
+            assign k_cta = 'header.peek.pah_cta' | t
+            assign k_url2 = pk_pah.url
+          when 'addons'
+            assign k_url = pk_add.url
+            assign k_img = images['marahuyo-addons-hero.png']
+            assign k_price = pk_add_min
+            assign w_prod = nil
+            assign k_title = 'header.mega.add_title' | t
+            assign k_note = 'header.peek.add' | t
+            assign k_cta = 'header.peek.add_cta' | t
+            assign k_url2 = pk_add.url
+          when 'promos'
+            assign k_url = routes.all_products_collection_url | append: '?view=promos'
+            assign k_img = images['marahuyo-pack-3tier-editions.jpg']
+            assign k_title = 'header.peek.promo_title' | t
+            assign k_note = 'header.peek.promo' | t
+            assign k_cta = 'header.peek.promo_cta' | t
+            assign k_url2 = k_url
+        endcase
+      -%}
+      {%- if k_url != blank -%}
+        <div class="mh-peek__pane mh-peek__pane--{{ k }}" data-peek-pane="{{ k }}">
+          <a class="mh-peek__photo" href="{{ k_url }}" tabindex="-1">
+            {%- if k_img -%}{{ k_img | image_url: width: 640 | image_tag: loading: 'lazy', alt: '', widths: '320,480,640', sizes: '20rem' }}{%- endif -%}
+          </a>
+          <div class="mh-peek__text">
+            <p class="mh-peek__title">{{ k_title }}</p>
+            <p class="mh-peek__note">{{ k_note }}</p>
+            <p class="mh-peek__row">
+              {%- if k_price -%}{%- assign k_money = k_price | money_without_trailing_zeros -%}<span>{{ 'header.mega.from' | t: price: k_money }}{% if w_prod %} {% render 'mh-was', product: w_prod, price: k_price %}{% endif %}</span>{%- endif -%}
+              <a class="mh-peek__cta" href="{{ k_url2 }}" tabindex="-1">{{ k_cta }}</a>
+            </p>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>

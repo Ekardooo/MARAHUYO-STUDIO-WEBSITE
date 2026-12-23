@@ -33,6 +33,7 @@
       {% block 'text', class: 'max-w-xl leading-relaxed text-on-night-secondary' %}{{ 'mh.sil.tagline' | t }}{% endblock %}
       <p class="mh-kp-price" data-price>
         {% block 'text', tag: 'span', class: 'font-heading text-2xl text-gilt md:text-3xl' %}{{ 'mh.sil.from' | t: price: sil_from }}{% endblock %}
+        {% render 'mh-was', product: product, save: true %}
         <span class="text-gilt" aria-hidden="true">•</span>
         {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{ 'mh.common.free_shipping' | t }}{% endblock %}
       </p>
@@ -128,4 +129,4 @@
 {% render 'mh-pdp-flow', product: product, key: 'sil', studio: studio_url %}
 
 {%- comment -%} Pinned Personalize My Order bar on phones and tablets. {%- endcomment -%}
-{% render 'mh-sticky-cta', name: product.title, price: sil_from, url: studio_url %}
+{% render 'mh-sticky-cta', name: product.title, price: sil_from, url: studio_url, product: product, cents: product.price_min %}

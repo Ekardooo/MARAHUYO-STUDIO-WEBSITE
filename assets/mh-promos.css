@@ -1,0 +1,60 @@
+/* Promos tab: offers hang from a gold cord like gift tags and swing when touched. */
+.mh-pm { padding: 2.5rem 0 3.5rem; background-image: radial-gradient(60rem 26rem at 50% 0, #4A3424, transparent 75%); }
+.mh-pm__head { padding-inline: 1.25rem; text-align: center; }
+.mh-pm__head > * { margin: 0; }
+.mh-pm .mh-pm__title { font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; margin-bottom: .6rem; }
+.mh-pm__line { position: relative; margin-top: 1.6rem; }
+.mh-pm__cord { position: absolute; inset-inline: 0; top: 0; width: 100%; height: 60px; overflow: visible; }
+.mh-pm__line ul { position: relative; display: flex; justify-content: center; gap: clamp(1rem, 2.4vw, 2.2rem); margin: 0 auto; padding: 0 1.25rem; max-width: 74rem; list-style: none; }
+.mh-pm__tag { flex: 0 1 15.5rem; transform-origin: 50% 32px; transform: rotate(var(--swing, 0deg)); will-change: transform; }
+.mh-pm__tag:is(:nth-child(1), :last-child) { padding-top: 22px; }
+.mh-pm__tag:not(:first-child, :last-child) { padding-top: 34px; }
+.mh-pm__tag > * { position: relative; display: flex; height: calc(100% - 38px); min-height: 19rem; margin-top: 38px; flex-direction: column; align-items: center; padding: 3.6rem 1.25rem 1.4rem; text-align: center; text-decoration: none; color: #2B1E16; background: #F5EFE6; clip-path: polygon(26% 0, 74% 0, 100% 15%, 100% 100%, 0 100%, 0 15%); }
+.mh-pm__tag { position: relative; }
+.mh-pm__tag::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 28px; width: 1.5px; height: 60px; background: #C5A059; }
+.mh-pm__tag:not(:first-child, :last-child)::before { top: 39px; height: 62px; }
+.mh-pm__tag > *::before { content: ""; position: absolute; top: 1.1rem; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border: 3px solid #C5A059; border-radius: 50%; background: #2B1E16; }
+.mh-pm__tag strong { font-family: var(--font-heading); font-size: clamp(2.3rem, 3.4vw, 3.1rem); font-weight: 600; line-height: 1; white-space: nowrap; }
+.mh-pm__tag b { margin-top: .35rem; font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
+.mh-pm__tag span { margin-top: .7rem; font-size: .88rem; line-height: 1.5; }
+.mh-pm__tag em { margin-top: auto; padding-top: .9rem; font-size: .88rem; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.mh-pm__tag--gold > * { background: linear-gradient(160deg, #E8CF94, #C5A059); }
+.mh-pm__tag--gold > *::before { border-color: #2B1E16; }
+.mh-pm__tag--wood > * { color: #F8F4EE; background: #6E3F28; }
+.mh-pm__tag a:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+
+.mh-pm__sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.5rem; margin-bottom: 1.6rem; }
+.mh-pm__sec > * { margin: 0; }
+.mh-pm__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.mh-pm__grid--small { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.mh-pm__grid--small > li { width: calc(25% - .75rem); }
+.mh-pm__card a { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid #E3D6C2; border-radius: 18px; background: #FFFDF9; color: #2B1E16; text-decoration: none; }
+.mh-pm__photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EFE6D8; }
+.mh-pm__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.mh-pm__card a:hover img { transform: scale(1.05); }
+.mh-pm__photo i { position: absolute; top: .8rem; left: .8rem; border-radius: 99px; background: #2B1E16; padding: .35rem .8rem; font-size: .82rem; font-style: normal; font-weight: 600; color: #E8CF94; }
+.mh-pm__info { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.1rem 1.1rem; }
+.mh-pm__info b { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+.mh-pm__info small { margin-top: .2rem; font-size: .88rem; color: #5C4A3E; }
+.mh-pm__price { display: flex; align-items: baseline; gap: .5rem; margin-top: auto; padding-top: .8rem; }
+.mh-pm__price strong { font-size: 1.15rem; }
+.mh-pm__price s { font-size: .9rem; color: #6B5848; }
+.mh-pm__price em { margin-inline-start: auto; font-size: .88rem; font-style: normal; font-weight: 600; color: #8A5A2B; text-decoration: underline; text-underline-offset: 4px; }
+.mh-pm__grid--small b { font-size: 1.05rem; }
+.mh-pm__more { margin: 1.6rem 0 0; text-align: center; }
+.mh-pm__more a { font-weight: 600; color: #8A5A2B; text-underline-offset: 4px; }
+@media (max-width: 63.99rem) {
+  .mh-pm { padding-top: 1.75rem; }
+  .mh-pm__line ul { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 1rem; }
+  .mh-pm__line ul::-webkit-scrollbar { display: none; }
+  .mh-pm__tag { flex: 0 0 13.5rem; scroll-snap-align: center; padding-top: 14px !important; }
+  .mh-pm__tag::before { top: 8px !important; height: 72px; }
+  .mh-pm__cord { height: 24px; }
+  .mh-pm__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .mh-pm__grid--small > li { width: calc(50% - .375rem); }
+  .mh-pm__info { padding: .8rem; }
+}
+@media (max-width: 40rem) {
+  .mh-pm__grid:not(.mh-pm__grid--small) { grid-template-columns: minmax(0, 1fr); }
+  .mh-pm__info b { font-size: 1.1rem; }
+}
