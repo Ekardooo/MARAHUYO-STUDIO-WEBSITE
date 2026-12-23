@@ -1,0 +1,26 @@
+{%- doc -%}
+  Plain, readable page for a shop policy: title, one-line summary and the text.
+  Used by templates/page.shipping-policy, page.refund-policy and page.terms.
+
+  @param {string} title - Page heading
+  @param {string} lead - One-line summary
+  @param {string} body - Policy text as HTML
+{%- enddoc -%}
+{% block 'container', class: 'w-full' %}
+<article class="mh-policy">
+  <h1>{{ title }}</h1>
+  <p class="mh-policy__lead">{{ lead }}</p>
+  {{ body }}
+</article>
+<style>
+  .mh-policy { max-width: 44rem; margin: 0 auto; padding: 40px 20px 80px; color: #2C1E16; font-size: 1rem; line-height: 1.7; }
+  .mh-policy h1 { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.05; text-wrap: balance; }
+  .mh-policy__lead { margin: 12px 0 0; padding-bottom: 24px; border-bottom: 1px solid #C9963B; font-size: 1.1rem; }
+  .mh-policy h2 { margin: 32px 0 6px; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: 1.6rem; line-height: 1.2; }
+  .mh-policy p { margin: 0 0 10px; }
+  .mh-policy ul { margin: 0 0 10px; padding-inline-start: 1.2rem; list-style: disc; }
+  .mh-policy li { margin: 6px 0; }
+  .mh-policy li::marker { color: #C9963B; }
+  .mh-policy a { color: #2C1E16; font-weight: 600; text-decoration: underline; text-decoration-color: #C9963B; text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>
+{% endblock %}

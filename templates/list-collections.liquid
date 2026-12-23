@@ -86,12 +86,13 @@
   endfor
   assign pa_d = nil
   assign pa_h = nil
+  comment
+    Pahina's slide count is fixed by edition: Diwa 6, Tala 9, Hiraya 12.
+  endcomment
   for v in pahina.variants
-    if v.title contains 'Hiraya'
-      if pa_h == nil or v.price < pa_h
-        assign pa_h = v.price
-      endif
-    elsif pa_d == nil or v.price < pa_d
+    if v.title contains 'Hiraya' and v.title contains '12 Slides'
+      assign pa_h = v.price
+    elsif v.title contains 'Diwa' and v.title contains '6 Slides'
       assign pa_d = v.price
     endif
   endfor
@@ -115,10 +116,8 @@
     endif
   endfor
   for v in pahina.variants
-    if v.title contains 'Tala'
-      if pa_t == nil or v.price < pa_t
-        assign pa_t = v.price
-      endif
+    if v.title contains 'Tala' and v.title contains '9 Slides'
+      assign pa_t = v.price
     endif
   endfor
   assign ew_tala = false
@@ -172,10 +171,6 @@
     if dir_add_min == nil or p.price_min < dir_add_min
       assign dir_add_min = p.price_min
     endif
-  endfor
-  assign dir_variants = 0
-  for p in collections.all.products
-    assign dir_variants = dir_variants | plus: p.variants.size
   endfor
   assign dir_pahina_url = pages['pahina-memory-booklet'].url | default: pahina_url
   assign dir_addons_url = addons.url | default: shop_all_url
@@ -367,7 +362,7 @@
     <a href="{{ shop_all_url }}" class="mh-dir-catalog group relative flex items-center justify-between gap-4 overflow-hidden rounded-[18px] border border-[#C5A059] bg-[#2B1E16] px-5 py-4 text-[#F8F4EE] no-underline md:px-7 lg:col-span-12">
       <span class="flex flex-col gap-0.5">
         <span class="font-heading text-2xl leading-tight text-[#D4B36E] md:text-[1.75rem]">{{ 'collections.directory.catalog_title' | t }}</span>
-        <span class="text-[12.5px] text-[#D8CFC2]">{% if dir_variants > 0 %}{{ 'collections.directory.catalog_sub' | t: count: dir_variants }}{% else %}{{ 'collections.directory.catalog_sub_plain' | t }}{% endif %}</span>
+        <span class="text-[12.5px] text-[#D8CFC2]">{{ 'collections.directory.catalog_sub_plain' | t }}</span>
       </span>
       <span class="grid size-11 shrink-0 place-items-center rounded-full border border-[#C5A059] text-[#D4B36E] motion-safe:transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true">→</span>
     </a>
@@ -507,10 +502,10 @@
         <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
         {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.pahina_body' | t -}}{% endblock %}
         {%- if pa_d != nil -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_d, match: 'diwa', save: true %}</div>
-          <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_h, match: 'hiraya', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="diwa">{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_d, match: 'diwa', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="hiraya">{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_h, match: 'hiraya', save: true %}</div>
           {%- if ew_tala -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_t, match: 'tala', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="tala">{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_t, match: 'tala', save: true %}</div>
           {%- endif -%}
         {%- endif -%}
         {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.pahina_diwa_note' | t -}}{% endblock %}

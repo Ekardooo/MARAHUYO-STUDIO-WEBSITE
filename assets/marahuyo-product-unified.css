@@ -245,11 +245,10 @@
 .mh-g5__name { font-size: 12px; font-weight: 600; line-height: 1.2; color: #2B1E16; }
 .mh-g5__mini { display: block; height: 30px; background: #D9C6A8; box-shadow: 0 0 0 1px #E8DCC8; }
 .mh-g5__mini--classic { width: 24px; border: 3px solid #fff; border-bottom-width: 8px; }
-.mh-g5__mini--mini { width: 17px; height: 28px; border: 2px solid #fff; border-bottom-width: 6px; }
-.mh-g5__mini--square { width: 26px; height: 30px; border: 3px solid #fff; border-bottom-width: 7px; }
+.mh-g5__mini--gold { width: 24px; border: 3px solid #fff; outline: 1px solid #C9963B; outline-offset: -2px; }
+.mh-g5__mini--spotify { width: 24px; border: 3px solid #fff; border-bottom-width: 9px; background-image: linear-gradient(#2C1E16, #2C1E16); background-size: 70% 2px; background-position: 50% calc(100% + 5px); background-repeat: no-repeat; background-origin: border-box; background-clip: border-box; }
 .mh-g5__mini--film { width: 24px; border: 4px solid #2B1E16; border-inline-width: 5px; background-image: linear-gradient(#D9C6A8, #D9C6A8); }
-.mh-g5__mini--wallet { width: 21px; border-radius: 3px; }
-.mh-g5__mini--arch { width: 24px; border-radius: 12px 12px 2px 2px; border: 2px solid #fff; }
+.mh-g5__mini--bleed { width: 24px; border-radius: 2px; }
 .mh-g5__wave { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; border: 1px solid #86652A; border-radius: 999px; background: #fff; color: #2B1E16; font-size: 13.5px; font-weight: 600; cursor: pointer; justify-self: start; }
 .mh-g5__wave[aria-pressed="true"] { background: #2B1E16; color: #F8F4EE; border-color: #2B1E16; }
 .mh-g5__wave:focus-visible { outline: 2px solid #86652A; outline-offset: 2px; }
@@ -261,22 +260,21 @@
 .mh-g5__prices { display: grid; gap: 4px; }
 .mh-g5__stage { display: grid; place-items: center; aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 40%, #FBF8F3, #E8DCC8); }
 .mh-g5__print { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(10px) rotate(-1.5deg); transition: opacity .45s ease, transform .55s cubic-bezier(.22,.8,.24,1); filter: drop-shadow(0 16px 22px rgb(43 30 22 / .28)); }
-.mh-g5[data-style="classic"] .mh-g5__print--classic, .mh-g5[data-style="mini"] .mh-g5__print--mini, .mh-g5[data-style="square"] .mh-g5__print--square,
-.mh-g5[data-style="film"] .mh-g5__print--film, .mh-g5[data-style="wallet"] .mh-g5__print--wallet, .mh-g5[data-style="arch"] .mh-g5__print--arch { opacity: 1; transform: rotate(-1.5deg); }
+.mh-g5[data-style="classic"] .mh-g5__print--classic, .mh-g5[data-style="gold"] .mh-g5__print--gold,
+.mh-g5[data-style="film"] .mh-g5__print--film, .mh-g5[data-style="spotify"] .mh-g5__print--spotify, .mh-g5[data-style="bleed"] .mh-g5__print--bleed { opacity: 1; transform: rotate(-1.5deg); }
 .mh-g5__photo { position: relative; display: block; overflow: hidden; background: #D9C6A8; }
 .mh-proof__stage .mh-g5__photo img { width: 100%; height: 100%; object-fit: cover; }
 .mh-g5__print--classic { width: min(44%, 230px); padding: 5% 5% 15%; padding: 10px 10px 34px; background: #fff; }
 .mh-g5__print--classic .mh-g5__photo { aspect-ratio: 1 / 1.04; }
-.mh-g5__print--mini { width: min(30%, 150px); padding: 7px 7px 24px; background: #fff; }
-.mh-g5__print--mini .mh-g5__photo { aspect-ratio: 46 / 62; }
-.mh-g5__print--square { width: min(46%, 240px); padding: 10px 10px 30px; background: #fff; }
-.mh-g5__print--square .mh-g5__photo { aspect-ratio: 1; }
+.mh-g5__print--gold { width: min(42%, 220px); padding: 16px; background: #fff; outline: 2px solid #C9963B; outline-offset: -9px; }
+.mh-g5__print--gold .mh-g5__photo { aspect-ratio: 4 / 5; }
+.mh-g5__print--spotify { width: min(42%, 220px); padding: 12px 12px 46px; background: #fff; }
+.mh-g5__print--spotify::after { content: ''; position: absolute; inset: auto 18% 16px; height: 16px; background: repeating-linear-gradient(90deg, #2C1E16 0 3px, transparent 3px 7px); clip-path: polygon(0 40%, 8% 10%, 16% 45%, 24% 0, 32% 30%, 40% 5%, 48% 40%, 56% 0, 64% 35%, 72% 10%, 80% 45%, 88% 15%, 100% 40%, 100% 60%, 88% 85%, 80% 55%, 72% 90%, 64% 65%, 56% 100%, 48% 60%, 40% 95%, 32% 70%, 24% 100%, 16% 55%, 8% 90%, 0 60%); }
+.mh-g5__print--spotify .mh-g5__photo { aspect-ratio: 1; }
 .mh-g5__print--film { width: min(40%, 210px); padding: 14px 18px; background: #2B1E16 radial-gradient(circle, #F8F4EE 0 2px, transparent 2.5px) 0 0 / 100% 14px; background-image: radial-gradient(circle at 7px 50%, #E8DCC8 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 7px) 50%, #E8DCC8 0 2.5px, transparent 3px); background-size: 100% 14px; }
 .mh-g5__print--film .mh-g5__photo { aspect-ratio: 3 / 4; }
-.mh-g5__print--wallet { width: min(34%, 180px); }
-.mh-g5__print--wallet .mh-g5__photo { aspect-ratio: 2 / 3; border-radius: 6px; }
-.mh-g5__print--arch { width: min(38%, 200px); padding: 8px; background: #fff; border-radius: 999px 999px 6px 6px; }
-.mh-g5__print--arch .mh-g5__photo { aspect-ratio: 3 / 4; border-radius: 999px 999px 3px 3px; }
+.mh-g5__print--bleed { width: min(42%, 220px); }
+.mh-g5__print--bleed .mh-g5__photo { aspect-ratio: 4 / 5; border-radius: 3px; }
 .mh-g5__play { position: absolute; inset: 50% auto auto 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 999px; background: rgb(43 30 22 / .55); backdrop-filter: blur(4px); opacity: 0; transition: opacity .3s ease; }
 .mh-g5__play::after { content: ''; position: absolute; inset: 13px 12px 13px 16px; background: #F8F4EE; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .mh-g5__vbars { position: absolute; inset-inline: 0; bottom: 8px; display: flex; justify-content: center; align-items: flex-end; gap: 3px; height: 18px; opacity: 0; transition: opacity .3s ease; }

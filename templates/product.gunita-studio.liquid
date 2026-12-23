@@ -18,7 +18,7 @@
 {%- comment -%}
   Gunita Customization Studio, opened from the Gunita showcase with ?view=gunita-studio.
   Serves Gunita: Living Memories. Edition sets the format: Diwa = glossy photo prints, Hiraya = rigid photo
-  magnets. Set of 6 or 12, Experience (WebAR / Normal, ₱50 less), one of five templates, a photo slot per piece,
+  magnets, and the number of photos (Diwa 6, Tala 9, Hiraya 12). Photo size, Experience (WebAR / Normal), one of five templates, a photo slot per piece,
   WebAR video link and Liham. Add to Cart unlocks once every piece has a photo. Everything posts natively to the
   cart with line item properties.
 {%- endcomment -%}
@@ -35,7 +35,7 @@
 {% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
 {% block 'container', padding: 'pt-3 pb-12 lg:pt-4', class: 'w-full' %}
 <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-gstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-gstudio data-scene="hiraya" data-format="{{ start_format }}" data-set="6" data-exp="webar" data-style="s0" novalidate>
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-gstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-gstudio data-scene="hiraya" data-format="{{ start_format }}" data-set="6" data-pieces="12" data-exp="webar" data-style="s0" novalidate>
   <input type="hidden" name="form_type" value="product">
   <input type="hidden" name="utf8" value="✓">
   <input type="hidden" name="id" value="{{ first_variant.id }}" data-g-variant>
@@ -149,7 +149,7 @@
         <fieldset class="mh-ck-box" data-ck-required-box>
           <legend class="sr-only">{{ 'mh.gstudio.step_photos' | t }}</legend>
           <p class="{{ legend }}" aria-hidden="true">{{ 'mh.gstudio.step_photos' | t }}</p>
-          <p class="mt-0 mb-2 text-xs text-on-surface-secondary">{{ 'mh.gstudio.photos_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-g-count>0/6</span></p>
+          <p class="mt-0 mb-2 text-xs text-on-surface-secondary">{{ 'mh.gstudio.photos_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-g-count>0/12</span></p>
           <div class="grid grid-cols-4 gap-2 sm:grid-cols-6">
             {%- for i in (1..12) -%}
               <div class="relative" data-g-slotwrap="{{ i }}">
@@ -233,8 +233,9 @@
   [data-gstudio][data-format="print"] .mh-g-tile { box-shadow: 0 3px 8px rgba(0,0,0,.28); }
   /* Print styles reshape the tiles. */
   /* Templates: s0 Classic Polaroid, s1 Minimalist Gold-Border, s2 Vintage Filmstrip, s3 Song-Bar, s4 Full-Bleed. */
-  [data-gstudio][data-set="12"] .mh-g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3%; width: min(80%, 440px); }
-  [data-gstudio][data-set="6"] .mh-g-tile:nth-child(n+7), [data-gstudio][data-set="6"] [data-g-slotwrap]:nth-child(n+7) { display: none; }
+  [data-gstudio][data-pieces="12"] .mh-g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3%; width: min(80%, 440px); }
+  [data-gstudio][data-pieces="9"] .mh-g-grid { width: min(66%, 360px); }
+  [data-gstudio][data-pieces="6"] .mh-g-tile:nth-child(n+7), [data-gstudio][data-pieces="6"] [data-g-slotwrap]:nth-child(n+7), [data-gstudio][data-pieces="9"] .mh-g-tile:nth-child(n+10), [data-gstudio][data-pieces="9"] [data-g-slotwrap]:nth-child(n+10) { display: none; }
   [data-gstudio][data-style="s1"] .mh-g-tile { padding: 7%; background: #F8F4EE; outline: 2px solid #C5A059; outline-offset: -5%; }
   [data-gstudio][data-style="s2"] .mh-g-tile { padding: 12% 5%; background: repeating-linear-gradient(90deg, #2B1E16 0 6%, #F8F4EE 6% 10%, #2B1E16 10% 14%) top / 100% 8% no-repeat, repeating-linear-gradient(90deg, #2B1E16 0 6%, #F8F4EE 6% 10%, #2B1E16 10% 14%) bottom / 100% 8% no-repeat, #2B1E16; }
   [data-gstudio][data-style="s3"] .mh-g-tile { padding: 6% 6% 30%; background: #F8F4EE linear-gradient(#2B1E16, #2B1E16) 50% 84% / 70% 3px no-repeat; }
@@ -272,7 +273,9 @@
       });
       return best;
     };
-    const setCount = () => (data.variants.some((v) => /standard|large/.test(v.t)) ? 6 : Number(checked('mh_set') || 6));
+    // Photos per edition: Diwa 6, Tala 6 + 3 extra, Hiraya 6 + 6 extra.
+    const PIECES = { diwa: 6, tala: 9, hiraya: 12 };
+    const setCount = () => PIECES[checked('mh_edition') || 'hiraya'] || 6;
     const syncSlots = () => {
       const n = setCount();
       form.querySelectorAll('[data-g-file]').forEach((el) => {
@@ -285,19 +288,20 @@
     };
 
     const update = () => {
-      const set = String(setCount());
+      const set = checked('mh_set') || '6';
+      const pieces = String(setCount());
       const exp = checked('mh_exp') || 'webar';
       const styleR = form.querySelector('input[name="mh_style"]:checked');
       const edition = checked('mh_edition') || 'hiraya';
       const format = edition === 'hiraya' ? 'magnet' : 'print';
       const formatName = format === 'magnet' ? data.fmt_magnet : data.fmt_print;
       const styleName = label('mh_style');
-      Object.assign(form.dataset, { scene: edition, format, set, exp, style: styleR ? styleR.value : 's0' });
+      Object.assign(form.dataset, { scene: edition, format, set, pieces, exp, style: styleR ? styleR.value : 's0' });
       syncSlots();
       $('[data-scene-tag]').textContent = data['scene_' + edition];
 
       const ed = edition === 'hiraya' ? 'Hiraya' : edition === 'tala' ? 'Tala' : 'Diwa';
-      const title = [ed, data.product, formatName, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
+      const title = [ed, data.product, pieces + ' ' + formatName, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
       $('[data-g-order-title]').textContent = title;
       $('[data-g-format-tag]').textContent = formatName;
       $('[data-g-prop="title"]').value = title;

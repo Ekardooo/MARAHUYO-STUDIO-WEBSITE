@@ -368,6 +368,7 @@
     {%- for pass in (1..2) -%}
       {%- for m in collections.all.products limit: 50 -%}
         {%- if m.id == pp.id -%}{%- continue -%}{%- endif -%}
+        {%- if m.tags contains 'coming-soon' or m.handle == 'silahis-bamboo-desk-edition' -%}{%- continue -%}{%- endif -%}
         {%- assign mh = m.collections | map: 'handle' | join: ',' -%}
         {%- assign is_add = false -%}
         {%- if mh contains 'keepsake-add-ons' or m.handle contains 'slide' -%}{%- assign is_add = true -%}{%- endif -%}

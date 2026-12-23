@@ -52,7 +52,7 @@
       assign best = nil
       assign p_img = p.featured_image
       case p.handle
-        when 'silahis-memory-lamp'
+        when 'silahis-memory-lamp', 'silahis-bamboo-desk-edition'
           continue
         when 'gunita-photo-magnets'
           assign p_img = images['marahuyo-gunita-living-magnets.png'] | default: p_img

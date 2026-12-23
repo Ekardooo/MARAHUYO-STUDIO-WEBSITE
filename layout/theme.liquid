@@ -435,7 +435,7 @@
                     </ul>
                   </div>
                   {%- liquid
-                    assign popular_handles = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet,silahis-bamboo-desk-edition' | split: ','
+                    assign popular_handles = 'silahis-memory-lamp,gunita-photo-magnets,pahina-memory-booklet' | split: ','
                     assign popular_index = 0
                   -%}
                   <div role="group" aria-labelledby="ps-heading-popular">
@@ -741,7 +741,17 @@
       assign footer_addons_url = collections['keepsake-add-ons'].url | default: footer_shop_url
       assign footer_story_url = pages['our-story-faq'].url | default: footer_shop_url
       assign footer_contact_url = pages['contact'].url | default: '/pages/contact'
-      assign footer_shipping_url = shop.shipping_policy.url | default: pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      comment
+        Shopify's own policies win once they are filled in under Settings > Policies. Until then the links open the
+        policy templates in this theme (page.shipping-policy, page.refund-policy, page.terms), which work on any page.
+      endcomment
+      assign policy_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      assign policy_shipping = policy_base | append: '?view=shipping-policy'
+      assign policy_refund = policy_base | append: '?view=refund-policy'
+      assign policy_terms = policy_base | append: '?view=terms'
+      assign footer_shipping_url = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: policy_shipping
+      assign footer_refund_url = shop.refund_policy.url | default: pages['refund-policy'].url | default: policy_refund
+      assign footer_terms_url = shop.terms_of_service.url | default: pages['terms'].url | default: policy_terms
       assign footer_privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
       assign footer_email_url = 'mailto:' | append: shop.email
     -%}
@@ -780,6 +790,8 @@
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_support' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_refund_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_terms_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_privacy_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_privacy' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_contact_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
               </ul>
