@@ -411,7 +411,7 @@
           <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_d, compare_at_price: bb_dc, class: 'text-xl font-semibold' %}{% endblock %}</div>
           <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_h, compare_at_price: bb_hc, class: 'text-xl font-semibold' %}{% endblock %}</div>
           {%- if ew_tala -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_t, class: 'text-xl font-semibold' %}{% endblock %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: bb_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: silahis, price: bb_t, match: 'tala', save: true %}</div>
           {%- endif -%}
         {%- endif -%}
         {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.silahis_diwa_note' | t -}}{% endblock %}
@@ -441,7 +441,7 @@
           <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_d, compare_at_price: hw_dc, class: 'text-xl font-semibold' %}{% endblock %}</div>
           <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_h, compare_at_price: hw_hc, class: 'text-xl font-semibold' %}{% endblock %}</div>
           {%- if ew_tala -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_t, class: 'text-xl font-semibold' %}{% endblock %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: hw_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: silahis, price: hw_t, match: 'tala', save: true %}</div>
           {%- endif -%}
         {%- endif -%}
         {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.silahis_diwa_note' | t -}}{% endblock %}
@@ -508,10 +508,10 @@
         <span data-tier-chip><span data-only="diwa">{{ 'collections.editions.diwa_pill' | t }}</span><span data-only="hiraya">{{ 'collections.editions.hiraya_pill' | t }}</span>{%- if ew_tala -%}<span data-only="tala">{{ 'collections.editions.tala_pill' | t }}</span>{%- endif -%}</span>
         {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{- 'collections.editions.pahina_body' | t -}}{% endblock %}
         {%- if pa_d != nil -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}</div>
-          <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="diwa"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_d, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_d, match: 'diwa', save: true %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="hiraya"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_h, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_h, match: 'hiraya', save: true %}</div>
           {%- if ew_tala -%}
-          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}</div>
+          <div class="m-0 flex items-baseline gap-2" data-only="tala"><span class="text-sm text-on-surface-secondary">{{ 'collections.editions.from' | t }}</span>{% block 'price', price: pa_t, class: 'text-xl font-semibold' %}{% endblock %}{% render 'mh-was', product: pahina, price: pa_t, match: 'tala', save: true %}</div>
           {%- endif -%}
         {%- endif -%}
         {% block 'text', variant: 'sm', class: 'text-on-surface-secondary', attributes: 'data-only="diwa"' %}{{- 'collections.editions.pahina_diwa_note' | t -}}{% endblock %}
