@@ -41,7 +41,7 @@
   assign kh_gun = all_products['gunita-photo-magnets']
   assign kh_pah = all_products['pahina-memory-booklet']
   assign kh_sil_title = kh_sil.title | default: 'Silahis: Memory Lamp'
-  assign kh_gun_title = kh_gun.title | default: 'Gunita: Living Memories'
+  assign kh_gun_title = kh_gun.title | default: 'Gunita: Living Memory'
   assign kh_pah_title = kh_pah.title | default: 'Pahina: Memory Booklet'
   assign kh_sil_price = kh_sil.price_min | default: 119900 | money_without_trailing_zeros
   assign kh_pah_price = kh_pah.price_min | default: 149900 | money_without_trailing_zeros
@@ -370,7 +370,7 @@
             {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.prompt_1' | t -}}{% endblock %}
           </div>
           <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
-            {% block 'image', fallback_src: img_rev_2, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Gunita: Living Memories photo magnets set', class: 'aspect-square w-full object-cover' %}{% endblock %}
+            {% block 'image', fallback_src: img_rev_2, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Gunita: Living Memory photo magnets set', class: 'aspect-square w-full object-cover' %}{% endblock %}
           </figure>
           <div data-tile class="flex flex-col gap-3 rounded-[18px] bg-[#FBF8F3] p-5 text-[#2B1E16]">
             {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.empty_title' | t -}}{% endblock %}

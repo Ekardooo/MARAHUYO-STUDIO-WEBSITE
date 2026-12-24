@@ -256,7 +256,7 @@
         {% block 'image', fallback_src: dir_img_gun, fallback_width: 900, fallback_height: 700, loading: 'lazy', sizes: '(min-width: 1024px) 28vw, 42vw', alt: 'A phone scanning a Gunita photo to play its memory video', class: 'mh-dir-img absolute inset-0 size-full object-cover' %}{% endblock %}
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-5">
-        <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memories' }}</h2>
+        <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memory' }}</h2>
         <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums md:text-[13px]">{{ 'collections.directory.gun_meta' | t }}{% if dir_gun_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_gun_min | money_without_trailing_zeros }} {% render 'mh-was', product: gunita, price: dir_gun_min %}{% endif %}</p>
         <span class="{{ dir_tag }} self-start">{{ 'collections.directory.gun_tag' | t }}</span>
         <a href="{{ gunita_url }}" class="{{ dir_link }} mt-auto self-end pt-2">{{ 'collections.directory.gun_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>

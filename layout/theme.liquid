@@ -184,7 +184,7 @@
           {%- liquid
             comment
               Keepsake tabs point at collections that forward to showcase pages, so map the page the shopper is
-              on back to its tab (Memory Lamp, Living Memories, Memory Booklet, Add-Ons) to light it up.
+              on back to its tab (Memory Lamp, Living Memory, Memory Booklet, Add-Ons) to light it up.
             endcomment
             assign rail_key = ''
             case request.page_type
@@ -574,7 +574,7 @@
                 <p class="m-0 mt-1 hidden px-1 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
               </fieldset>
             {%- endif -%}
-            {%- comment -%} One-tap extra Gunita: Living Memories pieces (magnet / printed photo, WebAR or Normal) when a Gunita set is in the cart. Reuses the Pahina add-on checkbox behaviour. {%- endcomment -%}
+            {%- comment -%} One-tap extra Gunita: Living Memory pieces (magnet / printed photo, WebAR or Normal) when a Gunita set is in the cart. Reuses the Pahina add-on checkbox behaviour. {%- endcomment -%}
             {%- liquid
               assign gunita_in_cart = false
               for item in cart.items
@@ -600,7 +600,7 @@
                             assign gx_key = item.key
                           endif
                         endfor
-                        assign gx_title = gp.title | remove: 'Gunita: Living Memories ' | remove: ' (Per Piece)'
+                        assign gx_title = gp.title | remove: 'Gunita: Living Memories ' | remove: 'Gunita: Living Memory ' | remove: ' (Per Piece)'
                         assign gx_price = gv.price | money_without_trailing_zeros
                       -%}
                       <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
