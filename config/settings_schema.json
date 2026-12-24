@@ -234,5 +234,56 @@
         "default": 0.8
       }
     ]
+  },
+  {
+    "name": "Referral program",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "referral_enabled",
+        "label": "Open the referral program",
+        "info": "Shows the button at the bottom of every page, the referral page and the code box in the cart.",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "referral_lamp",
+        "label": "Commission for each Silahis lamp",
+        "min": 10,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "referral_pahina",
+        "label": "Commission for each Pahina booklet",
+        "info": "Leave at 0 to pay for lamps only.",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "referral_days",
+        "label": "Days a friend's link is remembered",
+        "min": 7,
+        "max": 90,
+        "step": 1,
+        "default": 30
+      },
+      {
+        "type": "range",
+        "id": "referral_payday",
+        "label": "Day of the month you pay commissions",
+        "min": 1,
+        "max": 28,
+        "step": 1,
+        "default": 15
+      }
+    ]
   }
 ]

@@ -1,0 +1,22 @@
+{% doc %}
+  "Referred by a friend?" box for the cart page and the cart drawer. The value is saved on the cart as
+  "Referral code", so Shopify shows it on the order under Additional details.
+  Render inside a cart form: it also posts with the form when JavaScript is off.
+
+  @param {string} input_id - A unique id for the input. @required
+
+  @example
+  {% render 'mh-referral-field', input_id: 'cart-referral' %}
+{% enddoc %}
+{%- if settings.referral_enabled -%}
+  {%- assign ref_code = cart.attributes['Referral code'] -%}
+  {{ 'mh-referral.css' | asset_url | stylesheet_tag }}
+  <details class="mh-ref-field" id="{{ input_id }}-box"{% if ref_code != blank %} open{% endif %}>
+    <summary>{{ 'referral.field_title' | t }}<span class="mh-ref-field__chev" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span></summary>
+    <div class="mh-ref-field__body">
+      <label for="{{ input_id }}">{{ 'referral.field_label' | t }}</label>
+      <input type="text" id="{{ input_id }}" name="attributes[Referral code]" value="{{ ref_code | escape }}" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="{{ input_id }}-note" data-mh-ref-input>
+      <p id="{{ input_id }}-note" data-mh-ref-note aria-live="polite">{% if ref_code != blank %}{{ 'referral.field_saved' | t }}{% else %}{{ 'referral.field_hint' | t }}{% endif %}</p>
+    </div>
+  </details>
+{%- endif -%}

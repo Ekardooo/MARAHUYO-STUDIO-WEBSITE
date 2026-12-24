@@ -463,6 +463,17 @@
     "pay_mastercard": "Mastercard",
     "nav_label": "Footer"
   },
+  "referral": {
+    "bar_title": "Refer a friend",
+    "bar_sub": "Earn ₱{{ amount }} for every Silahis lamp they order",
+    "bar_cta": "Get my link",
+    "field_title": "Referred by a friend?",
+    "field_label": "Friend's code",
+    "field_hint": "Add their code so they get their thank you.",
+    "field_saved": "Code added. We check it when we process your order.",
+    "field_bad": "That doesn't look like one of our codes. Please check it with your friend.",
+    "field_failed": "We couldn't save the code. Please try again, or put it in your order note."
+  },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",

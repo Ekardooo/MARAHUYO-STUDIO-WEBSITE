@@ -1,0 +1,25 @@
+{% doc %}
+  Refer-a-friend button: the last thing on every page, under the footer's bottom bar.
+  Shows only when the referral program is switched on in Theme settings > Referral program.
+
+  @example
+  {% render 'mh-referral-button' %}
+{% enddoc %}
+{%- if settings.referral_enabled -%}
+  {%- liquid
+    assign ref_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+    assign ref_view = ref_base | append: '?view=referral'
+    assign ref_url = pages['referral'].url | default: ref_view
+  -%}
+  {{ 'mh-referral.css' | asset_url | stylesheet_tag }}
+  <a class="mh-ref-bar" href="{{ ref_url }}">
+    <span class="mh-ref-bar__lamp" aria-hidden="true">
+      <svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path class="mh-ref-bar__panel" d="M8 38V20a12 12 0 0 1 24 0v18"/><path d="M4 38h32v6H4z" fill="currentColor"/></svg>
+    </span>
+    <span class="mh-ref-bar__text">
+      <span class="mh-ref-bar__title">{{ 'referral.bar_title' | t }}</span>
+      <span class="mh-ref-bar__sub">{{ 'referral.bar_sub' | t: amount: settings.referral_lamp }}</span>
+    </span>
+    <span class="mh-ref-bar__go">{{ 'referral.bar_cta' | t }} <span aria-hidden="true">→</span></span>
+  </a>
+{%- endif -%}

@@ -1,0 +1,20 @@
+{% doc %}
+  Settings and script for the referral program. Render once per layout, near the end of the body.
+
+  @example
+  {% render 'mh-referral-script' %}
+{% enddoc %}
+{%- if settings.referral_enabled -%}
+  <script type="application/json" id="mh-referral-data">
+    {
+      "cartUrl": {{ routes.cart_update_url | json }},
+      "cartCode": {{ cart.attributes['Referral code'] | default: '' | json }},
+      "days": {{ settings.referral_days | json }},
+      "saved": {{ 'referral.field_saved' | t | json }},
+      "hint": {{ 'referral.field_hint' | t | json }},
+      "bad": {{ 'referral.field_bad' | t | json }},
+      "failed": {{ 'referral.field_failed' | t | json }}
+    }
+  </script>
+  <script type="module" src="{{ 'mh-referral.js' | asset_url }}"></script>
+{%- endif -%}
