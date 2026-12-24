@@ -152,6 +152,7 @@
                 {% endif %}
                 {% block 'text', variant: 'sm', class: 'text-on-surface-secondary text-center mt-3 text-xs' %}{{ 'cart.taxes_and_shipping_at_checkout' | t }}{% endblock %}
                 {% render 'cart-discount-code', cart_id: 'cart', input_id: 'cart-discount-input', class: 'mt-5' %}
+                {% render 'mh-referral-field', input_id: 'cart-referral' %}
               </div>
             </div>
           </div>

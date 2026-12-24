@@ -1,0 +1,147 @@
+{%- comment -%}
+  Referral program page (page template suffix "referral"). The gold button at the very bottom of the site opens it.
+  Switch the program on, and change the amounts, in Theme settings > Referral program.
+  Sign-ups arrive as an email to the store's contact address, with the member's code in it.
+{%- endcomment -%}
+{%- liquid
+  assign lamp_pay = settings.referral_lamp
+  assign pahina_pay = settings.referral_pahina
+  assign ref_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+  assign terms_view = ref_base | append: '?view=terms'
+  assign terms_url = shop.terms_of_service.url | default: pages['terms'].url | default: terms_view
+  assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
+  assign contact_url = pages['contact'].url | default: '/pages/contact'
+  assign ref_posted = false
+-%}
+{{ 'mh-referral.css' | asset_url | stylesheet_tag }}
+{%- if settings.referral_enabled -%}
+{%- capture ref_form -%}
+  {%- form 'contact', id: 'mh-referral-form' -%}
+    {%- if form.posted_successfully? -%}{%- assign ref_posted = true -%}{%- endif -%}
+    {%- if form.errors -%}<div class="mh-refp__error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <input type="hidden" name="contact[Request]" value="Join the referral program">
+    <input type="hidden" name="contact[Referral code]" value="" data-mh-ref-new>
+    <div class="mh-refp__field">
+      <label for="ref-name">Your name</label>
+      <input type="text" id="ref-name" name="contact[name]" value="{{ form.name | default: customer.name | escape }}" autocomplete="name" required>
+    </div>
+    <div class="mh-refp__field">
+      <label for="ref-email">Email</label>
+      <input type="email" id="ref-email" name="contact[email]" value="{{ form.email | default: customer.email | escape }}" autocomplete="email" autocapitalize="off" required>
+    </div>
+    <div class="mh-refp__field">
+      <label for="ref-gcash">GCash number</label>
+      <input type="tel" id="ref-gcash" name="contact[GCash number]" autocomplete="tel" inputmode="tel" pattern="(\+?63|0)[\s\-]?9([\s\-]?[0-9]){9}" title="A mobile number like 0917 123 4567" placeholder="0917 123 4567" aria-describedby="ref-gcash-note" required>
+      <small id="ref-gcash-note">We send your commission here.</small>
+    </div>
+    <div class="mh-refp__field">
+      <label for="ref-order">Your Marahuyo order number</label>
+      <input type="text" id="ref-order" name="contact[Order number]" autocomplete="off" aria-describedby="ref-order-note" required>
+      <small id="ref-order-note">Ordered by message? Type the name on your order.</small>
+    </div>
+    <label class="mh-refp__agree">
+      <input type="checkbox" name="contact[Agreed to rules and use of details]" value="Yes" required>
+      <span>I agree to the <a href="#ref-rules">program rules</a>, and to Marahuyo using these details to run the program and pay me. See the <a href="{{ privacy_url }}">Privacy Policy</a>.</span>
+    </label>
+    <button type="submit" class="mh-refp__btn mh-refp__btn--dark">Get my link</button>
+  {%- endform -%}
+{%- endcapture -%}
+<div
+  class="mh-refp"
+  data-mh-ref-page
+  {% if ref_posted %}data-posted{% endif %}
+  data-amount="{{ lamp_pay }}"
+  data-shop="{{ shop.url }}"
+  data-one="1 lamp ordered, ₱__P__ for you"
+  data-many="__N__ lamps ordered, ₱__P__ for you"
+  data-message="Nakita ko itong personalized memory lamp ng Marahuyo at naisip kita. May maliit akong commission kapag umorder ka gamit ang link ko:"
+  data-copied="Copied. Paste it in a message to a friend."
+  data-copy-failed="Your phone blocked copying. The link is selected, so press and hold to copy it."
+>
+  <section class="mh-refp__hero">
+    <div class="mh-refp__in">
+      <div>
+        <h1>Share the light.</h1>
+        <p>Tell a friend about Marahuyo. When they order a Silahis lamp through your link, you earn ₱{{ lamp_pay }} for each lamp.</p>
+        <a class="mh-refp__btn" href="#ref-join">Get my link</a>
+      </div>
+      <div>
+        <div class="mh-refp__row" role="group" aria-label="Tap a lamp to see what you would earn">
+          {%- for i in (1..5) -%}
+            <button type="button" class="mh-refp__lamp" data-lamp aria-pressed="{% if i <= 2 %}true{% else %}false{% endif %}" aria-label="{{ i }} {% if i == 1 %}lamp{% else %}lamps{% endif %}">
+              <svg viewBox="0 0 80 124" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path class="panel" d="M12 106V44a28 28 0 0 1 56 0v62z"/>
+                <g class="art" stroke-linecap="round"><path d="M27 74h26"/><path d="M31 74a9 9 0 0 1 18 0"/><path d="M40 57V46M33 59l-5-9M47 59l5-9M27 65l-8-5M53 65l8-5"/></g>
+                <path d="M4 106h72v16H4z" fill="currentColor"/>
+              </svg>
+            </button>
+          {%- endfor -%}
+        </div>
+        <p class="mh-refp__total" data-lamp-total aria-live="polite">2 lamps ordered, ₱{{ lamp_pay | times: 2 }} for you</p>
+        <p class="mh-refp__tap">Tap a lamp to light it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-refp__steps">
+    <div class="mh-refp__in">
+      <h2>How it works</h2>
+      <ol>
+        <li><h3>Get your link</h3><p>Fill in the short form below. Your own link shows right after.</p></li>
+        <li><h3>Send it to a friend</h3><p>When they open it, your code goes into their cart. They can also type it there themselves.</p></li>
+        <li><h3>Get paid</h3><p>After their lamp is delivered and all is well, we send ₱{{ lamp_pay }} for each lamp to your GCash.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mh-refp__join" id="ref-join">
+    <div class="mh-refp__in">
+      <div>
+        <h2>Join with an order you already have</h2>
+        <p class="lead">The program is our thank you to customers, so we match your order number before we pay a commission. Joining is free.</p>
+      </div>
+      <div class="mh-refp__card">
+        <div data-mh-ref-card hidden>
+          <h3>Your link is ready</h3>
+          <div class="mh-refp__link">
+            <label for="ref-link" class="sr-only">Your referral link</label>
+            <input type="text" id="ref-link" readonly data-mh-ref-link>
+          </div>
+          <div class="mh-refp__actions">
+            <button type="button" class="mh-refp__btn mh-refp__btn--dark" data-mh-ref-copy>Copy link</button>
+            <button type="button" class="mh-refp__btn" data-mh-ref-share>Share</button>
+          </div>
+          <p class="mh-refp__status" data-mh-ref-status role="status"></p>
+          <p class="mh-refp__code">Your code is <b data-mh-ref-code></b>. Take a screenshot, so you have it on any phone. If a friend orders by message, ask them to mention it.</p>
+        </div>
+        {%- if ref_posted -%}
+          <div data-mh-ref-emailed>
+            <h3>Salamat, you're in</h3>
+            <p class="mh-refp__link">We have your details. We'll email your link to you.</p>
+          </div>
+        {%- endif -%}
+        <div data-mh-ref-form{% if ref_posted %} hidden{% endif %}>{{ ref_form }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-refp__rules" id="ref-rules">
+    <div class="mh-refp__in">
+      <h2>Program rules</h2>
+      <dl>
+        <div><dt>Who can join</dt><dd>Anyone 18 or older who has ordered from Marahuyo.</dd></div>
+        <div><dt>What you earn</dt><dd>₱{{ lamp_pay }} for each Silahis lamp{% if pahina_pay > 0 %} and ₱{{ pahina_pay }} for each Pahina booklet{% endif %} your friend orders. Other keepsakes, add-ons and shipping don't earn a commission.</dd></div>
+        <div><dt>Whose order counts</dt><dd>A friend's first Marahuyo order, with your code on it. The code from your link stays with them for {{ settings.referral_days }} days. We can't add a code after they have paid.</dd></div>
+        <div><dt>What doesn't count</dt><dd>Your own orders, orders from your household, and orders that are canceled or refunded.</dd></div>
+        <div><dt>When you are paid</dt><dd>On day {{ settings.referral_payday }} of each month, by GCash, for lamps delivered more than 7 days before.</dd></div>
+        <div><dt>Sharing kindly</dt><dd>Tell friends you earn a commission. Please don't spam, pretend to be the shop, or promise discounts we don't offer.</dd></div>
+        <div><dt>Taxes</dt><dd>If the law asks us to withhold tax from a commission, we will tell you and give you the record.</dd></div>
+        <div><dt>Changes</dt><dd>We can change or end the program by updating this page. Commissions from orders placed before then are still paid.</dd></div>
+      </dl>
+      <p style="margin-top:32px">Questions? <a href="{{ contact_url }}">Message us</a>. Our <a href="{{ terms_url }}">Terms of Service</a> also apply.</p>
+    </div>
+  </section>
+</div>
+{%- else -%}
+<div class="mh-refp"><div class="mh-refp__soon"><h1>Our referral program isn't open yet</h1><p>Please check back soon.</p></div></div>
+{%- endif -%}

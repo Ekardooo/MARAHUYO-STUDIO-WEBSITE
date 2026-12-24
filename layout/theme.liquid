@@ -696,6 +696,7 @@
               {% endif %}
 
               {% render 'cart-discount-code', cart_id: 'cart-drawer-summary', input_id: 'cart-drawer-discount-input' %}
+              {% render 'mh-referral-field', input_id: 'cart-drawer-referral' %}
             {% endform %}
           </s-cart>
         {% endif %}
@@ -829,6 +830,8 @@
           </div>
         </div>
       </div>
+      {%- comment -%} The refer-a-friend button is the last thing on every page. {%- endcomment -%}
+      {% render 'mh-referral-button' %}
     {% endblock %}
 
     {% render 'notification-host' %}
@@ -837,5 +840,6 @@
     {%- comment -%} Shared required-step checker for every customization form (assets/mh-step-guard.js). Messages: mh.cmp.guard_* in the locale file. {%- endcomment -%}
     <script type="application/json" id="mh-guard-strings">{"alert":{{ 'mh.cmp.guard_alert' | t | json }},"named":{{ 'mh.cmp.guard_named' | t | json }},"one":{{ 'mh.cmp.guard_one' | t | json }},"many":{{ 'mh.cmp.guard_many' | t | json }}}</script>
     <script src="{{ 'mh-step-guard.js' | asset_url }}" defer></script>
+    {% render 'mh-referral-script' %}
   </body>
 </html>
