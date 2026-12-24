@@ -34,11 +34,6 @@
       <input type="tel" id="ref-gcash" name="contact[GCash number]" autocomplete="tel" inputmode="tel" pattern="(\+?63|0)[\s\-]?9([\s\-]?[0-9]){9}" title="A mobile number like 0917 123 4567" placeholder="0917 123 4567" aria-describedby="ref-gcash-note" required>
       <small id="ref-gcash-note">We send your commission here.</small>
     </div>
-    <div class="mh-refp__field">
-      <label for="ref-order">Your Marahuyo order number</label>
-      <input type="text" id="ref-order" name="contact[Order number]" autocomplete="off" aria-describedby="ref-order-note" required>
-      <small id="ref-order-note">Ordered by message? Type the name on your order.</small>
-    </div>
     <label class="mh-refp__agree">
       <input type="checkbox" name="contact[Agreed to rules and use of details]" value="Yes" required>
       <span>I agree to the <a href="#ref-rules">program rules</a>, and to Marahuyo using these details to run the program and pay me. See the <a href="{{ privacy_url }}">Privacy Policy</a>.</span>
@@ -97,8 +92,8 @@
   <section class="mh-refp__join" id="ref-join">
     <div class="mh-refp__in">
       <div>
-        <h2>Join with an order you already have</h2>
-        <p class="lead">The program is our thank you to customers, so we match your order number before we pay a commission. Joining is free.</p>
+        <h2>Anyone can join</h2>
+        <p class="lead">You don't need to have bought from us. Joining is free, and we check each referred order before we pay a commission.</p>
       </div>
       <div class="mh-refp__card">
         <div data-mh-ref-card hidden>
@@ -129,7 +124,7 @@
     <div class="mh-refp__in">
       <h2>Program rules</h2>
       <dl>
-        <div><dt>Who can join</dt><dd>Anyone 18 or older who has ordered from Marahuyo.</dd></div>
+        <div><dt>Who can join</dt><dd>Anyone 18 or older with a GCash number. You don't need to have ordered from us. One code for each person.</dd></div>
         <div><dt>What you earn</dt><dd>₱{{ lamp_pay }} for each Silahis lamp{% if pahina_pay > 0 %} and ₱{{ pahina_pay }} for each Pahina booklet{% endif %} your friend orders. Other keepsakes, add-ons and shipping don't earn a commission.</dd></div>
         <div><dt>Whose order counts</dt><dd>A friend's first Marahuyo order, with your code on it. The code from your link stays with them for {{ settings.referral_days }} days. We can't add a code after they have paid.</dd></div>
         <div><dt>What doesn't count</dt><dd>Your own orders, orders from your household, and orders that are canceled or refunded.</dd></div>
