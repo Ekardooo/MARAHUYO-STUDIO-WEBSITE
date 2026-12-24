@@ -153,3 +153,12 @@
     </div>
   </div>
 {% endblock %}
+
+{%- comment -%} A gift set button brings its message along (?message=...). It only fills an empty box, and nothing is sent until the shopper presses the button. {%- endcomment -%}
+<script>
+  (() => {
+    const box = document.getElementById('contact-message');
+    const text = new URLSearchParams(location.search).get('message');
+    if (box && text && !box.value) box.value = text.slice(0, 1000);
+  })();
+</script>

@@ -8,6 +8,7 @@
     {{ 'styles.min.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'mh-tabs.css' | asset_url | stylesheet_tag }}
     {{ 'mh-refresh.css' | asset_url | stylesheet_tag }}
+    {% render 'mh-holidays' %}
     {% render 'theme-styles' %}
 
     {% render 'lcp-preload' %}
@@ -71,7 +72,7 @@
             commandfor: 'predictive-search',
             command: 'show-modal',
             variant: 'button-ghost',
-            class: 'mh-hdr-opt size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt max-md:!hidden',
+            class: 'mh-hdr-opt size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt',
             attributes: search_button_attrs -%}
             <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
               {{- 'icon-search.svg' | inline_asset_content -}}
@@ -174,7 +175,7 @@
               <li class="shrink-0" data-mega-trigger><a href="{{ routes.collections_url }}" class="mh-tab-link" data-tab="collections" aria-haspopup="true"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{{ 'header.nav_collections' | t }}</a></li>
             {%- endunless -%}
             {%- unless rail_has_shop -%}
-              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="mh-tab-link" data-tab="shop"{% if request.path == routes.all_products_collection_url and template.suffix != 'promos' %} aria-current="page"{% endif %}>{{ 'header.nav_shop' | t }}</a></li>
+              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="mh-tab-link" data-tab="shop"{% if request.path == routes.all_products_collection_url and template.suffix == blank %} aria-current="page"{% endif %}>{{ 'header.nav_shop' | t }}</a></li>
             {%- endunless -%}
           {%- endcapture -%}
           {%- unless rail_has_home -%}
@@ -258,7 +259,7 @@
               elsif link.url contains 'story' or link.url contains 'faq'
                 assign rail_kind = 'story'
               endif
-              if template.suffix == 'promos' and rail_kind == 'shop'
+              if template.suffix != blank and rail_kind == 'shop'
                 assign rail_current = false
               endif
               assign rail_title = link.title
@@ -512,7 +513,7 @@
             {%- comment -%} Free shipping is built into every price, so every cart qualifies. {%- endcomment -%}
             <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
               <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{{ 'mh.cart.qualified' | t }}</p>
-              <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C5A059,#D4B36E)]" aria-hidden="true"></span>
+              <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#D4B36E)]" aria-hidden="true"></span>
             </div>
             <div class="divide-y divide-border -mt-4">
               {% for item in cart.items %}
@@ -756,6 +757,10 @@
       assign footer_privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
       assign footer_email_url = 'mailto:' | append: shop.email
     -%}
+    {%- capture footer_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
+    {%- capture footer_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+    {%- capture footer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
+    {%- capture footer_val_url -%}{% render 'mh-page-url', to: 'valentines' %}{%- endcapture -%}
     {% block 'footer', class: 'w-full scheme-night [content-visibility:auto] [contain-intrinsic-block-size:auto_var(--section-height,640px)] [--section-height:640px]' %}
       <div class="text-sm">
         {%- comment -%} Ornamental gold botanical scroll divider between the cream page and the espresso footer. {%- endcomment -%}
@@ -770,13 +775,15 @@
             <p class="m-0 mt-1 font-['Noto_Sans_Tagalog'] text-3xl leading-none text-gilt" lang="tl-Tglg" aria-label="{{ 'footer.baybayin_label' | t | escape }}">{{ 'footer.baybayin' | t }}</p>
           </div>
 
-          <nav aria-label="{{ 'footer.nav_label' | t | escape }}" class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          <nav aria-label="{{ 'footer.nav_label' | t | escape }}" class="mh-ft-cols grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             <div class="flex flex-col gap-3">
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_keepsakes' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_silahis_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_silahis' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_gunita_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_gunita' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_pahina_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_pahina' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_sets_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_sets' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_val_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_valentines' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_addons_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_addons' | t -}}{% endblock %}</li>
               </ul>
             </div>
@@ -784,12 +791,13 @@
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_about' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_story_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_story' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_story_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_craft' | t -}}{% endblock %}</li>
               </ul>
             </div>
             <div class="flex flex-col gap-3">
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_support' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
+                <li>{% block 'link', url: footer_help_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_help' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_track_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_track' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_refund_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_terms_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>
@@ -797,10 +805,11 @@
                 <li>{% block 'link', url: footer_contact_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
               </ul>
             </div>
-            <div class="flex flex-col gap-3">
+            <div class="mh-ft-join flex flex-col gap-3">
               {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_connect' | t -}}{% endblock %}
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_email_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_email' | t -}}{% endblock %}</li>
+                {% render 'mh-shop-details' %}
               </ul>
               {%- form 'customer', id: 'footer-newsletter', class: 'mt-2' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
@@ -820,6 +829,8 @@
 
           <div class="flex flex-col items-center gap-4 border-t border-gilt/40 pt-6 md:flex-row md:justify-between">
             {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'footer.copyright' | t -}}{% endblock %}
+            {%- comment -%} Payment names show only while Theme settings > Shop details says they work at checkout. {%- endcomment -%}
+            {%- if settings.pay_online -%}
             <ul role="list" aria-label="{{ 'footer.payments_label' | t | escape }}" class="flex flex-wrap items-center justify-center gap-2">
               <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_gcash' | t -}}{% endblock %}</li>
               <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_maya' | t -}}{% endblock %}</li>
@@ -827,6 +838,7 @@
               <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold italic tracking-wide' %}{{- 'footer.pay_visa' | t -}}{% endblock %}</li>
               <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_mastercard' | t -}}{% endblock %}</li>
             </ul>
+            {%- endif -%}
           </div>
         </div>
       </div>

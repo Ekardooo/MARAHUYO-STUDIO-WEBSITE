@@ -1,0 +1,40 @@
+{%- comment -%}
+  Track my order. Shopify only shows an order's status to the person who proves the email is theirs, so there are two ways:
+  the order list (a code sent by email, no password) and a short message to us, answered by hand.
+{%- endcomment -%}
+{%- assign orders_url = routes.root_url | append: '?view=orders' -%}
+{% render 'mh-pages-assets' %}
+<section class="mh-band mh-band--linen">
+  <div class="mh-band__in mhx-duo">
+    <div>
+      <h1 class="mhx-h">Where is my keepsake?</h1>
+      <p class="mhx-t">See every order placed with your email. We send a code to your inbox, so there is no password to remember.</p>
+      <p class="mhx-act"><a class="mhx-btn" href="{{ orders_url }}">See my orders</a></p>
+      <h2 class="mhx-h mhx-h--s">Ordered by message? Ask us here</h2>
+      {%- form 'contact', id: 'mhx-track', class: 'mhx-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="mhx-ok" role="status">We got it. We will email you where your order is.</p>
+        {%- else -%}
+          {%- if form.errors -%}<div class="mhx-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <input type="hidden" name="contact[body]" value="Order status, please.">
+          <label class="mhx-l" for="mhx-t-n">Order number, or the name on the order</label>
+          <input class="mhx-in" id="mhx-t-n" name="contact[Order]" required autocomplete="off">
+          <label class="mhx-l" for="mhx-t-e">Your email</label>
+          <input class="mhx-in" id="mhx-t-e" name="contact[email]" type="email" required autocomplete="email" value="{{ customer.email | escape }}">
+          <button class="mhx-btn mhx-btn--dark" type="submit">Ask for an update</button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+    <div>
+      <h2 class="mhx-h mhx-h--s">What happens to your order</h2>
+      <ol class="mhx-steps">
+        <li><b>Payment received</b>Your place in the week is saved.</li>
+        <li><b>Photo checked</b>If it is not clear enough to draw, we message you.</li>
+        <li><b>Being made</b>7 to 10 business days, once your photos and details are complete.</li>
+        <li><b>On the way</b>3 to 7 days. We send you the courier’s tracking number.</li>
+        <li><b>With you</b>Open it, and tell us within 7 days if anything is not right.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% render 'mh-promises' %}

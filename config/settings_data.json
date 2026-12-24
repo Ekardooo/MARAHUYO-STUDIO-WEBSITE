@@ -5,7 +5,7 @@
       "on_surface": "#2B1E16",
       "surface_2": "#F1EADF",
       "accent": "#A65A3A",
-      "interactive": "#C5A059"
+      "interactive": "#C9963B"
     },
     "type_primary_font": "plus_jakarta_sans_n4",
     "type_heading_font": "cormorant_n5",
@@ -14,7 +14,7 @@
     "border_radius_forms": "rounded",
     "color_deep": "#2B1E16",
     "color_ivory": "#F8F4EE",
-    "color_gold": "#C5A059",
+    "color_gold": "#C9963B",
     "color_gold_hover": "#D6B77A",
     "gold_hairline_opacity": 35,
     "color_text_body_light": "#5C4A3E",

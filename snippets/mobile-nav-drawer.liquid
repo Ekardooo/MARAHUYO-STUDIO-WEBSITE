@@ -26,10 +26,13 @@
 
 {%- liquid
   assign drawer_contact_url = pages['contact'].url | default: '/pages/contact'
-  assign drawer_account_url = routes.root_url | append: '?view=orders'
   assign link_row = 'group/row relative flex min-h-12 w-full items-center justify-between gap-3 border-b border-gilt/15 py-3 text-start font-heading text-xl uppercase tracking-[0.06em] leading-tight text-on-surface no-underline hover:text-gilt motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm cursor-pointer'
   assign sub_row = 'flex items-center justify-between gap-3 border-b border-gilt/20 py-3.5 text-base text-on-surface no-underline hover:text-gilt motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm'
 -%}
+
+{%- capture drawer_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
+{%- capture drawer_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+{%- capture drawer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
 
 {%- capture mobile_nav_header -%}
   <div class="relative flex min-h-[64px] shrink-0 items-center border-b border-gilt/30 px-4 py-1">
@@ -104,9 +107,10 @@
               <li class="m-0"><a href="{{ link.url }}" class="{{ help_row }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
             {%- endfor -%}
           {%- else -%}
-            <li class="m-0"><a href="{{ drawer_account_url }}" class="{{ help_row }}">{{ 'header.drawer_track_order' | t }}</a></li>
-            <li class="m-0"><a href="{{ story_url }}" class="{{ help_row }}">{{ 'header.drawer_installments' | t }}</a></li>
-            <li class="m-0"><a href="{{ story_url }}" class="{{ help_row }}">{{ 'header.drawer_care_guide' | t }}</a></li>
+            <li class="m-0"><a href="{{ drawer_sets_url }}" class="{{ help_row }}">{{ 'footer.link_sets' | t }}</a></li>
+            <li class="m-0"><a href="{{ drawer_track_url }}" class="{{ help_row }}">{{ 'header.drawer_track_order' | t }}</a></li>
+            <li class="m-0"><a href="{{ drawer_help_url }}#help-shipping" class="{{ help_row }}">{{ 'header.drawer_installments' | t }}</a></li>
+            <li class="m-0"><a href="{{ drawer_help_url }}#help-care" class="{{ help_row }}">{{ 'header.drawer_care_guide' | t }}</a></li>
             <li class="m-0"><a href="{{ story_url }}" class="{{ help_row }}">{{ 'header.drawer_artisan_story' | t }}</a></li>
           {%- endif -%}
           <li class="m-0"><a href="{{ drawer_contact_url }}" class="{{ help_row }}">{{ 'header.contact' | t }}</a></li>

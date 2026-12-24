@@ -876,7 +876,7 @@
 .mh-kh .mh-kh__card { height: auto; min-height: 44px; padding: 10px 18px 4px; border: 0; border-radius: 0; background: transparent; color: rgb(248 244 238 / .6); }
 .mh-kh .mh-kh__card:hover { color: #F8F4EE; background: transparent; }
 .mh-kh .mh-kh__card[aria-selected="true"] { border: 0; background: transparent; color: #F8F4EE; box-shadow: none; }
-.mh-kh .mh-kh__card-num { font-family: var(--font-heading, 'Cormorant Garamond'), Georgia, serif; font-size: 15px; font-style: italic; letter-spacing: 0; color: #C5A059; }
+.mh-kh .mh-kh__card-num { font-family: var(--font-heading, 'Cormorant Garamond'), Georgia, serif; font-size: 15px; font-style: italic; letter-spacing: 0; color: #C9963B; }
 .mh-kh .mh-kh__card-name { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 .mh-kh .mh-kh__prog-track { top: -1px; bottom: auto; inset-inline: 0; height: 1px; border-radius: 0; background: transparent; }
 .mh-kh .mh-kh__card[aria-selected="true"] .mh-kh__prog-track { background: rgb(201 164 92 / .35); }
