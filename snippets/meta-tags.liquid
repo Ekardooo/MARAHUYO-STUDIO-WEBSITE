@@ -2,7 +2,7 @@
   Renders essential meta tags for SEO, Open Graph, Twitter Cards, structured data, and the page title.
   Automatically adapts og:type based on the current page type (product, article, or website).
   Adds noindex,follow robots directives for search, cart, 404, and tag-filtered collection pages.
-  Includes favicon from shop brand settings.
+  Favicon comes from shop brand settings, with the approved sun icon in assets as the fallback.
 
   @example
   {% render 'meta-tags' %}
@@ -15,6 +15,9 @@
 {%- if shop.brand.favicon -%}
   <link rel="icon" type="image/png" href="{{ shop.brand.favicon | image_url: width: 32, height: 32 }}">
   <link rel="apple-touch-icon" href="{{ shop.brand.favicon | image_url: width: 180, height: 180 }}">
+{%- else -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'mh-favicon-32.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'mh-favicon-180.png' | asset_url }}">
 {%- endif -%}
 
 {%- liquid
@@ -49,12 +52,19 @@
     assign og_image = product.featured_image
   endif
 
-  if og_image == nil
-    assign og_image = images['marahuyo-hero-mom-son-lamp.png']
-  endif
-
   if og_image
     assign og_image_alt = og_image.alt | default: og_title
+    assign og_image_src = og_image | image_url: width: 1200
+    assign og_image_width = og_image.width
+    assign og_image_height = og_image.height
+  else
+    comment
+      No picture for this page: use the approved Marahuyo link preview.
+    endcomment
+    assign og_image_alt = 'Marahuyo'
+    assign og_image_src = 'mh-link-preview.png' | asset_url
+    assign og_image_width = 1200
+    assign og_image_height = 630
   endif
 
   if request.page_type == 'product'
@@ -87,23 +97,23 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if og_image -%}
+{%- if og_image_src -%}
   <meta
     property="og:image"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
-  {%- if og_image.width -%}
+  {%- if og_image_width -%}
     <meta
       property="og:image:width"
-      content="{{ og_image.width }}"
+      content="{{ og_image_width }}"
     >
     <meta
       property="og:image:height"
-      content="{{ og_image.height }}"
+      content="{{ og_image_height }}"
     >
   {%- endif -%}
 
@@ -142,10 +152,10 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if og_image -%}
+{%- if og_image_src -%}
   <meta
     name="twitter:image"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
   <meta
     name="twitter:image:alt"
