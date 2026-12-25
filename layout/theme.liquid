@@ -266,13 +266,6 @@
               if rail_kind == 'silahis'
                 assign rail_title = 'header.nav_lamp' | t
               endif
-              comment
-                Gunita has no tab of its own; shoppers reach it from Home, Shop, Collections and the Menu drawer.
-                Delete the next three lines to bring its tab back.
-              endcomment
-              if rail_kind == 'gunita'
-                continue
-              endif
             -%}
             {%- comment -%} Promos sits right before Our Story, or last when the menu has no story page. {%- endcomment -%}
             {%- if rail_kind == 'story' and rail_promos_done == false -%}{{- rail_promos_tab -}}{%- assign rail_promos_done = true -%}{%- endif -%}
