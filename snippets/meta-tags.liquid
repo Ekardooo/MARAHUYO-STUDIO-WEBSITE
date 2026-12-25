@@ -22,13 +22,35 @@
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign mh_meta_fallback = 'general.meta_description' | t
-  assign og_description = page_description | default: shop.description | default: mh_meta_fallback
+  assign mh_shop_desc = shop.description
+  if mh_shop_desc == shop.name
+    assign mh_shop_desc = ''
+  endif
+  assign og_description = page_description | default: mh_shop_desc | default: mh_meta_fallback
+
+  comment
+    The extra pages can open as a view of the full catalog, so they bring their own title and description.
+  endcomment
+  assign mh_view = template.suffix | replace: '-', '_'
+  case template.suffix
+    when 'help', 'track-order', 'gift-sets', 'valentines'
+      assign mh_view_t = 'general.views.' | append: mh_view | append: '_title'
+      assign mh_view_d = 'general.views.' | append: mh_view | append: '_desc'
+      assign og_title = mh_view_t | t
+      assign og_description = mh_view_d | t
+    else
+      assign mh_view = blank
+  endcase
 
   assign og_image = page_image
   assign og_image_alt = nil
 
   if og_image == nil and request.page_type == 'product' and product.featured_image
     assign og_image = product.featured_image
+  endif
+
+  if og_image == nil
+    assign og_image = images['marahuyo-hero-mom-son-lamp.png']
   endif
 
   if og_image
@@ -133,6 +155,7 @@
 
 <title>
   {%- assign title_base = page_title | default: shop.name -%}
+  {%- if mh_view != blank -%}{%- assign title_base = og_title -%}{%- endif -%}
   {{ title_base }}
   {%- assign joined_tags = current_tags | join: ', ' -%}
   {%- if current_tags %} &ndash; {{ 'general.meta.tagged' | t: tags: joined_tags }}{% endif -%}
@@ -201,14 +224,15 @@
 
 <meta
   name="description"
-  content="{{ page_description | default: shop.description | default: shop.name | escape }}"
+  content="{{ og_description | escape }}"
 >
 
 {%- comment -%} Exclude transient/low-value pages from Google's index: search (infinite query permutations), cart (session-specific, no canonical), 404 (not real content), and tag-filtered collection pages (duplicate content). `follow` keeps link equity flowing through. {%- endcomment -%}
 {%- if request.page_type == 'search'
     or request.page_type == 'cart'
     or request.page_type == '404'
-    or current_tags -%}
+    or current_tags
+    or mh_view != blank and request.page_type == 'collection' -%}
   <meta name="robots" content="noindex, follow">
 {%- endif -%}
 

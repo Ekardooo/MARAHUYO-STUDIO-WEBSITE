@@ -162,7 +162,7 @@
       <div class="rounded-card border border-border bg-surface p-3" data-tray>
         <div class="mb-2 flex items-center justify-between gap-3">
           <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' }}</span>
-          <span class="rounded-full bg-[#C5A059] px-3 py-0.5 text-xs font-semibold text-[#2B1E16] tabular-nums" data-tray-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
+          <span class="rounded-full bg-[#C9963B] px-3 py-0.5 text-xs font-semibold text-[#2B1E16] tabular-nums" data-tray-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
         </div>
         <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0" data-tray-list>
           {%- render 'mh-inclusions', keepsake: 'sil', edition: 'diwa', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="diwa"' -%}
@@ -204,7 +204,7 @@
         {%- if has_tala -%}
         <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_tala' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_tala_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="tala"></b><i data-ed-bamboo="tala"></i></span></span><img src="{{ pack_tala }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
         {%- endif -%}
-        <label class="{{ card }} relative mh-ed-best mh-opt mh-opt--ed"><span class="absolute -top-2 end-2 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2B1E16]">{% if has_tala %}{{ 'mh.studio.best_value' | t }}{% else %}{{ 'mh.studio.most_popular' | t }}{% endif %}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
+        <label class="{{ card }} relative mh-ed-best mh-opt mh-opt--ed"><span class="absolute -top-2 end-2 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2B1E16]">{% if has_tala %}{{ 'mh.studio.best_value' | t }}{% else %}{{ 'mh.studio.most_popular' | t }}{% endif %}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
       </div>
     </fieldset>
     <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
@@ -435,7 +435,7 @@
   .mh-ck-layouts .mh-art-svg--tall { max-height: 64px; }
   .mh-ck-layouts .mh-opt { flex-direction: column; align-items: flex-start; gap: .1rem; }
   .mh-ck-layouts .mh-opt > .ms-auto { margin-inline-start: 0 !important; }
-  .mh-opt:has(:checked) .mh-opt-art { box-shadow: inset 0 0 0 1.5px #C5A059; }
+  .mh-opt:has(:checked) .mh-opt-art { box-shadow: inset 0 0 0 1.5px #C9963B; }
   /* Main preview: the base is the same 2D blueprint as the option it came from. */
   [data-studio] .mh-base { background: none !important; box-shadow: none !important; height: auto !important; filter: drop-shadow(0 10px 14px rgba(0,0,0,.45)) !important; }
   [data-studio] .mh-base::before, [data-studio] .mh-base::after { display: none !important; }
@@ -796,7 +796,7 @@
   [data-studio] .mh-ed-best { padding-top: 1.15rem !important; }
   [data-studio] .mh-ed-best > span.absolute { top: -.6rem !important; inset-inline-end: .6rem !important; }
   [data-studio] .mh-ck-edcards > label { height: 100%; }
-  [data-studio] .mh-upload-ico { width: 22px; height: 22px; color: #C5A059; }
+  [data-studio] .mh-upload-ico { width: 22px; height: 22px; color: #C9963B; }
   /* Clear acrylic (20 Dec 2026): nothing between the artwork and the scene may isolate blending, or the inverted art's black ground shows as a solid slab. */
   [data-studio] .mh-mm { z-index: auto !important; isolation: auto !important; }
   [data-studio] .mh-mm .mh-panel.mh-panel { left: 0 !important; right: 0 !important; transform: none !important; margin: 0 auto !important; isolation: auto; background: linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 38%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06) 100%) !important; border-color: rgba(255,255,255,.28) !important; }

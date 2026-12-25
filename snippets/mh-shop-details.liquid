@@ -1,0 +1,14 @@
+{%- comment -%}
+  Business contact lines in the footer. Each one shows only after it is typed in Theme settings > Shop details.
+  The Internet Transactions Act asks online sellers to show their name, address, phone and email. Never type the workshop address here.
+{%- endcomment -%}
+{%- liquid
+  assign ph = settings.shop_phone | strip
+  assign fb = settings.shop_messenger | strip
+  assign ad = settings.shop_address | strip
+  assign tel = ph | remove: ' ' | remove: '-'
+  assign cls = 'inline-flex min-h-8 items-center text-sm text-on-surface no-underline hover:text-gilt'
+-%}
+{%- if fb != blank -%}<li><a href="{{ fb }}" class="{{ cls }}">{{- 'footer.link_messenger' | t -}}</a></li>{%- endif -%}
+{%- if ph != blank -%}<li><a href="tel:{{ tel }}" class="{{ cls }}">{{- ph | escape -}}</a></li>{%- endif -%}
+{%- if ad != blank -%}<li class="py-1.5 text-sm text-on-surface-secondary">{{ ad | escape }}</li>{%- endif -%}

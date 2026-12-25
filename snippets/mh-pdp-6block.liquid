@@ -450,7 +450,7 @@
         <div class="mh-band__head mh-band__head--row">
           <div>
             <p class="mh-u6__step"><span>06</span>{{ 'mh.u6.st_eyebrow' | t }}</p>
-            <h2 id="u6-6h-{{ uid }}" class="mh-band__title">{{ 'mh.pdp.reviews_heading' | t }}</h2>
+            <h2 id="u6-6h-{{ uid }}" class="mh-band__title">{% if rv_n > 0 %}{{ 'mh.pdp.reviews_heading' | t }}{% else %}{{ 'mh.reviews.promise_heading' | t }}{% endif %}</h2>
           </div>
           {%- if rv_n > 0 -%}
             {%- assign avg = rv_sum | times: 1.0 | divided_by: rv_n | round: 1 -%}
@@ -460,7 +460,9 @@
         {%- if rv_n > 0 -%}
           <ul role="list" class="mh-pdp-rail mh-pdp-rail-1 m-0 list-none p-0" data-rail>{{ rv_cards }}</ul>
         {%- else -%}
-          <p class="mh-u6__empty">{{ 'mh.reviews.empty_body' | t }}</p>
+          {%- comment -%} No reviews yet: say what we promise instead of showing an empty space. Never add made-up reviews. {%- endcomment -%}
+          {{ 'mh-pages.css' | asset_url | stylesheet_tag }}
+          {% render 'mh-promise-list' %}
         {%- endif -%}
         <a href="{{ routes.root_url }}#mh-review-form" class="mh-u6__ghost">{{ 'mh.pdp.reviews_write' | t }}</a>
       </div>

@@ -23,7 +23,7 @@
             <li><span class="mh-steps__n">0{{ n }}</span><span><b>{{ st_t | t }}</b><span>{{ st_b | t }}</span></span></li>
           {%- endfor -%}
         </ol>
-        <p class="mh-pay"><b>{{ 'home.story.pay' | t }}</b><span aria-hidden="true">·</span><span>{{ 'home.story.methods' | t }}</span></p>
+        <p class="mh-pay"><b>{{ 'home.story.pay' | t }}</b>{% if settings.pay_online %}<span aria-hidden="true">·</span><span>{{ 'home.story.methods' | t }}</span>{% endif %}</p>
       </div>
     </div>
   </div>

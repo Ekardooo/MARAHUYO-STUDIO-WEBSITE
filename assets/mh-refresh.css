@@ -2,7 +2,7 @@
    earlier look. Header tabs are in mh-tabs.css. */
 
 /* Promise bar: three short promises in the heading font, a gold hairline on top, small gold diamonds between. */
-.mh-trust { border-top: 1px solid rgb(197 160 89 / .7); background: linear-gradient(180deg, #34251B, #1F150F); box-shadow: inset 0 3px 0 -2px rgb(232 207 148 / .35), 0 -14px 34px -18px rgb(0 0 0 / .7); }
+.mh-trust { border-top: 1px solid rgb(201 150 59 / .7); background: linear-gradient(180deg, #34251B, #1F150F); box-shadow: inset 0 3px 0 -2px rgb(232 207 148 / .35), 0 -14px 34px -18px rgb(0 0 0 / .7); }
 .mh-trust ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .mh-trust li { position: relative; display: flex; min-width: 0; align-items: center; justify-content: center; padding-inline: .5rem; text-align: center; }
 .mh-trust li + li::before { content: ""; position: absolute; left: -3px; width: 6px; height: 6px; rotate: 45deg; background: linear-gradient(135deg, #F6E3B4, #A97F38); }
@@ -22,7 +22,7 @@
 .mh-was { position: relative; display: inline-block; margin-inline-start: .35em; font-family: var(--font-body); font-size: max(.8em, 12px); font-weight: 400; letter-spacing: 0; text-decoration: none; white-space: nowrap; opacity: .85; font-variant-numeric: tabular-nums; }
 .mh-was::after { content: ""; position: absolute; inset-inline: -2px; top: 52%; height: 1px; background: #B4502F; transform-origin: 0 50%; rotate: -4deg; }
 :is(.scheme-night, .mh-sticky-cta, .is-hiraya, .is-h) .mh-was::after { background: #F0A27E; }
-.mh-save { display: inline-block; margin-inline-start: .55em; padding: .32em .7em; border-radius: 99px; background: linear-gradient(110deg, #C5A059 30%, #F6E3B4 50%, #C5A059 70%) 100% 0 / 260% 100%; font-family: var(--font-body); font-size: 12px; font-weight: 700; line-height: 1.1; letter-spacing: .01em; color: #2B1E16; white-space: nowrap; vertical-align: middle; }
+.mh-save { display: inline-block; margin-inline-start: .55em; padding: .32em .7em; border-radius: 99px; background: linear-gradient(110deg, #C9963B 30%, #F6E3B4 50%, #C9963B 70%) 100% 0 / 260% 100%; font-family: var(--font-body); font-size: 12px; font-weight: 700; line-height: 1.1; letter-spacing: .01em; color: #2B1E16; white-space: nowrap; vertical-align: middle; }
 .mh-kp-price { font-variant-numeric: lining-nums tabular-nums; }
 .mh-kp-price > span:first-child { font-size: clamp(1.55rem, 1.3rem + 1vw, 2rem) !important; }
 .mh-kp-price .mh-was { margin-inline-start: 0; font-size: 1.1rem; }
@@ -45,7 +45,7 @@
 .mh-world__copy { display: flex; flex: 1; flex-direction: column; align-items: center; gap: .6rem; }
 .mh-world__copy > [data-price] { margin-top: auto !important; padding-top: .5rem; }
 .mh-world__copy h3 { font-size: clamp(1.8rem, 2.5vw, 2.35rem) !important; }
-.mh-world__arch { position: relative; width: min(100%, 18rem); aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid #C5A059; border-radius: 999px 999px 14px 14px; padding: .45rem; }
+.mh-world__arch { position: relative; width: min(100%, 18rem); aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid #C9963B; border-radius: 999px 999px 14px 14px; padding: .45rem; }
 .mh-world__arch img { width: 100%; height: 100%; border-radius: 999px 999px 10px 10px; object-fit: cover; transition: transform .9s ease, filter .8s ease, object-position .9s ease; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .mh-world--sil img { filter: brightness(.62); }
@@ -77,7 +77,7 @@
 .mh-worlds__more { margin: 0; padding: 1.4rem 1.25rem; text-align: center; font-size: .95rem; }
 .mh-worlds__more a { display: inline-block; padding-block: .5rem; font-weight: 600; color: #8A5A2B; text-underline-offset: 4px; }
 .mh-wall--short { height: 24rem; }
-.mh-rev__btn { display: inline-flex; min-height: 48px; align-items: center; border-radius: 99px; background: #C5A059; padding: 0 1.6rem; font-weight: 600; color: #2B1E16; cursor: pointer; list-style: none; }
+.mh-rev__btn { display: inline-flex; min-height: 48px; align-items: center; border-radius: 99px; background: #C9963B; padding: 0 1.6rem; font-weight: 600; color: #2B1E16; cursor: pointer; list-style: none; }
 .mh-rev__btn::-webkit-details-marker { display: none; }
 .mh-rev__btn:hover { background: #E8CF94; }
 .mh-rev__btn:focus-visible { outline: 2px solid #E8CF94; outline-offset: 3px; }
@@ -138,3 +138,13 @@
 
 /* Pahina page: one price per edition, centered under the booklet */
 .mh-proof--pah .mh-proof__plist--row[data-show-count] { justify-content: center; grid-template-columns: minmax(0, 15rem); }
+
+/* Phones: the footer's email box gets the full width, so an address fits while typing. */
+@media (max-width: 767.98px) { .mh-ft-join { grid-column: 1 / -1; } }
+
+/* Footer on phones: Support sits beside Keepsakes, so the footer stays short. */
+@media (max-width: 767px) {
+  .mh-ft-cols > :nth-child(3) { order: 1; }
+  .mh-ft-cols > :nth-child(2) { order: 2; }
+  .mh-ft-cols > :nth-child(4) { order: 3; }
+}

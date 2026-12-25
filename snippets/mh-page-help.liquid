@@ -1,0 +1,193 @@
+{%- comment -%}
+  Help center. Answers match the replies used in chat and the policy pages. Starting prices are read from the products.
+  Taglish search is in assets/mh-help.js. The photo guide pictures are drawn below, so no files are needed.
+{%- endcomment -%}
+{%- liquid
+  assign mhh_sil = all_products['silahis-memory-lamp']
+  assign mhh_gun = all_products['gunita-photo-magnets']
+  assign mhh_pah = all_products['pahina-memory-booklet']
+  assign mhh_sd = mhh_sil.price_min | money_without_trailing_zeros
+  assign mhh_gd = mhh_gun.price_min | money_without_trailing_zeros
+  assign mhh_pd = mhh_pah.price_min | money_without_trailing_zeros
+  assign mhh_contact = pages['contact'].url | default: '/pages/contact'
+-%}
+{%- capture mhh_sets -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
+{%- capture mhh_track -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+{% render 'mh-pages-assets' %}
+<div class="mh-help-bg">
+<div class="mh-help">
+  <h1>How can we help?</h1>
+  <div class="mh-help__ask" data-help-ask hidden>
+    <label for="mh-help-q">Ask in English, Tagalog or Taglish</label>
+    <input id="mh-help-q" type="search" autocomplete="off" placeholder="gaano po katagal gawin?">
+    <p role="status" data-help-said></p>
+    <div data-help-found></div>
+  </div>
+  <section class="mhx-guide" id="photos">
+    <h2>Choose a photo we can draw well</h2>
+    <p>The drawing can only be as clear as the photo.</p>
+    <div class="mhx-pg">
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#EFE3CF"/><g transform="translate(42 48) scale(1.15)" fill="#2C1E16"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g><g transform="translate(84 54) scale(1.05)" fill="#6B4E1E"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g></svg><figcaption><b>Works best</b>Faces fill the photo and light falls on them.</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#EFE3CF"/><path d="M0 92h120v28H0z" fill="#CDB899"/><g transform="translate(52 76) scale(0.28)" fill="#2C1E16"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g><g transform="translate(68 78) scale(0.26)" fill="#6B4E1E"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g></svg><figcaption><b>Too far</b>Faces are too small to draw. Crop closer or pick another.</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#4a372b"/><g transform="translate(42 48) scale(1.15)" fill="#3a2a20"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g><g transform="translate(84 54) scale(1.05)" fill="#3a2a20"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g></svg><figcaption><b>Too dark</b>We can’t see eyes and smiles.</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M0 0h120v120H0z" fill="#EFE3CF"/><g transform="translate(42 48) scale(1.15)" fill="#2C1E16"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g><g transform="translate(84 54) scale(1.05)" fill="#6B4E1E"><circle r="16"/><path d="M-26 52c0-24 10-34 26-34s26 10 26 34z"/></g><path d="M66 0h54v66H66z" fill="#A98A55"/></svg><figcaption><b>Face covered</b>Hands, masks and hats hide what we need to draw.</figcaption></figure>
+    </div>
+  </section>
+  <section class="mh-help__group">
+    <h2>Ordering</h2>
+    <details id="help-order" data-help="order">
+      <summary>How do I order?</summary>
+      <div><p>Open the keepsake you like and choose its edition. Add your photo and the words you want, then check out. You can also send us a message, and we’ll guide you.</p></div>
+    </details>
+    <details id="help-price" data-help="price">
+      <summary>How much are they?</summary>
+      <div><ul><li>Silahis memory lamp, from {{ mhh_sd }}</li><li>Gunita photos, from {{ mhh_gd }}</li><li>Pahina photo booklet, from {{ mhh_pd }}</li></ul><p>Two or three together cost less as a <a href="{{ mhh_sets }}">gift set</a>.</p></div>
+    </details>
+    <details id="help-editions" data-help="editions">
+      <summary>What’s the difference between Diwa, Tala and Hiraya?</summary>
+      <div><p>The craft is the same. What’s inside and the packaging change:</p><ul><li>Diwa: simple kraft packaging</li><li>Tala: premium box, and more slides in Pahina</li><li>Hiraya: premium box and a free gift. Lamps get a free bamboo base, Gunita photos become magnets, and Pahina has the most slides</li></ul><p>All of them come with a personal note.</p></div>
+    </details>
+    <details id="help-giftsend" data-help="giftsend">
+      <summary>Can you send it straight to the person as a gift?</summary>
+      <div><p>Yes. Put their name, address and mobile number as the delivery details, and add the short note you want inside. If it’s a surprise, tell us and we’ll send updates only to you.</p></div>
+    </details>
+    <details id="help-cod" data-help="cod">
+      <summary>Do you offer cash on delivery?</summary>
+      <div><p>No, because each piece is made from your own photo and can’t be sold to someone else. Payment is in full before we start making.</p></div>
+    </details>
+    <details id="help-pay" data-help="pay">
+      <summary>How can I pay?</summary>
+      <div>{%- if settings.pay_online -%}<p>With GCash, Maya, QR Ph, Visa or Mastercard at checkout.</p>{%- else -%}<p>Order by message for now. We send you the payment details, and we start once your payment is in.</p>{%- endif -%}</div>
+    </details>
+    <details id="help-installment" data-help="installment">
+      <summary>Can I pay in parts?</summary>
+      <div><p>We don’t have installments or down payments for now. Payment is in full before we start, because everything is made to order.</p></div>
+    </details>
+  </section>
+  <section class="mh-help__group">
+    <h2>Photos and drawing</h2>
+    <details id="help-photo" data-help="photo">
+      <summary>What photo should I send?</summary>
+      <div><p>A clear, bright photo works best, with every face visible and not too far away. Send the original file if you have it, not a screenshot.</p></div>
+    </details>
+    <details id="help-oldphoto" data-help="oldphoto">
+      <summary>Can you use an old or blurry photo?</summary>
+      <div><p>Send it to us first and we’ll look closely. If the eyes and faces are still clear, we can usually draw it. If not, we’ll tell you before you pay.</p></div>
+    </details>
+    <details id="help-privacy" data-help="privacy">
+      <summary>Is my photo safe with you?</summary>
+      <div><p>We use your photos and videos only to make your order, and we never post them without asking you first. If other people are in the photo, please make sure they’re okay with it.</p></div>
+    </details>
+  </section>
+  <section class="mh-help__group">
+    <h2>The keepsakes</h2>
+    <details id="help-silahis" data-help="silahis">
+      <summary>What is Silahis?</summary>
+      <div><p>Silahis is a memory lamp. We draw your photo as line art, engrave it on clear acrylic, and light it from a wooden base. You can add a name, date, quote or Spotify link. It starts at {{ mhh_sd }} with free shipping.</p></div>
+    </details>
+    <details id="help-engrave" data-help="engrave">
+      <summary>What can be written on the lamp?</summary>
+      <div><p>On the acrylic: the drawing alone, or with a name, quote or Spotify link. On the front of the wooden base: a name, date, short message, Baybayin or Spotify code. Please type the exact spelling you want.</p></div>
+    </details>
+    <details id="help-baybayin" data-help="baybayin">
+      <summary>Can you engrave Baybayin?</summary>
+      <div><p>Yes, on the wooden base. We check the spelling before we engrave it.</p></div>
+    </details>
+    <details id="help-base" data-help="base">
+      <summary>What are the base and shape choices?</summary>
+      <div><p>The Silahis base can be hardwood or bamboo. Bamboo adds ₱100 on Diwa and Tala, and is free on Hiraya. The acrylic can be an arch, rounded rectangle, circle, or cut to the outline of your photo.</p></div>
+    </details>
+    <details id="help-light" data-help="light">
+      <summary>What light colors are there?</summary>
+      <div><p>Silahis comes in three light colors: Soft Amber (warm), White, and Ice Blue. Soft Amber suits a warm, quiet glow.</p></div>
+    </details>
+    <details id="help-size" data-help="size">
+      <summary>How big is it?</summary>
+      <div><p>The Silahis acrylic is up to 14.8 × 19.8 cm and 3 mm thick. Pahina is a small booklet with photos you can see at arm’s length. Gunita comes in standard and large sizes.</p></div>
+    </details>
+    <details id="help-power" data-help="power">
+      <summary>How is the lamp powered?</summary>
+      <div><p>Silahis runs on USB, with the cable and switch built into the base. It works with any 5V USB adapter, like a regular phone charger. It is not rechargeable.</p></div>
+    </details>
+    <details id="help-care" data-help="care">
+      <summary>How do I clean it?</summary>
+      <div><p>Wipe the acrylic with a soft, dry microfiber cloth. Please avoid alcohol and glass cleaner, because they can damage acrylic.</p></div>
+    </details>
+    <details id="help-gunita" data-help="gunita">
+      <summary>What is Gunita, and how does it work?</summary>
+      <div><p>Gunita: Living Memory is a set of 6 real printed photos that play your videos. Point a phone camera at a photo and the video appears on top of it, with sound. There is no app to download, only an internet connection is needed. Sets start at {{ mhh_gd }}.</p><p>Your videos stay online with no time limit.</p></div>
+    </details>
+    <details id="help-video" data-help="video">
+      <summary>How long can the video be?</summary>
+      <div><p>Each video can be up to 30 seconds and 50 MB. Pick a steady clip that matches the photo. You can share it as a Google Drive link that anyone with the link can open.</p></div>
+    </details>
+    <details id="help-pahina" data-help="pahina">
+      <summary>What is Pahina?</summary>
+      <div><p>Pahina is a small photo booklet. Each photo sits in its own slide, and the slides pull out like an accordion. Diwa has 6 slides, Tala 9 and Hiraya 12, from {{ mhh_pd }}, and you can add more.</p></div>
+    </details>
+  </section>
+  <section class="mh-help__group">
+    <h2>Time and delivery</h2>
+    <details id="help-time" data-help="time">
+      <summary>How long does it take?</summary>
+      <div><p>Making it takes 7 to 10 business days, then delivery takes 3 to 7 days. We count from when your payment is in and your photos and details are complete.</p></div>
+    </details>
+    <details id="help-shipping" data-help="shipping">
+      <summary>Is shipping free?</summary>
+      <div><p>Shipping is free on your first order, and on every order above ₱1,250. It takes 3 to 7 days after your piece is made. Rush cargo or forwarding to a remote island can cost extra, and we tell you the exact amount first.</p></div>
+    </details>
+    <details id="help-abroad" data-help="abroad">
+      <summary>Do you ship abroad?</summary>
+      <div><p>For now we ship within the Philippines only. If you’re abroad, you can still order and we’ll send it to your family here.</p></div>
+    </details>
+    <details id="help-location" data-help="location">
+      <summary>Can I pick it up?</summary>
+      <div><p>We’re an online shop, so there is no walk-in or pick-up. We send your order to your door, anywhere in the Philippines.</p></div>
+    </details>
+    <details id="help-damaged" data-help="damaged">
+      <summary>What if it arrives broken or wrong?</summary>
+      <div><p>Tell us within 7 days, with your order number and clear photos of the item and its box. We remake it free. If we can’t remake it within 30 days, you get a full refund.</p></div>
+    </details>
+    <details id="help-cancel" data-help="cancel">
+      <summary>Can I cancel my order?</summary>
+      <div><p>Yes, with a full refund, any time before we start making it. After that we can’t take it back, because it carries your own photo.</p></div>
+    </details>
+    <details id="help-track" data-help="track">
+      <summary>Where is my order?</summary>
+      <div><p>See it on the <a href="{{ mhh_track }}">Track my order</a> page. You don’t need a password.</p></div>
+    </details>
+  </section>
+  <section class="mh-help__more">
+    <h2>Still have a question?</h2>
+    <p>Send it to us with your photo, if you have one, and we’ll answer you ourselves.</p>
+    <a class="mhx-btn mhx-btn--dark" href="{{ mhh_contact }}">Message us</a>
+  </section>
+</div>
+</div>
+<style>
+  .mh-help-bg { background: #F5EFE6; }
+  .mh-help { max-width: 52rem; margin: 0 auto; padding: 40px 20px 80px; color: #2C1E16; font-size: 1rem; line-height: 1.7; }
+  .mh-help h1 { margin: 0 0 20px; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.05; text-wrap: balance; }
+  .mh-help h2 { margin: 40px 0 8px; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: 1.8rem; line-height: 1.2; }
+  .mh-help__ask { background: #2C1E16; color: #F5EFE6; border-radius: 16px; padding: 20px; }
+  .mh-help__ask[hidden] { display: none; }
+  .mh-help__ask label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .mh-help__ask input { width: 100%; min-height: 48px; padding: 10px 14px; border: 0; border-radius: 10px; background: #F5EFE6; color: #2C1E16; font: inherit; font-size: 16px; }
+  .mh-help__ask input::placeholder { color: #6a574a; opacity: 1; }
+  .mh-help__ask p { margin: 0; }
+  .mh-help__ask [data-help-said]:not(:empty) { margin-top: 14px; }
+  .mh-help__ask [data-help-found] a { display: flex; align-items: center; min-height: 44px; color: #F5EFE6; font-weight: 600; text-decoration: underline; text-decoration-color: #C9963B; text-underline-offset: 4px; }
+  .mh-help details { border-top: 1px solid #d3c4b0; }
+  .mh-help details:last-child { border-bottom: 1px solid #d3c4b0; }
+  .mh-help summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 8px 0; font-weight: 600; cursor: pointer; list-style: none; }
+  .mh-help summary::-webkit-details-marker { display: none; }
+  .mh-help summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid #C9963B; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .mh-help details[open] summary::after { transform: rotate(-135deg); }
+  .mh-help details div { padding: 0 0 18px; max-width: 62ch; }
+  .mh-help details p { margin: 0 0 8px; }
+  .mh-help ul { margin: 0 0 8px; padding-inline-start: 1.2rem; list-style: disc; }
+  .mh-help li::marker { color: #C9963B; }
+  .mh-help :focus-visible { outline: 3px solid #C9963B; outline-offset: 3px; }
+  .mh-help__more a { margin-top: 12px; }
+</style>
+<script src="{{ 'mh-help.js' | asset_url }}" defer></script>

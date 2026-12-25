@@ -77,7 +77,7 @@
     --color-on-surface-secondary: #5c4a3e;
     --color-border: #d6cbbf;
     --color-accent: #2563eb;
-    --color-gilt: #C5A059;
+    --color-gilt: #C9963B;
     --color-gilt-bright: #d4b36e;
     --color-deep: #1f150f;
     --color-header: #24160f;
@@ -1777,7 +1777,7 @@
   }
   .divide-gilt\/25 {
     :where(& > :not(:last-child)) {
-      border-color: color-mix(in srgb, #C5A059 25%, transparent);
+      border-color: color-mix(in srgb, #C9963B 25%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--color-gilt) 25%, transparent);
       }
@@ -2040,8 +2040,8 @@
   .border-\[\#14100c\] {
     border-color: #14100c;
   }
-  .border-\[\#C5A059\] {
-    border-color: #C5A059;
+  .border-\[\#C9963B\] {
+    border-color: #C9963B;
   }
   .border-\[\#C9A45C\] {
     border-color: #C9A45C;
@@ -2128,55 +2128,55 @@
     border-color: var(--color-gilt-bright);
   }
   .border-gilt\/15 {
-    border-color: color-mix(in srgb, #C5A059 15%, transparent);
+    border-color: color-mix(in srgb, #C9963B 15%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 15%, transparent);
     }
   }
   .border-gilt\/20 {
-    border-color: color-mix(in srgb, #C5A059 20%, transparent);
+    border-color: color-mix(in srgb, #C9963B 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 20%, transparent);
     }
   }
   .border-gilt\/25 {
-    border-color: color-mix(in srgb, #C5A059 25%, transparent);
+    border-color: color-mix(in srgb, #C9963B 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 25%, transparent);
     }
   }
   .border-gilt\/30 {
-    border-color: color-mix(in srgb, #C5A059 30%, transparent);
+    border-color: color-mix(in srgb, #C9963B 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 30%, transparent);
     }
   }
   .border-gilt\/40 {
-    border-color: color-mix(in srgb, #C5A059 40%, transparent);
+    border-color: color-mix(in srgb, #C9963B 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 40%, transparent);
     }
   }
   .border-gilt\/50 {
-    border-color: color-mix(in srgb, #C5A059 50%, transparent);
+    border-color: color-mix(in srgb, #C9963B 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 50%, transparent);
     }
   }
   .border-gilt\/60 {
-    border-color: color-mix(in srgb, #C5A059 60%, transparent);
+    border-color: color-mix(in srgb, #C9963B 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 60%, transparent);
     }
   }
   .border-gilt\/70 {
-    border-color: color-mix(in srgb, #C5A059 70%, transparent);
+    border-color: color-mix(in srgb, #C9963B 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 70%, transparent);
     }
   }
   .border-gilt\/80 {
-    border-color: color-mix(in srgb, #C5A059 80%, transparent);
+    border-color: color-mix(in srgb, #C9963B 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gilt) 80%, transparent);
     }
@@ -2212,7 +2212,7 @@
       --color-on-surface: var(--scheme-night-fg);
       --color-surface-secondary: #38281e;
       --color-on-surface-secondary: var(--color-on-night-secondary);
-      --color-border: #C5A059;
+      --color-border: #C9963B;
       @supports (color: color-mix(in lab, red, red)) {
         --color-border: color-mix(in oklab, var(--color-gilt) 45%, var(--scheme-night-bg));
       }
@@ -2305,8 +2305,8 @@
   .bg-\[\#A0623A\] {
     background-color: #A0623A;
   }
-  .bg-\[\#C5A059\] {
-    background-color: #C5A059;
+  .bg-\[\#C9963B\] {
+    background-color: #C9963B;
   }
   .bg-\[\#C9A45C\] {
     background-color: #C9A45C;
@@ -2369,7 +2369,7 @@
     background-color: rgba(184,144,71,0.1);
   }
   .bg-\[rgba\(197\,160\,89\,0\.08\)\] {
-    background-color: rgba(197,160,89,0.08);
+    background-color: rgba(201, 150, 59,0.08);
   }
   .bg-\[rgba\(200\,162\,82\,0\.18\)\] {
     background-color: rgba(200,162,82,0.18);
@@ -2414,25 +2414,25 @@
     background-color: var(--color-gilt-bright);
   }
   .bg-gilt\/30 {
-    background-color: color-mix(in srgb, #C5A059 30%, transparent);
+    background-color: color-mix(in srgb, #C9963B 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-gilt) 30%, transparent);
     }
   }
   .bg-gilt\/35 {
-    background-color: color-mix(in srgb, #C5A059 35%, transparent);
+    background-color: color-mix(in srgb, #C9963B 35%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-gilt) 35%, transparent);
     }
   }
   .bg-gilt\/50 {
-    background-color: color-mix(in srgb, #C5A059 50%, transparent);
+    background-color: color-mix(in srgb, #C9963B 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-gilt) 50%, transparent);
     }
   }
   .bg-gilt\/60 {
-    background-color: color-mix(in srgb, #C5A059 60%, transparent);
+    background-color: color-mix(in srgb, #C9963B 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-gilt) 60%, transparent);
     }
@@ -2542,11 +2542,11 @@
   .bg-\[linear-gradient\(90deg\,\#1a110b\,\#5b4430\,\#1a110b\)\] {
     background-image: linear-gradient(90deg,#1a110b,#5b4430,#1a110b);
   }
-  .bg-\[linear-gradient\(90deg\,\#9c7a3c\,\#C5A059_45\%\,\#D4B36E\)\] {
-    background-image: linear-gradient(90deg,#9c7a3c,#C5A059 45%,#D4B36E);
+  .bg-\[linear-gradient\(90deg\,\#9c7a3c\,\#C9963B_45\%\,\#D4B36E\)\] {
+    background-image: linear-gradient(90deg,#9c7a3c,#C9963B 45%,#D4B36E);
   }
-  .bg-\[linear-gradient\(90deg\,\#C5A059\,\#D4B36E\)\] {
-    background-image: linear-gradient(90deg,#C5A059,#D4B36E);
+  .bg-\[linear-gradient\(90deg\,\#C9963B\,\#D4B36E\)\] {
+    background-image: linear-gradient(90deg,#C9963B,#D4B36E);
   }
   .bg-\[linear-gradient\(90deg\,transparent\,\#D4B36E\,transparent\)\] {
     background-image: linear-gradient(90deg,transparent,#D4B36E,transparent);
@@ -3473,7 +3473,7 @@
     color: var(--color-gilt-bright);
   }
   .text-gilt\/70 {
-    color: color-mix(in srgb, #C5A059 70%, transparent);
+    color: color-mix(in srgb, #C9963B 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-gilt) 70%, transparent);
     }
@@ -3732,14 +3732,14 @@
   .ring-\[\#2B1E16\]\/20 {
     --tw-ring-color: color-mix(in oklab, #2B1E16 20%, transparent);
   }
-  .ring-\[\#C5A059\] {
-    --tw-ring-color: #C5A059;
+  .ring-\[\#C9963B\] {
+    --tw-ring-color: #C9963B;
   }
   .ring-gilt {
     --tw-ring-color: var(--color-gilt);
   }
   .ring-gilt\/40 {
-    --tw-ring-color: color-mix(in srgb, #C5A059 40%, transparent);
+    --tw-ring-color: color-mix(in srgb, #C9963B 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-ring-color: color-mix(in oklab, var(--color-gilt) 40%, transparent);
     }
@@ -4450,7 +4450,7 @@
   .hover\:border-gilt\/70 {
     &:hover {
       @media (hover: hover) {
-        border-color: color-mix(in srgb, #C5A059 70%, transparent);
+        border-color: color-mix(in srgb, #C9963B 70%, transparent);
         @supports (color: color-mix(in lab, red, red)) {
           border-color: color-mix(in oklab, var(--color-gilt) 70%, transparent);
         }
@@ -6107,7 +6107,7 @@
   }
   .md\:border-gilt\/50 {
     @media (width >= 48rem) {
-      border-color: color-mix(in srgb, #C5A059 50%, transparent);
+      border-color: color-mix(in srgb, #C9963B 50%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--color-gilt) 50%, transparent);
       }
@@ -9197,7 +9197,7 @@ main .min-h-\[28rem\] {
   box-shadow: 0 10px 24px -14px rgb(35 24 18 / .8);
 }
 .mh-edp-ed:focus-visible {
-  outline: 2px solid #C5A059;
+  outline: 2px solid #C9963B;
   outline-offset: 2px;
 }
 .mh-edp-tab {
@@ -9212,7 +9212,7 @@ main .min-h-\[28rem\] {
   color: #F8F4EE;
 }
 .mh-edp-tab:has(input:focus-visible) {
-  outline: 2px solid #C5A059;
+  outline: 2px solid #C9963B;
   outline-offset: 2px;
 }
 .mh-edp:has(input[value="silahis"]:checked) .mh-edp-panel:not([data-edp="silahis"]), .mh-edp:has(input[value="gunita"]:checked) .mh-edp-panel:not([data-edp="gunita"]), .mh-edp:has(input[value="pahina"]:checked) .mh-edp-panel:not([data-edp="pahina"]) {
@@ -9377,7 +9377,7 @@ main .min-h-\[28rem\] {
   transition: background-color .3s, color .3s;
 }
 .mh-kp-pill[aria-pressed="true"] {
-  background: #C5A059;
+  background: #C9963B;
   color: #2B1E16;
   font-weight: 600;
 }
@@ -9884,7 +9884,7 @@ main .min-h-\[28rem\] {
 .mh-kh__prog {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #C5A059, #E8CF94);
+  background: linear-gradient(90deg, #C9963B, #E8CF94);
   box-shadow: 0 0 6px rgb(232 207 148 / .8);
   transform: scaleX(0);
   transform-origin: left center;
@@ -9910,7 +9910,7 @@ main .min-h-\[28rem\] {
   transition: background-color .3s, color .3s, transform .3s;
 }
 .mh-kh__stepbtn:hover {
-  background: #C5A059;
+  background: #C9963B;
   color: #2B1E16;
   transform: scale(1.06);
 }
@@ -10352,7 +10352,7 @@ main .min-h-\[28rem\] {
   color: #E8CF94;
 }
 .mh-kh__tab[aria-selected="true"] {
-  background: #C5A059;
+  background: #C9963B;
   color: #2B1E16;
 }
 .mh-kh__mini {
@@ -10385,19 +10385,19 @@ main .min-h-\[28rem\] {
   transition: background-color .3s, color .3s, transform .3s;
 }
 .mh-kh__side:hover {
-  background: #C5A059;
+  background: #C9963B;
   color: #2B1E16;
 }
 .mh-kh__dot {
   width: .55rem;
   height: .55rem;
   border-radius: 999px;
-  border: 1px solid #C5A059;
+  border: 1px solid #C9963B;
   background: transparent;
   transition: background-color .3s, width .3s;
 }
 .mh-kh__dot[aria-current="true"] {
-  background: #C5A059;
+  background: #C9963B;
   width: 1.35rem;
 }
 .mh-kh__next {
@@ -10415,12 +10415,12 @@ main .min-h-\[28rem\] {
   transition: background-color .3s, color .3s, border-color .3s;
 }
 .mh-kh__ctrl:hover {
-  border-color: #C5A059;
+  border-color: #C9963B;
   color: #F8F4EE;
 }
 .mh-kh__ctrl[aria-pressed="true"] {
-  background: #C5A059;
-  border-color: #C5A059;
+  background: #C9963B;
+  border-color: #C9963B;
   color: #2B1E16;
 }
 .mh-kh__swatch {
@@ -10699,12 +10699,12 @@ main .min-h-\[28rem\] {
   transition: background-color .3s, color .3s, border-color .3s;
 }
 .mh-dir-pill:hover {
-  border-color: #C5A059;
+  border-color: #C9963B;
   color: #2B1E16;
 }
 .mh-dir-pill:has(input:checked) {
-  background: #C5A059;
-  border-color: #C5A059;
+  background: #C9963B;
+  border-color: #C9963B;
   color: #2B1E16;
   font-weight: 600;
 }
@@ -10716,7 +10716,7 @@ main .min-h-\[28rem\] {
   transition: opacity .4s ease, filter .4s ease, transform .4s cubic-bezier(.22,.8,.24,1), box-shadow .4s ease, border-color .3s;
 }
 .mh-dir-card:hover, .mh-dir-card:focus-within {
-  border-color: #C5A059;
+  border-color: #C9963B;
   transform: translateY(-3px);
   box-shadow: 0 26px 46px -30px rgb(35 24 18 / .55);
 }
@@ -10731,8 +10731,8 @@ main .min-h-\[28rem\] {
   filter: grayscale(.55);
 }
 .mh-dir:has(input[value="lamps"]:checked) .mh-dir-card[data-world="lamps"], .mh-dir:has(input[value="living"]:checked) .mh-dir-card[data-world="living"], .mh-dir:has(input[value="booklets"]:checked) .mh-dir-card[data-world="booklets"], .mh-dir:has(input[value="addons"]:checked) .mh-dir-card[data-world="addons"] {
-  border-color: #C5A059;
-  box-shadow: 0 0 0 2px #C5A059, 0 26px 46px -30px rgb(35 24 18 / .55);
+  border-color: #C9963B;
+  box-shadow: 0 0 0 2px #C9963B, 0 26px 46px -30px rgb(35 24 18 / .55);
 }
 .mh-dir-link:hover {
   color: #2B1E16;
@@ -10751,7 +10751,7 @@ main .min-h-\[28rem\] {
   transition: border-color .3s, transform .3s, box-shadow .3s;
 }
 .mh-dir-base:hover {
-  border-color: #C5A059;
+  border-color: #C9963B;
   transform: translateY(-2px);
   box-shadow: 0 14px 24px -18px rgb(35 24 18 / .5);
 }
@@ -12271,7 +12271,7 @@ details[open] > .mh-cat-pop {
   left: 2.4rem;
   width: 1px;
   height: .85rem;
-  background: linear-gradient(to bottom, rgb(184 144 71 / .15), #C5A059);
+  background: linear-gradient(to bottom, rgb(184 144 71 / .15), #C9963B);
 }
 .mh-cmp-base__lbl {
   margin-inline-end: .4rem;
@@ -12287,7 +12287,7 @@ details[open] > .mh-cat-pop {
   font-size: 12px;
 }
 .mh-cmp-base .mh-cmp-bt:has(:checked) {
-  background: #C5A059;
+  background: #C9963B;
   color: #2B1E16;
   box-shadow: none;
 }

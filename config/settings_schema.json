@@ -285,5 +285,35 @@
         "default": 15
       }
     ]
+  },
+  {
+    "name": "Shop details",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pay_online",
+        "label": "GCash, Maya, QR Ph and cards work at checkout",
+        "info": "Tick this only after PayMongo is approved and you tested it. Until then the shop does not name these payments.",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "shop_phone",
+        "label": "Business mobile number",
+        "info": "Shows in the footer. Leave empty to hide it."
+      },
+      {
+        "type": "url",
+        "id": "shop_messenger",
+        "label": "Messenger link",
+        "info": "For example https://m.me/yourpage. Shows in the footer and on the help page."
+      },
+      {
+        "type": "text",
+        "id": "shop_address",
+        "label": "Business address for the public",
+        "info": "Shows in the footer. Do not type the workshop address."
+      }
+    ]
   }
 ]

@@ -56,7 +56,7 @@
     <div class="relative flex min-h-0 flex-1 flex-col">
       <div class="mh-hud">
         <div class="mh-hud__pills" role="group" aria-label="{{ 'mh.pstudio.step_cover' | t | escape }}">
-          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="kamagong" aria-pressed="true"><span class="mh-hud__dot bg-[#3A2A22] ring-1 ring-[#C5A059]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_kamagong' | t }}</span></button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="kamagong" aria-pressed="true"><span class="mh-hud__dot bg-[#3A2A22] ring-1 ring-[#C9963B]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_kamagong' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="abaca" aria-pressed="false"><span class="mh-hud__dot bg-[#F3ECDD]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_abaca' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="terracotta" aria-pressed="false"><span class="mh-hud__dot bg-[#A65A3A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_terracotta' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="sage" aria-pressed="false"><span class="mh-hud__dot bg-[#9AA88A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_sage' | t }}</span></button>
@@ -103,7 +103,7 @@
       <div class="grid gap-2 {% if p_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
         <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only" checked data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.diwa_sub' | t }}</span></span></label>
         {%- if p_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
-        <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-semibold text-[#2B1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
+        <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-semibold text-[#2B1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
       </div>
     </fieldset>
     </div>
@@ -229,7 +229,7 @@
   [data-pstudio][data-open="1"] .mh-scene .mh-book { transform: translateX(28%); }
   [data-pstudio] .mh-sun { filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); }
   [data-pstudio] .mh-slot.is-filled { border-style: solid; padding: 0; }
-  [data-pstudio] .mh-slot.is-active { outline: 2px solid #C5A059; outline-offset: 2px; }
+  [data-pstudio] .mh-slot.is-active { outline: 2px solid #C9963B; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { [data-pstudio] * { transition: none !important; } }
 </style>
 <script>

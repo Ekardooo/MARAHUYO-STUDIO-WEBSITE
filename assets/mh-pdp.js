@@ -1,4 +1,4 @@
-// <mh-pdp>: delivery estimate (business days for making, calendar days for delivery, Manila time) and rail arrows.
+// <mh-pdp>: delivery estimate (business days for making, skipping the holidays in snippets/mh-holidays.liquid, calendar days for delivery, Manila time) and rail arrows.
 if (!customElements.get('mh-pdp')) {
   customElements.define('mh-pdp', class extends HTMLElement {
     connectedCallback() {
@@ -24,7 +24,8 @@ if (!customElements.get('mh-pdp')) {
       // "Today" in Manila, as a plain calendar date.
       const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
       const today = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
-      const addBiz = (d, n) => { const r = new Date(d); let left = n; while (left > 0) { r.setUTCDate(r.getUTCDate() + 1); const w = r.getUTCDay(); if (w !== 0 && w !== 6) left--; } return r; };
+      const off = new Set(window.mhHolidays || []);
+      const addBiz = (d, n) => { const r = new Date(d); let left = n; while (left > 0) { r.setUTCDate(r.getUTCDate() + 1); const w = r.getUTCDay(); if (w !== 0 && w !== 6 && !off.has(r.toISOString().slice(0, 10))) left--; } return r; };
       const addDays = (d, n) => { const r = new Date(d); r.setUTCDate(r.getUTCDate() + n); return r; };
       const fmt = (d, opts) => new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC' }, opts)).format(d);
       const n = (k) => Number(box.dataset[k]);

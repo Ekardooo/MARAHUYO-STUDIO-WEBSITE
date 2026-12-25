@@ -1,0 +1,13 @@
+{%- doc -%}
+  Picture for the extra pages: a file from Content > Files, or the product's own photo when the file is missing.
+  @param {string} file - File name in Content > Files
+  @param {string} [alt] - Description; leave out when the text beside it already says it
+  @param {object} [product] - Product whose photo is the fallback
+  @param {string} [loading] - lazy (default) or eager
+{%- enddoc -%}
+{%- liquid
+  assign pic = images[file] | default: product.featured_image
+  assign ld = loading | default: 'lazy'
+  assign al = alt | default: ''
+-%}
+{%- if pic != blank -%}{{ pic | image_url: width: 1000 | image_tag: loading: ld, alt: al, widths: '300,500,750,1000', sizes: '(min-width: 768px) 33vw, 92vw' }}{%- endif -%}

@@ -1,0 +1,12 @@
+{%- comment -%} What we promise. Same rules as the Refunds & Remakes page (templates/page.refund-policy.liquid). {%- endcomment -%}
+{%- capture help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
+<section class="mh-band mh-band--linen" id="promise">
+  <div class="mh-band__in mhx-duo">
+    <div>
+      <h2 class="mhx-h">We make it right</h2>
+      <p class="mhx-t">You are trusting us with a photo you love, before you can see the piece. These are our promises to you.</p>
+      <p class="mhx-act"><a class="mhx-btn" href="{{ help_url }}">Read how it works</a></p>
+    </div>
+    {% render 'mh-promise-list' %}
+  </div>
+</section>

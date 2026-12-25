@@ -18,7 +18,7 @@
 {%- comment -%}
   Gunita Customization Studio, opened from the Gunita showcase with ?view=gunita-studio.
   Serves Gunita: Living Memory. Edition sets the format: Diwa = glossy photo prints, Hiraya = rigid photo
-  magnets, and the number of photos (Diwa 6, Tala 9, Hiraya 12). Photo size, Experience (WebAR / Normal), one of five templates, a photo slot per piece,
+  magnets. Every edition has 6 photos. Photo size, Experience (WebAR / Normal), one of five templates, a photo slot per piece,
   WebAR video link and Liham. Add to Cart unlocks once every piece has a photo. Everything posts natively to the
   cart with line item properties.
 {%- endcomment -%}
@@ -81,7 +81,7 @@
         <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_hiraya' | t }}</span>
         {%- render 'mh-webar-phone', label: 'mh.ck.webar_scan' -%}
         <div class="mh-g-grid" aria-hidden="true">
-          {%- for i in (1..12) -%}
+          {%- for i in (1..6) -%}
             <div class="mh-g-tile" data-g-tile="{{ i }}">
               {%- liquid
                 assign g_fam = forloop.index0 | modulo: 8 | plus: 1
@@ -110,7 +110,7 @@
           <div class="grid gap-2 {% if g_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
             <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.diwa_sub' | t }}</span></span></label>
             {%- if g_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
-            <label class="{{ card }}"><span class="absolute -top-2 end-2 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2B1E16]">{{ 'mh.studio.most_popular' | t }}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.hiraya_sub' | t }}</span></span></label>
+            <label class="{{ card }}"><span class="absolute -top-2 end-2 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2B1E16]">{{ 'mh.studio.most_popular' | t }}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.hiraya_sub' | t }}</span></span></label>
           </div>
           <p class="mt-2 mb-0 text-xs text-on-surface-secondary">{{ 'mh.gstudio.edition_note' | t }}</p>
         </fieldset>
@@ -149,9 +149,9 @@
         <fieldset class="mh-ck-box" data-ck-required-box>
           <legend class="sr-only">{{ 'mh.gstudio.step_photos' | t }}</legend>
           <p class="{{ legend }}" aria-hidden="true">{{ 'mh.gstudio.step_photos' | t }}</p>
-          <p class="mt-0 mb-2 text-xs text-on-surface-secondary">{{ 'mh.gstudio.photos_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-g-count>0/12</span></p>
+          <p class="mt-0 mb-2 text-xs text-on-surface-secondary">{{ 'mh.gstudio.photos_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-g-count>0/6</span></p>
           <div class="grid grid-cols-4 gap-2 sm:grid-cols-6">
-            {%- for i in (1..12) -%}
+            {%- for i in (1..6) -%}
               <div class="relative" data-g-slotwrap="{{ i }}">
                 <label for="mh-g-photo-{{ i }}" class="flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-md border border-dashed border-accent bg-surface text-xs text-on-surface-secondary hover:bg-[rgba(184,144,71,0.08)]" data-g-slot="{{ i }}">
                   <span aria-hidden="true">+</span><span class="sr-only">{{ 'mh.gstudio.slot_label' | t: number: i }}</span>
@@ -236,7 +236,7 @@
   [data-gstudio][data-pieces="12"] .mh-g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3%; width: min(80%, 440px); }
   [data-gstudio][data-pieces="9"] .mh-g-grid { width: min(66%, 360px); }
   [data-gstudio][data-pieces="6"] .mh-g-tile:nth-child(n+7), [data-gstudio][data-pieces="6"] [data-g-slotwrap]:nth-child(n+7), [data-gstudio][data-pieces="9"] .mh-g-tile:nth-child(n+10), [data-gstudio][data-pieces="9"] [data-g-slotwrap]:nth-child(n+10) { display: none; }
-  [data-gstudio][data-style="s1"] .mh-g-tile { padding: 7%; background: #F8F4EE; outline: 2px solid #C5A059; outline-offset: -5%; }
+  [data-gstudio][data-style="s1"] .mh-g-tile { padding: 7%; background: #F8F4EE; outline: 2px solid #C9963B; outline-offset: -5%; }
   [data-gstudio][data-style="s2"] .mh-g-tile { padding: 12% 5%; background: repeating-linear-gradient(90deg, #2B1E16 0 6%, #F8F4EE 6% 10%, #2B1E16 10% 14%) top / 100% 8% no-repeat, repeating-linear-gradient(90deg, #2B1E16 0 6%, #F8F4EE 6% 10%, #2B1E16 10% 14%) bottom / 100% 8% no-repeat, #2B1E16; }
   [data-gstudio][data-style="s3"] .mh-g-tile { padding: 6% 6% 30%; background: #F8F4EE linear-gradient(#2B1E16, #2B1E16) 50% 84% / 70% 3px no-repeat; }
   [data-gstudio][data-style="s4"] .mh-g-tile { padding: 0; }
@@ -273,9 +273,8 @@
       });
       return best;
     };
-    // Photos per edition: Diwa 6, Tala 6 + 3 extra, Hiraya 6 + 6 extra.
-    const PIECES = { diwa: 6, tala: 9, hiraya: 12 };
-    const setCount = () => PIECES[checked('mh_edition') || 'hiraya'] || 6;
+    // Every edition has 6 photos (decided December 24, 2026). More pieces are sold one by one.
+    const setCount = () => 6;
     const syncSlots = () => {
       const n = setCount();
       form.querySelectorAll('[data-g-file]').forEach((el) => {

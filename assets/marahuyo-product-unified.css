@@ -225,7 +225,7 @@
 .mh-yours__style { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px; text-align: center; border: 1px solid #E8DCC8; border-top: 2px solid #86652A; border-radius: 14px; background: #fff; }
 .mh-yours__style b { font-family: var(--font-heading, 'Cormorant Garamond'), Georgia, serif; font-size: 1.25rem; font-weight: 500; }
 .mh-yours__style span:last-child { font-size: 12.5px; line-height: 1.4; color: #6A5444; }
-.mh-yours__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: #2B1E16; color: #C5A059; }
+.mh-yours__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: #2B1E16; color: #C9963B; }
 .mh-yours__icon svg { width: 34px; height: 34px; }
 .mh-yours__steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
 .mh-yours__steps li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; }
@@ -255,7 +255,7 @@
 .mh-g5__bars { display: inline-flex; align-items: center; gap: 2px; height: 18px; }
 .mh-g5__bars i { width: 3px; height: 30%; border-radius: 2px; background: currentColor; }
 .mh-g5__bars i:nth-child(2n) { height: 70%; } .mh-g5__bars i:nth-child(3n) { height: 100%; }
-.mh-g5[data-wave="on"] .mh-g5__bars i { background: #C5A059; }
+.mh-g5[data-wave="on"] .mh-g5__bars i { background: #C9963B; }
 .mh-g5[data-wave="on"] .mh-g5__wave-off, .mh-g5[data-wave="off"] .mh-g5__wave-on { display: none; }
 .mh-g5__prices { display: grid; gap: 4px; }
 .mh-g5__stage { display: grid; place-items: center; aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 40%, #FBF8F3, #E8DCC8); }
@@ -308,7 +308,7 @@
 .mh-proof--pah[data-cover="terracotta"] .mh-acc-strip__cover { background: linear-gradient(135deg, #B8694A, #8C4A2F); }
 .mh-proof--pah[data-cover="sage"] .mh-acc-strip__cover { background: linear-gradient(135deg, #A9B699, #7E8C6F); }
 .mh-acc-strip__f { position: relative; overflow: hidden; transition: width .3s ease, opacity .3s ease, border-color .3s ease, translate .4s ease; }
-.mh-acc-strip__f.is-ch { border-color: #C5A059; translate: 0 -6px; box-shadow: 0 0 0 1px rgb(197 160 89 / .6), 0 8px 14px -8px rgb(134 101 42 / .7); }
+.mh-acc-strip__f.is-ch { border-color: #C9963B; translate: 0 -6px; box-shadow: 0 0 0 1px rgb(201 150 59 / .6), 0 8px 14px -8px rgb(134 101 42 / .7); }
 .mh-acc-strip__f.is-ch::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgb(255 236 190 / .85) 50%, transparent 70%) -150% 0 / 250% 100% no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   .is-shim .mh-acc-strip__f.is-ch::after { animation: mh-p5-shim 1.1s cubic-bezier(.4,0,.2,1) 1; }
