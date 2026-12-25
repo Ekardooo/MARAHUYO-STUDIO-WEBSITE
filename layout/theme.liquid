@@ -504,9 +504,9 @@
             line-item properties) cannot terminate this <script> early. {%- endcomment -%}
           <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'dialog' }}</script>
           {% if cart.item_count > 0 %}
-            {%- comment -%} Free shipping is built into every price, so every cart qualifies. {%- endcomment -%}
+            {%- comment -%} First orders and orders above ₱1,250 ship free. Shopify's shipping settings and discount do the charging. {%- endcomment -%}
             <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
-              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{{ 'mh.cart.qualified' | t }}</p>
+              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}</p>
               <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#C9963B)]" aria-hidden="true"></span>
             </div>
             <div class="divide-y divide-border -mt-4">
