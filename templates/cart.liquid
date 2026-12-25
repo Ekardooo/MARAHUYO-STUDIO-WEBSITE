@@ -182,7 +182,7 @@
         {% block 'heading', tag: 'h2', variant: 'lg', attributes: 'id="touches-heading"' %}{{ 'mh.box.touches_heading' | t }}{% endblock %}
         {% block 'text', variant: 'md', class: 'text-on-surface-secondary' %}{{ 'mh.box.touches_sub' | t }}{% endblock %}
       </div>
-      <ul role="list" class="-mx-margin flex snap-x snap-mandatory gap-4 overflow-x-auto px-margin pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+      <ul role="list" class="relative -mx-margin flex snap-x snap-mandatory gap-4 overflow-x-auto px-margin pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
         {%- for h in touch_handles -%}
           {%- assign tp = all_products[h] -%}
           {%- if tp == blank or tp.available == false -%}{%- continue -%}{%- endif -%}
