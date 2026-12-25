@@ -47,7 +47,7 @@
         {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{ 'mh.common.free_shipping' | t }}{% endblock %}
       </p>
       <div class="mh-kp-ctas">
-        {% block 'button', url: studio_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}{{- 'mh.sil.customize_cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+        {% block 'button', url: studio_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(201,150,59,0.7)]' %}{{- 'mh.sil.customize_cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
         {% block 'button', url: '#mh-editions', attributes: 'data-cmp-go="hiraya"', variant: 'button-outline', class: 'mh-kp-cta' %}{{- 'mh.sticky.explore' | t -}}{% endblock %}
       </div>
       <ul role="list" class="mh-kp-checks">
@@ -85,21 +85,21 @@
           .mh-sil-day { z-index: 3; opacity: 0; transition: opacity .8s ease; }
           [data-scene="day"] .mh-sil-day { opacity: 1; }
           [data-scene="day"] .mh-glow-layer { opacity: 0 !important; }
-          [data-scene="day"] .mh-kp-stage--halo { box-shadow: none; border-color: rgb(200 162 82 / .35); }
+          [data-scene="day"] .mh-kp-stage--halo { box-shadow: none; border-color: rgb(201 150 59 / .35); }
           [data-scene="day"] .mh-kp-stage--halo::after { box-shadow: none; }
           [data-scene="day"] .mh-glow-dot[aria-pressed="true"]::after { border-color: transparent; }
           @media (prefers-reduced-motion: reduce) { .mh-sil-day { transition: none; } }
-          .mh-glow-dock { position: absolute; z-index: 5; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); padding: 5px; border-radius: 999px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,164,92,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-          .mh-glow-dock__txt { position: absolute; z-index: 5; inset-inline-start: 10px; bottom: 10px; margin: 0; max-width: calc(100% - 20px); display: flex; flex-direction: column; line-height: 1.15; padding: 7px 14px; border-radius: 14px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,164,92,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+          .mh-glow-dock { position: absolute; z-index: 5; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); padding: 5px; border-radius: 999px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,150,59,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+          .mh-glow-dock__txt { position: absolute; z-index: 5; inset-inline-start: 10px; bottom: 10px; margin: 0; max-width: calc(100% - 20px); display: flex; flex-direction: column; line-height: 1.15; padding: 7px 14px; border-radius: 14px; background: rgba(24,17,12,.7); border: 1px solid rgba(201,150,59,.4); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
           .mh-glow-dock__hint { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(245,239,230,.6); }
-          .mh-glow-dock__name { font-size: 13px; color: #E8CF94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .mh-glow-dock__name { font-size: 13px; color: #C9963B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           .mh-glow-dock__dots { display: flex; flex-direction: column; gap: 2px; }
           .mh-glow-dot { position: relative; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
           .mh-glow-dot::before { content: ''; width: 24px; height: 24px; border-radius: 999px; background: var(--dot); box-shadow: 0 0 10px var(--dot); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
           .mh-glow-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; border: 1.5px solid transparent; transition: border-color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1); transform: scale(.85); }
           .mh-glow-dot[aria-pressed="true"]::before { transform: scale(1.08); box-shadow: 0 0 16px 3px var(--dot); }
-          .mh-glow-dot[aria-pressed="true"]::after { border-color: #E8CF94; transform: scale(1); }
-          .mh-glow-dot:focus-visible { outline: 2px solid #E8CF94; outline-offset: 1px; }
+          .mh-glow-dot[aria-pressed="true"]::after { border-color: #C9963B; transform: scale(1); }
+          .mh-glow-dot:focus-visible { outline: 2px solid #C9963B; outline-offset: 1px; }
           @media (prefers-reduced-motion: reduce) { .mh-glow-dot::before, .mh-glow-dot::after { transition: none; } }
           /* Phones only: the lamp slides left of centre and fades into the dark on the right, so the light buttons get their own clear lane. */
           @media (max-width: 47.99rem) {

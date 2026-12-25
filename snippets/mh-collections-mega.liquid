@@ -19,7 +19,7 @@
 -%}
 <div class="mh-mega pointer-events-none invisible absolute inset-x-0 top-full z-40 opacity-0 max-md:hidden" data-mh-mega>
   <div class="mx-auto mt-px max-w-[68rem] px-6">
-    <div class="grid grid-cols-[1fr_15rem] gap-5 rounded-b-[18px] border border-t-0 border-gilt/25 bg-[#2B1E16] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] lg:p-5">
+    <div class="grid grid-cols-[1fr_15rem] gap-5 rounded-b-[18px] border border-t-0 border-gilt/25 bg-[#2C1E16] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] lg:p-5">
       <ul role="list" class="m-0 grid list-none grid-cols-4 gap-3 p-0">
         {%- for w in mg_worlds -%}
           {%- liquid
@@ -60,8 +60,8 @@
                 {%- if w_img -%}{{ w_img | image_url: width: 480 | image_tag: loading: 'lazy', alt: '', widths: '240,360,480', sizes: '14rem', class: 'size-full object-cover transition-transform duration-700 group-hover:scale-105' }}{%- endif -%}
               </span>
               <span class="flex flex-col gap-0.5 px-3 py-2.5">
-                <span class="font-heading text-[1.05rem] leading-tight text-[#F8F4EE] group-hover:text-gilt-bright">{{ w_title }}</span>
-                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C9A45C]">{{ w_meta }}</span>
+                <span class="font-heading text-[1.05rem] leading-tight text-[#F5EFE6] group-hover:text-gilt-bright">{{ w_title }}</span>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C9963B]">{{ w_meta }}</span>
                 {%- if w_price -%}<span class="text-[12px] text-[#D8CFC2]">{%- assign w_money = w_price | money_without_trailing_zeros -%}{{ 'header.mega.from' | t: price: w_money }}{% if w_prod %} {% render 'mh-was', product: w_prod, price: w_price %}{% endif %}</span>{%- endif -%}
               </span>
             </a>
@@ -70,7 +70,7 @@
       </ul>
       <div class="flex flex-col justify-between gap-3 border-s border-gilt/20 ps-5">
         <div>
-          <p class="m-0 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9A45C]">{{ 'header.mega.quick' | t }}</p>
+          <p class="m-0 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9963B]">{{ 'header.mega.quick' | t }}</p>
           <ul role="list" class="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px]">
             <li><a class="mh-mega-link" href="{{ routes.collections_url }}#collections-directory">{{ 'header.mega.directory' | t }}</a></li>
             <li><a class="mh-mega-link" href="{{ routes.collections_url }}#edition-overview">{{ 'header.mega.tiers' | t }}</a></li>
@@ -78,7 +78,7 @@
             <li><a class="mh-mega-link" href="{{ routes.all_products_collection_url }}">{{ 'header.mega.catalog' | t }}</a></li>
           </ul>
         </div>
-        <a href="{{ routes.collections_url }}" class="inline-flex h-10 items-center justify-center rounded-full bg-[#C9A45C] px-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#2B1E16] no-underline hover:bg-[#E8CF94]">{{ 'header.mega.all' | t }} <span aria-hidden="true" class="ms-1.5">→</span></a>
+        <a href="{{ routes.collections_url }}" class="inline-flex h-10 items-center justify-center rounded-full bg-[#C9963B] px-4 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#2C1E16] no-underline hover:bg-[#C9963B]">{{ 'header.mega.all' | t }} <span aria-hidden="true" class="ms-1.5">→</span></a>
       </div>
     </div>
   </div>

@@ -55,29 +55,29 @@
         aria-label="{{ 'mh.box.ribbon_label' | t | escape }}"
       >
         <div class="relative flex items-center">
-          <span class="relative block h-2.5 flex-1 overflow-hidden rounded-full bg-[rgba(200,162,82,0.18)]" aria-hidden="true">
-            <span class="absolute inset-y-0 start-0 block w-[calc(var(--p)*100%)] rounded-full bg-[linear-gradient(90deg,#9c7a3c,#C9963B_45%,#D4B36E)] motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)]"></span>
+          <span class="relative block h-2.5 flex-1 overflow-hidden rounded-full bg-[rgba(201,150,59,0.18)]" aria-hidden="true">
+            <span class="absolute inset-y-0 start-0 block w-[calc(var(--p)*100%)] rounded-full bg-[linear-gradient(90deg,#9c7a3c,#C9963B_45%,#C9963B)] motion-safe:transition-[width] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)]"></span>
             <span class="absolute inset-0 block bg-[linear-gradient(110deg,transparent_30%,rgba(255,240,200,0.65)_50%,transparent_70%)] bg-[length:250%_100%] opacity-0 group-data-[done]/box:opacity-100 motion-safe:group-data-[done]/box:animate-[mh-shimmer_2.4s_ease-in-out_infinite]"></span>
           </span>
           {%- comment -%} The bow ties (scales in with a twist) once all three steps are done. {%- endcomment -%}
-          <svg class="-ms-1 h-12 w-16 shrink-0 text-gilt-bright scale-0 -rotate-45 opacity-0 group-data-[ready]/box:group-data-[done]/box:scale-100 group-data-[ready]/box:group-data-[done]/box:rotate-0 group-data-[ready]/box:group-data-[done]/box:opacity-100 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] [filter:drop-shadow(0_0_10px_rgba(229,193,112,0.55))]" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
-            <path d="M32 24C22 10 8 8 6 16s10 14 26 8Z" fill="rgba(200,162,82,0.25)"/>
-            <path d="M32 24c10-14 24-16 26-8s-10 14-26 8Z" fill="rgba(200,162,82,0.25)"/>
+          <svg class="-ms-1 h-12 w-16 shrink-0 text-gilt-bright scale-0 -rotate-45 opacity-0 group-data-[ready]/box:group-data-[done]/box:scale-100 group-data-[ready]/box:group-data-[done]/box:rotate-0 group-data-[ready]/box:group-data-[done]/box:opacity-100 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] [filter:drop-shadow(0_0_10px_rgba(201,150,59,0.55))]" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M32 24C22 10 8 8 6 16s10 14 26 8Z" fill="rgba(201,150,59,0.25)"/>
+            <path d="M32 24c10-14 24-16 26-8s-10 14-26 8Z" fill="rgba(201,150,59,0.25)"/>
             <path d="M30 26l-8 18M34 26l8 18"/>
             <circle cx="32" cy="24" r="4" fill="currentColor"/>
           </svg>
         </div>
         <ol class="mt-5 grid grid-cols-3 gap-2 text-xs sm:text-sm">
           <li class="flex flex-col items-center gap-2 text-center">
-            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt bg-gilt text-[#2B1E16]" aria-hidden="true"><span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span></span>
+            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt bg-gilt text-[#2C1E16]" aria-hidden="true"><span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span></span>
             <span>{{ 'mh.box.step_chosen' | t }}</span>
           </li>
           <li class="flex flex-col items-center gap-2 text-center{% unless has_touch %} text-on-surface-secondary{% endunless %}">
-            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt{% if has_touch %} bg-gilt text-[#2B1E16]{% else %} text-gilt{% endif %}" aria-hidden="true">{% if has_touch %}<span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span>{% else %}<span class="size-1.5 rounded-full bg-current"></span>{% endif %}</span>
+            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt{% if has_touch %} bg-gilt text-[#2C1E16]{% else %} text-gilt{% endif %}" aria-hidden="true">{% if has_touch %}<span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span>{% else %}<span class="size-1.5 rounded-full bg-current"></span>{% endif %}</span>
             <span>{{ 'mh.box.step_touch' | t }}{% if has_touch %}<span class="sr-only"> ✓</span>{% endif %}</span>
           </li>
           <li class="flex flex-col items-center gap-2 text-center text-on-surface-secondary group-data-[step-note]/box:text-on-surface">
-            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt text-gilt group-data-[step-note]/box:bg-gilt group-data-[step-note]/box:text-[#2B1E16] motion-safe:transition-colors motion-safe:duration-200" aria-hidden="true">
+            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt text-gilt group-data-[step-note]/box:bg-gilt group-data-[step-note]/box:text-[#2C1E16] motion-safe:transition-colors motion-safe:duration-200" aria-hidden="true">
               <span class="hidden size-3.5 group-data-[step-note]/box:block">{{- 'icon-check.svg' | inline_asset_content -}}</span>
               <span class="size-1.5 rounded-full bg-current group-data-[step-note]/box:hidden"></span>
             </span>
@@ -96,8 +96,8 @@
         <div class="flex flex-col gap-10 lg:grid lg:grid-cols-[1fr_400px] lg:items-start lg:gap-12">
           <div class="flex flex-col gap-8">
             {%- comment -%} The open box: a kamagong tray with a cream velvet slot for each keepsake. {%- endcomment -%}
-            <div class="relative rounded-[18px] bg-[linear-gradient(160deg,#3a2a1f,#2B1E16_40%,#1f150f)] p-2.5 shadow-[0_24px_60px_-28px_rgba(31,21,15,0.7),inset_0_1px_0_rgba(229,193,112,0.25)] sm:p-4">
-              <span class="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,#D4B36E,transparent)] opacity-70" aria-hidden="true"></span>
+            <div class="relative rounded-[18px] bg-[linear-gradient(160deg,#3a2a1f,#2C1E16_40%,#1f150f)] p-2.5 shadow-[0_24px_60px_-28px_rgba(31,21,15,0.7),inset_0_1px_0_rgba(201,150,59,0.25)] sm:p-4">
+              <span class="pointer-events-none absolute inset-x-6 top-0 h-px bg-[linear-gradient(90deg,transparent,#C9963B,transparent)] opacity-70" aria-hidden="true"></span>
               <div class="flex flex-col gap-2.5 sm:gap-3 stagger-fade-in">
                 {% for item in cart.items %}
                   {%- if forloop.index <= 3 -%}{%- assign line_image_attributes = 'loading="eager"' -%}{%- else -%}{%- assign line_image_attributes = 'loading="lazy"' -%}{%- endif -%}
@@ -112,14 +112,14 @@
                   {%- capture line_remove_button -%}
                     {% block 'button', commandfor: 'cart', command: '--remove', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:text-accent motion-safe:active:scale-[0.9]', attributes: line_remove_attributes %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-trash.svg' | inline_asset_content -}}</span>{% endblock %}
                   {%- endcapture -%}
-                  {% render 'cart-line-item', item: item, cart_id: 'cart', compact: false, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button, class: 'rounded-[12px] border border-[rgba(200,162,82,0.35)] bg-[radial-gradient(120%_140%_at_20%_0%,#fbf8f3,#F1E7D7)] px-3 !py-4 shadow-[inset_0_2px_12px_rgba(43,30,22,0.14)] sm:px-5 motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[inset_0_2px_12px_rgba(43,30,22,0.1),0_10px_24px_-14px_rgba(200,162,82,0.8)]' %}
+                  {% render 'cart-line-item', item: item, cart_id: 'cart', compact: false, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button, class: 'rounded-[12px] border border-[rgba(201,150,59,0.35)] bg-[radial-gradient(120%_140%_at_20%_0%,#fbf8f3,#F1E7D7)] px-3 !py-4 shadow-[inset_0_2px_12px_rgba(44,30,22,0.14)] sm:px-5 motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-[inset_0_2px_12px_rgba(44,30,22,0.1),0_10px_24px_-14px_rgba(201,150,59,0.8)]' %}
                 {% endfor %}
               </div>
             </div>
 
             {%- comment -%} Gift note card: lined paper in the heading serif. Saves live as the cart note. {%- endcomment -%}
-            <div class="relative rounded-card border border-border bg-[#FBF8F3] p-5 shadow-[0_14px_30px_-22px_rgba(43,30,22,0.6)] sm:p-7 motion-safe:-rotate-[0.4deg]">
-              <span class="absolute -top-3 left-8 h-6 w-16 rotate-[-4deg] bg-[rgba(200,162,82,0.35)]" aria-hidden="true"></span>
+            <div class="relative rounded-card border border-border bg-[#FBF8F3] p-5 shadow-[0_14px_30px_-22px_rgba(44,30,22,0.6)] sm:p-7 motion-safe:-rotate-[0.4deg]">
+              <span class="absolute -top-3 left-8 h-6 w-16 rotate-[-4deg] bg-[rgba(201,150,59,0.35)]" aria-hidden="true"></span>
               {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.box.note_heading' | t }}{% endblock %}
               {% block 'text', variant: 'sm', class: 'mt-1 text-on-surface-secondary' %}{{ 'mh.box.note_sub' | t }}{% endblock %}
               <label for="cart-note" class="sr-only">{{ 'cart.note_label' | t }}</label>
@@ -193,7 +193,7 @@
           {%- assign tv = tp.selected_or_first_available_variant -%}
           <li class="w-[70%] shrink-0 snap-start sm:w-[45%] md:w-auto">
             <s-product-form class="group block h-full" data-product-form data-product-id="{{ tp.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
-              <form action="{{ routes.cart_add_url }}" method="post" class="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_36px_-22px_rgba(43,30,22,0.6)]">
+              <form action="{{ routes.cart_add_url }}" method="post" class="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_36px_-22px_rgba(44,30,22,0.6)]">
                 <input type="hidden" name="form_type" value="product">
                 {%- unless tp.variants.size > 1 -%}<input type="hidden" name="id" value="{{ tv.id }}">{%- endunless -%}
                 <input type="hidden" name="quantity" value="1">
@@ -213,7 +213,7 @@
                   {%- else -%}
                     {% block 'price', price: tv.price, compare_at_price: tv.compare_at_price, class: 'text-sm text-on-surface-secondary' %}{% endblock %}
                   {%- endif -%}
-                  <button type="submit" name="add" class="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-full border border-accent px-4 text-xs font-medium text-on-surface hover:bg-[rgba(200,162,82,0.14)] motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] cursor-pointer" aria-label="{{ 'mh.box.touch_add' | t }}: {{ tp.title | escape }}">
+                  <button type="submit" name="add" class="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-full border border-accent px-4 text-xs font-medium text-on-surface hover:bg-[rgba(201,150,59,0.14)] motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] cursor-pointer" aria-label="{{ 'mh.box.touch_add' | t }}: {{ tp.title | escape }}">
                     <span class="size-3.5" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>{{ 'mh.box.touch_add' | t }}
                   </button>
                 </div>
@@ -239,10 +239,10 @@
         <path d="M44 112l20-14h128l20 14" />
         <path d="M128 112v72" stroke-dasharray="3 5" opacity=".6"/>
         <g class="origin-[0%_100%] [transform-box:fill-box] -rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:starting:rotate-0">
-          <path d="M30 98h92v-14H30z" fill="#2B1E16"/>
+          <path d="M30 98h92v-14H30z" fill="#2C1E16"/>
         </g>
         <g class="origin-[100%_100%] [transform-box:fill-box] rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:starting:rotate-0">
-          <path d="M134 98h92v-14h-92z" fill="#2B1E16"/>
+          <path d="M134 98h92v-14h-92z" fill="#2C1E16"/>
         </g>
       </svg>
       {% block 'overline', class: 'mt-8 text-gilt' %}{{ 'mh.box.empty_overline' | t }}{% endblock %}

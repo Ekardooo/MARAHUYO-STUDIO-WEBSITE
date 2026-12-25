@@ -49,7 +49,7 @@
 {% endblock %}
 
 {%- comment -%} Promises: espresso band, four gilt-ruled columns. {%- endcomment -%}
-{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2B1E16] text-[#F8F4EE]' %}
+{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2C1E16] text-[#F5EFE6]' %}
   <div class="mx-auto w-full max-w-page px-margin">
     {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight md:text-6xl' %}{{ 'page.story.values_heading' | t }}{% endblock %}
     <ul role="list" class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -116,7 +116,7 @@
 {% endblock %}
 
 {%- comment -%} Closing: espresso call to shop. {%- endcomment -%}
-{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2B1E16] text-[#F8F4EE]' %}
+{% block 'container', padding: 'py-24', class: 'scheme-night bg-[#2C1E16] text-[#F5EFE6]' %}
   <div class="mx-auto flex w-full max-w-page flex-col items-start gap-8 px-margin md:flex-row md:items-end md:justify-between">
     {% block 'heading', tag: 'h2', variant: 'xl', class: 'max-w-2xl text-5xl leading-tight text-balance md:text-6xl' %}{{ 'page.story.closing' | t }}{% endblock %}
     {% block 'button', url: routes.all_products_collection_url, variant: 'button-surface', class: 'rounded-button h-12 px-7 text-sm' %}{{ 'page.story.closing_cta' | t }}{% endblock %}

@@ -29,9 +29,9 @@
   <div class="mh-stack__pin grid overflow-hidden {{ class }}" data-pin>
     {{ content }}
     <nav class="mh-stack__rail pointer-events-auto absolute top-5 left-1/2 z-30 -translate-x-1/2 items-center gap-3 rounded-full border border-gilt/50 bg-[#1f150f]/65 p-1 backdrop-blur-md" aria-label="{{ label_a | escape }} / {{ label_b | escape }}">
-      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F8F4EE] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="a">{{ label_a | escape }}</button>
+      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F5EFE6] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="a">{{ label_a | escape }}</button>
       <span class="relative block h-px w-12 bg-gilt/35 md:w-20" aria-hidden="true"><span class="mh-stack__fill absolute inset-y-0 start-0 block bg-gilt-bright"></span></span>
-      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F8F4EE] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="b">{{ label_b | escape }}</button>
+      <button type="button" class="mh-stack__jump h-8 rounded-full px-4 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F5EFE6] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" data-jump="b">{{ label_b | escape }}</button>
     </nav>
     <p class="mh-stack__hint pointer-events-none absolute bottom-6 left-1/2 z-30 m-0 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase text-gilt-bright" aria-hidden="true">{{ 'mh.reveal.stack_hint' | t }}<span class="mh-stack__chev block size-4">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span></p>
   </div>

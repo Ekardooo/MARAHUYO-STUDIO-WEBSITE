@@ -20,7 +20,7 @@
   <script>window.location.replace({{ showcase_url | json }});</script>
   <noscript><meta http-equiv="refresh" content="0; url={{ showcase_url }}"></noscript>
   <div class="mx-auto flex min-h-[50vh] max-w-page flex-col items-center justify-center gap-4 px-margin py-16 text-center">
-    <a href="{{ showcase_url }}" class="inline-flex h-12 items-center rounded-full bg-[#C9963B] px-8 text-sm font-semibold text-[#2B1E16] no-underline">{{ showcase_title }} →</a>
+    <a href="{{ showcase_url }}" class="inline-flex h-12 items-center rounded-full bg-[#C9963B] px-8 text-sm font-semibold text-[#2C1E16] no-underline">{{ showcase_title }} →</a>
   </div>
 {%- else -%}
 {%- if collection.handle == 'all' -%}
@@ -33,8 +33,8 @@
   <div class="max-w-page mx-auto px-margin">
   {%- if collection.handle == 'all' -%}
   <div class="mb-3 flex items-center gap-3 border-t border-[#E3D6C2] pt-5">
-    <h2 class="m-0 font-heading text-2xl text-[#2B1E16] md:text-[1.9rem]">{{ 'mh.sc.rest' | t }}</h2>
-    <span class="text-[12px] text-[#6B4E1E]">{{ 'mh.sc.rest_sub' | t }}</span>
+    <h2 class="m-0 font-heading text-2xl text-[#2C1E16] md:text-[1.9rem]">{{ 'mh.sc.rest' | t }}</h2>
+    <span class="text-[12px] text-[#2C1E16]">{{ 'mh.sc.rest_sub' | t }}</span>
   </div>
   {%- else -%}
   <div class="mb-10 flex flex-col items-center gap-3 border-b border-gilt/60 pb-10 text-center">

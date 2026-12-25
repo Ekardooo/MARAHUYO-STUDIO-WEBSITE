@@ -17,9 +17,9 @@
     <mh-voucher class="mt-4 block w-full max-w-md" data-discount-base="{{ routes.root_url | append: '/discount/' | replace: '//', '/' }}" data-redirect="{{ routes.all_products_collection_url }}">
       <form class="flex flex-col gap-3 rounded-card border border-gilt/40 bg-[#2E2018] p-5 text-start" novalidate>
         <label for="mh-voucher-code" class="text-sm font-semibold">{{ 'mh.voucher.label' | t }}</label>
-        <input id="mh-voucher-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ 'mh.voucher.placeholder' | t | escape }}" class="h-12 w-full rounded-full border border-gilt/50 bg-[#F8F4EE] px-5 text-center font-mono text-lg uppercase tracking-[0.2em] text-[#2B1E16]" aria-describedby="mh-voucher-error">
+        <input id="mh-voucher-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{{ 'mh.voucher.placeholder' | t | escape }}" class="h-12 w-full rounded-full border border-gilt/50 bg-[#F5EFE6] px-5 text-center font-mono text-lg uppercase tracking-[0.2em] text-[#2C1E16]" aria-describedby="mh-voucher-error">
         <p id="mh-voucher-error" class="m-0 text-sm text-[#F4B8A0]" role="alert" data-voucher-error hidden>{{ 'mh.voucher.error' | t }}</p>
-        <button type="submit" class="flex h-12 w-full items-center justify-center rounded-full bg-gilt px-6 font-semibold text-[#2B1E16] hover:bg-gilt-bright">{{ 'mh.voucher.submit' | t }}</button>
+        <button type="submit" class="flex h-12 w-full items-center justify-center rounded-full bg-gilt px-6 font-semibold text-[#2C1E16] hover:bg-gilt-bright">{{ 'mh.voucher.submit' | t }}</button>
       </form>
     </mh-voucher>
   </div>
@@ -28,17 +28,17 @@
 {% block 'container', class: 'bg-surface', padding: 'py-14 md:py-20' %}
   <div class="mx-auto grid w-full max-w-page gap-4 px-margin md:grid-cols-3">
     <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
-      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">1</span>
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2C1E16] font-heading text-lg text-gilt" aria-hidden="true">1</span>
       {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_1_title' | t }}{% endblock %}
       {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_1_body' | t }}{% endblock %}
     </div>
     <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
-      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">2</span>
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2C1E16] font-heading text-lg text-gilt" aria-hidden="true">2</span>
       {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_2_title' | t }}{% endblock %}
       {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_2_body' | t }}{% endblock %}
     </div>
     <div class="flex flex-col gap-2 rounded-card border border-border bg-surface-secondary p-6">
-      <span class="flex size-9 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-lg text-gilt" aria-hidden="true">3</span>
+      <span class="flex size-9 items-center justify-center rounded-full bg-[#2C1E16] font-heading text-lg text-gilt" aria-hidden="true">3</span>
       {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.voucher.step_3_title' | t }}{% endblock %}
       {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.voucher.step_3_body' | t }}{% endblock %}
     </div>

@@ -506,7 +506,7 @@
             {%- comment -%} Free shipping is built into every price, so every cart qualifies. {%- endcomment -%}
             <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
               <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{{ 'mh.cart.qualified' | t }}</p>
-              <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#D4B36E)]" aria-hidden="true"></span>
+              <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#C9963B)]" aria-hidden="true"></span>
             </div>
             <div class="divide-y divide-border -mt-4">
               {% for item in cart.items %}
@@ -557,8 +557,8 @@
                         endif
                         assign sprice = sv.price | money_without_trailing_zeros
                       -%}
-                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
-                        <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ sv.id }}" data-line-key="{{ line_key | escape }}"{% if line_key != '' %} checked{% endif %}>
+                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(201,150,59,0.08)]">
+                        <input type="checkbox" class="size-4 shrink-0 accent-[#2C1E16]" data-pahina-addon data-variant-id="{{ sv.id }}" data-line-key="{{ line_key | escape }}"{% if line_key != '' %} checked{% endif %}>
                         <span>{{ label_key | t: price: sprice }}</span>
                       </label>
                     {%- endif -%}
@@ -597,8 +597,8 @@
                         assign gx_title = gp.title | remove: 'Gunita: Living Memories ' | remove: 'Gunita: Living Memory ' | remove: ' (Per Piece)'
                         assign gx_price = gv.price | money_without_trailing_zeros
                       -%}
-                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
-                        <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ gv.id }}" data-line-key="{{ gx_key | escape }}"{% if gx_key != '' %} checked{% endif %}>
+                      <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(201,150,59,0.08)]">
+                        <input type="checkbox" class="size-4 shrink-0 accent-[#2C1E16]" data-pahina-addon data-variant-id="{{ gv.id }}" data-line-key="{{ gx_key | escape }}"{% if gx_key != '' %} checked{% endif %}>
                         <span>{{ 'mh.gextras.drawer_item' | t: title: gx_title, variant: gv.title, price: gx_price }}</span>
                       </label>
                     {%- endfor -%}
@@ -638,8 +638,8 @@
                         assign t_label = 'mh.cart.touch_bag'
                       endif
                     -%}
-                    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(200,162,82,0.08)]">
-                      <input type="checkbox" class="size-4 shrink-0 accent-[#2B1E16]" data-pahina-addon data-variant-id="{{ tv.id }}" data-line-key="{{ t_key | escape }}"{% if t_key != '' %} checked{% endif %}>
+                    <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm hover:bg-[rgba(201,150,59,0.08)]">
+                      <input type="checkbox" class="size-4 shrink-0 accent-[#2C1E16]" data-pahina-addon data-variant-id="{{ tv.id }}" data-line-key="{{ t_key | escape }}"{% if t_key != '' %} checked{% endif %}>
                       <span class="flex-1">{{ t_label | t }}</span>
                       <span class="tabular-nums text-on-surface-secondary" data-addon-price>+{{ tprice }}</span>
                     </label>

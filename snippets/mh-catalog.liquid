@@ -119,36 +119,36 @@
   {%- comment -%} Phones: Filter & Sort bottom sheet. {%- endcomment -%}
   <dialog class="mh-cat-sheet" data-cat-sheet aria-labelledby="mh-sheet-title-{{ u }}">
     <div class="flex max-h-[85dvh] flex-col">
-      <div class="mx-auto mt-2 h-1 w-10 rounded-full bg-[#C9A45C]/50" aria-hidden="true"></div>
-      <div class="flex items-center justify-between border-b border-[#C9A45C]/25 px-5 py-3">
-        <div><h2 id="mh-sheet-title-{{ u }}" class="m-0 font-heading text-2xl text-[#F8F4EE]">{{ 'mh.cat.filter_sort' | t }}</h2><p class="m-0 text-[12px] text-[#D8CFC2]" data-cat-found></p></div>
-        <button type="button" class="grid size-10 place-items-center rounded-full text-[#E8CF94]" data-cat-close-sheet aria-label="{{ 'mh.cat.close' | t | escape }}"><svg viewBox="0 0 20 20" class="size-5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="mx-auto mt-2 h-1 w-10 rounded-full bg-[#C9963B]/50" aria-hidden="true"></div>
+      <div class="flex items-center justify-between border-b border-[#C9963B]/25 px-5 py-3">
+        <div><h2 id="mh-sheet-title-{{ u }}" class="m-0 font-heading text-2xl text-[#F5EFE6]">{{ 'mh.cat.filter_sort' | t }}</h2><p class="m-0 text-[12px] text-[#D8CFC2]" data-cat-found></p></div>
+        <button type="button" class="grid size-10 place-items-center rounded-full text-[#C9963B]" data-cat-close-sheet aria-label="{{ 'mh.cat.close' | t | escape }}"><svg viewBox="0 0 20 20" class="size-5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       </div>
       <div class="flex flex-col gap-5 overflow-y-auto px-5 py-4">
-        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.category' | t }}</legend>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.category' | t }}</legend>
           <div class="flex flex-wrap gap-2">{%- for c in cats -%}{%- assign k = 'mh.cat.c_' | append: c -%}<label class="{{ chip }}"><input type="radio" class="sr-only" form="{{ nf }}" name="cat-m-{{ u }}" data-f="cat" value="{{ c }}"{% if c == 'all' %} checked{% endif %}>{{ k | t }}</label>{%- endfor -%}</div>
         </fieldset>
-        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.edition' | t }}</legend>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.edition' | t }}</legend>
           <div class="flex flex-wrap gap-2">
             <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="diwa">{{ 'mh.cat.e_diwa' | t }}</label>
             {%- if cat_has_tala -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="tala">{{ 'mh.cat.e_tala' | t }}</label>{%- endif -%}
             <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="hiraya">{{ 'mh.cat.e_hiraya' | t }}</label>
           </div>
         </fieldset>
-        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.price' | t }}</legend>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.price' | t }}</legend>
           <div class="flex flex-wrap gap-2">{%- for p in prices -%}{%- assign k = 'mh.cat.' | append: p -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="price" value="{{ p }}">{{ k | t }}</label>{%- endfor -%}</div>
         </fieldset>
-        <label class="flex cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-[#C9A45C]/30 bg-white/5 px-4 py-3 text-[14px] text-[#F8F4EE]">
+        <label class="flex cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-[#C9963B]/30 bg-white/5 px-4 py-3 text-[14px] text-[#F5EFE6]">
           <span>{{ 'mh.cat.availability' | t }} · {{ 'mh.cat.in_stock' | t }}</span>
           <input type="checkbox" class="mh-cat-switch" form="{{ nf }}" data-f="avail" value="1">
         </label>
-        <fieldset class="m-0 border-0 p-0"><legend class="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A45C]">{{ 'mh.cat.sort' | t }}</legend>
+        <fieldset class="m-0 border-0 p-0"><legend class="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.sort' | t }}</legend>
           <div class="flex flex-col">{%- for s in sorts -%}{%- assign k = 'mh.cat.s_' | append: s -%}<label class="mh-cat-radio flex min-h-10 cursor-pointer items-center gap-3 text-[14px] text-[#EDE4D6]"><input type="radio" class="mh-cat-dot" form="{{ nf }}" name="sort-m-{{ u }}" data-f="sort" value="{{ s }}"{% if s == 'featured' %} checked{% endif %}>{{ k | t }}</label>{%- endfor -%}</div>
         </fieldset>
       </div>
-      <div class="flex items-center gap-3 border-t border-[#C9A45C]/25 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <button type="button" class="h-11 rounded-full px-4 text-[13px] font-semibold text-[#E8CF94] underline underline-offset-4" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
-        <button type="button" class="ms-auto inline-flex h-11 flex-1 items-center justify-center rounded-full bg-[#C9A45C] px-6 text-[14px] font-semibold text-[#2B1E16]" data-cat-close-sheet data-cat-show></button>
+      <div class="flex items-center gap-3 border-t border-[#C9963B]/25 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <button type="button" class="h-11 rounded-full px-4 text-[13px] font-semibold text-[#C9963B] underline underline-offset-4" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
+        <button type="button" class="ms-auto inline-flex h-11 flex-1 items-center justify-center rounded-full bg-[#C9963B] px-6 text-[14px] font-semibold text-[#2C1E16]" data-cat-close-sheet data-cat-show></button>
       </div>
     </div>
   </dialog>
@@ -307,8 +307,8 @@
     {%- endfor -%}
   </ul>
   <div class="flex flex-col items-center gap-3 py-12 text-center" data-cat-empty hidden>
-    <p class="m-0 font-heading text-2xl text-[#2B1E16]">{{ 'mh.cat.empty' | t }}</p>
-    <button type="button" class="inline-flex h-11 items-center rounded-full border border-[#C9A45C] px-6 text-[13px] font-semibold text-[#2B1E16]" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
+    <p class="m-0 font-heading text-2xl text-[#2C1E16]">{{ 'mh.cat.empty' | t }}</p>
+    <button type="button" class="inline-flex h-11 items-center rounded-full border border-[#C9963B] px-6 text-[13px] font-semibold text-[#2C1E16]" data-cat-clear>{{ 'mh.cat.clear' | t }}</button>
   </div>
 </mh-catalog>
 <script type="module" src="{{ 'mh-catalog.js' | asset_url }}"></script>

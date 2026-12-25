@@ -100,7 +100,7 @@
         <div class="mh-kh__slide" id="kh-slide-{{ i }}" role="tabpanel" aria-labelledby="kh-tab-{{ i }}" aria-roledescription="slide" data-kh-slide="{{ forloop.index0 }}"{% if i == 1 %} data-active{% else %} inert{% endif %}{% if i == 3 %} data-mh-pahina-hero{% endif %}>
           <div class="mh-kh__copy flex flex-col items-start gap-2.5 md:gap-[clamp(0.6rem,1.8svh,1.15rem)]">
             <p class="m-0 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-gilt md:text-xs">0{{ i }} · {{ k_title }}</p>
-            <h2 class="mh-kh__title m-0 font-heading text-[#F8F4EE] text-balance"{% if i == 1 %} id="home-hero-heading"{% endif %}>
+            <h2 class="mh-kh__title m-0 font-heading text-[#F5EFE6] text-balance"{% if i == 1 %} id="home-hero-heading"{% endif %}>
               {%- if i == 1 -%}
                 {{- 'home.hero01b.heading_lead' | t }} <span class="block">{{ 'home.hero01b.heading_accent' | t -}}</span>
               {%- else -%}
@@ -349,7 +349,7 @@
   assign img_rev_4 = images['marahuyo-pahina-open-stack.png'] | image_url: width: 700 | default: img_card_pahina
   assign img_rev_5 = images['marahuyo-unbox-4-reveal.png'] | image_url: width: 700 | default: img_card_silahis
 -%}
-{% block 'container', padding: '', class: 'relative isolate overflow-hidden scheme-night bg-[radial-gradient(ellipse_at_15%_0%,#4A3424_0%,#2B1E16_50%,#1F150F_100%)]', attributes: 'id="reviews" aria-labelledby="home-reviews-heading"' %}
+{% block 'container', padding: '', class: 'relative isolate overflow-hidden scheme-night bg-[radial-gradient(ellipse_at_15%_0%,#4A3424_0%,#2C1E16_50%,#1F150F_100%)]', attributes: 'id="reviews" aria-labelledby="home-reviews-heading"' %}
   <div class="mx-auto w-full max-w-page px-margin py-14 md:py-16">
     <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
       {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.28em] text-gilt' %}{{- 'mh.reviews.overline' | t -}}{% endblock %}
@@ -372,7 +372,7 @@
           <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
             {% block 'image', fallback_src: img_rev_2, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Gunita: Living Memory photo magnets set', class: 'aspect-square w-full object-cover' %}{% endblock %}
           </figure>
-          <div data-tile class="flex flex-col gap-3 rounded-[18px] bg-[#FBF8F3] p-5 text-[#2B1E16]">
+          <div data-tile class="flex flex-col gap-3 rounded-[18px] bg-[#FBF8F3] p-5 text-[#2C1E16]">
             {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.empty_title' | t -}}{% endblock %}
             {% block 'text', variant: 'sm', class: 'text-[#6A5444]' %}{{- 'mh.reviews.empty_body' | t -}}{% endblock %}
             {% block 'button', url: '#mh-review-form', variant: 'button-primary', class: 'mt-1 inline-flex h-10 w-fit items-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh.reviews.empty_cta' | t -}}{% endblock %}

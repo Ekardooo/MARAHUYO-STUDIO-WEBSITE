@@ -35,7 +35,7 @@
   </div>
 
   <div class="pointer-events-none absolute inset-x-0 top-4 z-30 flex justify-center px-3">
-    <div class="mh-prism__pills pointer-events-auto relative inline-grid grid-cols-3 items-center rounded-full border border-gilt/60 bg-[#1f150f]/75 p-1 text-xs font-semibold tracking-wide text-[#F8F4EE] backdrop-blur-md" role="group" aria-label="{{ 'mh.reveal.prism_label' | t }}" data-prism-pills>
+    <div class="mh-prism__pills pointer-events-auto relative inline-grid grid-cols-3 items-center rounded-full border border-gilt/60 bg-[#1f150f]/75 p-1 text-xs font-semibold tracking-wide text-[#F5EFE6] backdrop-blur-md" role="group" aria-label="{{ 'mh.reveal.prism_label' | t }}" data-prism-pills>
       <span class="mh-prism__thumb pointer-events-none absolute inset-y-1 start-1 rounded-full bg-gilt" aria-hidden="true"></span>
       {%- for label in labels -%}
         <button type="button" class="relative z-10 h-9 min-w-[5.5rem] rounded-full px-3 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright sm:min-w-24 sm:px-4" data-prism-to="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ label | escape }}</button>

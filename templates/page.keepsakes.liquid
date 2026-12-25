@@ -29,7 +29,7 @@
       <div class="absolute inset-0 -z-20">
         {% block 'image', fallback_src: gun_img, fallback_width: 1536, fallback_height: 1024, loading: 'eager', sizes: '100vw', alt: 'Gunita photo magnets with a phone playing one memory as video', class: 'size-full object-cover object-[55%_50%]' %}{% endblock %}
       </div>
-      <span class="absolute inset-0 -z-10 bg-linear-to-l from-[#F8F4EE]/95 via-[#F8F4EE]/55 via-40% to-transparent max-md:bg-[#F8F4EE]/70" aria-hidden="true"></span>
+      <span class="absolute inset-0 -z-10 bg-linear-to-l from-[#F5EFE6]/95 via-[#F5EFE6]/55 via-40% to-transparent max-md:bg-[#F5EFE6]/70" aria-hidden="true"></span>
       <p class="pointer-events-none absolute inset-x-0 top-8 m-0 pe-6 text-end font-heading text-[clamp(5rem,16vw,15rem)] leading-none tracking-tight text-accent opacity-[0.14]" aria-hidden="true">{{ 'mh.reveal.gun_watermark' | t }}</p>
       <div class="relative flex max-w-[78%] flex-col items-end gap-5 md:max-w-[min(30rem,40%)]">
         {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-[1.02] md:text-7xl' %}{{- 'mh.reveal.gun_title_lead' | t }}<br>{{ 'mh.reveal.gun_title_accent' | t -}}{% endblock %}
