@@ -32,6 +32,7 @@
 
 {%- capture drawer_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
 {%- capture drawer_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+{%- capture drawer_code_url -%}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
 {%- capture drawer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
 
 {%- capture mobile_nav_header -%}
@@ -117,6 +118,7 @@
           {%- else -%}
             <li class="m-0"><a href="{{ drawer_sets_url }}" class="{{ help_row }}">{{ 'footer.link_sets' | t }}</a></li>
             <li class="m-0"><a href="{{ drawer_track_url }}" class="{{ help_row }}">{{ 'header.drawer_track_order' | t }}</a></li>
+            <li class="m-0"><a href="{{ drawer_code_url }}" class="{{ help_row }}">{{ 'footer.link_my_code' | t }}</a></li>
             <li class="m-0"><a href="{{ drawer_help_url }}#help-shipping" class="{{ help_row }}">{{ 'header.drawer_installments' | t }}</a></li>
             <li class="m-0"><a href="{{ drawer_help_url }}#help-care" class="{{ help_row }}">{{ 'header.drawer_care_guide' | t }}</a></li>
             <li class="m-0"><a href="{{ story_url }}" class="{{ help_row }}">{{ 'header.drawer_artisan_story' | t }}</a></li>

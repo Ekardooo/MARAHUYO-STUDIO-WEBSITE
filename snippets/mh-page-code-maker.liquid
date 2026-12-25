@@ -1,0 +1,94 @@
+{%- comment -%}
+  Code maker, for the shop owner only. Not linked anywhere and hidden from search engines. It holds no secrets and can't
+  create money: a code works only after the owner saves a gift card and a "Paid order" entry with it in Shopify admin.
+  Products and prices are read live from the shop, so the amount always matches what checkout will charge.
+{%- endcomment -%}
+{%- capture my_code_url -%}{{ shop.url }}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
+{%- assign admin = 'https://admin.shopify.com/store/' | append: shop.permanent_domain | remove: '.myshopify.com' -%}
+{% render 'mh-pages-assets' %}
+{{ 'mh-code-maker.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mh-code-maker.js' | asset_url }}" defer></script>
+<script type="application/json" id="mhm-catalog">
+[
+{%- for p in collections.all.products -%}
+  {%- if p.available -%}
+  { "h": {{ p.handle | json }}, "t": {{ p.title | json }}, "k": {{ p.type | json }}, "v": [
+    {%- assign first = true -%}
+    {%- for v in p.variants -%}{%- if v.available -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}{ "id": {{ v.id }}, "t": {{ v.title | json }}, "c": {{ v.price }} }{%- endif -%}{%- endfor -%}
+  ] },
+  {%- endif -%}
+{%- endfor -%}
+null]
+</script>
+
+<mh-code-maker class="mhm" data-link="{{ my_code_url | strip | escape }}">
+  <div class="mhm-in">
+    <h1 class="mhx-h">Gumawa ng order code</h1>
+    <p class="mhx-t">Para sa mga nag-order at nagbayad na sa chat. Isang code, isang order. Ikaw lang ang gagamit ng page na ito.</p>
+
+    <section>
+      <h2>1. Ano ang binili?</h2>
+      <div data-lines></div>
+      <button class="mhm-btn mhm-btn--line" type="button" data-add>Magdagdag ng item</button>
+    </section>
+
+    <section>
+      <h2>2. Sino at magkano?</h2>
+      <label for="mhm-name">First name ng buyer</label>
+      <input id="mhm-name" data-name autocomplete="off" maxlength="40">
+      <fieldset>
+        <legend>Unang order niya ba ito?</legend>
+        <label class="mhm-radio"><input type="radio" name="first" value="yes" checked> Oo, first order</label>
+        <label class="mhm-radio"><input type="radio" name="first" value="no"> Hindi, nakabili na siya dati</label>
+      </fieldset>
+      <label for="mhm-agreed">Napag-usapang presyo ng items, kung mas mababa sa shop <small>(puwedeng iwanang blangko)</small></label>
+      <input id="mhm-agreed" data-agreed inputmode="numeric" placeholder="Halimbawa: 1655 para sa set">
+      <dl class="mhm-sum" data-sum></dl>
+      <label class="mhm-check"><input type="checkbox" data-paid> <span>Nakita ko na mismo sa GCash o bangko ko ang buong bayad na <b data-total></b></span></label>
+      <p class="mhm-err" data-err role="alert"></p>
+      <button class="mhm-btn" type="button" data-make>Gumawa ng code</button>
+    </section>
+
+    <div data-result hidden>
+      <section>
+        <h2 tabindex="-1" data-result-title>3. I-save sa Shopify</h2>
+        <p class="mhm-code" data-code></p>
+        <ol class="mhm-steps">
+          <li data-discount-step hidden>
+            <b>Discount para sa napag-usapang presyo</b>
+            <p>Buksan ang page, piliin ang <b>Amount off order</b>, i-paste ang code, at ilagay ang halaga. Limit sa <b>1 use</b>, at i-tick ang pagsama sa <b>Shipping discounts</b>. Save.</p>
+            <div class="mhm-row"><button type="button" data-copy="discount">Copy: discount code</button><button type="button" data-copy="less">Copy: <span data-less></span></button><a href="{{ admin }}/discounts/new" target="_blank" rel="noopener">Buksan ang Discounts</a></div>
+          </li>
+          <li>
+            <b>Ang bayad (gift card)</b>
+            <p>Palitan ang nakalagay na code ng code na ito, ilagay ang halaga, walang expiration, tapos Save. Huwag i-click ang Send.</p>
+            <div class="mhm-row"><button type="button" data-copy="code">Copy: code</button><button type="button" data-copy="amount">Copy: <span data-amount></span></button><a href="{{ admin }}/gift_cards/new" target="_blank" rel="noopener">Buksan ang Gift cards</a></div>
+          </li>
+          <li>
+            <b>Ang laman ng order (Paid order)</b>
+            <p>I-paste ang code sa <b>Code</b> at ang detalye sa <b>Order</b>. Siguraduhing <b>Active</b>, tapos Save.</p>
+            <div class="mhm-row"><button type="button" data-copy="code">Copy: code</button><button type="button" data-copy="order">Copy: detalye ng order</button><a href="{{ admin }}/content/metaobjects/entries/paid_order/new" target="_blank" rel="noopener">Buksan ang Paid order</a></div>
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>4. Ipadala sa buyer</h2>
+        <p class="mhm-msg" data-message></p>
+        <div class="mhm-row"><button type="button" data-copy="message">Copy: message</button></div>
+        <p class="mhm-tip">Subukan muna ang code sa <a data-test target="_blank" rel="noopener">page ng buyer</a>. Tingnan lang ang laman, huwag mong i-checkout.</p>
+      </section>
+      <button class="mhm-btn mhm-btn--line" type="button" data-new>Bagong order</button>
+    </div>
+    <p class="mhm-live" role="status" data-status></p>
+  </div>
+
+  <template data-line>
+    <div class="mhm-line">
+      <label>Produkto<select data-product></select></label>
+      <label>Klase<select data-variant></select></label>
+      <label>Ilan<input data-qty type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+      <label class="mhm-wide">Mga detalye, isa bawat linya<textarea data-details rows="5"></textarea></label>
+      <button type="button" data-remove>Tanggalin ang item</button>
+    </div>
+  </template>
+</mh-code-maker>
