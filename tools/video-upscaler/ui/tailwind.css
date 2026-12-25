@@ -1,0 +1,45 @@
+@import "tailwindcss" source(none);
+@source "../static/index.html";
+@source "../static/app.js";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #ffffff;
+  --color-mist: #f3f2f0;
+  --color-line: #d5d0ca;
+  --color-stage: #2c1e16;
+  --color-ink: #2c1e16;
+  --color-soft: #6a5a4f;
+  --color-gold: #c9963b;
+  --color-alert: #a3271d;
+}
+
+@layer base {
+  [hidden] {
+    display: none !important;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+/* The source picture, drawn at its true size inside a 4K frame. It grows to fill the
+   frame as the conversion advances. app.js sets --w and --h, both from 0 to 1. */
+@utility source-frame {
+  width: calc(var(--w, 0) * 100%);
+  height: calc(var(--h, 0) * 100%);
+  transition:
+    width 0.6s ease-out,
+    height 0.6s ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
