@@ -1,7 +1,8 @@
 {%- assign addons_hero = images['marahuyo-addons-hero.png'] | image_url: width: 1800 | default: '' -%}
 {%- liquid
   assign rush_img = images['marahuyo-rush-priority.png'] | image_url: width: 1800 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-rush-priority.png?v=1797052166'
-  assign rush_url = all_products['rush-priority-processing-24-48-hr-dispatch'].url | default: '#addons-grid'
+  assign rush_product = all_products['rush-priority-processing-24-48-hr-dispatch']
+  assign rush_url = rush_product.url | default: '#addons-grid'
   assign gift_label = 'mh.reveal.add_gift_label' | t
   assign up_label = 'mh.reveal.add_up_label' | t
 -%}
@@ -62,7 +63,7 @@
       <div class="relative flex max-w-[26rem] flex-col items-start gap-3">
         {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh.reveal.add_up_label' | t -}}{% endblock %}
         {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-4xl leading-tight text-gilt-bright md:text-5xl' %}{{- 'mh.reveal.add_up_heading' | t -}}{% endblock %}
-        {% block 'text', class: 'font-heading text-2xl tabular-nums' %}{{- 'mh.reveal.add_up_price' | t -}}{% endblock %}
+        {% block 'text', class: 'font-heading text-2xl tabular-nums' %}{%- if rush_product.price > 0 -%}{{- rush_product.price | money_without_trailing_zeros -}}{%- else -%}{{- 'mh.reveal.add_up_price' | t -}}{%- endif -%}{% endblock %}
         {% block 'text', variant: 'sm', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh.reveal.add_up_body' | t -}}{% endblock %}
         {% block 'button', url: rush_url, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-button px-7 text-sm font-semibold' %}{{- 'mh.reveal.add_up_cta' | t -}} <span aria-hidden="true">→</span>{% endblock %}
       </div>
