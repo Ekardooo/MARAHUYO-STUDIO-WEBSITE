@@ -32,7 +32,7 @@
             assign body_key = 'mh.gextras.magnet_body'
           endif
         -%}
-        <li class="flex">
+        <li class="flex scroll-mt-32"{% if uid == '-addons' %} id="pick-{{ h }}"{% endif %}>
           <article class="flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
             <a href="{{ p.url }}" class="relative block aspect-[4/3] overflow-hidden bg-surface-secondary" tabindex="-1" aria-hidden="true">
               {%- if p.featured_image != blank -%}

@@ -22,7 +22,7 @@
     <ul role="list" class="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
       {%- for h in handles -%}
         {%- assign p = all_products[h] -%}
-        {%- if p != blank -%}<li class="flex">{% render 'mh-pahina-slide-card', product: p, uid: uid %}</li>{%- endif -%}
+        {%- if p != blank -%}<li class="flex scroll-mt-32"{% if uid == '-addons' %} id="pick-{{ h }}"{% endif %}>{% render 'mh-pahina-slide-card', product: p, uid: uid %}</li>{%- endif -%}
       {%- endfor -%}
     </ul>
   </div>
