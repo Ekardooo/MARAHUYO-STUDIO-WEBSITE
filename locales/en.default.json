@@ -107,7 +107,7 @@
     "drawer_note_placeholder": "Add a note...",
     "subtotal_label": "Subtotal",
     "privacy_note": "Your photos and details are used only to create your keepsake and are never shared.",
-    "free_shipping": "Free shipping on your first order"
+    "free_shipping": "First order with a Silahis, Gunita or Pahina ships free"
   },
   "contact": {
     "name": "Name",
@@ -121,7 +121,7 @@
     "panel_body": "Planning a keepsake for someone special? Ask us about photos, engraving, light colors, or a custom idea. The studio reads every message.",
     "panel_custom": "Custom requests welcome",
     "panel_made": "Made to order by Filipino artisans",
-    "panel_ship": "Free shipping on your first order",
+    "panel_ship": "First order with a Silahis, Gunita or Pahina ships free",
     "panel_email": "Or email us directly"
   },
   "collections": {
@@ -517,7 +517,7 @@
       "value_1_body": "Laser-engraved acrylic on a wooden lamp base for Silahis, WebAR photos that play your video for Gunita, and 3D-printed photo slots for Pahina.",
       "value_2": "Thoughtfully packed",
       "value_2_body": "Protective cushioning, a personal note, a product manual, and a Marahuyo QR voucher code for your next order.",
-      "value_3": "Free shipping on your first order",
+      "value_3": "First order with a Silahis, Gunita or Pahina ships free",
       "value_3_body": "Built into every price. Extra fees apply only to rush air or bus cargo, or remote island forwarding.",
       "value_4": "Made to order, only for you",
       "value_4_body": "Each keepsake is made to order around the photo, names, and words you choose.",
@@ -535,7 +535,7 @@
       "faq_6_q": "Which light colors can I choose?",
       "faq_6_a": "Every Silahis lamp comes in Soft Amber, White, or Ice Blue.",
       "faq_7_q": "How much is shipping?",
-      "faq_7_a": "Shipping is free on your first order, and on every order above ₱1,250. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
+      "faq_7_a": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
       "faq_8_q": "What is the MARAHUYO99 QR voucher?",
       "faq_8_a": "Every edition includes a Marahuyo QR voucher code tucked inside your package, ready for your next keepsake order.",
       "closing": "Ready to give a memory a home?",
@@ -628,7 +628,7 @@
       "tab_proof": "Engraving Options",
       "tab_proof_body": "Acrylic layouts: vector image only, vector image with a name or title, a quote, or a Spotify link, or custom text only. Wooden base: Marahuyo logo, Silahis name, pre-set Baybayin, custom Baybayin text, or a Spotify scan code.",
       "tab_shipping": "Shipping & Delivery",
-      "tab_shipping_body": "Shipping is free on your first order, and on every order above ₱1,250. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first."
+      "tab_shipping_body": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first."
     }
   },
   "products": {
@@ -784,7 +784,7 @@
       "cta_order": "Personalize My Order"
     },
     "trust": {
-      "ship_title": "Free shipping on your first order",
+      "ship_title": "First order with a Silahis, Gunita or Pahina ships free",
       "made_title": "Personalized Keepsakes",
       "custom_title": "Made to Order",
       "premium_title": "Premium Experience",
@@ -827,7 +827,7 @@
       "step_2_body": "Vector image, name or title, quote, Spotify link, or custom text on the acrylic, plus a logo, Baybayin, or Spotify code on the wooden base.",
       "step_3_number": "03",
       "step_3_title": "Packed & Shipped",
-      "step_3_body": "Packed in our layered unboxing sequence and shipped nationwide. Your first order ships free.",
+      "step_3_body": "Packed in our layered unboxing sequence and shipped nationwide. Your first order with a Silahis, Gunita or Pahina ships free.",
       "heading_lead": "Made Slowly.",
       "heading_accent": "Treasured Plainly.",
       "step_1_short": "Choose",
@@ -1126,7 +1126,7 @@
       "s2_t": "Handcrafted Locally",
       "s2_b": "7–10 business days to make, by hand, just for you.",
       "s3_t": "Shipped nationwide",
-      "s3_b": "3–7 days to your door, with free shipping on your first order.",
+      "s3_b": "3–7 days to your door, and shipping is free on your first order with a Silahis, Gunita or Pahina.",
       "pay": "Payment first, no cash on delivery",
       "methods": "GCash · Maya · QR Ph · Visa · Mastercard"
     },
@@ -1146,7 +1146,7 @@
     "item_3": "Custom Made",
     "item_4": "Exclusive Premium Experience",
     "item_5": "Quality Products",
-    "promo": "Free shipping on your first order  •  Personalized Keepsakes  •  Made to Order"
+    "promo": "First order with a Silahis, Gunita or Pahina ships free  •  Personalized Keepsakes  •  Made to Order"
   },
   "mh": {
     "sale": {
@@ -1479,7 +1479,7 @@
       "acc_details": "Product details",
       "acc_personal": "Personalization",
       "acc_ship": "Production & shipping",
-      "acc_ship_body": "Every piece is made to order: 7–10 business days to handcraft, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on. Shipping is free on your first order, and on every order above ₱1,250. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
+      "acc_ship_body": "Every piece is made to order: 7–10 business days to handcraft, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on. Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. Other orders pay ₱150 for now. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
       "acc_pay": "Payment & orders",
       "acc_pay_body": "Payment first, no cash on delivery. Because each keepsake is personalized and made just for you, please review your photos and text carefully before you check out.",
       "sil_f1_t": "Your photo, drawn in light",
@@ -1781,7 +1781,7 @@
       "large_note": "Large Format set: Large Polaroid, Large Square Gallery, Panoramic Cinema Strip.",
       "webar_title": "WebAR Playback",
       "webar_body": "Point your phone camera at the photo to watch your memory come alive with full sound.",
-      "ship_body": "Shipping is free on your first order, and on every order above ₱1,250.",
+      "ship_body": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more.",
       "sets_heading": "Choose your set",
       "std_title": "Standard Set · 6 magnets",
       "std_price": "₱699",
@@ -1837,11 +1837,11 @@
       "cta": "Learn More",
       "promise_1": "Filipino Keepsake Craft",
       "promise_2": "Made to Order",
-      "promise_3": "Free shipping on your first order"
+      "promise_3": "First order with a Silahis, Gunita or Pahina ships free"
     },
     "cart": {
-      "qualified": "This order is above ₱1,250, so it ships free.",
-      "ship_note": "First order? Shipping is free. After that, orders above ₱1,250 ship free.",
+      "qualified": "This order is ₱1,250 or more, so it ships free.",
+      "ship_note": "First order with a Silahis, Gunita or Pahina? Shipping is free. After that, orders of ₱1,250 or more ship free.",
       "upsell": "Add a Sampaguita Scented Card? (+{{ price }})",
       "upsell_add": "Add",
       "touches_heading": "Finishing touches",
@@ -2116,7 +2116,7 @@
       "ribbon_hint": "Tie the ribbon: add a finishing touch and a few words below.",
       "slot_label": "Slot",
       "tag_heading": "Gift tag",
-      "tag_shipping": "Free shipping on your first order",
+      "tag_shipping": "First order with a Silahis, Gunita or Pahina ships free",
       "tag_made": "Made to order, just for you",
       "note_heading": "A note to tuck inside",
       "note_sub": "Names, dates, a line you want them to read first. The studio reads every word.",
@@ -2208,8 +2208,8 @@
       "save_word": "Save",
       "tags_label": "Current offers",
       "ship_big": "Free",
-      "ship_title": "shipping on your first order",
-      "ship_body": "Anywhere in the Philippines. Every order above ₱1,250 ships free too.",
+      "ship_title": "shipping on your first order with a Silahis, Gunita or Pahina",
+      "ship_body": "Anywhere in the Philippines. Every order of ₱1,250 or more ships free too.",
       "ship_cta": "Shop keepsakes",
       "hiraya_big": "+{{ amount }}",
       "hiraya_title": "from Tala to Hiraya",
