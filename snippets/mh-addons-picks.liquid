@@ -1,0 +1,90 @@
+{%- doc -%}
+  Picture grid of every add-on, shown first on the Add-Ons page so buyers can choose right away.
+  Add-ons that need nothing from the buyer get an Add button. All others get Choose, which opens
+  the place where they pick a size or send a photo and notes. New products default to Choose.
+
+  @param {collection} collection - The add-ons collection
+{%- enddoc -%}
+{%- liquid
+  assign first = 'sampaguita-ylang-ylang-scented-card,marahuyo-keepsake-gift-bag,printed-reference-photo-4r-keepsake-print,gunita-living-memory-polaroid-print-upgrade,pahina-photo-slide-regular-photo,gunita-extra-photo-magnet,rush-priority-processing-24-48-hr-dispatch,packaging-upgrade-diwa-to-hiraya' | split: ','
+  assign all_items = collection.products
+  assign rest = all_items | map: 'handle'
+  assign handles = first | concat: rest | uniq
+  assign quick = ',sampaguita-ylang-ylang-scented-card,rush-priority-processing-24-48-hr-dispatch,packaging-upgrade-diwa-to-hiraya,5v-usb-wall-adapter-plug,plain-acrylic-glass-replacement,pahina-photo-slide-only,'
+  assign on_page = ',pahina-photo-slide-regular-photo,pahina-photo-slide-webar-photo,gunita-extra-photo-magnet,gunita-living-memory-polaroid-print-upgrade,'
+  assign n = 0
+-%}
+<ul role="list" class="mh-pick">
+  {%- for h in handles -%}
+    {%- liquid
+      assign p = all_items | where: 'handle', h | first
+      if p == blank
+        continue
+      endif
+      assign n = n | plus: 1
+      assign key = ',' | append: h | append: ','
+      assign v1 = p.selected_or_first_available_variant
+      assign url = p.url
+      if on_page contains key
+        assign url = '#pick-' | append: h
+      endif
+      assign can_add = false
+      if quick contains key and p.has_only_default_variant
+        assign can_add = true
+      endif
+    -%}
+    <li class="mh-pick__item">
+      <a href="{{ url }}" class="mh-pick__pic" tabindex="-1" aria-hidden="true">
+        {%- if h == 'marahuyo-keepsake-gift-bag' -%}
+          <img src="{{ 'marahuyo-gift-bag-small-espresso.jpg' | asset_url }}" width="600" height="600" alt="" {% if n > 6 %}loading="lazy"{% endif %}>
+        {%- elsif p.featured_image != blank -%}
+          {%- liquid
+            assign ld = 'lazy'
+            if n <= 6
+              assign ld = 'eager'
+            endif
+          -%}
+          {{ p.featured_image | image_url: width: 600 | image_tag: widths: '240,360,480,600', sizes: '(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 46vw', loading: ld, alt: '' }}
+        {%- endif -%}
+      </a>
+      <h3 class="mh-pick__name font-heading"><a href="{{ url }}">{{ p.title | escape }}</a></h3>
+      <div class="mh-pick__foot">
+        <span class="mh-pick__price">{% if p.price_varies %}<small>{{ 'collections.showcase.from_label' | t }}</small> {% endif %}{{ p.price_min | money_without_trailing_zeros }}</span>
+        {%- if p.available == false -%}
+          <span class="mh-pick__btn is-off">{{ 'mh.cat.sold_out' | t }}</span>
+        {%- elsif can_add -%}
+          <s-product-form class="block" data-product-form data-product-id="{{ p.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+            <form action="{{ routes.cart_add_url }}" method="post">
+              <input type="hidden" name="form_type" value="product">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="id" value="{{ v1.id }}">
+              <button type="submit" name="add" class="mh-pick__btn is-add" aria-label="{{ 'mh.add.pick_add' | t }}: {{ p.title | escape }}" aria-describedby="mh-pick-err-{{ p.id }}">{{ 'mh.add.pick_add' | t }}</button>
+            </form>
+            <p id="mh-pick-err-{{ p.id }}" data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[11px] text-sale"></p>
+          </s-product-form>
+        {%- else -%}
+          <a href="{{ url }}" class="mh-pick__btn" aria-label="{{ 'mh.add.pick_choose' | t }}: {{ p.title | escape }}">{{ 'mh.add.pick_choose' | t }}</a>
+        {%- endif -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>
+<script type="module" src="{{ 's-product-form.js' | asset_url }}"></script>
+{%- style -%}
+  .mh-pick { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .mh-pick__item { display: flex; flex-direction: column; min-width: 0; }
+  .mh-pick__pic { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: #EDE4D6; }
+  .mh-pick__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mh-pick__name { margin: 8px 0 6px; font-size: 1.0625rem; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .mh-pick__name a { color: inherit; text-decoration: none; }
+  .mh-pick__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .mh-pick__price { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mh-pick__price small { font-size: .75rem; font-weight: 400; }
+  .mh-pick__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9963B; border-radius: 99px; background: transparent; color: #2C1E16; font-size: .8125rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .mh-pick__btn.is-add { background: #C9963B; }
+  .mh-pick__btn:hover { background: #2C1E16; border-color: #2C1E16; color: #F5EFE6; }
+  .mh-pick__btn:focus-visible, .mh-pick__name a:focus-visible { outline: 2px solid #2C1E16; outline-offset: 2px; }
+  .mh-pick__btn.is-off { border-color: transparent; padding: 0; opacity: .7; cursor: default; }
+  @media (min-width: 640px) { .mh-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; } }
+  @media (min-width: 1024px) { .mh-pick { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mh-pick__btn { min-height: 38px; padding: 0 13px; } }
+{%- endstyle -%}
