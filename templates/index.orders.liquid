@@ -10,6 +10,7 @@
   assign profile_view_url = routes.root_url | append: '?view=profile'
   assign contact_url = pages['contact'].url | default: '/pages/contact'
 -%}
+{%- capture track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
 <h1 class="sr-only">{{ 'mh_account.orders_heading' | t }}</h1>
 
 {% block 'container', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="orders-hero-heading"' %}
@@ -30,7 +31,7 @@
 {%- if customer -%}
   {% block 'container', padding: 'py-12', class: 'w-full bg-surface', attributes: 'aria-labelledby="orders-list-heading"' %}
     <div class="mx-auto grid w-full max-w-page gap-8 px-margin lg:grid-cols-12">
-      <aside class="flex flex-col gap-4 lg:col-span-4">
+      <aside class="mh-acct-side flex flex-col gap-4 lg:col-span-4">
         <div class="scheme-night relative overflow-hidden rounded-[20px] border border-gilt/50 p-6">
           {%- render 'filigree-corners', tight: true -%}
           {%- assign greet_name = customer.first_name | default: customer.name -%}
@@ -52,7 +53,7 @@
             {%- endif -%}
           </dl>
           <div class="mt-6 flex flex-wrap gap-2">
-            {% block 'button', url: hosted_orders_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.manage_orders' | t -}}{% endblock %}
+            {% block 'button', url: hosted_orders_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-5 text-sm font-semibold text-deep' %}{{- 'mh_account.manage_orders' | t -}}{% endblock %}
           </div>
         </div>
         <div class="rounded-[20px] border border-gilt/50 bg-surface-secondary p-6">
@@ -108,16 +109,25 @@
                           <li class="flex flex-col gap-2"{% if step == 2 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 2 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 2 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_making' | t }}</span></li>
                           <li class="flex flex-col gap-2"{% if step == 3 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 3 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 3 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_shipped' | t }}</span></li>
                         </ol>
+                        {%- if step == 2 -%}<p class="m-0 text-xs text-on-surface-secondary">{{ 'mh_account.making_note' | t }}</p>{%- endif -%}
                       {%- endif -%}
                       <ul role="list" class="m-0 flex list-none flex-wrap gap-3 p-0">
                         {% for li in order.line_items limit: 6 %}
-                          <li class="flex items-center gap-3 rounded-[12px] border border-border bg-surface p-2 pe-4">
+                          {%- liquid
+                            assign choices = li.properties['Configured Item']
+                            assign own_words = li.properties['Name / Title'] | default: li.properties['Quote'] | default: li.properties['Custom Text'] | default: li.properties['Cover Title']
+                            assign base_words = li.properties['Base Engraving Text']
+                          -%}
+                          <li class="flex {% if choices != blank %}w-full items-start{% else %}items-center{% endif %} gap-3 rounded-[12px] border border-border bg-surface p-2 pe-4">
                             <span class="block size-12 shrink-0 overflow-hidden rounded-[8px] bg-surface-secondary">
                               {%- if li.image -%}{{ li.image | image_url: width: 120 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}{%- endif -%}
                             </span>
                             <span class="flex flex-col text-xs">
                               <span class="line-clamp-1 max-w-[14rem] font-medium">{{ li.product.title | default: li.title | escape }}</span>
                               {%- unless li.variant.title == 'Default Title' or li.variant.title == blank -%}<span class="text-on-surface-secondary">{{ li.variant.title | escape }}</span>{%- endunless -%}
+                              {%- if choices != blank -%}<span class="text-on-surface-secondary">{{ choices | escape }}</span>{%- endif -%}
+                              {%- if own_words != blank -%}<span class="mt-1 font-heading text-base italic">{{ own_words | escape }}</span>{%- endif -%}
+                              {%- if base_words != blank -%}<span class="text-on-surface-secondary">{{ 'mh_account.base_words' | t }}: <span class="text-on-surface">{{ base_words | escape }}</span></span>{%- endif -%}
                               <span class="text-on-surface-secondary">× {{ li.quantity }}</span>
                             </span>
                           </li>
@@ -125,11 +135,10 @@
                       </ul>
                       <dl class="m-0 flex flex-wrap gap-x-6 gap-y-1 text-xs">
                         <div class="flex gap-1"><dt class="text-on-surface-secondary">{{ 'mh_account.payment' | t }}:</dt><dd class="m-0 font-medium">{{ order.financial_status_label }}</dd></div>
-                        <div class="flex gap-1"><dt class="text-on-surface-secondary">{{ 'mh_account.fulfillment' | t }}:</dt><dd class="m-0 font-medium">{{ order.fulfillment_status_label }}</dd></div>
                       </dl>
                     </div>
                     <div class="flex flex-col gap-2 md:items-end">
-                      {% block 'button', url: order_link, variant: 'button-primary', class: 'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.view_order' | t -}}{% endblock %}
+                      {% block 'button', url: order_link, variant: 'button-primary', class: 'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-deep' %}{{- 'mh_account.view_order' | t -}}{% endblock %}
                       {%- if tracking_url != blank -%}
                         {% block 'button', url: tracking_url, variant: 'button-outline', class: 'inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold' %}{{- 'mh_account.track' | t -}}{% endblock %}
                       {%- endif -%}
@@ -143,7 +152,7 @@
             <div class="flex flex-col items-center gap-4 rounded-[20px] border border-dashed border-gilt/60 bg-surface-secondary px-6 py-16 text-center">
               {% block 'heading', tag: 'h2', variant: 'md', class: 'text-3xl' %}{{- 'mh_account.no_orders_heading' | t -}}{% endblock %}
               {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'mh_account.no_orders_body' | t -}}{% endblock %}
-              {% block 'button', url: routes.all_products_collection_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold' %}{{- 'mh_account.start_shopping' | t -}}{% endblock %}
+              {% block 'button', url: routes.all_products_collection_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold text-deep' %}{{- 'mh_account.start_shopping' | t -}}{% endblock %}
             </div>
           {%- endif -%}
         {% endpaginate %}
@@ -158,8 +167,9 @@
         {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight', attributes: 'id="orders-signin-heading"' %}{{- 'mh_account.signin_heading' | t -}}{% endblock %}
         {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'mh_account.signin_orders_body' | t -}}{% endblock %}
         {%- assign orders_return = routes.account_login_url | append: '?return_url=' | append: orders_view_url -%}
-        {% block 'button', url: orders_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
+        {% block 'button', url: orders_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold text-deep' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
         {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'mh_account.signin_note' | t -}}{% endblock %}
+        <p class="m-0 mt-4 border-t border-gilt/30 pt-4 text-sm">{{ 'mh_account.guest_question' | t }} <a href="{{ track_url }}" class="font-semibold underline underline-offset-4 hover:text-gilt">{{ 'mh_account.guest_cta' | t }}</a></p>
       </div>
     </div>
   {% endblock %}

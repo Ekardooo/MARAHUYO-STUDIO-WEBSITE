@@ -80,7 +80,7 @@
                   endif
                   if link.url == routes.root_url
                     assign row_current = false
-                    if request.page_type == 'index'
+                    if request.page_type == 'index' and template.suffix == blank
                       assign row_current = true
                     endif
                   endif
@@ -94,6 +94,14 @@
           {% endfor %}
         </ul>
       </nav>
+
+      {%- comment -%} Phones hide the header's account icon, so the account opens from here. {%- endcomment -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.root_url }}?view=orders" class="mt-5 flex min-h-14 items-center gap-3 rounded-[14px] border border-gilt/50 px-4 py-2 text-on-surface no-underline hover:border-gilt motion-safe:transition-colors motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"{% if request.page_type == 'index' and template.suffix == 'orders' %} aria-current="page"{% endif %}>
+          <span class="inline-flex size-5 shrink-0 text-gilt [&_svg]:size-full" aria-hidden="true">{{- 'icon-account.svg' | inline_asset_content -}}</span>
+          <span class="flex flex-col"><span class="text-[15px] font-semibold">{% if customer.first_name != blank %}{{ 'mh_account.greeting' | t: name: customer.first_name }}{% else %}{{ 'mh_account.drawer_title' | t }}{% endif %}</span><span class="text-xs text-on-night-secondary">{{ 'mh_account.drawer_sub' | t }}</span></span>
+        </a>
+      {%- endif -%}
 
       {%- comment -%} Gold diamond divider between the shop tabs and the help links. {%- endcomment -%}
       <div class="my-6 flex items-center gap-3 text-gilt/70" aria-hidden="true">

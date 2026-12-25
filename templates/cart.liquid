@@ -123,7 +123,7 @@
               {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.box.note_heading' | t }}{% endblock %}
               {% block 'text', variant: 'sm', class: 'mt-1 text-on-surface-secondary' %}{{ 'mh.box.note_sub' | t }}{% endblock %}
               <label for="cart-note" class="sr-only">{{ 'cart.note_label' | t }}</label>
-              <textarea name="note" id="cart-note" rows="4" class="mt-4 w-full resize-y !border-0 !bg-[repeating-linear-gradient(transparent,transparent_31px,#E3D5BF_31px,#E3D5BF_32px)] !px-0 !py-0 font-heading text-xl italic leading-[32px] text-on-surface !shadow-none focus:!outline-none" placeholder="{{ 'mh.box.note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
+              <textarea name="note" id="cart-note" rows="4" class="mt-4 w-full resize-y !border-0 !bg-[repeating-linear-gradient(transparent,transparent_31px,#E3D5BF_31px,#E3D5BF_32px)] !px-0 !py-0 font-heading text-xl italic leading-[32px] text-on-surface !shadow-none focus:!outline-none" placeholder="{{ 'mh.box.note_placeholder' | t }}">{{ cart.note | escape }}</textarea>
             </div>
           </div>
 
@@ -182,7 +182,7 @@
         {% block 'heading', tag: 'h2', variant: 'lg', attributes: 'id="touches-heading"' %}{{ 'mh.box.touches_heading' | t }}{% endblock %}
         {% block 'text', variant: 'md', class: 'text-on-surface-secondary' %}{{ 'mh.box.touches_sub' | t }}{% endblock %}
       </div>
-      <ul role="list" class="-mx-margin flex snap-x snap-mandatory gap-4 overflow-x-auto px-margin pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+      <ul role="list" class="relative -mx-margin flex snap-x snap-mandatory gap-4 overflow-x-auto px-margin pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
         {%- for h in touch_handles -%}
           {%- assign tp = all_products[h] -%}
           {%- if tp == blank or tp.available == false -%}{%- continue -%}{%- endif -%}

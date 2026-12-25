@@ -91,7 +91,8 @@ class CartItems extends ViewEventElement {
       throw error;
     }
 
-    signal?.throwIfAborted();
+    // The refresh can remove the form that started it, which aborts its signal. The new markup is
+    // already in the page by then, so the quantities must still be reconciled.
     if (!applied || revision !== CartItems.#refreshRevision) return;
 
     for (const previousCart of carts) {
