@@ -25,7 +25,11 @@
       "gift_sets_title": "Gift Sets",
       "gift_sets_desc": "A memory lamp, living photos and a photo booklet together, for less than buying them one by one.",
       "valentines_title": "Valentine’s Gifts",
-      "valentines_desc": "Your photo together, drawn in light. See the last day to order for Valentine’s."
+      "valentines_desc": "Your photo together, drawn in light. See the last day to order for Valentine’s.",
+      "my_code_title": "Order Code",
+      "my_code_desc": "Ordered and paid in our chat? Type your order code to open your order and tell us where to send it.",
+      "code_maker_title": "Code Maker",
+      "code_maker_desc": "For the shop owner."
     },
     "meta_description": "Personalized Filipino keepsakes made to order: Silahis memory lamps, Gunita photos that play your video, and Pahina photo booklets. Made in the Philippines.",
     "skip_to_content": "Skip to content",
@@ -455,6 +459,7 @@
     "link_story": "Our Story & FAQ",
     "link_help": "Help Center",
     "link_track": "Track My Order",
+    "link_my_code": "I Have an Order Code",
     "link_sets": "Gift Sets",
     "link_valentines": "Valentine’s Gifts",
     "link_messenger": "Messenger",

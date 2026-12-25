@@ -1,0 +1,36 @@
+/* Code maker (owner's tool). */
+.mhm { display: block; padding: 32px 16px 64px; background: #F5EFE6; color: #2C1E16; font-size: 16px; line-height: 1.5; }
+.mhm [hidden] { display: none !important; }
+.mhm-in { max-width: 680px; margin: 0 auto; }
+.mhm section { margin-top: 24px; padding: 20px; border-radius: 18px; background: #fff; }
+.mhm h2 { margin: 0 0 14px; font-size: 20px; line-height: 1.3; }
+.mhm label, .mhm legend { display: block; margin-top: 14px; padding: 0; font-weight: 600; font-size: 15px; }
+.mhm small { font-weight: 400; font-size: 14px; }
+.mhm fieldset { margin: 18px 0 0; padding: 0; border: 0; }
+.mhm :is(input:not([type=radio], [type=checkbox]), select, textarea) { display: block; width: 100%; min-height: 48px; margin-top: 6px; padding: 10px 14px; border: 1.5px solid #8F7A62; border-radius: 12px; background: #fff; color: #2C1E16; font: 16px/1.5 var(--font-body, sans-serif); }
+.mhm :is(input, select, textarea, button, a, h2):focus-visible { outline: 3px solid #C9963B; outline-offset: 2px; }
+.mhm-radio, .mhm-check { display: flex !important; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0 !important; margin-top: 4px !important; font-weight: 400 !important; font-size: 16px !important; }
+.mhm-radio input, .mhm-check input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: #2C1E16; }
+.mhm-check b { white-space: nowrap; }
+.mhm-line { display: grid; grid-template-columns: 1fr 88px; gap: 0 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #E3D6C5; }
+.mhm-line label:first-child, .mhm-wide { grid-column: 1 / -1; }
+.mhm-line [data-remove] { justify-self: start; grid-column: 1 / -1; min-height: 44px; padding: 0; border: 0; background: none; color: #2C1E16; font: inherit; text-decoration: underline; cursor: pointer; }
+.mhm-line:only-child [data-remove] { display: none; }
+.mhm-btn { width: 100%; min-height: 52px; margin-top: 14px; border: 0; border-radius: 99px; background: #C9963B; color: #2C1E16; font: 600 16px/1.2 var(--font-body, sans-serif); cursor: pointer; }
+.mhm-btn--line { border: 1.5px solid #2C1E16; background: none; }
+.mhm-sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 20px 0 8px; padding: 14px 0; border-block: 1px solid #E3D6C5; }
+.mhm-sum dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.mhm-sum :is(dt, dd):nth-last-child(-n+2) { font-weight: 700; font-size: 18px; }
+.mhm-err { margin: 8px 0 0; font-weight: 600; color: #8A2B1B; }
+.mhm-err:empty { display: none; }
+.mhm-code { margin: 0 0 18px; padding: 16px 8px; border-radius: 14px; background: #2C1E16; color: #F5EFE6; font-size: clamp(22px, 7vw, 30px); font-weight: 700; letter-spacing: .06em; text-align: center; }
+.mhm-steps { display: grid; gap: 22px; margin: 0; padding-inline-start: 22px; }
+.mhm-steps p { margin: 4px 0 10px; }
+.mhm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mhm-row :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #2C1E16; border-radius: 99px; background: none; color: #2C1E16; font: 600 15px/1.2 var(--font-body, sans-serif); text-decoration: none; cursor: pointer; }
+.mhm-row a { background: #2C1E16; color: #F5EFE6; }
+.mhm-row button.done { background: #C9963B; border-color: #C9963B; }
+.mhm-msg { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: #F5EFE6; white-space: pre-line; overflow-wrap: anywhere; }
+.mhm-tip { margin: 14px 0 0; }
+.mhm-tip a { color: inherit; text-decoration-color: #C9963B; text-underline-offset: 4px; }
+.mhm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

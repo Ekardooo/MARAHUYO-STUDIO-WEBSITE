@@ -1,0 +1,99 @@
+{%- comment -%}
+  Order code page, for buyers who ordered and paid in chat. The code opens the box, shows the exact items, puts them
+  in the cart and pays with the gift card that has the same code. See templates/search.paid-order.liquid for the data,
+  and snippets/mh-page-code-maker.liquid for how the codes are made.
+{%- endcomment -%}
+{%- assign contact = pages['contact'].url | default: '/pages/contact' -%}
+{%- assign orders_url = routes.root_url | append: '?view=orders' -%}
+{% render 'mh-pages-assets' %}
+{{ 'mh-my-code.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mh-my-code.js' | asset_url }}" defer></script>
+
+<mh-my-code class="mhc" data-search="{{ routes.search_url }}" data-root="{{ routes.root_url }}">
+  <section class="mhc-stage">
+    <div class="mhc-scene" data-scene aria-hidden="true">
+      <div class="mhc-glow"></div>
+      <div class="mhc-box" data-box>
+        <div class="mhc-f mhc-f--back"></div>
+        <div class="mhc-f mhc-f--left"></div>
+        <div class="mhc-f mhc-f--right"></div>
+        <div class="mhc-f mhc-f--floor"></div>
+        <div class="mhc-rise" data-rise></div>
+        <div class="mhc-f mhc-f--front">
+          <svg class="mhc-sun" viewBox="-60 -60 120 120">
+            {%- for i in (0..11) -%}
+              {%- assign turn = i | times: 30 -%}
+              <path data-ray d="M-3.4 -27 L0 -52 L3.4 -27 Z" transform="rotate({{ turn }})"/>
+            {%- endfor -%}
+            <circle r="19"/>
+          </svg>
+        </div>
+        <div class="mhc-lid">
+          <div class="mhc-f mhc-lid__top"><img src="{{ 'mh-logo-gold.svg' | asset_url }}" alt="" width="2506" height="1616"></div>
+          <div class="mhc-f mhc-lid__front"></div>
+          <div class="mhc-f mhc-lid__left"></div>
+          <div class="mhc-f mhc-lid__right"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mhc-panel">
+      <div data-step="code">
+        <h1 class="mhx-h">Open your order</h1>
+        <p class="mhc-lead">Ordered and paid in our chat? Type the code we sent you. Each letter lights the sun.</p>
+        <form class="mhc-form" data-form novalidate>
+          <label class="mhc-label" for="mhc-code">Your order code</label>
+          <input class="mhc-in" id="mhc-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="MHXX-XXXX-XXXX" aria-describedby="mhc-msg">
+          <p class="mhc-msg" id="mhc-msg" data-msg role="alert"></p>
+          <button class="mhx-btn" type="submit" data-open>Open my box</button>
+        </form>
+        <p class="mhc-fine">Looking for a discount instead? Those go in the box in <a href="{{ routes.cart_url }}">your cart</a>.</p>
+      </div>
+
+      <div data-step="order" hidden>
+        <h2 class="mhx-h" data-hello tabindex="-1">Here is your order</h2>
+        <p class="mhc-lead">Already paid. Please check every name and date before you go on.</p>
+        <ul class="mhc-items" data-items></ul>
+        <p class="mhc-note" data-cart-note hidden>Your cart has other things in it. We will take them out first, so this order stays fully paid.</p>
+        <p class="mhc-msg" data-order-msg role="alert"></p>
+        <div class="mhc-acts">
+          <button class="mhx-btn" type="button" data-checkout>Go to checkout</button>
+          <a class="mhc-link" href="{{ contact }}">Something is wrong, message us</a>
+        </div>
+        <button class="mhc-link mhc-link--quiet" type="button" data-again>Use a different code</button>
+      </div>
+
+      <div data-step="paste" hidden>
+        <h2 class="mhx-h" data-paste-title tabindex="-1">One thing left to do</h2>
+        <p class="mhc-lead">Your items are in the cart. At checkout, paste your code in the box named <b>Discount code or gift card</b>, then press Apply. The total becomes zero.</p>
+        <p class="mhc-code" data-code-out></p>
+        <div class="mhc-acts">
+          <button class="mhx-btn" type="button" data-copy>Copy my code</button>
+          <a class="mhc-link" href="/checkout">Go to checkout</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mh-band mh-band--linen">
+    <div class="mh-band__in">
+      <h2 class="mhx-h mhx-h--s">How it works</h2>
+      <ol class="mhc-how">
+        <li><b>Type your code</b>It is in our chat, right after we receive your payment. It starts with MH.</li>
+        <li><b>Check your order</b>The box opens and shows what you paid for, with your names and dates.</li>
+        <li><b>Tell us where to send it</b>At checkout, type your address, phone and email. There is nothing more to pay, unless you add something.</li>
+        <li><b>Follow it here</b>Use that same email in <a href="{{ orders_url }}">My orders</a> to see where your order is.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mh-band">
+    <div class="mh-band__in mhc-qa">
+      <h2 class="mhx-h mhx-h--s">If something does not work</h2>
+      <details><summary>It says my code is not found</summary><p>Check it against our chat message. Codes never use the letters O, I and L or the numbers 0 and 1. If it still does not open, <a href="{{ contact }}">message us</a>.</p></details>
+      <details><summary>Checkout is asking me to pay</summary><p>Stop there and do not pay again. <a href="{{ contact }}">Message us</a> with a screenshot and we will fix it.</p></details>
+      <details><summary>Can I send my code to someone else?</summary><p>Please don’t. The code holds the money you paid, so whoever types it first can use it.</p></details>
+      <details><summary>I want to add something</summary><p>Finish this order first, or message us before you check out. We will make a new code for everything.</p></details>
+    </div>
+  </section>
+</mh-my-code>

@@ -759,6 +759,7 @@
     -%}
     {%- capture footer_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
     {%- capture footer_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+    {%- capture footer_code_url -%}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
     {%- capture footer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
     {%- capture footer_val_url -%}{% render 'mh-page-url', to: 'valentines' %}{%- endcapture -%}
     {% block 'footer', class: 'w-full scheme-night [content-visibility:auto] [contain-intrinsic-block-size:auto_var(--section-height,640px)] [--section-height:640px]' %}
@@ -796,6 +797,7 @@
               <ul role="list" class="flex flex-col">
                 <li>{% block 'link', url: footer_help_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_help' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_track_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_track' | t -}}{% endblock %}</li>
+                <li>{% block 'link', url: footer_code_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_my_code' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_refund_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
                 <li>{% block 'link', url: footer_terms_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>

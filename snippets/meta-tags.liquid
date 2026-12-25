@@ -36,7 +36,7 @@
   endcomment
   assign mh_view = template.suffix | replace: '-', '_'
   case template.suffix
-    when 'help', 'track-order', 'gift-sets', 'valentines'
+    when 'help', 'track-order', 'gift-sets', 'valentines', 'my-code', 'code-maker'
       assign mh_view_t = 'general.views.' | append: mh_view | append: '_title'
       assign mh_view_d = 'general.views.' | append: mh_view | append: '_desc'
       assign og_title = mh_view_t | t
