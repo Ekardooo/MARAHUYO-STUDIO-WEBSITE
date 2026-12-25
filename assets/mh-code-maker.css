@@ -27,7 +27,7 @@
 .mhm-steps { display: grid; gap: 22px; margin: 0; padding-inline-start: 22px; }
 .mhm-steps p { margin: 4px 0 10px; }
 .mhm-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.mhm-row :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #2C1E16; border-radius: 99px; background: none; color: #2C1E16; font: 600 15px/1.2 var(--font-body, sans-serif); text-decoration: none; cursor: pointer; }
+.mhm-row :is(button, a) { display: inline-flex; gap: .3em; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #2C1E16; border-radius: 99px; background: none; color: #2C1E16; font: 600 15px/1.2 var(--font-body, sans-serif); text-decoration: none; cursor: pointer; }
 .mhm-row a { background: #2C1E16; color: #F5EFE6; }
 .mhm-row button.done { background: #C9963B; border-color: #C9963B; }
 .mhm-msg { margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: #F5EFE6; white-space: pre-line; overflow-wrap: anywhere; }
