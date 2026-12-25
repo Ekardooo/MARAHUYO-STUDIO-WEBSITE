@@ -25,8 +25,8 @@
 .mh-room__go:focus-visible, .mh-room__cord:focus-visible { outline: 3px solid #FFF3CF; outline-offset: 4px; }
 .mh-room__cord { position: absolute; top: 0; left: 53%; width: 84px; margin-left: -42px; height: calc(12.5rem + var(--pull, 0px)); border: 0; background: none; padding: 0; cursor: grab; touch-action: none; transform-origin: 50% 0; transform: rotate(var(--sway, 0deg)); }
 .mh-room__cord:active { cursor: grabbing; }
-.mh-room__cord::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 30px; width: 2px; margin-left: -1px; background: linear-gradient(#7A5B2B, #C9963B); }
-.mh-room__cord i { position: absolute; left: 50%; bottom: 0; width: 26px; height: 38px; margin-left: -13px; border-radius: 40% 40% 50% 50%; background: radial-gradient(circle at 35% 30%, #FFF3CF, #C9963B 55%, #7A5B2B); box-shadow: 0 0 22px rgb(201 150 59 / .7); }
+.mh-room__cord::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 30px; width: 2px; margin-left: -1px; background: linear-gradient(#2C1E16, #C9963B); }
+.mh-room__cord i { position: absolute; left: 50%; bottom: 0; width: 26px; height: 38px; margin-left: -13px; border-radius: 40% 40% 50% 50%; background: radial-gradient(circle at 35% 30%, #FFF3CF, #C9963B 55%, #2C1E16); box-shadow: 0 0 22px rgb(201 150 59 / .7); }
 .mh-room__cord span { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%); font-family: var(--font-heading); font-size: 1.25rem; font-style: italic; white-space: nowrap; color: #F6E3B4; transition: opacity .4s; }
 .mh-room[data-lit] .mh-room__cord span { opacity: 0; }
 
@@ -49,7 +49,7 @@
 .mh-deal[data-on] .mh-deal__info { padding: 1.8rem; }
 .mh-deal[data-on] .mh-deal__name { font-size: 2.3rem; }
 .mh-deal[data-on] .mh-deal__more { grid-template-rows: 1fr; opacity: 1; transition-delay: .2s; }
-.mh-deal__fold s { font-size: 1.15rem; color: #EDE4D6; text-decoration-color: #F0A27E; text-decoration-thickness: 2px; }
+.mh-deal__fold s { font-size: 1.15rem; color: #EDE4D6; text-decoration-color: #C9963B; text-decoration-thickness: 2px; }
 .mh-deal__fold strong { min-width: 3.6em; font-family: var(--font-heading); font-size: 3.6rem; font-weight: 600; line-height: 1.35; font-variant-numeric: lining-nums tabular-nums; color: #F6E3B4; }
 .mh-deal__fold em { margin-inline-start: auto; border-radius: 99px; background: #C9963B; padding: .9rem 1.5rem; font-style: normal; font-weight: 600; color: #2C1E16; }
 .mh-deal a:hover em { background: #C9963B; }
@@ -57,7 +57,7 @@
 .mh-deal[data-on] .mh-deal__seal { transform: scale(1.1); }
 .mh-deal__seal b { display: block; font-size: 1.2rem; }
 .mh-deal__seal > span { position: relative; }
-.mh-deal__seal i, .mh-deal__seal i::before, .mh-deal__seal i::after { content: ""; position: absolute; inset: 12%; background: #E2C27C; }
+.mh-deal__seal i, .mh-deal__seal i::before, .mh-deal__seal i::after { content: ""; position: absolute; inset: 12%; background: #C9963B; }
 .mh-deal__seal i::before { inset: 0; rotate: 30deg; } .mh-deal__seal i::after { inset: 0; rotate: 60deg; }
 
 @media (max-width: 63.99rem) {
@@ -122,7 +122,7 @@
 .mh-pm__tag span { margin-top: .7rem; font-size: .88rem; line-height: 1.5; }
 .mh-pm__tag em { margin-top: auto; padding-top: .9rem; font-size: .88rem; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .mh-pm__tag--gold > * { background: linear-gradient(160deg, #C9963B, #C9963B); }
-.mh-pm__tag--wood > * { color: #F5EFE6; background: #6E3F28; }
+.mh-pm__tag--wood > * { color: #2C1E16; background: #C9963B; }
 .mh-pm__tag a:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
 
 .mh-pm__sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.5rem; margin-bottom: 1.6rem; }
