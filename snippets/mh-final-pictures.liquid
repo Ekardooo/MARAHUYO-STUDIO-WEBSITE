@@ -1,0 +1,29 @@
+{%- doc -%}
+  Shows the cleaned pictures (final Marahuyo logo) instead of the older Shopify Files that still carry the old
+  "Marahuyo Studio" logo. It takes finished HTML and points each listed file name to the same picture in this theme's assets.
+
+  When a listed picture is replaced in Shopify (Content > Files or the product page), for example with a real photo,
+  remove its name from the list below, or shoppers will keep seeing the version from the theme.
+
+  @param {string} html - The finished HTML to correct.
+
+  @example
+  {% render 'mh-final-pictures', html: content_for_layout %}
+{%- enddoc -%}
+{%- liquid
+  assign names = "marahuyo-gift-bag-large-cream.png,marahuyo-gift-bag-large-espresso.png,marahuyo-gift-bag-mini-cream.png,marahuyo-gift-bag-mini-espresso.png,marahuyo-gift-bag-sizes-colors.png,marahuyo-gift-bag-small-cream.png,marahuyo-gift-bag-small-espresso.png,marahuyo-pahina-closed.png,marahuyo-pahina-hero-closed.png,marahuyo-pahina-hero-extended.png,marahuyo-pahina-hero-extending.png,marahuyo-pahina-open-fan.png,marahuyo-pahina-open-stack.png,marahuyo-pahina-stage.png" | split: ','
+  assign folder = 'mh-logo-gold.svg' | asset_url | split: '/cdn/shop/' | last | split: 'mh-logo-gold.svg' | first
+  assign out = html
+  if folder contains 'assets/'
+    for name in names
+      assign file = name | split: '.' | first | append: '.jpg'
+      assign from = 'files/' | append: name
+      assign to = folder | append: file
+      assign out = out | replace: from, to
+      assign from = 'files\/' | append: name
+      assign to = to | replace: '/', '\/'
+      assign out = out | replace: from, to
+    endfor
+  endif
+-%}
+{{- out -}}

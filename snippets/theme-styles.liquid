@@ -10,8 +10,6 @@
 {%- liquid
   # Emit @font-face declarations, deduplicating when body and heading
   # share the same font.
-  assign body_face_id = settings.type_primary_font.family | append: '-' | append: settings.type_primary_font.weight | append: '-' | append: settings.type_primary_font.style
-  assign heading_face_id = settings.type_heading_font.family | append: '-' | append: settings.type_heading_font.weight | append: '-' | append: settings.type_heading_font.style
 
   assign interactive_text = '#ffffff'
   if settings.color_palette.interactive
