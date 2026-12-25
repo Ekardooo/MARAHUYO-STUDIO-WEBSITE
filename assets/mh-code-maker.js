@@ -3,7 +3,8 @@
  * Works out the gift card amount from live shop prices and writes the "Paid order" details that
  * templates/search.paid-order.liquid reads. Nothing is sent or saved from this page.
  */
-const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no O, I, L, 0 or 1
+// Letters only: Shopify puts dashes around numbers in an entry's handle, and then the exact lookup would miss it. No O, I or L.
+const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 // The shop's shipping rule: first order with a main product is free, and so is ₱1,250 or more. Same as Shopify's settings.
 const MHM_SHIPPING = 15000;
 const MHM_FREE_FROM = 125000;

@@ -15,7 +15,7 @@ const MH_APPLY = `mutation ApplyOrderCode($cartId: ID!, $codes: [String!]!) {
   }
 }`;
 const MH_TEXT = {
-  short: 'The code has 12 letters and numbers. Please check it against our chat message.',
+  short: 'The code has 12 letters. Please check it against our chat message.',
   missing: 'We could not find that code. Please check it against our chat message.',
   offline: 'We could not check your code just now. Please check your internet and try again.',
   sold: 'One of these items can’t be ordered right now. Your payment is safe. Please message us so we can fix it.',
