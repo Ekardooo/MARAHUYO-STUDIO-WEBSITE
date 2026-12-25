@@ -22,7 +22,7 @@
 .mhx-k img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; opacity: .55; transition: opacity .2s; }
 .mhx-k span { display: block; padding: 10px 12px 12px; font-size: 14px; line-height: 1.35; }
 .mhx-k b { display: block; font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: 20px; font-weight: 600; }
-.mhx-k i { display: block; min-height: 1.35em; font-size: 14px; font-style: normal; font-weight: 600; color: #6B4E1E; }
+.mhx-k i { display: block; min-height: 1.35em; font-size: 14px; font-style: normal; font-weight: 600; color: #2C1E16; }
 .mhx-k[aria-pressed="true"] { border-color: #C9963B; box-shadow: 0 0 0 1px #C9963B; }
 .mhx-k[aria-pressed="true"] img { opacity: 1; }
 .mhx-seg { display: flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 99px; background: #E9DFD0; }
@@ -31,7 +31,7 @@
 .mhx-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 18px 0 4px; }
 .mhx-price strong { font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: 46px; font-weight: 600; line-height: 1; }
 .mhx-price s { color: #6B5A4D; }
-.mhx-price span { font-weight: 600; color: #6B4E1E; }
+.mhx-price span { font-weight: 600; color: #2C1E16; }
 .mhx-note { min-height: 3em; margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #5C4A3E; }
 .mhx-btn[aria-disabled="true"] { background: #E3D6C5; color: #5C4A3E; cursor: default; }
 

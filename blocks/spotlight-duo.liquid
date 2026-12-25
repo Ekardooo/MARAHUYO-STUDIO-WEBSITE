@@ -22,7 +22,7 @@
 {% enddoc -%}
 <mh-spotlight-duo class="mh-spot relative {{ class }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
   {{- content -}}
-  <p class="pointer-events-none absolute top-4 left-1/2 z-30 m-0 -translate-x-1/2 rounded-full border border-gilt/50 bg-[#1f150f]/70 px-4 py-1.5 text-[11px] tracking-wide whitespace-nowrap text-[#F8F4EE] backdrop-blur-sm transition-opacity duration-500" aria-hidden="true" data-spot-hint><span class="max-md:hidden">{{ 'mh.reveal.spot_hint' | t }}</span><span class="md:hidden">{{ 'mh.reveal.spot_hint_touch' | t }}</span></p>
+  <p class="pointer-events-none absolute top-4 left-1/2 z-30 m-0 -translate-x-1/2 rounded-full border border-gilt/50 bg-[#1f150f]/70 px-4 py-1.5 text-[11px] tracking-wide whitespace-nowrap text-[#F5EFE6] backdrop-blur-sm transition-opacity duration-500" aria-hidden="true" data-spot-hint><span class="max-md:hidden">{{ 'mh.reveal.spot_hint' | t }}</span><span class="md:hidden">{{ 'mh.reveal.spot_hint_touch' | t }}</span></p>
 </mh-spotlight-duo>
 {%- style -%}
   @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }

@@ -25,7 +25,7 @@
           <p class="mt-2 text-sm text-on-surface-secondary">{{ 'contact.panel_email' | t }}: <a href="mailto:{{ shop.email }}" class="text-gilt underline-offset-4 hover:underline">{{ shop.email }}</a></p>
         {%- endif -%}
         {%- assign contact_img = images['marahuyo-craft-hand-drawn.png'] | image_url: width: 900 -%}
-        <div class="mt-6 w-40 overflow-hidden rounded-t-full border border-[rgba(200,162,82,0.5)] md:w-48">
+        <div class="mt-6 w-40 overflow-hidden rounded-t-full border border-[rgba(201,150,59,0.5)] md:w-48">
           {% block 'image', fallback_src: contact_img, fallback_width: 1024, fallback_height: 1280, aspect_ratio: 'aspect-[4/5]', alt: 'Line art sketch on the studio table', sizes: '200px', class: 'size-full object-cover', attributes: 'loading="lazy"' %}{% endblock %}
         </div>
       </div>

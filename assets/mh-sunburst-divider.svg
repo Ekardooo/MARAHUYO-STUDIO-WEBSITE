@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 28" fill="none">
-  <line x1="0" y1="22" x2="92" y2="22" stroke="#C9A45C" stroke-opacity="0.45" stroke-width="1"/>
-  <line x1="148" y1="22" x2="240" y2="22" stroke="#C9A45C" stroke-opacity="0.45" stroke-width="1"/>
-  <path d="M104 22A16 16 0 0 1 136 22" stroke="#C9A45C" stroke-width="1.3"/>
-  <line x1="120" y1="2" x2="120" y2="10" stroke="#C9A45C" stroke-width="1.3" stroke-linecap="round"/>
-  <line x1="108" y1="5" x2="112" y2="12" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round"/>
-  <line x1="132" y1="5" x2="128" y2="12" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round"/>
-  <line x1="99" y1="12" x2="106" y2="16" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round"/>
-  <line x1="141" y1="12" x2="134" y2="16" stroke="#C9A45C" stroke-width="1.1" stroke-linecap="round"/>
-  <circle cx="120" cy="22" r="2.2" fill="#C9A45C"/>
+  <line x1="0" y1="22" x2="92" y2="22" stroke="#C9963B" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="148" y1="22" x2="240" y2="22" stroke="#C9963B" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M104 22A16 16 0 0 1 136 22" stroke="#C9963B" stroke-width="1.3"/>
+  <line x1="120" y1="2" x2="120" y2="10" stroke="#C9963B" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="108" y1="5" x2="112" y2="12" stroke="#C9963B" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="132" y1="5" x2="128" y2="12" stroke="#C9963B" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="99" y1="12" x2="106" y2="16" stroke="#C9963B" stroke-width="1.1" stroke-linecap="round"/>
+  <line x1="141" y1="12" x2="134" y2="16" stroke="#C9963B" stroke-width="1.1" stroke-linecap="round"/>
+  <circle cx="120" cy="22" r="2.2" fill="#C9963B"/>
 </svg>

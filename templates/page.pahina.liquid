@@ -59,7 +59,7 @@
         {% block 'text', tag: 'span', variant: 'sm', class: 'text-sm text-on-night-secondary' %}{{- 'mh.common.free_shipping' | t -}}{% endblock %}
       </p>
       <div class="mh-kp-ctas">
-        {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}{{- 'mh.pahina.cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
+        {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'mh-kp-cta group shadow-[0_10px_30px_-12px_rgba(201,150,59,0.7)]' %}{{- 'mh.pahina.cta' | t -}}<span class="inline-flex size-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
         {% block 'button', url: '#mh-editions', attributes: 'data-cmp-go="hiraya"', variant: 'button-outline', class: 'mh-kp-cta' %}{{- 'mh.pahina.secondary_cta' | t -}}{% endblock %}
       </div>
       <ul role="list" class="mh-kp-checks">
@@ -82,7 +82,7 @@
         </div>
         <div class="absolute inset-x-0 bottom-0 z-[5] flex items-center justify-between gap-3 p-3">
           <p class="mh-kp-glass m-0 px-3 py-1.5 text-xs text-on-night">{{ 'mh.pahina.chip_2' | t }}</p>
-          <a href="#pahina-flip" class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#C9963B] px-5 text-sm font-semibold text-[#2B1E16] no-underline hover:bg-[#D4B36E]">{{ 'mh.pahina.flip_cta' | t }} <span aria-hidden="true">↓</span></a>
+          <a href="#pahina-flip" class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#C9963B] px-5 text-sm font-semibold text-[#2C1E16] no-underline hover:bg-[#C9963B]">{{ 'mh.pahina.flip_cta' | t }} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
@@ -107,7 +107,7 @@
 {% block 'container', class: 'relative isolate overflow-hidden scheme-night border-t border-gilt/15', padding: 'py-10 md:py-12', attributes: 'id="pahina-flip" aria-labelledby="pahina-flip-heading"' %}
   <div class="mx-auto w-full max-w-page px-margin text-center">
     {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{ 'mh.pahina.flip_eyebrow' | t }}{% endblock %}
-    {% block 'heading', tag: 'h2', variant: 'lg', class: 'mt-2 text-3xl text-[#F8F4EE] md:text-4xl', attributes: 'id="pahina-flip-heading"' %}{{ 'mh.pahina.flip_heading' | t }}{% endblock %}
+    {% block 'heading', tag: 'h2', variant: 'lg', class: 'mt-2 text-3xl text-[#F5EFE6] md:text-4xl', attributes: 'id="pahina-flip-heading"' %}{{ 'mh.pahina.flip_heading' | t }}{% endblock %}
       <div class="mx-auto mt-6 w-full max-w-[34rem]">
         {%- capture flipper_attrs -%}role="region" aria-roledescription="carousel" aria-label="{{ 'mh.pahina.flipper_label' | t | escape }}"{%- endcapture -%}
         {% block 'pahina-flipper', id: 'pahina-hero', attributes: flipper_attrs %}
@@ -138,7 +138,7 @@
     {%- render 'marahuyo-sunburst', class: 'h-10 w-28 text-gilt' -%}
     {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight text-balance text-gilt md:text-6xl', attributes: 'id="pahina-closing-heading"' %}{{- 'mh.pahina.closing_heading' | t -}}{% endblock %}
     {% block 'text', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh.pahina.closing_body' | t -}}{% endblock %}
-    {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'group mt-2 inline-flex h-13 items-center gap-2 rounded-full px-9 text-sm font-semibold shadow-[0_10px_30px_-12px_rgba(200,162,82,0.7)]' %}
+    {% block 'button', url: pahina_product_url, variant: 'button-primary', class: 'group mt-2 inline-flex h-13 items-center gap-2 rounded-full px-9 text-sm font-semibold shadow-[0_10px_30px_-12px_rgba(201,150,59,0.7)]' %}
       {{- 'mh.pahina.cta' | t -}}<span class="inline-flex size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>
     {% endblock %}
   </div>

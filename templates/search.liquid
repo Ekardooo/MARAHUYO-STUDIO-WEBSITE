@@ -16,8 +16,8 @@
     {%- comment -%} Memory Finder hero: the sunburst blooms brighter as the buyer types. {%- endcomment -%}
     {% block 'container', padding: 'py-16', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="finder-heading"' %}
       <mh-search-glow class="mx-auto flex w-full max-w-page flex-col items-center px-margin text-center [--glow:0]" data-phrases="{{ finder_phrases | escape }}">
-        <span class="pointer-events-none absolute left-1/2 top-24 -z-10 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,193,112,0.35),transparent_65%)] opacity-[calc(0.2+var(--glow)*0.8)] motion-safe:transition-opacity motion-safe:duration-500" aria-hidden="true"></span>
-        <span class="block origin-bottom scale-[calc(0.85+var(--glow)*0.3)] opacity-[calc(0.5+var(--glow)*0.5)] [filter:drop-shadow(0_0_calc(var(--glow)*22px)_rgba(229,193,112,0.9))] motion-safe:transition-[transform,opacity,filter] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]" aria-hidden="true">{% render 'marahuyo-sunburst', class: 'h-14 w-40 text-gilt' %}</span>
+        <span class="pointer-events-none absolute left-1/2 top-24 -z-10 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,150,59,0.35),transparent_65%)] opacity-[calc(0.2+var(--glow)*0.8)] motion-safe:transition-opacity motion-safe:duration-500" aria-hidden="true"></span>
+        <span class="block origin-bottom scale-[calc(0.85+var(--glow)*0.3)] opacity-[calc(0.5+var(--glow)*0.5)] [filter:drop-shadow(0_0_calc(var(--glow)*22px)_rgba(201,150,59,0.9))] motion-safe:transition-[transform,opacity,filter] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)]" aria-hidden="true">{% render 'marahuyo-sunburst', class: 'h-14 w-40 text-gilt' %}</span>
         {% block 'overline', class: 'mt-6 text-gilt' %}{{ 'mh.finder.overline' | t }}{% endblock %}
         {% block 'heading', tag: 'h1', variant: 'xl', class: 'mt-3 max-w-[20ch]', attributes: 'id="finder-heading"' %}{{ 'mh.finder.title' | t }}{% endblock %}
 
@@ -31,12 +31,12 @@
             value="{{ search_terms_raw | escape }}"
             placeholder="{{ 'mh.finder.placeholder' | t | escape }}"
             autocomplete="off"
-            class="peer h-16 w-full !rounded-full !border !border-[rgba(200,162,82,0.45)] !bg-[#38281e] !ps-14 !pe-14 font-heading !text-xl !text-[var(--color-ivory)] placeholder:text-[rgba(251,248,243,0.5)] !shadow-[0_0_0_calc(var(--glow)*6px)_rgba(200,162,82,0.18)] focus:!border-gilt focus:!outline-none focus-visible:!outline-2 focus-visible:!outline-offset-4 focus-visible:!outline-gilt motion-safe:transition-[box-shadow,border-color] motion-safe:duration-300 [&::-webkit-search-cancel-button]:hidden"
+            class="peer h-16 w-full !rounded-full !border !border-[rgba(201,150,59,0.45)] !bg-[#38281e] !ps-14 !pe-14 font-heading !text-xl !text-[var(--color-ivory)] placeholder:text-[rgba(251,248,243,0.5)] !shadow-[0_0_0_calc(var(--glow)*6px)_rgba(201,150,59,0.18)] focus:!border-gilt focus:!outline-none focus-visible:!outline-2 focus-visible:!outline-offset-4 focus-visible:!outline-gilt motion-safe:transition-[box-shadow,border-color] motion-safe:duration-300 [&::-webkit-search-cancel-button]:hidden"
           >
           <button
             type="button"
             data-clear-search
-            class="absolute inset-e-4 top-1/2 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-on-surface-secondary hover:bg-[rgba(200,162,82,0.15)] hover:text-gilt motion-safe:active:scale-[0.9] motion-safe:transition-[color,background-color,transform] peer-placeholder-shown:hidden"
+            class="absolute inset-e-4 top-1/2 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-on-surface-secondary hover:bg-[rgba(201,150,59,0.15)] hover:text-gilt motion-safe:active:scale-[0.9] motion-safe:transition-[color,background-color,transform] peer-placeholder-shown:hidden"
             aria-label="{{ 'general.clear' | t }}"
           >
             <span class="inline-flex size-3.5 shrink-0 items-center justify-center" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>
@@ -51,10 +51,10 @@
             assign pick_pahina_url = pick_base | append: 'pahina'
             assign pick_addons_url = pick_base | append: 'add-on'
           -%}
-          {% block 'button', url: pick_silahis_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(200,162,82,0.15)]' %}{{ 'mh.finder.pick_silahis' | t }}{% endblock %}
-          {% block 'button', url: pick_gunita_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(200,162,82,0.15)]' %}{{ 'mh.finder.pick_gunita' | t }}{% endblock %}
-          {% block 'button', url: pick_pahina_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(200,162,82,0.15)]' %}{{ 'mh.finder.pick_pahina' | t }}{% endblock %}
-          {% block 'button', url: pick_addons_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(200,162,82,0.15)]' %}{{ 'mh.finder.pick_addons' | t }}{% endblock %}
+          {% block 'button', url: pick_silahis_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(201,150,59,0.15)]' %}{{ 'mh.finder.pick_silahis' | t }}{% endblock %}
+          {% block 'button', url: pick_gunita_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(201,150,59,0.15)]' %}{{ 'mh.finder.pick_gunita' | t }}{% endblock %}
+          {% block 'button', url: pick_pahina_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(201,150,59,0.15)]' %}{{ 'mh.finder.pick_pahina' | t }}{% endblock %}
+          {% block 'button', url: pick_addons_url, variant: 'button-outline', class: 'h-10 px-5 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] hover:bg-[rgba(201,150,59,0.15)]' %}{{ 'mh.finder.pick_addons' | t }}{% endblock %}
         </nav>
       </mh-search-glow>
     {% endblock %}
@@ -134,7 +134,7 @@
                   endif
                 -%}
                   {% block 'card', url: card_url, aria_label: sp.title, alignment: 'text-center', class: 'group h-full' %}
-                    <a href="{{ card_url }}" class="relative block overflow-hidden rounded-t-full rounded-b-card border border-border bg-surface-secondary motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_20px_40px_-24px_rgba(200,162,82,0.9)]" aria-label="{{ sp.title | escape }}">
+                    <a href="{{ card_url }}" class="relative block overflow-hidden rounded-t-full rounded-b-card border border-border bg-surface-secondary motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 group-hover:shadow-[0_20px_40px_-24px_rgba(201,150,59,0.9)]" aria-label="{{ sp.title | escape }}">
                       {% block 'image', fallback_image: sp.featured_image, aspect_ratio: 'aspect-[3/4]', sizes: '(min-width: 768px) 280px, 30vw', alt: sp.title, class: 'size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105', attributes: 'loading="lazy"' %}{% endblock %}
                     </a>
                     <div class="mt-3 flex flex-col gap-0.5">

@@ -31,11 +31,11 @@
   </div>
 {%- endcapture -%}
 {%- capture submit -%}
-  <button type="submit" name="add" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#2B1E16] font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60"{% unless v.available %} disabled{% endunless %}>
+  <button type="submit" name="add" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#2C1E16] font-medium text-[#C9963B] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60"{% unless v.available %} disabled{% endunless %}>
     {%- if v.available -%}{{ 'mh.slides.add' | t }}{%- else -%}{{ 'mh.studio.unavailable' | t }}{%- endif -%}
   </button>
   {%- if v.available -%}
-    <button type="submit" name="return_to" value="/checkout" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#C9963B] px-4 font-semibold text-[#2B1E16] hover:bg-[#D4B36E]">{{ 'mh.ck.checkout_now' | t }}</button>
+    <button type="submit" name="return_to" value="/checkout" class="inline-flex {{ btn_h }} grow items-center justify-center gap-2 rounded-full bg-[#C9963B] px-4 font-semibold text-[#2C1E16] hover:bg-[#C9963B]">{{ 'mh.ck.checkout_now' | t }}</button>
   {%- endif -%}
 {%- endcapture -%}
 
@@ -54,8 +54,8 @@
     <input type="hidden" name="id" value="{{ v.id }}">
     <div class="flex flex-col gap-1" data-mh-step>
       <span class="text-xs font-semibold" id="{{ fid }}-photo-label" data-mh-step-head>{{ 'mh.slides.photo_label' | t }}</span>
-      <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(200,162,82,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
-        <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2B1E16] px-4 text-xs font-medium text-[#D4B36E]" aria-hidden="true">{{ 'mh.slides.choose_photo' | t }}</span>
+      <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(201,150,59,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
+        <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2C1E16] px-4 text-xs font-medium text-[#C9963B]" aria-hidden="true">{{ 'mh.slides.choose_photo' | t }}</span>
         <span class="min-w-0 truncate text-xs text-on-surface-secondary" data-mh-file-name data-empty="{{ 'mh.slides.no_photo' | t | escape }}">{{ 'mh.slides.no_photo' | t }}</span>
         <input id="{{ fid }}-photo" type="file" name="properties[Slide Photo]" accept="image/jpeg,image/png,image/heic,image/webp" required aria-labelledby="{{ fid }}-photo-label" class="absolute inset-0 size-full cursor-pointer opacity-0">
       </label>
@@ -63,8 +63,8 @@
     {%- if kind == 'webar' -%}
       <div class="flex flex-col gap-1" data-mh-step>
         <span class="text-xs font-semibold" id="{{ fid }}-video-label" data-mh-step-head>{{ 'mh.slides.video_label' | t }}</span>
-        <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(200,162,82,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
-          <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2B1E16] px-4 text-xs font-medium text-[#D4B36E]" aria-hidden="true">{{ 'mh.slides.choose_video' | t }}</span>
+        <label class="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-full border border-dashed border-accent bg-surface py-1 ps-1 pe-4 hover:bg-[rgba(201,150,59,0.08)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent" data-mh-file>
+          <span class="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2C1E16] px-4 text-xs font-medium text-[#C9963B]" aria-hidden="true">{{ 'mh.slides.choose_video' | t }}</span>
           <span class="min-w-0 truncate text-xs text-on-surface-secondary" data-mh-file-name data-empty="{{ 'mh.slides.no_video' | t | escape }}">{{ 'mh.slides.no_video' | t }}</span>
           <input id="{{ fid }}-video" type="file" name="properties[Slide Video]" accept="video/mp4,video/quicktime,video/*" required aria-labelledby="{{ fid }}-video-label" class="absolute inset-0 size-full cursor-pointer opacity-0">
         </label>
