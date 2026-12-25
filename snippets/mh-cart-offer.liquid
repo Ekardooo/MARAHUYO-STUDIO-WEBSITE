@@ -1,0 +1,81 @@
+{%- doc -%}
+  One-tap extras on the cart page, right above the total. The gift bag opens on the size that fits
+  the keepsake in the box. Nothing is ever pre-ticked. Names, photos and prices come from Admin.
+  Reuses the drawer's add-on behaviour (assets/mh-pahina-addons.js): tick adds one, untick removes it.
+{%- enddoc -%}
+{%- liquid
+  assign has_lamp = false
+  for item in cart.items
+    if item.product.handle contains 'silahis'
+      assign has_lamp = true
+    endif
+  endfor
+  assign offers = 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,printed-reference-photo-4r-keepsake-print' | split: ','
+  comment
+    The bag has to fit the box: lamps need the large one, the other keepsakes the small one. Mini fits none of them.
+  endcomment
+  assign bag_size = 'Small'
+  if has_lamp
+    assign bag_size = 'Large'
+  endif
+-%}
+<fieldset class="mh-offer" data-pahina-addons>
+  <legend class="sr-only">{{ 'mh.offer.heading' | t }}</legend>
+  <p class="mh-offer__h" aria-hidden="true">{{ 'mh.offer.heading' | t }}</p>
+  <p class="mh-offer__sub">{{ 'mh.offer.sub' | t }}</p>
+  {%- for h in offers -%}
+    {%- assign p = all_products[h] -%}
+    {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      assign v = p.selected_or_first_available_variant
+      if h == 'marahuyo-keepsake-gift-bag'
+        for o in p.variants
+          if o.available and o.title contains bag_size
+            assign v = o
+            break
+          endif
+        endfor
+      endif
+      assign key = ''
+      for item in cart.items
+        if item.product_id == p.id
+          assign key = item.key
+          assign v = item.variant
+        endif
+      endfor
+      case h
+        when 'marahuyo-keepsake-gift-bag'
+          assign why = 'mh.offer.bag' | t
+        when 'sampaguita-ylang-ylang-scented-card'
+          assign why = 'mh.offer.card' | t
+          if has_lamp
+            assign why = 'mh.offer.card_extra' | t
+          endif
+        else
+          assign why = 'mh.offer.print' | t
+      endcase
+      assign img = v.image | default: p.featured_image
+    -%}
+    <div class="mh-offer__row">
+      <label class="mh-offer__pick">
+        <span class="mh-offer__img">{%- if img -%}{{ img | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', sizes: '56px', widths: '80,160' }}{%- endif -%}</span>
+        <span class="mh-offer__txt">
+          <span class="mh-offer__t">{{ p.title | escape }}</span>
+          <span class="mh-offer__why">{{ why }}</span>
+          <span class="mh-offer__p" data-addon-price>+{{ v.price | money_without_trailing_zeros }}</span>
+        </span>
+        <input type="checkbox" class="mh-offer__box" data-pahina-addon data-variant-id="{{ v.id }}" data-line-key="{{ key | escape }}"{% if key != '' %} checked{% endif %}>
+        <span class="mh-offer__btn" aria-hidden="true"><span>{{ 'mh.offer.add' | t }}</span><span>{{ 'mh.offer.added' | t }}</span></span>
+      </label>
+      {%- if p.variants.size > 1 -%}
+        <select class="mh-offer__sel" data-addon-variant aria-label="{{ 'mh.cart.touch_bag_pick' | t | escape }}">
+          {%- for o in p.variants -%}
+            {%- if o.title contains 'Mini' and o.id != v.id -%}{%- continue -%}{%- endif -%}
+            {%- if o.available -%}<option value="{{ o.id }}" data-price="+{{ o.price | money_without_trailing_zeros | escape }}"{% if o.id == v.id %} selected{% endif %}>{{ o.title | replace: ' / ', ' · ' }} · {{ o.price | money_without_trailing_zeros }}</option>{%- endif -%}
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+  <p class="hidden mt-2 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
+</fieldset>
