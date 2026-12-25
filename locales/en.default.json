@@ -2190,16 +2190,6 @@
       "thanks_title": "Salamat!",
       "thanks_body": "Your story is with our studio. Once it's approved, it will glow on our review wall."
     },
-    "offer": {
-      "heading": "Make it gift-ready",
-      "sub": "One tap adds it. Tap again to take it out.",
-      "bag": "Ready to hand over, no wrapping needed.",
-      "card": "A sampaguita and ylang-ylang scent when the box opens.",
-      "card_extra": "Your lamp already comes with one. This is an extra to keep or give.",
-      "print": "A paper copy of the photo you sent.",
-      "add": "Add",
-      "added": "Added"
-    },
     "cartcfg": {
       "edit": "Edit Choices",
       "photo_alt": "Your uploaded reference photo"

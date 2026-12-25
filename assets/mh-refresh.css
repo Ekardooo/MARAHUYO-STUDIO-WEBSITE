@@ -151,32 +151,3 @@
 
 /* Account page: on phones the orders come first, the greeting and help cards after. */
 @media (max-width: 1023.98px) { .mh-acct-side { order: 2; } }
-
-/* One-tap extras on the cart page (snippets/mh-cart-offer.liquid) */
-.mh-offer { margin: 0 0 24px; padding: 20px; border: 1px solid rgba(201, 150, 59, .55); border-radius: 18px; background: #FBF8F3; color: #2C1E16; min-width: 0; }
-.mh-offer__h { margin: 0; font-family: var(--font-heading); font-size: 1.6rem; line-height: 1.15; }
-.mh-offer__sub { margin: 4px 0 8px; font-size: .8125rem; opacity: .75; }
-.mh-offer__row { padding: 12px 0; border-top: 1px solid rgba(201, 150, 59, .28); }
-.mh-offer__row:last-of-type { padding-bottom: 0; }
-.mh-offer__pick { position: relative; display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; cursor: pointer; }
-.mh-offer__img { display: block; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #F1E7D7; }
-.mh-offer__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mh-offer__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.mh-offer__t { font-size: .875rem; font-weight: 600; line-height: 1.3; }
-.mh-offer__why { font-size: .75rem; line-height: 1.4; opacity: .78; }
-.mh-offer__p { font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.mh-offer__box { position: absolute; inset-inline-end: 0; top: 50%; width: 76px; height: 40px; margin: -20px 0 0; opacity: 0; cursor: pointer; }
-.mh-offer__btn { display: grid; place-items: center; width: 76px; height: 40px; border: 1px solid #C9963B; border-radius: 999px; font-size: .8125rem; font-weight: 600; }
-.mh-offer__btn > span { grid-area: 1 / 1; }
-.mh-offer__btn > span:last-child, .mh-offer__box:checked + .mh-offer__btn > span:first-child { visibility: hidden; }
-.mh-offer__box:checked + .mh-offer__btn { background: #C9963B; color: #2C1E16; }
-.mh-offer__box:checked + .mh-offer__btn > span:last-child { visibility: visible; }
-.mh-offer__box:disabled + .mh-offer__btn { opacity: .55; }
-.mh-offer__box:focus-visible + .mh-offer__btn { outline: 2px solid #2C1E16; outline-offset: 2px; }
-.mh-offer__sel { width: calc(100% - 68px); height: 40px; margin: 10px 0 0 68px; padding: 0 14px; border: 1px solid rgba(44, 30, 22, .25); border-radius: 999px; background: #fff; font-size: .8125rem; }
-@media (prefers-reduced-motion: no-preference) {
-  .mh-offer__btn { transition: background-color .25s, transform .15s; }
-  .mh-offer__pick:active .mh-offer__btn { transform: scale(.95); }
-  .mh-offer__box:checked + .mh-offer__btn { animation: mh-offer-pop .35s ease-out; }
-}
-@keyframes mh-offer-pop { 40% { transform: scale(1.08); } }

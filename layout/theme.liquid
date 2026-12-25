@@ -623,14 +623,6 @@
                   {%- if tp != blank and tp.available -%}
                     {%- liquid
                       assign tv = tp.selected_or_first_available_variant
-                      if h contains 'gift-bag' and tv.title contains 'Mini'
-                        for v in tp.variants
-                          if v.available and v.title contains 'Small'
-                            assign tv = v
-                            break
-                          endif
-                        endfor
-                      endif
                       assign t_key = ''
                       for item in cart.items
                         if item.product_id == tp.id
@@ -655,8 +647,6 @@
                       {%- comment -%} Size & colour picker for multi-option touches (Gift Bag). Changing it swaps the bag in the cart when it's already added. {%- endcomment -%}
                       <select class="mb-1 ms-8 h-9 rounded-full border border-border bg-surface px-3 text-[13px]" data-addon-variant aria-label="{{ 'mh.cart.touch_bag_pick' | t | escape }}">
                         {%- for v in tp.variants -%}
-                          {%- comment -%} The Mini bag fits none of the keepsake boxes, so it only shows when it is already in the cart. {%- endcomment -%}
-                          {%- if v.title contains 'Mini' and v.id != tv.id -%}{%- continue -%}{%- endif -%}
                           {%- if v.available -%}<option value="{{ v.id }}" data-price="+{{ v.price | money_without_trailing_zeros | escape }}"{% if v.id == tv.id %} selected{% endif %}>{{ v.title | replace: ' / ', ' · ' }} · {{ v.price | money_without_trailing_zeros }}</option>{%- endif -%}
                         {%- endfor -%}
                       </select>

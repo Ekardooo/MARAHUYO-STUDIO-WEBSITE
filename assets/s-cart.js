@@ -392,9 +392,6 @@ class CartItems extends ViewEventElement {
       }
     }
 
-    // Add-on ticks are server-owned too: a ticked box means that add-on is in the cart.
-    for (const box of this.querySelectorAll('[data-pahina-addon]')) box.checked = box.defaultChecked;
-
     // Restore <details> open state lost during partial rendering
     for (const details of this.querySelectorAll('details')) {
       const id = details.querySelector('summary')?.textContent.trim();

@@ -127,10 +127,8 @@
             </div>
           </div>
 
-          {%- comment -%} One-tap extras, then the gift tag summary: an espresso tag with a punched hole and a gold string. {%- endcomment -%}
-          <div>
-          {% render 'mh-cart-offer' %}
-          <div class="[view-transition-name:cart-total]">
+          {%- comment -%} Gift tag summary: an espresso tag with a punched hole and a gold string. {%- endcomment -%}
+          <div class="lg:sticky lg:top-8 [view-transition-name:cart-total]">
             <svg class="mx-auto -mb-1 block h-10 w-24 text-gilt" viewBox="0 0 96 40" fill="none" aria-hidden="true"><path d="M48 38C40 20 20 22 6 2M48 38C58 18 76 22 90 2" stroke="currentColor" stroke-width="1.5"/></svg>
             <div class="scheme-night relative rounded-b-[16px] [clip-path:polygon(18%_0,82%_0,100%_9%,100%_100%,0_100%,0_9%)] px-6 pb-7 pt-12 shadow-[0_30px_60px_-30px_rgba(31,21,15,0.8)] lg:px-8">
               <div>
@@ -158,7 +156,6 @@
               </div>
             </div>
           </div>
-          </div>
         </div>
       </div>
     {% endblock %}
@@ -173,6 +170,61 @@
     </div>
   {% endblock %}
   {%- endif -%}
+
+  {%- comment -%} Finishing touches: one-tap add-ons not already in the box. Outside the cart form so each add form stands alone. {%- endcomment -%}
+  {%- liquid
+    assign touch_handles = 'sampaguita-ylang-ylang-scented-card,marahuyo-keepsake-gift-bag,rush-priority-processing-24-48-hr-dispatch,printed-reference-photo-4r-keepsake-print' | split: ','
+    assign touch_count = 0
+  -%}
+  {% block 'container', padding: 'py-16', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="touches-heading"' %}
+    <div class="mx-auto w-full max-w-page px-margin">
+      <div class="mb-8 flex flex-col gap-1">
+        {% block 'heading', tag: 'h2', variant: 'lg', attributes: 'id="touches-heading"' %}{{ 'mh.box.touches_heading' | t }}{% endblock %}
+        {% block 'text', variant: 'md', class: 'text-on-surface-secondary' %}{{ 'mh.box.touches_sub' | t }}{% endblock %}
+      </div>
+      <ul role="list" class="relative -mx-margin flex snap-x snap-mandatory gap-4 overflow-x-auto px-margin pb-2 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+        {%- for h in touch_handles -%}
+          {%- assign tp = all_products[h] -%}
+          {%- if tp == blank or tp.available == false -%}{%- continue -%}{%- endif -%}
+          {%- assign tp_in_cart = false -%}
+          {%- for item in cart.items -%}{%- if item.product_id == tp.id -%}{%- assign tp_in_cart = true -%}{%- endif -%}{%- endfor -%}
+          {%- if tp_in_cart -%}{%- continue -%}{%- endif -%}
+          {%- assign touch_count = touch_count | plus: 1 -%}
+          {%- assign tv = tp.selected_or_first_available_variant -%}
+          <li class="w-[70%] shrink-0 snap-start sm:w-[45%] md:w-auto">
+            <s-product-form class="group block h-full" data-product-form data-product-id="{{ tp.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
+              <form action="{{ routes.cart_add_url }}" method="post" class="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface motion-safe:transition-[transform,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_18px_36px_-22px_rgba(43,30,22,0.6)]">
+                <input type="hidden" name="form_type" value="product">
+                {%- unless tp.variants.size > 1 -%}<input type="hidden" name="id" value="{{ tv.id }}">{%- endunless -%}
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="properties[Added from]" value="Cart page">
+                <a href="{{ tp.url }}" class="block overflow-hidden bg-surface-secondary" tabindex="-1" aria-hidden="true">
+                  {% block 'image', fallback_image: tp.featured_image, aspect_ratio: 'aspect-[4/3]', sizes: '(min-width: 768px) 25vw, 70vw', alt: tp.title, class: 'size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105', attributes: 'loading="lazy"' %}{% endblock %}
+                </a>
+                <div class="flex flex-1 flex-col gap-1 p-4">
+                  <a href="{{ tp.url }}" class="line-clamp-2 text-sm font-medium text-on-surface no-underline hover:text-accent">{{ tp.title | escape }}</a>
+                  {%- if tp.variants.size > 1 -%}
+                    {%- comment -%} Size & colour picker (Gift Bag): the chosen option is what gets added. {%- endcomment -%}
+                    <select name="id" class="mt-1 h-10 w-full rounded-full border border-border bg-surface px-3 text-[13px]" aria-label="{{ 'mh.cart.touch_bag_pick' | t | escape }}">
+                      {%- for v in tp.variants -%}
+                        {%- if v.available -%}<option value="{{ v.id }}"{% if v.id == tv.id %} selected{% endif %}>{{ v.title | replace: ' / ', ' · ' }} · {{ v.price | money_without_trailing_zeros }}</option>{%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                  {%- else -%}
+                    {% block 'price', price: tv.price, compare_at_price: tv.compare_at_price, class: 'text-sm text-on-surface-secondary' %}{% endblock %}
+                  {%- endif -%}
+                  <button type="submit" name="add" class="mt-auto inline-flex h-10 items-center justify-center gap-2 rounded-full border border-accent px-4 text-xs font-medium text-on-surface hover:bg-[rgba(200,162,82,0.14)] motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color] cursor-pointer" aria-label="{{ 'mh.box.touch_add' | t }}: {{ tp.title | escape }}">
+                    <span class="size-3.5" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>{{ 'mh.box.touch_add' | t }}
+                  </button>
+                </div>
+              </form>
+              <p data-add-to-cart-error role="alert" hidden class="mt-2 text-xs text-sale"></p>
+            </s-product-form>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {% endblock %}
 {% else %}
   {%- comment -%} Empty state: the box lid lifts open and a sun rises from inside. {%- endcomment -%}
   {% block 'container', padding: 'py-24', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="cart-empty-heading"' %}
