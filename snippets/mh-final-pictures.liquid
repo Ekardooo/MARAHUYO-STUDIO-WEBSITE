@@ -11,7 +11,7 @@
   {% render 'mh-final-pictures', html: content_for_layout %}
 {%- enddoc -%}
 {%- liquid
-  assign names = "marahuyo-gift-bag-large-cream.png,marahuyo-gift-bag-large-espresso.png,marahuyo-gift-bag-mini-cream.png,marahuyo-gift-bag-mini-espresso.png,marahuyo-gift-bag-sizes-colors.png,marahuyo-gift-bag-small-cream.png,marahuyo-gift-bag-small-espresso.png,marahuyo-pahina-closed.png,marahuyo-pahina-hero-closed.png,marahuyo-pahina-hero-extended.png,marahuyo-pahina-hero-extending.png,marahuyo-pahina-open-fan.png,marahuyo-pahina-open-stack.png,marahuyo-pahina-stage.png" | split: ','
+  assign names = "marahuyo-gift-bag-large-cream.png,marahuyo-gift-bag-large-espresso.png,marahuyo-gift-bag-mini-cream.png,marahuyo-gift-bag-mini-espresso.png,marahuyo-gift-bag-sizes-colors.png,marahuyo-gift-bag-small-cream.png,marahuyo-gift-bag-small-espresso.png,marahuyo-pahina-closed.png,marahuyo-pahina-hero-closed.png,marahuyo-pahina-hero-extended.png,marahuyo-pahina-hero-extending.png,marahuyo-pahina-open-fan.png,marahuyo-pahina-open-stack.png,marahuyo-pahina-stage.png,marahuyo-addons-hero.png,marahuyo-begin-hiraya.png,marahuyo-pack-3tier-editions.jpg,marahuyo-packaging-3tier-diwa-tala-hiraya.jpg,marahuyo-packaging-diwa-basic-solo.jpg,marahuyo-packaging-hiraya-premium-solo.jpg,marahuyo-packaging-tala-plus-solo.jpg,marahuyo-unbox-4-reveal.png,marahuyo-unbox-5-glowing.png" | split: ','
   assign folder = 'mh-logo-gold.svg' | asset_url | split: '/cdn/shop/' | last | split: 'mh-logo-gold.svg' | first
   assign out = html
   if folder contains 'assets/'

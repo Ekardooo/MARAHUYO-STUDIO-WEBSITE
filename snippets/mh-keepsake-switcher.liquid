@@ -57,7 +57,7 @@
         class="group/sw flex rounded-[14px] border no-underline text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[border-color,background-color,transform] motion-safe:active:scale-[0.98] {% if is_current %}border-accent bg-[rgba(201,150,59,0.1)]{% else %}border-border bg-surface hover:border-accent{% endif %} {% if compact %}flex-col gap-1.5 p-1.5{% else %}items-center gap-3 p-2.5{% endif %}"
       >
         <span class="block shrink-0 overflow-hidden rounded-[10px] bg-surface-secondary {% if compact %}aspect-square w-full{% else %}size-20{% endif %}">
-          {%- if img != blank -%}{{ img | image_url: width: 300 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '', sizes: '96px' }}{%- endif -%}
+          {%- if img != blank -%}{%- capture sw_img -%}{{ img | image_url: width: 300 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '', sizes: '96px' }}{%- endcapture -%}{% render 'mh-final-pictures', html: sw_img %}{%- endif -%}
         </span>
         <span class="flex min-w-0 flex-1 flex-col {% if compact %}gap-0.5 px-0.5 pb-0.5{% else %}gap-0.5{% endif %}">
           {%- if is_current -%}
