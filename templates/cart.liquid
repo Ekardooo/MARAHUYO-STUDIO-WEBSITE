@@ -123,7 +123,7 @@
               {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.box.note_heading' | t }}{% endblock %}
               {% block 'text', variant: 'sm', class: 'mt-1 text-on-surface-secondary' %}{{ 'mh.box.note_sub' | t }}{% endblock %}
               <label for="cart-note" class="sr-only">{{ 'cart.note_label' | t }}</label>
-              <textarea name="note" id="cart-note" rows="4" class="mt-4 w-full resize-y !border-0 !bg-[repeating-linear-gradient(transparent,transparent_31px,#E3D5BF_31px,#E3D5BF_32px)] !px-0 !py-0 font-heading text-xl italic leading-[32px] text-on-surface !shadow-none focus:!outline-none" placeholder="{{ 'mh.box.note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
+              <textarea name="note" id="cart-note" rows="4" class="mt-4 w-full resize-y !border-0 !bg-[repeating-linear-gradient(transparent,transparent_31px,#E3D5BF_31px,#E3D5BF_32px)] !px-0 !py-0 font-heading text-xl italic leading-[32px] text-on-surface !shadow-none focus:!outline-none" placeholder="{{ 'mh.box.note_placeholder' | t }}">{{ cart.note | escape }}</textarea>
             </div>
           </div>
 
