@@ -441,7 +441,7 @@
                           <li id="ps-option-{{ popular_index }}" role="option" aria-selected="false" data-ps-url="{{ pp.url | escape }}">
                             <a href="{{ pp.url }}" class="group/ps flex items-center gap-3 rounded-lg border border-gilt/25 p-2 no-underline hover:border-gilt/70 motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
                               <span class="block size-16 shrink-0 overflow-hidden rounded-md bg-surface-secondary">
-                                {%- if pp.featured_image -%}{{ pp.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '64px', class: 'size-full object-cover', alt: '' }}{%- endif -%}
+                                {%- if pp.featured_image -%}{%- capture pp_img -%}{{ pp.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', sizes: '64px', class: 'size-full object-cover', alt: '' }}{%- endcapture -%}{% render 'mh-final-pictures', html: pp_img %}{%- endif -%}
                               </span>
                               <span class="flex min-w-0 flex-col gap-0.5">
                                 <span class="font-heading text-base leading-tight text-on-surface group-hover/ps:text-gilt-bright line-clamp-2">{{ pp.title | escape }}</span>
