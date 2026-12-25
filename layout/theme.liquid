@@ -725,7 +725,11 @@
     {% endblock %}
 
     <main class="flex-1" id="main-content" tabindex="-1" data-template="{{ request.page_type }}">
-      {% render 'mh-final-pictures', html: content_for_layout %}
+      {%- comment -%} Shopify only accepts a layout that prints content_for_layout by itself, so capture it before the picture swap. {%- endcomment -%}
+      {%- capture page_html -%}
+      {{ content_for_layout }}
+      {%- endcapture -%}
+      {% render 'mh-final-pictures', html: page_html %}
     </main>
 
     {% render 'sr-announcer' %}
