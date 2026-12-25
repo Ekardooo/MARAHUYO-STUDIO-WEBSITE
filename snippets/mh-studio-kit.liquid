@@ -1,8 +1,8 @@
 {%- doc -%}
   Shared guided studio for the Silahis, Gunita and Pahina customizers.
   One screen, no tabs, numbered steps with a progress header (snippet mh-studio-head).
-  Phone: sticky order bar (with a Preview jump once the preview scrolls away), the live preview first, a sticky
-  step/progress header, the numbered option cards, and a bottom bar with the live summary, Add to Keepsake Tray
+  Phone: order bar, then the live preview, which shrinks and stays pinned to the top while the shopper scrolls
+  the options (the site header scrolls away on these pages to make room), a slim price and step header under it, the numbered option cards, and a bottom bar with the live summary, Add to Keepsake Tray
   and Checkout now. Tablet: option cards in two columns. Desktop: preview (42%) beside a two-column card deck.
   Choice groups marked [data-ck-choice] start unselected (the template's default only drives the preview,
   via [data-ck-default]) unless a link preselected them ([data-ck-picked]). Groups get a Required badge,
@@ -67,12 +67,9 @@
   .mh-ck-edcards > label { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px !important; text-align: start; }
   .mh-ck-edcards > label > img { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; border-radius: 8px; }
 
-  /* Live summary in the bottom bar and the Preview jump in the order bar. */
+  /* Live summary in the bottom bar. */
   .mh-ck-sum { margin: 0 0 6px; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.35; color: #2C1E16; text-overflow: ellipsis; white-space: nowrap; }
   .mh-ck-sum:empty::before { content: attr(data-empty); font-weight: 400; color: #6b5a4c; }
-  .mh-ck-peek { display: none; flex-shrink: 0; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px; border-radius: 999px; border: 1px solid #C9963B; background: transparent; color: #C9963B; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .mh-ck-peek.is-flash { animation: mh-ck-flash .9s ease; }
-  @keyframes mh-ck-flash { 0%, 100% { background: transparent; color: #C9963B; } 35% { background: #C9963B; color: #2C1E16; } }
 
   /* Edition packaging scene behind the model. */
   .mh-scene { position: relative; isolation: isolate; overflow: hidden; background: #1F150F !important; aspect-ratio: auto !important; }
@@ -120,14 +117,38 @@
   @media (max-width: 1023px) {
     .mh-ck { padding-bottom: 150px; }
     /* Phone: the live preview leads, then the guided steps. */
-    .mh-ck-stage .mh-scene { height: 42dvh; min-height: 250px; max-height: 420px; padding-top: 46px !important; }
+    .mh-ck { --ck-full: clamp(250px, 42svh, 420px); --ck-mini: clamp(176px, 31svh, 300px); --ck-h: var(--ck-full); display: flex; flex-direction: column; }
+    .mh-ck[data-ck-typing] { --ck-mini: 150px; }
+    .mh-ck-bar { position: static; }
+    .mh-ck-stage { flex: none; position: relative; height: var(--ck-full); }
+    .mh-ck-stage > div:first-child { position: absolute; inset-inline: 0; bottom: 0; height: var(--ck-h); }
+    .mh-ck-stage .mh-scene { height: 100%; min-height: 0; padding-top: 46px !important; }
     .mh-ck-stage [data-tray], .mh-ck-stage [data-p-tray] { display: none; }
-    .mh-ck-head { position: sticky; top: calc(var(--mh-header-h, 0px) + var(--mh-bar-h, 56px) + 6px); z-index: 25; box-shadow: 0 10px 18px -16px rgba(35,24,18,.7); }
-    .mh-ck-head__hint { display: block; }
-    [data-ck-started] .mh-ck-head__hint { display: none; }
-    .mh-ck-bar[data-peek] .mh-ck-peek { display: inline-flex; }
+    .mh-ck-head { padding: 8px 14px; box-shadow: 0 10px 18px -16px rgba(35,24,18,.7); }
+    .mh-ck-head__title { display: none; }
+    .mh-ck-head__price { font-size: 1.1rem; font-weight: 700; color: #2C1E16; font-variant-numeric: tabular-nums; }
+    .mh-ck-head__track { margin-top: 6px; }
+    .mh-ck-cta .mh-ck-hint { display: none !important; }
     .mh-ck-cta { position: fixed; inset-inline: 0; bottom: 0; z-index: 45; border-radius: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(252,251,247,.97); box-shadow: 0 -10px 30px -18px rgba(35,24,18,.5); backdrop-filter: blur(8px); }
     .mh-ck-cta .mh-ck-cta__extra { display: none; }
+  }
+  @media (min-width: 1024px) { .mh-ck-head__price { display: none; } }
+  /* Phones and tablets held upright: pin the shrunken preview. The stage keeps its full height in the page, so nothing jumps;
+     --ck-h (set on scroll) is the part still in view. Very short screens (a phone on its side) keep normal scrolling. */
+  @media (max-width: 1023px) and (min-height: 520px) {
+    html:has([data-ck-form]) { scroll-padding: calc(var(--ck-pin, 260px) + 66px) 0 110px; }
+    body:has([data-ck-form]) > .sticky.top-0, body:has([data-ck-form]) .sticky.top-0.z-40 { position: relative; }
+    .mh-ck-stage { position: sticky; top: calc(var(--ck-mini) - var(--ck-full)); z-index: 28; pointer-events: none; }
+    .mh-ck-stage > div:first-child { pointer-events: auto; }
+    .mh-ck-head { position: sticky; top: var(--ck-mini); z-index: 25; }
+    [data-ck-pinned] .mh-ck-stage > div:first-child { inset-inline: calc(var(--ck-gutter, 16px) * -1); box-shadow: 0 12px 24px -16px rgba(35,24,18,.7); }
+    [data-ck-pinned] .mh-ck-stage .mh-scene { border-radius: 0 0 18px 18px !important; padding: 44px 4% 10px !important; }
+    [data-ck-pinned] .mh-ck-stage .mh-scene__tag, [data-ck-pinned] .mh-ck-stage .mh-mm__scale { display: none; }
+    [data-ck-pinned] .mh-ck-stage .mh-webar { transform: scale(.72); transform-origin: 100% 100%; }
+    .mh-ck-stage .mh-mm { transition: none !important; }
+    [data-ck-typing] .mh-hud { display: none; }
+    [data-ck-pinned][data-ck-typing] .mh-ck-stage .mh-scene { padding: 8px 4% !important; }
+    [data-gstudio][data-ck-typing] .mh-g-grid { width: min(46%, 180px); }
   }
   /* Steps read top to bottom in one column on every device (Dec 2026 polish: the old two-column flow read 1, 5, 2, 6 and squeezed every option). */
   .mh-ck-panels { gap: 10px; padding: 10px; }
@@ -159,6 +180,11 @@
   }
   /* Switch keepsake: a labelled gold tab on the right edge. */
   .shopify-block [commandfor="mh-switch-drawer"][command="show-modal"], [commandfor="mh-switch-drawer"][command="show-modal"] { left: auto !important; right: 0 !important; inset-inline-start: auto !important; }
+  /* Phones and tablets: a slim tab that sits above the order bar, clear of the option cards. */
+  @media (max-width: 1023px) {
+    [commandfor="mh-switch-drawer"][command="show-modal"] { top: auto !important; bottom: calc(108px + env(safe-area-inset-bottom)) !important; width: 28px; min-width: 0; padding: 12px 0 !important; justify-content: center; font-size: 10px !important; }
+    html:has([data-ck-typing]) [commandfor="mh-switch-drawer"][command="show-modal"] { display: none !important; }
+  }
   @media (min-width: 1024px) {
     .mh-ck { grid-template-columns: 42fr 58fr; gap: 14px; }
     .mh-ck-bar { grid-column: 1 / -1; position: static; }
@@ -181,10 +207,10 @@
     if (window.mhStudioKit) return;
     const setHeader = () => {
       const h = document.querySelector('.sticky.top-0');
-      const bar = document.querySelector('.mh-ck-bar');
-      document.documentElement.style.setProperty('--mh-header-h', (h ? Math.round(h.getBoundingClientRect().height) : 0) + 'px');
-      if (bar) document.documentElement.style.setProperty('--mh-bar-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+      document.documentElement.style.setProperty('--mh-header-h', (h && getComputedStyle(h).position === 'sticky' ? Math.round(h.getBoundingClientRect().height) : 0) + 'px');
     };
+    // Under the pinned preview a step starts right below it; beside it (desktop) a step sits mid-screen.
+    const stepBlock = () => (window.innerWidth < 1024 ? 'start' : 'center');
     const filled = (el) => {
       if (el.disabled) return true;
       if (el.type === 'file') return !!(el.files && el.files.length);
@@ -258,7 +284,8 @@
           const ins = [...box.querySelectorAll('input:not([disabled])')];
           if (ins.length && !ins.some(filled)) out.push({ el: ins[0], box: box.closest('fieldset, .mh-ck-group') || box, msg: box.dataset.requiredMsg || ins[0].dataset.requiredMsg });
         });
-        return out;
+        // Top step first, so a blocked order always jumps to the first unfinished step.
+        return out.sort((a, b) => (a.box && b.box && a.box !== b.box ? (a.box.compareDocumentPosition(b.box) & 4 ? -1 : 1) : 0));
       };
       // Numbered steps, in the order they appear.
       const steps = [...form.querySelectorAll('[data-ck-choice], [data-ck-required-box]')];
@@ -279,7 +306,7 @@
       let current = null;
       if (stepBtn) stepBtn.addEventListener('click', () => {
         const t = current || steps[0];
-        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: stepBlock() });
       });
       const progress = (m) => {
         const gaps = m.map((x) => x.box).filter(Boolean);
@@ -314,27 +341,44 @@
         }).filter(Boolean);
         sum.textContent = picks.join(' • ');
       };
-      // Phone: once the preview scrolls away, a Preview button in the order bar jumps back and flashes on each change.
-      const bar = form.querySelector('.mh-ck-bar');
-      const scene = form.querySelector('.mh-ck-stage .mh-scene') || form.querySelector('.mh-ck-stage');
-      let peek = null;
-      if (bar && scene && head && head.dataset.preview && 'IntersectionObserver' in window) {
-        peek = document.createElement('button');
-        peek.type = 'button';
-        peek.className = 'mh-ck-peek';
-        peek.innerHTML = '<span aria-hidden="true">◐</span>';
-        peek.append(document.createTextNode(head.dataset.preview));
-        bar.appendChild(peek);
-        peek.addEventListener('click', () => scene.scrollIntoView({ behavior: 'smooth', block: 'center' }));
-        new IntersectionObserver(([e]) => bar.toggleAttribute('data-peek', !e.isIntersecting), { threshold: 0.25 }).observe(scene);
+      // Phone: the preview shrinks as it reaches the top of the screen, then stays there above the options.
+      const stage = form.querySelector('.mh-ck-stage');
+      const pinned = window.matchMedia('(max-width: 1023px) and (min-height: 520px)');
+      if (stage) {
+        let queued = false;
+        const place = () => {
+          queued = false;
+          if (!pinned.matches) { form.style.removeProperty('--ck-h'); form.removeAttribute('data-ck-pinned'); return; }
+          const full = stage.offsetHeight;
+          const mini = full + parseFloat(getComputedStyle(stage).top || 0);
+          // Before the end of the form the stage rests at its sticky top; past it, keep the small size while it leaves.
+          const h = Math.min(full, Math.max(mini, full + stage.getBoundingClientRect().top));
+          form.style.setProperty('--ck-h', Math.round(h) + 'px');
+          form.style.setProperty('--ck-gutter', Math.round(stage.getBoundingClientRect().left) + 'px');
+          document.documentElement.style.setProperty('--ck-pin', Math.round(mini) + 'px');
+          form.toggleAttribute('data-ck-pinned', h < full - 1);
+        };
+        const queue = () => { if (!queued) { queued = true; requestAnimationFrame(place); } };
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        // With the keyboard open there is little room, so the preview gets smaller while the shopper types.
+        const typing = (el) => el && el.matches && el.matches('textarea, input[type="text"], input[type="url"]');
+        form.addEventListener('focusin', (e) => { form.toggleAttribute('data-ck-typing', typing(e.target)); queue(); });
+        form.addEventListener('focusout', () => setTimeout(() => { form.toggleAttribute('data-ck-typing', !!typing(document.activeElement)); queue(); }, 120));
+        place();
       }
-      const flash = (e) => {
-        if (!peek || !bar.hasAttribute('data-peek') || !e.isTrusted) return;
-        peek.classList.remove('is-flash');
-        void peek.offsetWidth;
-        peek.classList.add('is-flash');
-      };
-      form.addEventListener('change', flash);
+      // Phone: the order bar scrolls away, so its price is repeated beside the step count.
+      const barPrice = form.querySelector('.mh-ck-bar__price');
+      const headRow = form.querySelector('.mh-ck-head__row');
+      if (barPrice && headRow) {
+        const p = document.createElement('span');
+        p.className = 'mh-ck-head__price';
+        p.setAttribute('aria-hidden', 'true');
+        headRow.prepend(p);
+        const copy = () => { p.textContent = barPrice.textContent; };
+        copy();
+        new MutationObserver(copy).observe(barPrice, { childList: true, characterData: true, subtree: true });
+      }
 
       let tried = false;
       const gate = () => {
@@ -381,7 +425,7 @@
         gate();
         const first = m[0];
         const target = first.box || (first.el && (form.querySelector('label[for="' + first.el.id + '"]') || first.el.closest('label'))) || first.el;
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: stepBlock() });
         if (first.box) { first.box.classList.remove('mh-guard-shake'); void first.box.offsetWidth; first.box.classList.add('mh-guard-shake'); }
         // The pressed button shakes (and the phone buzzes) so it's clear the order is blocked, and the red note names the step.
         const btn = e.submitter || form.querySelector('[data-ck-submit]');

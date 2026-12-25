@@ -235,6 +235,12 @@
   /* Templates: s0 Classic Polaroid, s1 Minimalist Gold-Border, s2 Vintage Filmstrip, s3 Song-Bar, s4 Full-Bleed. */
   [data-gstudio][data-pieces="12"] .mh-g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3%; width: min(80%, 440px); }
   [data-gstudio][data-pieces="9"] .mh-g-grid { width: min(66%, 360px); }
+  /* Phones: the pinned preview gets shorter, so the photos follow its height (--ck-h, from mh-studio-kit). */
+  @media (max-width: 1023px) {
+    [data-gstudio] .mh-g-grid { width: min(78%, 420px, (var(--ck-h) - 60px) * 1.2); }
+    [data-gstudio][data-pieces="12"] .mh-g-grid { width: min(80%, 440px, (var(--ck-h) - 60px) * 1.1); }
+    [data-gstudio][data-pieces="9"] .mh-g-grid { width: min(66%, 360px, (var(--ck-h) - 60px) * .85); }
+  }
   [data-gstudio][data-pieces="6"] .mh-g-tile:nth-child(n+7), [data-gstudio][data-pieces="6"] [data-g-slotwrap]:nth-child(n+7), [data-gstudio][data-pieces="9"] .mh-g-tile:nth-child(n+10), [data-gstudio][data-pieces="9"] [data-g-slotwrap]:nth-child(n+10) { display: none; }
   [data-gstudio][data-style="s1"] .mh-g-tile { padding: 7%; background: #F5EFE6; outline: 2px solid #C9963B; outline-offset: -5%; }
   [data-gstudio][data-style="s2"] .mh-g-tile { padding: 12% 5%; background: repeating-linear-gradient(90deg, #2C1E16 0 6%, #F5EFE6 6% 10%, #2C1E16 10% 14%) top / 100% 8% no-repeat, repeating-linear-gradient(90deg, #2C1E16 0 6%, #F5EFE6 6% 10%, #2C1E16 10% 14%) bottom / 100% 8% no-repeat, #2C1E16; }
