@@ -288,8 +288,8 @@
             ul.scrollLeft = Math.max(0, li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2);
           })();
         </script>
-        {% render 'mh-collections-mega' %}
-        {% render 'mh-tab-peek' %}
+        {%- capture tab_menus -%}{% render 'mh-collections-mega' %}{% render 'mh-tab-peek' %}{%- endcapture -%}
+        {% render 'mh-final-pictures', html: tab_menus %}
         <script src="{{ 'mh-tabs.js' | asset_url }}" type="module"></script>
         <span class="pointer-events-none absolute inset-y-0 end-0 flex w-10 items-center justify-end bg-linear-to-l from-surface via-surface/80 to-transparent pe-2 text-on-surface md:hidden" aria-hidden="true">
           <span class="inline-flex size-3.5 rtl:-scale-x-100">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span>
@@ -498,6 +498,7 @@
       {%- capture cart_drawer_content -%}
         <s-cart class="block" id="cart-drawer-items" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
           {% partial 'cart-drawer' %}
+          {%- capture drawer_html -%}
           {%- comment -%} standard_event_data encodes the less-than character as <,
             so a literal closing-script tag in cart line attributes (note,
             line-item properties) cannot terminate this <script> early. {%- endcomment -%}
@@ -659,6 +660,8 @@
           {% else %}
             <p class="text-on-surface-secondary text-sm py-8 text-center">{{ 'cart.empty' | t }}</p>
           {% endif %}
+          {%- endcapture -%}
+          {% render 'mh-final-pictures', html: drawer_html %}
           {% endpartial %}
         </s-cart>
       {%- endcapture -%}
@@ -722,7 +725,7 @@
     {% endblock %}
 
     <main class="flex-1" id="main-content" tabindex="-1" data-template="{{ request.page_type }}">
-      {{ content_for_layout }}
+      {% render 'mh-final-pictures', html: content_for_layout %}
     </main>
 
     {% render 'sr-announcer' %}

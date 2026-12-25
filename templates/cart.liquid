@@ -1,6 +1,7 @@
 <script type="module" src="{{ 'mh-keepsake-box.js' | asset_url }}"></script>
 <s-cart class="block" id="cart" data-partials="cart-items,cart-count">
 {% partial 'cart-items' %}
+{%- capture cart_html -%}
 {%- comment -%} standard_event_data encodes the less-than character as <,
   so a literal closing-script tag in cart line attributes (note, line-item
   properties) cannot terminate this <script> early. {%- endcomment -%}
@@ -284,5 +285,7 @@
     </div>
   {% endblock %}
 {% endif %}
+{%- endcapture -%}
+{% render 'mh-final-pictures', html: cart_html %}
 {% endpartial %}
 </s-cart>
