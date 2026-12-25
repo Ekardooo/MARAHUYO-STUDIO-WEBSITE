@@ -691,7 +691,7 @@
         e.preventDefault();
         const err = $('[data-upload-error]');
         err.textContent = str.upload_required; err.classList.remove('hidden');
-        $('[data-upload-zone]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('[data-upload-zone]').scrollIntoView({ behavior: 'smooth', block: window.innerWidth < 1024 ? 'start' : 'center' });
         return;
       }
       update();
@@ -815,7 +815,7 @@
       const cs = getComputedStyle(stage);
       const w = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const h = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      const mm = Math.max(0.6, Math.min(w / 225, h / MAX_H));
+      const mm = Math.max(0.3, Math.min(w / 225, h / MAX_H));
       form.style.setProperty('--mm', mm.toFixed(3) + 'px');
     };
     const note = () => {
