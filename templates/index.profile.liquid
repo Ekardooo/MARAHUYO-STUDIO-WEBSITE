@@ -98,7 +98,8 @@
         {%- render 'filigree-corners', tight: true -%}
         {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight', attributes: 'id="profile-signin-heading"' %}{{- 'mh_account.signin_heading' | t -}}{% endblock %}
         {% block 'text', class: 'max-w-sm text-on-night-secondary' %}{{- 'mh_account.signin_profile_body' | t -}}{% endblock %}
-        {%- assign profile_return = routes.account_login_url | append: '?return_url=' | append: profile_view_url -%}
+        {%- assign profile_back = profile_view_url | url_encode -%}
+        {%- assign profile_return = '/customer_authentication/login?return_to=' | append: profile_back -%}
         {% block 'button', url: profile_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold text-deep' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
         {% block 'text', variant: 'sm', class: 'text-xs text-on-night-secondary' %}{{- 'mh_account.signin_note' | t -}}{% endblock %}
         <p class="m-0 mt-4 border-t border-gilt/30 pt-4 text-sm">{{ 'mh_account.guest_question' | t }} <a href="{{ track_url }}" class="font-semibold underline underline-offset-4 hover:text-gilt">{{ 'mh_account.guest_cta' | t }}</a></p>

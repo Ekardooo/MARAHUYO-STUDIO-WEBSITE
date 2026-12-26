@@ -11,6 +11,6 @@
     <a class="mhx-btn" style="margin-top:20px" href="{{ routes.account_logout_url }}">Mag-sign out</a>
   {%- else -%}
     <p class="mhx-t" style="margin-inline:auto">Mag-sign in gamit ang email mo sa shop. Padadalhan ka ng Shopify ng code.</p>
-    <a class="mhx-btn" style="margin-top:20px" href="{{ routes.account_login_url }}?return_url={{ back | url_encode }}">Mag-sign in</a>
+    <a class="mhx-btn" style="margin-top:20px" href="/customer_authentication/login?return_to={{ back | url_encode }}">Mag-sign in</a>
   {%- endif -%}
 </div>
