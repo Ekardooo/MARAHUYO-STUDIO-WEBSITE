@@ -1,7 +1,8 @@
 {% doc %}
   Shows a customized keepsake's configuration under its cart line: the assembled order title
   (e.g. "Hiraya: Bamboo Collection: Arko: Clear Natural: Soft Amber"), a thumbnail of the shopper's
-  uploaded reference photo, the words they typed, and an Edit Choices link back to the studio with those options pre-selected.
+  uploaded reference photo, the lamp's shape, layout and base engraving, the words they typed, every uploaded Gunita or
+  Pahina photo, and an Edit Choices link that reopens the studio on this same line (see mh-edit-line).
   Renders nothing for lines without a "Configured Item" property.
 
   @param {line_item} item - Cart line item. @required
@@ -10,12 +11,20 @@
 {%- liquid
   assign config = item.properties['Configured Item']
   assign photo = item.properties['Reference Photo']
+  assign lamp_3d = item.properties['3D Preview']
   assign edit_url = item.properties['_Edit URL']
+  if edit_url != blank
+    assign edit_key = item.key | url_encode
+    assign edit_url = edit_url | append: '&edit=' | append: edit_key
+  endif
 -%}
 {%- if config != blank -%}
   <div class="mt-1.5 flex items-start gap-2">
     {%- if photo != blank and photo contains '/' -%}
       <img src="{{ photo | escape }}" alt="{{ 'mh.cartcfg.photo_alt' | t | escape }}" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-md border border-border object-cover">
+    {%- endif -%}
+    {%- if lamp_3d != blank and lamp_3d contains '/' -%}
+      <img src="{{ lamp_3d | escape }}?width=160" alt="{{ 'mh.cartcfg.lamp_alt' | t | escape }}" width="72" height="80" loading="lazy" class="shrink-0 rounded-md border border-border object-cover" style="width:72px;height:80px">
     {%- endif -%}
     <div class="min-w-0">
       {%- assign edition_word = config | split: ':' | first | strip -%}
@@ -23,6 +32,15 @@
         <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if edition_word == 'Hiraya' %}bg-[#2C1E16] text-[#C9963B]{% elsif edition_word == 'Tala' %}bg-[#FBF6EC] text-[#2C1E16] border border-[#C9963B]{% else %}bg-[#E9DCC7] text-[#2C1E16]{% endif %}">{{ edition_word }}</span>
       {%- endif -%}
       <p class="m-0 {% if compact %}text-xs{% else %}text-sm{% endif %} font-semibold leading-snug text-on-surface">{{ config | escape }}</p>
+      {%- comment -%} Lamp choices that are not in the title. The engraving type is skipped when its own text is listed below. {%- endcomment -%}
+      {%- assign lamp_choices = 'Acrylic Shape,Acrylic Layout,Base Engraving' | split: ',' -%}
+      {%- for key in lamp_choices -%}
+        {%- assign choice = item.properties[key] -%}
+        {%- if key == 'Base Engraving' and item.properties['Base Engraving Text'] != blank -%}{%- continue -%}{%- endif -%}
+        {%- if choice != blank -%}
+          <p class="m-0 mt-1 break-words text-xs text-on-surface-secondary">{{ key }}: <span class="font-semibold text-on-surface">{{ choice | escape }}</span></p>
+        {%- endif -%}
+      {%- endfor -%}
       {%- comment -%} The shopper's own words, so they can check the spelling before paying. {%- endcomment -%}
       {%- assign own_words = 'Name / Title,Quote,Custom Text,Base Engraving Text,Engraving,Cover Title,Liham ng Alaala' | split: ',' -%}
       {%- for key in own_words -%}
@@ -31,8 +49,25 @@
           <p class="m-0 mt-1 break-words text-xs text-on-surface-secondary">{{ key }}: <span class="font-semibold text-on-surface">{{ words | escape }}</span></p>
         {%- endif -%}
       {%- endfor -%}
+      {%- comment -%} Gunita and Pahina photos, small, so the shopper can check them and their order. {%- endcomment -%}
+      {%- assign photo_count = 0 -%}
+      {%- capture photo_strip -%}
+        {%- for p in item.properties -%}
+          {%- assign p_name = p.first | escape -%}
+          {%- unless p.first == 'Reference Photo' or p.first == '3D Preview' -%}
+            {%- if p.last contains '/uploads/' -%}
+              {%- assign photo_count = photo_count | plus: 1 -%}
+              <img src="{{ p.last | escape }}?width=96&amp;height=96&amp;crop=center" alt="{{ 'mh.cartcfg.photo_alt_n' | t: name: p_name | escape }}" width="36" height="36" loading="lazy" class="size-9 shrink-0 rounded-md border border-border object-cover">
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if photo_count > 0 -%}
+        <p class="m-0 mt-1 text-xs text-on-surface-secondary">{{ 'mh.cartcfg.photos_added' | t: count: photo_count }}</p>
+        <div class="mt-1 flex flex-wrap gap-1">{{ photo_strip }}</div>
+      {%- endif -%}
       {%- if edit_url != blank -%}
-        <a href="{{ edit_url | escape }}" class="text-xs text-accent underline underline-offset-2 hover:opacity-70">{{ 'mh.cartcfg.edit' | t }}</a>
+        <a href="{{ edit_url | escape }}" class="mt-1 inline-block text-xs text-accent underline underline-offset-2 hover:opacity-70">{{ 'mh.cartcfg.edit' | t }}</a>
       {%- endif -%}
     </div>
   </div>

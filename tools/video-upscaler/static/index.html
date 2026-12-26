@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>4K video upscaler</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect y='7' width='32' height='18' rx='3' fill='%232c1e16'/><rect x='3' y='15' width='12' height='7' fill='%23c9963b'/></svg>" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body class="min-h-dvh bg-paper font-sans text-ink antialiased">
+    <main class="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:py-14">
+      <header class="lg:col-span-2">
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Upscale a video to 4K</h1>
+        <p class="mt-2 max-w-prose text-soft">Everything runs on this computer. Your video is never sent anywhere.</p>
+      </header>
+
+      <section id="setup" hidden class="rounded-lg border border-alert p-5 lg:col-span-2">
+        <h2 class="text-lg font-semibold">Finish setting up</h2>
+        <ul id="setup-list" class="mt-2 space-y-1 text-sm"></ul>
+        <p class="mt-3 text-sm">In a terminal, go to the <b>video-upscaler</b> folder and run this command. It downloads what is missing.</p>
+        <code id="setup-command" class="mt-2 block overflow-x-auto rounded bg-mist px-3 py-2 text-sm"></code>
+        <button id="setup-again" type="button" class="mt-4 cursor-pointer rounded-md border border-ink px-4 py-2 text-sm font-semibold hover:bg-mist">Check again</button>
+      </section>
+
+      <section aria-label="Preview">
+        <div id="stage" class="relative mx-auto aspect-video w-full overflow-hidden rounded-lg bg-stage text-white">
+          <div id="source" hidden class="source-frame absolute bottom-0 left-0 bg-gold/30 outline-2 outline-gold">
+            <video id="preview" muted playsinline preload="metadata" class="size-full object-contain"></video>
+          </div>
+          <span id="target-label" class="absolute top-3 right-4 text-sm tabular-nums text-white/90 text-shadow-sm">3840 × 2160</span>
+          <label id="drop" class="absolute inset-0 grid cursor-pointer place-content-center gap-3 p-6 text-center focus-within:outline-3 focus-within:-outline-offset-8 focus-within:outline-gold hover:bg-white/5">
+            <span class="text-xl font-semibold sm:text-2xl">Drop a video here</span>
+            <span class="text-white/80">or click to choose one from your computer</span>
+            <input id="file" type="file" accept="video/*,.mkv,.avi,.mov,.wmv,.flv,.ts,.mts,.m2ts,.vob,.webm" class="sr-only" />
+          </label>
+        </div>
+        <p id="caption" class="mt-3 min-h-6 text-sm break-words text-soft"></p>
+        <button id="replace" type="button" hidden class="mt-1 cursor-pointer text-sm font-semibold underline underline-offset-4">Choose a different video</button>
+      </section>
+
+      <section aria-label="Conversion">
+        <form id="settings" class="space-y-7">
+          <fieldset>
+            <legend class="font-semibold">What is in the video?</legend>
+            <div class="mt-3 space-y-2">
+              <label class="flex cursor-pointer gap-3 rounded-lg border border-line p-4 hover:bg-mist has-checked:border-ink has-checked:bg-mist">
+                <input type="radio" name="model" value="RealESRGAN_x4plus" checked class="mt-1 size-4 shrink-0 accent-ink" />
+                <span><span class="block font-semibold">Real footage</span><span class="block text-sm text-soft">Live action, people, places. Slower.</span><span class="mt-1 block text-xs text-soft">RealESRGAN_x4plus</span></span>
+              </label>
+              <label class="flex cursor-pointer gap-3 rounded-lg border border-line p-4 hover:bg-mist has-checked:border-ink has-checked:bg-mist">
+                <input type="radio" name="model" value="realesr-animevideov3" class="mt-1 size-4 shrink-0 accent-ink" />
+                <span><span class="block font-semibold">Anime or 2D art</span><span class="block text-sm text-soft">Cartoons, drawings, motion graphics. Faster.</span><span class="mt-1 block text-xs text-soft">realesr-animevideov3</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="font-semibold">Video format</legend>
+            <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <label class="flex cursor-pointer items-center gap-2"><input type="radio" name="codec" value="h264" checked class="size-4 accent-ink" />H.264, plays anywhere</label>
+              <label class="flex cursor-pointer items-center gap-2"><input type="radio" name="codec" value="h265" class="size-4 accent-ink" />H.265, smaller file</label>
+            </div>
+          </fieldset>
+          <button id="convert" disabled class="w-full cursor-pointer rounded-lg bg-ink px-5 py-3.5 font-semibold text-white hover:bg-ink/90 disabled:cursor-not-allowed disabled:bg-line disabled:text-soft">Convert to 4K</button>
+        </form>
+
+        <div id="progress" hidden>
+          <h2 id="status" class="font-semibold" aria-live="polite"></h2>
+          <p class="mt-1 text-6xl font-semibold tracking-tight tabular-nums"><span id="overall">0</span>%</p>
+          <p id="eta" class="mt-1 min-h-6 text-sm text-soft"></p>
+          <div id="bars" class="mt-6 space-y-5"></div>
+          <button id="cancel" type="button" class="mt-8 cursor-pointer rounded-lg border border-ink px-5 py-2.5 text-sm font-semibold hover:bg-mist disabled:cursor-default disabled:opacity-50">Cancel conversion</button>
+        </div>
+
+        <div id="done" hidden>
+          <h2 class="text-2xl font-semibold tracking-tight">Your 4K video is ready</h2>
+          <p id="done-detail" class="mt-2 text-sm break-words text-soft"></p>
+          <a id="download" class="mt-6 block rounded-lg bg-ink px-5 py-3.5 text-center font-semibold text-white hover:bg-ink/90">Download video</a>
+          <p class="mt-3 text-sm text-soft">A copy is also in the <b>outputs</b> folder. The temporary frames have been deleted.</p>
+          <button type="button" data-restart class="mt-6 cursor-pointer text-sm font-semibold underline underline-offset-4">Convert another video</button>
+        </div>
+      </section>
+
+      <p id="error" hidden role="alert" class="rounded-lg border border-alert p-4 text-sm break-words text-alert lg:col-span-2"></p>
+      <footer id="system" class="border-t border-line pt-4 text-sm break-words text-soft lg:col-span-2">Checking FFmpeg and Real-ESRGAN…</footer>
+    </main>
+  </body>
+</html>

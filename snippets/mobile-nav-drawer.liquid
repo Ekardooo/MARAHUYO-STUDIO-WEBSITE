@@ -96,7 +96,7 @@
         </ul>
       </nav>
 
-      {%- comment -%} Phones hide the header's account icon, so the account opens from here. {%- endcomment -%}
+      {%- comment -%} A second way into the account, next to the header's account icon. {%- endcomment -%}
       {%- if shop.customer_accounts_enabled -%}
         <a href="{{ routes.root_url }}?view=orders" class="mt-5 flex min-h-14 items-center gap-3 rounded-[14px] border border-gilt/50 px-4 py-2 text-on-surface no-underline hover:border-gilt motion-safe:transition-colors motion-safe:active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"{% if request.page_type == 'index' and template.suffix == 'orders' %} aria-current="page"{% endif %}>
           <span class="inline-flex size-5 shrink-0 text-gilt [&_svg]:size-full" aria-hidden="true">{{- 'icon-account.svg' | inline_asset_content -}}</span>
