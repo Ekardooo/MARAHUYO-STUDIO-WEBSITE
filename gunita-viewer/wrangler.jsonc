@@ -1,0 +1,10 @@
+{
+  // Runs the viewer by itself, for testing on a computer: npx wrangler dev
+  // On the real site the admin Worker imports src/index.js instead (see README).
+  "name": "gunita-viewer",
+  "main": "src/standalone.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/g/*", "/media/*", "/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "marahuyo", "database_id": "set-when-the-account-exists" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "marahuyo-memories" }]
+}

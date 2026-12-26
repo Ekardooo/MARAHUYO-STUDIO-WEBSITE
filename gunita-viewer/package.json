@@ -1,0 +1,19 @@
+{
+  "name": "gunita-viewer",
+  "private": true,
+  "type": "module",
+  "description": "Private memory pages, WebAR photo viewer and QR maker for Gunita by Marahuyo",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build:tracker": "node tools/build-tracker.mjs",
+    "test": "node --test test/server.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "6.0.0",
+    "@fontsource/cormorant-garamond": "6.0.0",
+    "esbuild": "0.28.2",
+    "mind-ar": "1.2.5",
+    "qrcode-generator": "2.0.4",
+    "wrangler": "4.177.0"
+  }
+}
