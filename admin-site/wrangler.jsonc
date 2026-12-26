@@ -1,0 +1,20 @@
+{
+  // The private Marahuyo admin website. README.md explains how to set it up and change it.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "marahuyo",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // Copies the Gunita pages from ../gunita-viewer into public/gunita before every start and deploy.
+  "build": { "command": "node tools/copy-gunita.js", "watch_dir": "../gunita-viewer/public" },
+  // Every request goes through src/worker.js first, so the admin's own files are only sent after a login.
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  // No database id on purpose: Cloudflare makes the database on the first deploy and keeps it connected.
+  "d1_databases": [{ "binding": "DB", "database_name": "marahuyo-admin" }],
+  // For Gunita photos and videos, once R2 is turned on in Cloudflare (it asks for a payment card, 10 GB is free): remove the // below.
+  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "marahuyo-gunita" }],
+  // GUNITA_LINK is the permanent address on the printed QRs, such as "https://gunita.example.ph/g/{token}". Until it is set, every Gunita QR says TEST.
+  "vars": { "SHOP": "marahuyostudioph.myshopify.com" },
+  // Two secrets are typed into Cloudflare, never into this file: SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET.
+  // A third one, GUNITA_SECRET, must be set before the first real Gunita page.
+  "observability": { "enabled": true }
+}
