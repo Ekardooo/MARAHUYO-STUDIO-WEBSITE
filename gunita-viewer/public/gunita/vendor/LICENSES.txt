@@ -27,3 +27,5 @@ qrcode.mjs: qrcode-generator 2.0.4, MIT License, (c) Kazuhiko Arase
 QR Code is a registered trademark of DENSO WAVE INCORPORATED.
 
 Fonts: Cormorant Garamond and Plus Jakarta Sans, SIL Open Font License 1.1
+
+video.js: Mediabunny, Mozilla Public License 2.0, unmodified, source at https://github.com/Vanilagy/mediabunny
