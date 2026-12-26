@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- liquid
   assign lamp_pay = settings.referral_lamp
-  assign pahina_pay = settings.referral_pahina
+  assign set_pay = settings.referral_set_sg | at_least: settings.referral_set_gp | at_least: settings.referral_set_sp | at_least: settings.referral_set_all
   assign ref_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
   assign terms_view = ref_base | append: '?view=terms'
   assign terms_url = shop.terms_of_service.url | default: pages['terms'].url | default: terms_view
@@ -57,7 +57,7 @@
     <div class="mh-refp__in">
       <div>
         <h1>Share the light.</h1>
-        <p>Tell a friend about Marahuyo. When they order a Silahis lamp through your link, you earn ₱{{ lamp_pay }} for each lamp.</p>
+        <p>Tell a friend about Marahuyo. When they order through your link, you earn a commission: ₱{{ lamp_pay }} for each Silahis lamp{% if set_pay > lamp_pay %}, and up to ₱{{ set_pay }} for a gift set{% endif %}.</p>
         <a class="mh-refp__btn" href="#ref-join">Get my link</a>
       </div>
       <div>
@@ -84,7 +84,7 @@
       <ol>
         <li><h3>Get your link</h3><p>Fill in the short form below. Your own link shows right after.</p></li>
         <li><h3>Send it to a friend</h3><p>When they open it, your code goes into their cart. They can also type it there themselves.</p></li>
-        <li><h3>Get paid</h3><p>After their lamp is delivered and all is well, we send ₱{{ lamp_pay }} for each lamp to your GCash.</p></li>
+        <li><h3>Get paid</h3><p>After their order is delivered and all is well, we send your commission to your GCash.</p></li>
       </ol>
     </div>
   </section>
@@ -125,10 +125,21 @@
       <h2>Program rules</h2>
       <dl>
         <div><dt>Who can join</dt><dd>Anyone 18 or older with a GCash number. You don't need to have ordered from us. One code for each person.</dd></div>
-        <div><dt>What you earn</dt><dd>₱{{ lamp_pay }} for each Silahis lamp{% if pahina_pay > 0 %} and ₱{{ pahina_pay }} for each Pahina booklet{% endif %} your friend orders. Other keepsakes, add-ons and shipping don't earn a commission.</dd></div>
+        <div><dt>What you earn</dt><dd>
+          <ul class="mh-refp__pay">
+            <li><span>Silahis lamp</span><b>₱{{ lamp_pay }}</b></li>
+            {%- if settings.referral_pahina > 0 %}<li><span>Pahina booklet</span><b>₱{{ settings.referral_pahina }}</b></li>{% endif -%}
+            {%- if settings.referral_gunita > 0 %}<li><span>Gunita Diwa</span><b>₱{{ settings.referral_gunita }}</b></li>{% endif -%}
+            {%- if settings.referral_set_sg > 0 %}<li><span>Silahis and Gunita set</span><b>₱{{ settings.referral_set_sg }}</b></li>{% endif -%}
+            {%- if settings.referral_set_gp > 0 %}<li><span>Gunita and Pahina set</span><b>₱{{ settings.referral_set_gp }}</b></li>{% endif -%}
+            {%- if settings.referral_set_sp > 0 %}<li><span>Silahis and Pahina set</span><b>₱{{ settings.referral_set_sp }}</b></li>{% endif -%}
+            {%- if settings.referral_set_all > 0 %}<li><span>Set of all three</span><b>₱{{ settings.referral_set_all }}</b></li>{% endif -%}
+          </ul>
+          A set earns its one set amount, not the amounts of the pieces inside. Gunita Tala and Hiraya on their own, add-ons and shipping don't earn a commission.
+        </dd></div>
         <div><dt>Whose order counts</dt><dd>A friend's first Marahuyo order, with your code on it. The code from your link stays with them for {{ settings.referral_days }} days. We can't add a code after they have paid.</dd></div>
         <div><dt>What doesn't count</dt><dd>Your own orders, orders from your household, and orders that are canceled or refunded.</dd></div>
-        <div><dt>When you are paid</dt><dd>On day {{ settings.referral_payday }} of each month, by GCash, for lamps delivered more than 7 days before.</dd></div>
+        <div><dt>When you are paid</dt><dd>On day {{ settings.referral_payday }} of each month, by GCash, for orders delivered more than 7 days before.</dd></div>
         <div><dt>Sharing kindly</dt><dd>Tell friends you earn a commission. Please don't spam, pretend to be the shop, or promise discounts we don't offer.</dd></div>
         <div><dt>Taxes</dt><dd>If the law asks us to withhold tax from a commission, we will tell you and give you the record.</dd></div>
         <div><dt>Changes</dt><dd>We can change or end the program by updating this page. Commissions from orders placed before then are still paid.</dd></div>
