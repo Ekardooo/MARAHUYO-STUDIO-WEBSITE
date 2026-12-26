@@ -1,8 +1,10 @@
 {%- comment -%}
-  Code maker, for the shop owner only. Not linked anywhere and hidden from search engines. It holds no secrets and can't
-  create money: a code works only after the owner saves a gift card and a "Paid order" entry with it in Shopify admin.
+  Code maker, for the shop owner only. Nobody else gets the page (snippets/mh-is-owner.liquid).
+  It can't create money: a code works only after the owner saves a gift card and a "Paid order" entry with it in Shopify admin.
   Products and prices are read live from the shop, so the amount always matches what checkout will charge.
 {%- endcomment -%}
+{%- capture is_owner -%}{% render 'mh-is-owner' %}{%- endcapture -%}
+{%- if is_owner != 'yes' -%}{% render 'mh-owner-gate', view: 'code-maker' %}{%- else -%}
 {%- capture my_code_url -%}{{ shop.url }}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
 {%- assign admin = 'https://admin.shopify.com/store/' | append: shop.permanent_domain | remove: '.myshopify.com' -%}
 {% render 'mh-pages-assets' %}
@@ -21,7 +23,7 @@
 null]
 </script>
 
-<mh-code-maker class="mhm" data-link="{{ my_code_url | strip | escape }}">
+<mh-code-maker class="mhm"{% if settings.free_shipping_all %} data-free-shipping{% endif %} data-link="{{ my_code_url | strip | escape }}">
   <div class="mhm-in">
     <h1 class="mhx-h">Gumawa ng order code</h1>
     <p class="mhx-t">Para sa mga nag-order at nagbayad na sa chat. Isang code, isang order. Ikaw lang ang gagamit ng page na ito.</p>
@@ -36,7 +38,7 @@ null]
       <h2>2. Sino at magkano?</h2>
       <label for="mhm-name">First name ng buyer</label>
       <input id="mhm-name" data-name autocomplete="off" maxlength="40">
-      <fieldset>
+      <fieldset{% if settings.free_shipping_all %} hidden{% endif %}>
         <legend>Unang order niya ba ito?</legend>
         <label class="mhm-radio"><input type="radio" name="first" value="yes" checked> Oo, first order</label>
         <label class="mhm-radio"><input type="radio" name="first" value="no"> Hindi, nakabili na siya dati</label>
@@ -92,3 +94,4 @@ null]
     </div>
   </template>
 </mh-code-maker>
+{%- endif -%}
