@@ -1,0 +1,145 @@
+{%- doc -%}
+  Edit mode for the Silahis, Gunita and Pahina customizers. The cart's Edit Choices link adds ?edit=<line key>.
+  The shopper's words and photos are put back from that cart line, and saving replaces the line instead of adding a second one.
+  Without ?edit, or when the line is no longer in the cart, the customizer works as usual.
+  Rendered by mh-studio-kit, so all three customizers share it.
+{%- enddoc -%}
+<style>
+  .mh-edit-note { margin: 10px 10px 0; padding: 10px 14px; border: 1px solid #C9963B; border-radius: 12px; background: rgba(201,150,59,.12); color: #2C1E16; font-size: 14px; line-height: 1.45; }
+  .mh-edit-note[data-problem] { border-color: #9B2C1F; background: #FBEDEA; }
+</style>
+<script type="application/json" data-mh-edit-config>{"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"loading":{{ 'mh.edit.loading' | t | json }},"ready":{{ 'mh.edit.ready' | t | json }},"photo_problem":{{ 'mh.edit.photo_problem' | t | json }},"save":{{ 'mh.edit.save' | t | json }},"saving":{{ 'mh.edit.saving' | t | json }},"save_problem":{{ 'mh.edit.save_problem' | t | json }},"old_left":{{ 'mh.edit.old_left' | t | json }},"open_cart":{{ 'mh.edit.open_cart' | t | json }}}</script>
+<script>
+  (() => {
+    const key = new URLSearchParams(window.location.search).get('edit');
+    if (!key || window.mhEditLine) return;
+    window.mhEditLine = true;
+    const cfg = JSON.parse(document.querySelector('[data-mh-edit-config]').textContent);
+    // An edited line is gone after saving, so a page restored by the Back button must start fresh.
+    window.addEventListener('pageshow', (e) => { if (e.persisted) window.location.reload(); });
+
+    const json = async (url, options) => {
+      const r = await fetch(url, { headers: { Accept: 'application/json' }, ...options });
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.description || body.message || 'cart');
+      return body;
+    };
+    const getCart = () => json(cfg.cart + '.js', { cache: 'no-store' });
+    const sameLine = (a, b) => a.key === b.key || (a.variant_id === b.variant_id && JSON.stringify(a.properties) === JSON.stringify(b.properties));
+    const setQuantity = (line, quantity) => json(cfg.change, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ id: line.key, quantity: Math.max(0, quantity) }),
+    });
+
+    // A busy shop can refuse one request, so removing the old line is tried a few times.
+    const takeOut = async (line, amount) => {
+      for (let i = 0; ; i += 1) {
+        try {
+          const now = (await getCart()).items.find((x) => sameLine(x, line));
+          if (now) await setQuantity(now, now.quantity - amount);
+          return;
+        } catch (err) {
+          if (i === 3) throw err;
+          await new Promise((done) => setTimeout(done, 800 * (i + 1)));
+        }
+      }
+    };
+
+    const start = async () => {
+      const form = document.querySelector('[data-ck-form]');
+      if (!form) return;
+      let cart;
+      try { cart = await getCart(); } catch (_) { return; }
+      const old = cart.items.find((i) => i.key === key);
+      const idIn = form.querySelector('input[name="id"]');
+      if (!old || !idIn) return;
+      const saved = old.properties || {};
+      // Pahina's paid extra slides are their own cart line, tied to the booklet by its title.
+      const extraCount = Number(saved['Extra Slides']) || 0;
+      const oldExtra = extraCount ? cart.items.find((i) => (i.properties || {})['For booklet'] === saved['Configured Item']) : null;
+
+      const note = document.createElement('p');
+      note.className = 'mh-edit-note';
+      note.setAttribute('role', 'status');
+      const say = (text, problem) => { note.textContent = text; note.toggleAttribute('data-problem', !!problem); };
+      say(cfg.loading);
+      const panels = form.querySelector('.mh-ck-panels');
+      if (panels) panels.before(note); else form.prepend(note);
+      form.querySelectorAll('[data-ck-ready], [data-ck-locked]').forEach((s) => { if (s.firstChild) s.firstChild.textContent = cfg.save; });
+
+      let restored = false, saving = false;
+      document.addEventListener('submit', async (e) => {
+        // The customizer's own checks run first; they stop the event when something is missing.
+        if (e.target !== form || e.defaultPrevented) return;
+        e.preventDefault();
+        if (!restored || saving) return;
+        saving = true;
+        const by = e.submitter;
+        const next = by && by.name === 'return_to' && by.value ? by.value : cfg.cart;
+        say(cfg.saving);
+        const body = new FormData(form);
+        body.set('quantity', String(old.quantity));
+        try {
+          await json(cfg.add, { method: 'POST', body });
+        } catch (err) {
+          saving = false;
+          say(cfg.save_problem, true);
+          note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        // The new line is in. Take the old amount out, also when Shopify joined both into one line.
+        try {
+          await takeOut(old, old.quantity);
+          if (oldExtra) await takeOut(oldExtra, Math.min(extraCount, oldExtra.quantity));
+        } catch (_) {
+          // Never go to checkout with both the old and the new one: say so and point to the cart.
+          say(cfg.old_left + ' ', true);
+          const a = document.createElement('a');
+          a.href = cfg.cart;
+          a.textContent = cfg.open_cart;
+          a.style.textDecoration = 'underline';
+          note.append(a);
+          note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        window.location.assign(next);
+      });
+
+      const field = (name) => [...form.elements].filter((el) => el.name === 'properties[' + name + ']');
+      const changed = (el) => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+      const photos = [];
+      Object.entries(saved).forEach(([name, value]) => {
+        field(name).forEach((el) => {
+          if (el.type === 'hidden' || value == null) return;
+          if (el.type === 'file') { if (String(value).includes('/uploads/')) photos.push([name, String(value)]); return; }
+          if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === String(value);
+          else el.value = String(value);
+          changed(el);
+        });
+      });
+      // Photos come back from the shop's own storage and are attached again, so the shopper doesn't have to look for them.
+      const results = await Promise.all(photos.map(async ([name, url]) => {
+        try {
+          const r = await fetch(url);
+          if (!r.ok) return false;
+          const blob = await r.blob();
+          const ext = (url.split('?')[0].match(/\.[a-z0-9]+$/i) || ['.jpg'])[0];
+          return [name, new File([blob], name + ext, { type: blob.type })];
+        } catch (_) { return false; }
+      }));
+      results.filter(Boolean).forEach(([name, file]) => {
+        const el = field(name).find((x) => x.type === 'file' && !x.disabled && !(x.files && x.files.length));
+        if (!el) return;
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        el.files = dt.files;
+        changed(el);
+      });
+      restored = true;
+      const lost = results.some((r) => !r);
+      say(lost ? cfg.photo_problem : cfg.ready, lost);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+</script>
