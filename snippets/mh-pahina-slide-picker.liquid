@@ -15,9 +15,9 @@
 -%}
 <fieldset class="m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0 {{ class }}">
   <legend class="sr-only">{{ 'mh.pstudio.step_slides' | t }}</legend>
-  <span class="me-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#7A5C27]" aria-hidden="true">{{ 'mh.pstudio.step_slides' | t }}</span>
+  <span class="me-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#2C1E16]" aria-hidden="true">{{ 'mh.pstudio.step_slides' | t }}</span>
   {%- for c in counts -%}
-    <label class="flex h-9 cursor-pointer items-center rounded-full border border-gilt/60 bg-[#FFFDF8]/85 px-4 text-sm font-semibold text-[#2B1E16] transition-colors hover:border-gilt has-[:checked]:border-gilt has-[:checked]:bg-gilt has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+    <label class="flex h-9 cursor-pointer items-center rounded-full border border-gilt/60 bg-[#FFFDF8]/85 px-4 text-sm font-semibold text-[#2C1E16] transition-colors hover:border-gilt has-[:checked]:border-gilt has-[:checked]:bg-gilt has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
       <input type="radio" name="{{ id }}" value="{{ c }}" class="sr-only" data-sp-count {% if forloop.first %}checked{% endif %}>
       {{- 'mh.pstudio.count_n' | t: count: c -}}
     </label>

@@ -1,7 +1,7 @@
 {% doc %}
   Shows a customized keepsake's configuration under its cart line: the assembled order title
   (e.g. "Hiraya: Bamboo Collection: Arko: Clear Natural: Soft Amber"), a thumbnail of the shopper's
-  uploaded reference photo, and an Edit Choices link back to the studio with those options pre-selected.
+  uploaded reference photo, the words they typed, and an Edit Choices link back to the studio with those options pre-selected.
   Renders nothing for lines without a "Configured Item" property.
 
   @param {line_item} item - Cart line item. @required
@@ -20,9 +20,17 @@
     <div class="min-w-0">
       {%- assign edition_word = config | split: ':' | first | strip -%}
       {%- if edition_word == 'Hiraya' or edition_word == 'Diwa' or edition_word == 'Tala' -%}
-        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if edition_word == 'Hiraya' %}bg-[#2B1E16] text-[#D4B36E]{% elsif edition_word == 'Tala' %}bg-[#FBF6EC] text-[#7A5A2E] border border-[#D9C49A]{% else %}bg-[#E9DCC7] text-[#2B1E16]{% endif %}">{{ edition_word }}</span>
+        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if edition_word == 'Hiraya' %}bg-[#2C1E16] text-[#C9963B]{% elsif edition_word == 'Tala' %}bg-[#FBF6EC] text-[#2C1E16] border border-[#C9963B]{% else %}bg-[#E9DCC7] text-[#2C1E16]{% endif %}">{{ edition_word }}</span>
       {%- endif -%}
       <p class="m-0 {% if compact %}text-xs{% else %}text-sm{% endif %} font-semibold leading-snug text-on-surface">{{ config | escape }}</p>
+      {%- comment -%} The shopper's own words, so they can check the spelling before paying. {%- endcomment -%}
+      {%- assign own_words = 'Name / Title,Quote,Custom Text,Base Engraving Text,Engraving,Cover Title,Liham ng Alaala' | split: ',' -%}
+      {%- for key in own_words -%}
+        {%- assign words = item.properties[key] -%}
+        {%- if words != blank -%}
+          <p class="m-0 mt-1 break-words text-xs text-on-surface-secondary">{{ key }}: <span class="font-semibold text-on-surface">{{ words | escape }}</span></p>
+        {%- endif -%}
+      {%- endfor -%}
       {%- if edit_url != blank -%}
         <a href="{{ edit_url | escape }}" class="text-xs text-accent underline underline-offset-2 hover:opacity-70">{{ 'mh.cartcfg.edit' | t }}</a>
       {%- endif -%}
@@ -67,7 +75,7 @@
         assign is_sil = true
       endif
     -%}
-    <div class="mh-cart-nudge mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-gradient-to-r from-[#F3E3BD] to-[#E8CF94] px-3 py-2 text-[#24160F]">
+    <div class="mh-cart-nudge mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-gradient-to-r from-[#F3E3BD] to-[#C9963B] px-3 py-2 text-[#24160F]">
       <p class="m-0 text-xs font-bold leading-snug">
         {%- if up.price > item.variant.price -%}
           {%- assign gap = up.price | minus: item.variant.price | money_without_trailing_zeros -%}

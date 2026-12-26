@@ -25,8 +25,8 @@
   <div class="mh-wall__source columns-2 gap-4 md:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid" data-wall-source>
     {%- for r in shop.metaobjects.marahuyo_review.values limit: limit -%}
       {%- assign stars = r.rating.value | default: 5 | at_most: 5 | at_least: 1 -%}
-      <figure data-tile class="mh-wall__card rounded-[18px] border border-[rgba(200,162,82,0.35)] bg-[#FBF8F3] p-5 text-[#2B1E16] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.6)]">
-        <p class="m-0 flex gap-0.5 text-[#B88A2E]" aria-label="{{ 'mh.reviews.stars_label' | t: count: stars }}">
+      <figure data-tile class="mh-wall__card rounded-[18px] border border-[rgba(201,150,59,0.35)] bg-[#FBF8F3] p-5 text-[#2C1E16] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.6)]">
+        <p class="m-0 flex gap-0.5 text-[#C9963B]" aria-label="{{ 'mh.reviews.stars_label' | t: count: stars }}">
           {%- for i in (1..5) -%}<span aria-hidden="true"{% if i > stars %} class="opacity-25"{% endif %}>★</span>{%- endfor -%}
         </p>
         {%- if r.photo.value != blank -%}
@@ -34,7 +34,7 @@
         {%- endif -%}
         <blockquote class="m-0 mt-3 font-heading text-lg leading-snug italic">“{{ r.quote.value | escape }}”</blockquote>
         <figcaption class="mt-4 flex items-center gap-3">
-          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2B1E16] font-heading text-base text-[#D4B36E]" aria-hidden="true">{{ r.name.value | slice: 0 | upcase }}</span>
+          <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#2C1E16] font-heading text-base text-[#C9963B]" aria-hidden="true">{{ r.name.value | slice: 0 | upcase }}</span>
           <span class="flex min-w-0 flex-col text-sm leading-tight">
             <span class="font-semibold">{{ r.name.value | escape }}</span>
             {%- if r.keepsake.value != blank or r.occasion.value != blank -%}
@@ -56,7 +56,7 @@
   .mh-wall__col[data-dir="down"] { animation-direction: reverse; }
   .mh-wall__lane:hover .mh-wall__col, .mh-wall__lane:focus-within .mh-wall__col { animation-play-state: paused; }
   .mh-wall__col > * { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s; }
-  .mh-wall__col > *:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 26px 50px -24px rgba(229, 193, 112, 0.55); }
+  .mh-wall__col > *:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 26px 50px -24px rgba(201, 150, 59, 0.55); }
   @keyframes mh-wall-drift { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 0.5rem)); } }
   @media (prefers-reduced-motion: reduce) { .mh-wall__col { animation: none; } .mh-wall__col > *:hover { transform: none; } }
 {%- endstyle -%}

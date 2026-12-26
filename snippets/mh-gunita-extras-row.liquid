@@ -1,5 +1,5 @@
 {%- doc -%}
-  "Extra photos & magnets" row: the two Gunita: Living Memories per-piece add-ons as buyable cards. Each card picks
+  "Extra photos & magnets" row: the two Gunita: Living Memory per-piece add-ons as buyable cards. Each card picks
   WebAR Living Video or Normal Photo (the product's own variants), takes the photo for that piece and an optional
   WebAR video link, and posts natively to the cart. Renders nothing until at least one add-on exists.
 
@@ -32,13 +32,13 @@
             assign body_key = 'mh.gextras.magnet_body'
           endif
         -%}
-        <li class="flex">
+        <li class="flex scroll-mt-32"{% if uid == '-addons' %} id="pick-{{ h }}"{% endif %}>
           <article class="flex w-full flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
             <a href="{{ p.url }}" class="relative block aspect-[4/3] overflow-hidden bg-surface-secondary" tabindex="-1" aria-hidden="true">
               {%- if p.featured_image != blank -%}
                 {{ p.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', class: 'size-full object-cover', alt: '' }}
               {%- endif -%}
-              <span class="absolute start-3 top-3 rounded-full bg-[#2B1E16] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#D4B36E]">{{ 'mh.pstudio.ar_badge' | t }}</span>
+              <span class="absolute start-3 top-3 rounded-full bg-[#2C1E16] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#C9963B]">{{ 'mh.pstudio.ar_badge' | t }}</span>
             </a>
             <div class="flex grow flex-col gap-3 p-4">
               <h3 class="m-0 font-heading text-xl leading-tight"><a href="{{ p.url }}" class="no-underline hover:text-accent">{{ p.title | escape }}</a></h3>
@@ -49,8 +49,8 @@
                 <fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
                   <legend class="mb-1 text-xs font-semibold">{{ 'mh.gextras.exp_label' | t }}</legend>
                   {%- for v in p.variants -%}
-                    <label class="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-full border border-border px-4 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(184,144,71,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
-                      <span class="flex items-center gap-2"><input type="radio" name="id" value="{{ v.id }}" class="accent-[#2B1E16]" {% if forloop.first %}checked{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</span>
+                    <label class="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-full border border-border px-4 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+                      <span class="flex items-center gap-2"><input type="radio" name="id" value="{{ v.id }}" class="accent-[#2C1E16]" {% if forloop.first %}checked{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</span>
                       <span class="font-semibold tabular-nums">{{ v.price | money_without_trailing_zeros }} {{ 'mh.gextras.per_piece' | t }}</span>
                     </label>
                   {%- endfor -%}
@@ -65,9 +65,9 @@
                   <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.gextras.video_hint' | t }}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                  <button type="submit" class="inline-flex h-10 grow items-center justify-center rounded-full bg-[#2B1E16] px-5 text-sm font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:opacity-60"{% unless p.available %} disabled{% endunless %}>{% if p.available %}{{ 'mh.slides.add' | t }}{% else %}{{ 'mh.studio.unavailable' | t }}{% endif %}</button>
+                  <button type="submit" class="inline-flex h-10 grow items-center justify-center rounded-full bg-[#2C1E16] px-5 text-sm font-medium text-[#C9963B] hover:bg-[#1F150F] disabled:opacity-60"{% unless p.available %} disabled{% endunless %}>{% if p.available %}{{ 'mh.slides.add' | t }}{% else %}{{ 'mh.studio.unavailable' | t }}{% endif %}</button>
                   {%- if p.available -%}
-                    <button type="submit" name="return_to" value="/checkout" class="inline-flex h-10 grow items-center justify-center rounded-full bg-[#C5A059] px-4 text-sm font-semibold text-[#2B1E16] hover:bg-[#D4B36E]">{{ 'mh.ck.checkout_now' | t }}</button>
+                    <button type="submit" name="return_to" value="/checkout" class="inline-flex h-10 grow items-center justify-center rounded-full bg-[#C9963B] px-4 text-sm font-semibold text-[#2C1E16] hover:bg-[#C9963B]">{{ 'mh.ck.checkout_now' | t }}</button>
                   {%- endif -%}
                 </div>
               </form>

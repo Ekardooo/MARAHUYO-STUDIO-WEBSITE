@@ -9,6 +9,7 @@
   assign orders_view_url = routes.root_url | append: '?view=orders'
   assign profile_view_url = routes.root_url | append: '?view=profile'
 -%}
+{%- capture track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
 <h1 class="sr-only">{{ 'mh_account.profile_heading' | t }}</h1>
 
 {% block 'container', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="profile-hero-heading"' %}
@@ -57,7 +58,7 @@
           </div>
         </dl>
         <div class="flex flex-wrap items-center gap-4">
-          {% block 'button', url: hosted_profile_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold' %}{{- 'mh_account.edit_profile' | t -}}{% endblock %}
+          {% block 'button', url: hosted_profile_url, variant: 'button-primary', class: 'inline-flex h-12 items-center rounded-full px-7 text-sm font-semibold text-deep' %}{{- 'mh_account.edit_profile' | t -}}{% endblock %}
           <a href="{{ routes.account_logout_url }}" class="text-sm text-on-surface-secondary underline underline-offset-4 hover:text-on-surface">{{ 'mh_account.sign_out' | t }}</a>
         </div>
       </section>
@@ -85,7 +86,7 @@
             {% block 'heading', tag: 'h3', variant: 'sm', class: 'text-2xl leading-tight' %}{{- 'mh_account.orders_heading' | t -}}{% endblock %}
             {% block 'text', variant: 'sm', class: 'text-on-night-secondary' %}{{- 'mh_account.orders_sub' | t -}}{% endblock %}
           </div>
-          {% block 'button', url: orders_view_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold' %}{{- 'mh_account.tab_orders' | t -}}{% endblock %}
+          {% block 'button', url: orders_view_url, variant: 'button-primary', class: 'inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold text-deep' %}{{- 'mh_account.tab_orders' | t -}}{% endblock %}
         </div>
       </section>
     </div>
@@ -98,8 +99,9 @@
         {% block 'heading', tag: 'h2', variant: 'lg', class: 'text-4xl leading-tight', attributes: 'id="profile-signin-heading"' %}{{- 'mh_account.signin_heading' | t -}}{% endblock %}
         {% block 'text', class: 'max-w-sm text-on-night-secondary' %}{{- 'mh_account.signin_profile_body' | t -}}{% endblock %}
         {%- assign profile_return = routes.account_login_url | append: '?return_url=' | append: profile_view_url -%}
-        {% block 'button', url: profile_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
+        {% block 'button', url: profile_return, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-full px-8 text-sm font-semibold text-deep' %}{{- 'mh_account.signin_cta' | t -}}{% endblock %}
         {% block 'text', variant: 'sm', class: 'text-xs text-on-night-secondary' %}{{- 'mh_account.signin_note' | t -}}{% endblock %}
+        <p class="m-0 mt-4 border-t border-gilt/30 pt-4 text-sm">{{ 'mh_account.guest_question' | t }} <a href="{{ track_url }}" class="font-semibold underline underline-offset-4 hover:text-gilt">{{ 'mh_account.guest_cta' | t }}</a></p>
       </div>
     </div>
   {% endblock %}

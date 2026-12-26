@@ -38,8 +38,8 @@
   {%- assign opt1_values = product.options_with_values[0].values | map: 'name' -%}{%- assign opt2_values = product.options_with_values[1].values | map: 'name' -%}
   <script type="application/json" data-p-variants>{"o1":{{ opt1_values | json }},"o2":{{ opt2_values | json }},"money":{{ shop.money_format | json }},"extra":{% if extra_slide != blank and extra_slide.available %}{"id":{{ extra_slide.selected_or_first_available_variant.id }},"price":{{ extra_slide.selected_or_first_available_variant.price }}}{% else %}null{% endif %},"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
 
-  {%- assign card = 'flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent motion-safe:transition-colors' -%}
-  {%- assign chip = 'flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(200,162,82,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
+  {%- assign card = 'flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent motion-safe:transition-colors' -%}
+  {%- assign chip = 'flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
   {%- assign legend = 'mb-2 flex items-center gap-2 font-heading text-lg' -%}
 
   {%- comment -%} Live order title bar: Edition: Pahina Memory Booklet: Slides: Cover, with the live price. {%- endcomment -%}
@@ -56,7 +56,7 @@
     <div class="relative flex min-h-0 flex-1 flex-col">
       <div class="mh-hud">
         <div class="mh-hud__pills" role="group" aria-label="{{ 'mh.pstudio.step_cover' | t | escape }}">
-          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="kamagong" aria-pressed="true"><span class="mh-hud__dot bg-[#3A2A22] ring-1 ring-[#C5A059]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_kamagong' | t }}</span></button>
+          <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="kamagong" aria-pressed="true"><span class="mh-hud__dot bg-[#3A2A22] ring-1 ring-[#C9963B]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_kamagong' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="abaca" aria-pressed="false"><span class="mh-hud__dot bg-[#F3ECDD]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_abaca' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="terracotta" aria-pressed="false"><span class="mh-hud__dot bg-[#A65A3A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_terracotta' | t }}</span></button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_cover" data-value="sage" aria-pressed="false"><span class="mh-hud__dot bg-[#9AA88A]" aria-hidden="true"></span><span class="sr-only">{{ 'mh.pstudio.cover_sage' | t }}</span></button>
@@ -75,7 +75,7 @@
             <div class="mh-slide relative flex flex-1 items-center justify-center overflow-hidden rounded-[4px]" data-p-main>
               <span class="px-3 text-center font-heading text-lg italic text-[#8a7a68]" data-p-main-empty>{{ 'mh.pstudio.slide_empty' | t }}</span>
               <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="600" height="800" class="absolute inset-0 hidden size-full object-cover" data-p-main-img>
-              <span class="mh-ar absolute end-2 top-2 rounded-full bg-[#2B1E16] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#D4B36E]">{{ 'mh.pstudio.ar_badge' | t }}</span>
+              <span class="mh-ar absolute end-2 top-2 rounded-full bg-[#2C1E16] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-[#C9963B]">{{ 'mh.pstudio.ar_badge' | t }}</span>
             </div>
             <p class="m-0 text-center text-[11px] tabular-nums text-[#6b5a48]" data-p-main-label></p>
           </div>
@@ -103,7 +103,7 @@
       <div class="grid gap-2 {% if p_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
         <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only" checked data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.diwa_sub' | t }}</span></span></label>
         {%- if p_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
-        <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C5A059] px-2 py-0.5 text-[10px] font-semibold text-[#2B1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
+        <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-semibold text-[#2C1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
       </div>
     </fieldset>
     </div>
@@ -117,7 +117,7 @@
         {%- for i in (1..15) -%}
           {%- capture n -%}{% if i < 10 %}0{% endif %}{{ i }}{%- endcapture -%}
           <div class="relative" data-p-wrap="{{ i }}">
-            <label for="mh-p-slide-{{ i }}" class="mh-slot flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-md border border-dashed border-accent bg-surface text-xs text-on-surface-secondary hover:bg-[rgba(200,162,82,0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent" data-p-slot="{{ i }}">
+            <label for="mh-p-slide-{{ i }}" class="mh-slot flex aspect-square cursor-pointer flex-col items-center justify-center overflow-hidden rounded-md border border-dashed border-accent bg-surface text-xs text-on-surface-secondary hover:bg-[rgba(201,150,59,0.08)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent" data-p-slot="{{ i }}">
               <span class="tabular-nums" data-p-slot-num>{{ n }}</span>
               <span aria-hidden="true" class="text-base leading-none">+</span>
               <span class="sr-only">{{ 'mh.pstudio.slot_label' | t: number: i }}</span>
@@ -184,7 +184,7 @@
       <p class="mh-ck-cta__extra mt-0 mb-2 text-xs text-on-surface-secondary" data-p-includes>{{ 'mh.pstudio.includes_diwa' | t }}</p>
       <p class="mh-ck-hint">{{ 'mh.ck.locked_hint' | t }}</p>
       <div class="mh-ck-actions">
-      <button type="submit" class="mh-ck-submit flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B1E16] px-6 text-base font-medium text-[#D4B36E] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60" data-p-submit data-ck-submit {% unless product.available %}disabled{% endunless %}>
+      <button type="submit" class="mh-ck-submit flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2C1E16] px-6 text-base font-medium text-[#C9963B] hover:bg-[#1F150F] disabled:cursor-not-allowed disabled:opacity-60" data-p-submit data-ck-submit {% unless product.available %}disabled{% endunless %}>
         {%- if product.available -%}
           <span data-ck-ready>{{ 'mh.ck.add' | t }}<span class="sr-only"> · <span data-p-btn-price>{{ first_variant.price | money_without_trailing_zeros }}</span></span></span>
           <span data-ck-locked>{{ 'mh.ck.add' | t }}</span>
@@ -213,14 +213,14 @@
 <script type="application/json" data-p-strings>{"included":{{ 'mh.pstudio.included' | t: edition: '__E__', count: '__C__' | json }},"cart_add":{{ routes.cart_add_url | append: '.js' | json }},"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ product.url | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
 <style>
   [data-pstudio] .mh-pstage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); perspective: 1600px; }
-  [data-pstudio] .mh-pstage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 52%, rgba(229,193,112,.22), transparent 70%); pointer-events: none; }
+  [data-pstudio] .mh-pstage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 52%, rgba(201,150,59,.22), transparent 70%); pointer-events: none; }
   [data-pstudio] .mh-book { width: 52%; aspect-ratio: 3 / 4; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
   [data-pstudio][data-open="1"] .mh-book { transform: translateX(22%); }
-  [data-pstudio] .mh-inside { background: #F8F4EE; box-shadow: inset 6px 0 12px rgba(0,0,0,.12); }
+  [data-pstudio] .mh-inside { background: #F5EFE6; box-shadow: inset 6px 0 12px rgba(0,0,0,.12); }
   [data-pstudio] .mh-slide { background: repeating-linear-gradient(135deg, #efe7da 0 8px, #f4ede2 8px 16px); border: 1px solid #e3d8c6; }
   [data-pstudio] .mh-ar { display: none; }
   [data-pstudio][data-edition="1"] .mh-ar { display: inline-block; }
-  [data-pstudio] .mh-cover { --c1: #3A2A22; --c2: #2B1E16; --ink: #D9B25E; background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--ink); transform-origin: left center; backface-visibility: hidden; transition: transform .8s cubic-bezier(.2,.7,.2,1), background .4s ease; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), inset -1px 0 0 rgba(255,255,255,.08); }
+  [data-pstudio] .mh-cover { --c1: #3A2A22; --c2: #2C1E16; --ink: #D9B25E; background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--ink); transform-origin: left center; backface-visibility: hidden; transition: transform .8s cubic-bezier(.2,.7,.2,1), background .4s ease; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), inset -1px 0 0 rgba(255,255,255,.08); }
   [data-pstudio][data-open="1"] .mh-cover { transform: rotateY(-160deg); }
   [data-pstudio][data-cover="abaca"] .mh-cover { --c1: #F3ECDD; --c2: #E6DAC2; --ink: #B8924A; }
   [data-pstudio][data-cover="terracotta"] .mh-cover { --c1: #B4694A; --c2: #8E4429; --ink: #F3D9A4; }
@@ -229,7 +229,7 @@
   [data-pstudio][data-open="1"] .mh-scene .mh-book { transform: translateX(28%); }
   [data-pstudio] .mh-sun { filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); }
   [data-pstudio] .mh-slot.is-filled { border-style: solid; padding: 0; }
-  [data-pstudio] .mh-slot.is-active { outline: 2px solid #C5A059; outline-offset: 2px; }
+  [data-pstudio] .mh-slot.is-active { outline: 2px solid #C9963B; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { [data-pstudio] * { transition: none !important; } }
 </style>
 <script>

@@ -1,0 +1,87 @@
+{%- comment -%}
+  Gift sets page. The set prices are the ones approved in the main log on December 24, 2026: change them here only.
+  Prices of single keepsakes are read from the products, so "You save" is always worked out from what the shop charges today,
+  and the crossed-out price disappears by itself when a set is not cheaper.
+  Sets are ordered by message, because a set is not a product in Shopify yet.
+{%- endcomment -%}
+{%- liquid
+  assign contact = pages['contact'].url | default: '/pages/contact'
+  assign sil = all_products['silahis-memory-lamp']
+  assign gun = all_products['gunita-photo-magnets']
+  assign pah = all_products['pahina-memory-booklet']
+  assign eds = 'Diwa,Tala,Hiraya' | split: ','
+  assign pcs = '6,9,12' | split: ','
+  assign sg = '165500,205500,219500' | split: ','
+  assign sp = '246500,295500,327500' | split: ','
+  assign gp = '187500,223500,250500' | split: ','
+  assign sgp = '299500,362500,398500' | split: ','
+-%}
+{%- capture data -%}
+{
+{%- for ed in eds -%}
+  {%- liquid
+    assign i = forloop.index0
+    assign ps = 0
+    assign pg = 0
+    assign pp = 0
+    assign slide = pcs[i] | append: ' Slides'
+    for v in sil.variants
+      if v.title contains ed and v.title contains 'Hardwood'
+        assign ps = v.price
+      endif
+    endfor
+    for v in gun.variants
+      if v.title contains ed and v.title contains 'Standard'
+        assign pg = v.price
+      endif
+    endfor
+    for v in pah.variants
+      if v.title contains ed and v.title contains slide
+        assign pp = v.price
+      endif
+    endfor
+    assign k = ed | downcase
+  -%}
+  "{{ k }}": { "s": {{ ps | default: 0 }}, "g": {{ pg | default: 0 }}, "p": {{ pp | default: 0 }}, "slides": {{ pcs[i] }}, "set": { "sg": {{ sg[i] }}, "sp": {{ sp[i] }}, "gp": {{ gp[i] }}, "sgp": {{ sgp[i] }} } }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+}
+{%- endcapture -%}
+{%- liquid
+  assign set_a = sg[0] | times: 1 | money_without_trailing_zeros
+  assign set_b = sp[0] | times: 1 | money_without_trailing_zeros
+  assign set_c = sgp[0] | times: 1 | money_without_trailing_zeros
+-%}
+{% render 'mh-pages-assets' %}
+<section class="mh-band mh-band--linen" id="sets">
+  <div class="mh-band__in mhx-set" data-mhx-set data-contact="{{ contact }}">
+    <script type="application/json" data-prices>{{ data }}</script>
+    <div class="mhx-set__top">
+      <h1 class="mhx-h">Gift sets</h1>
+      <p class="mhx-t">Two or three keepsakes that belong together, for less than buying them one by one. Tap to choose.</p>
+    </div>
+    <div class="mhx-ks">
+      <button type="button" class="mhx-k" data-k="s" aria-pressed="true">{% render 'mh-page-img', file: 'marahuyo-silahis-dark-hero.png', alt: 'Glowing lamp with a couple drawn in light', product: sil %}<span><b>Silahis</b>Memory lamp<i></i></span></button>
+      <button type="button" class="mhx-k" data-k="g" aria-pressed="true">{% render 'mh-page-img', file: 'marahuyo-shop-gunita-set.png', alt: 'Six printed photos on a cloth', product: gun %}<span><b>Gunita</b>Living photos<i></i></span></button>
+      <button type="button" class="mhx-k" data-k="p" aria-pressed="false">{% render 'mh-page-img', file: 'marahuyo-pahina-open-fan.png', alt: 'Open booklet of photo slides', product: pah %}<span><b>Pahina</b>Memory booklet<i></i></span></button>
+    </div>
+    <div>
+      <div class="mhx-seg" role="group" aria-label="Edition"><button type="button" data-e="diwa">Diwa</button><button type="button" data-e="tala">Tala</button><button type="button" data-e="hiraya">Hiraya</button></div>
+      <p class="mhx-price" aria-live="polite"><strong data-pr>{{ set_a }}</strong><s data-was></s><span data-sv></span></p>
+      <p class="mhx-note" data-note>Diwa edition: a lamp and 6 living photos.</p>
+      <a class="mhx-btn" data-order href="{{ contact }}">Order this set by message</a>
+      <p class="mhx-small">We reply with how to pay and how to send your photos. Nothing is charged until you agree.</p>
+    </div>
+  </div>
+</section>
+<section class="mh-band mh-band--cream">
+  <div class="mh-band__in">
+    <h2 class="mhx-h">Sets that go well together</h2>
+    <div class="mhx-picks">
+      <a href="#sets" data-pick="sg">{% render 'mh-page-img', file: 'marahuyo-shop-gunita-set.png', product: gun %}<div><b>Lamp and living photos</b>For a couple or a parent: one light, six photos that play.<strong>{{ set_a }}, Diwa</strong></div></a>
+      <a href="#sets" data-pick="sp">{% render 'mh-page-img', file: 'marahuyo-pahina-open-fan.png', product: pah %}<div><b>Lamp and booklet</b>For anniversaries: the portrait, and the story behind it.<strong>{{ set_b }}, Diwa</strong></div></a>
+      <a href="#sets" data-pick="sgp">{% render 'mh-page-img', file: 'marahuyo-silahis-couple-lamp.png', product: sil %}<div><b>All three</b>A lamp, six living photos and a booklet, in one premium box.<strong>{{ set_c }}, Diwa</strong></div></a>
+    </div>
+  </div>
+</section>
+{% render 'mh-order-by' %}
+{% render 'mh-promises' %}

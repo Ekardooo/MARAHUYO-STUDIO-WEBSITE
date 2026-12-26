@@ -1,0 +1,37 @@
+{%- comment -%}
+  Valentine's page. The order-by date is counted by assets/mh-pages.js, and the page says so when it is too late.
+  Prices come from the products and from snippets/mh-page-gift-sets.liquid (the lamp and booklet set, Diwa).
+{%- endcomment -%}
+{%- liquid
+  assign sil = all_products['silahis-memory-lamp']
+  assign gun = all_products['gunita-photo-magnets']
+  assign pah = all_products['pahina-memory-booklet']
+  assign sil_p = sil.price_min | money_without_trailing_zeros
+  assign gun_p = gun.price_min | money_without_trailing_zeros
+  assign set_p = 246500 | money_without_trailing_zeros
+-%}
+{%- capture sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
+{% render 'mh-pages-assets' %}
+<section class="mh-band mhx-dark mhx-hero">
+  <div class="mh-band__in">
+    <div>
+      <h1 class="mhx-h">A photo of you two, turned into light</h1>
+      <p class="mhx-t" data-orderby="2027-02-14">For Valentine’s, order by <b data-date>January 20</b> so there is time to draw it, make it and send it.</p>
+      <p class="mhx-t" data-toolate hidden>It is now too close to Valentine’s for us to promise a delivery date. Message us first and we will tell you honestly if we can make it.</p>
+      <p class="mhx-act"><a class="mhx-btn" href="{{ sil.url }}">Personalize a lamp</a></p>
+    </div>
+    {% render 'mh-page-img', file: 'marahuyo-silahis-couple-lamp.png', alt: 'Lamp with a couple drawn in light', product: sil, loading: 'eager' %}
+  </div>
+</section>
+<section class="mh-band mh-band--linen">
+  <div class="mh-band__in">
+    <h2 class="mhx-h">Three ways to say it</h2>
+    <div class="mhx-picks">
+      <a href="{{ sil.url }}">{% render 'mh-page-img', file: 'marahuyo-silahis-dark-hero.png', product: sil %}<div><b>Silahis lamp</b>Your photo in glowing lines. Best for a bedside table.<strong>From {{ sil_p }}</strong></div></a>
+      <a href="{{ sets_url }}">{% render 'mh-page-img', file: 'marahuyo-pahina-open-fan.png', product: pah %}<div><b>Lamp and booklet</b>Add six photos that tell how it started.<strong>{{ set_p }}, Diwa</strong></div></a>
+      <a href="{{ gun.url }}">{% render 'mh-page-img', file: 'marahuyo-gunita-phone-scan.png', product: gun %}<div><b>Gunita living photos</b>Six photos that play your videos when scanned.<strong>From {{ gun_p }}</strong></div></a>
+    </div>
+  </div>
+</section>
+{% render 'mh-order-by', need: '2027-02-14' %}
+{% render 'mh-promises' %}

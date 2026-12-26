@@ -1,0 +1,21 @@
+{%- doc -%}
+  "When do you need it?" helper. Counts back from the day the buyer needs the gift.
+  @param {string} [need] - First date shown, as YYYY-MM-DD
+{%- enddoc -%}
+<section class="mh-band mhx-dark" id="when">
+  <div class="mh-band__in mhx-when" data-mhx-when>
+    <div>
+      <h2 class="mhx-h">When do you need it?</h2>
+      <p class="mhx-t">Every keepsake is made after you order. Choose the day and we count back for you, holidays included.</p>
+      <div class="mhx-chips">
+        <button type="button" data-d="2027-02-14">Valentine’s</button>
+        <button type="button" data-d="2027-03-31">Graduation</button>
+        <button type="button" data-d="2027-05-09">Mother’s Day</button>
+        <button type="button" data-d="2027-06-20">Father’s Day</button>
+      </div>
+      <label class="mhx-l" for="mhx-need">Or another date</label>
+      <input class="mhx-in" id="mhx-need" type="date" value="{{ need | default: '2027-02-14' }}">
+    </div>
+    <div class="mhx-when__out" aria-live="polite"><b data-o></b><span data-m></span><ol data-steps></ol></div>
+  </div>
+</section>

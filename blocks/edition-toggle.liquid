@@ -30,7 +30,7 @@
 -%}
 <mh-edition-toggle id="{{ toggle_id }}" class="mh-et block {{ class }}" data-active="{{ active }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
   <div class="flex justify-center">
-    <div class="mh-et-pills relative inline-flex items-center gap-1 rounded-full border border-gilt/60 bg-[#2B1E16] p-1 text-sm font-semibold text-[#F8F4EE]">
+    <div class="mh-et-pills relative inline-flex items-center gap-1 rounded-full border border-gilt/60 bg-[#2C1E16] p-1 text-sm font-semibold text-[#F5EFE6]">
       <span class="mh-et-thumb pointer-events-none absolute inset-y-1 start-1 rounded-full bg-gilt" aria-hidden="true"></span>
       <button type="button" commandfor="{{ toggle_id }}" command="--edition-a" data-edition-pill="a" aria-pressed="{% if active == 'a' %}true{% else %}false{% endif %}" class="relative z-10 h-10 min-w-32 rounded-full px-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ label_a | escape }}</button>
       <button type="button" commandfor="{{ toggle_id }}" command="--edition-b" data-edition-pill="b" aria-pressed="{% if active == 'b' %}true{% else %}false{% endif %}" class="relative z-10 h-10 min-w-32 rounded-full px-5 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{{ label_b | escape }}</button>
@@ -44,7 +44,7 @@
   .mh-et-thumb { width: calc(50% - 0.25rem); transition: translate 0.4s cubic-bezier(0.22, 0.8, 0.24, 1); }
   .mh-et[data-active="b"] .mh-et-thumb { translate: 100% 0; }
   [dir="rtl"] .mh-et[data-active="b"] .mh-et-thumb { translate: -100% 0; }
-  .mh-et [data-edition-pill][aria-pressed="true"] { color: #2B1E16; }
+  .mh-et [data-edition-pill][aria-pressed="true"] { color: #2C1E16; }
   .mh-et-cards > [data-edition] { transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.4s ease, box-shadow 0.5s ease, filter 0.4s ease; }
   @media (max-width: 767px) {
     .mh-et-cards > [data-edition]:not([data-selected]) { display: none; }
@@ -53,7 +53,7 @@
   @media (min-width: 768px) {
     .mh-et-cards > [data-edition]:not([data-selected]) { opacity: 0.86; transform: scale(0.97); cursor: pointer; }
     .mh-et-cards > [data-edition]:not([data-selected]):hover { opacity: 1; }
-    .mh-et-cards > [data-selected] { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(43,30,22,0.65), 0 0 0 2px var(--color-gilt); }
+    .mh-et-cards > [data-selected] { transform: translateY(-6px); box-shadow: 0 34px 60px -30px rgba(44,30,22,0.65), 0 0 0 2px var(--color-gilt); }
   }
   @keyframes mh-et-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {

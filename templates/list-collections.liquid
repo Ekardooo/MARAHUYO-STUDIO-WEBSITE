@@ -180,8 +180,8 @@
   assign dir_img_pah = images['marahuyo-pahina-open-fan.png'] | image_url: width: 900 | default: pahina_fallback
   assign dir_img_add = images['marahuyo-addons-hero.png'] | image_url: width: 900 | default: pahina_fallback
   assign dir_pill = 'mh-dir-pill inline-flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-medium'
-  assign dir_tag = 'inline-flex items-center rounded-full border border-[#C9B79C] bg-[#F8F4EE] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C4A3E]'
-  assign dir_link = 'mh-dir-link inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8A5A2B] no-underline after:absolute after:inset-0 after:rounded-[18px]'
+  assign dir_tag = 'inline-flex items-center rounded-full border border-[#C9B79C] bg-[#F5EFE6] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5C4A3E]'
+  assign dir_link = 'mh-dir-link inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2C1E16] no-underline after:absolute after:inset-0 after:rounded-[18px]'
   assign dir_card = 'mh-dir-card group relative isolate flex overflow-hidden rounded-[18px] border border-[#E3D6C2] bg-[#FFFDF9] shadow-[0_20px_40px_-34px_rgba(35,24,18,0.55)]'
   comment
     The 5 bamboo bases in their design order (1 Duyan → 5 Bakod). Photos: Files mh-v3-base-<name>.jpg (replace a file under the same name to update it), with the same files in theme assets as a fallback.
@@ -210,11 +210,11 @@
     endif
   endfor
 -%}
-{% block 'container', padding: '', class: 'relative w-full bg-[#F8F4EE] text-[#2B1E16]', attributes: 'id="collections-directory" aria-labelledby="collections-directory-heading"' %}
+{% block 'container', padding: '', class: 'relative w-full bg-[#F5EFE6] text-[#2C1E16]', attributes: 'id="collections-directory" aria-labelledby="collections-directory-heading"' %}
 <div class="mh-dir mx-auto w-full max-w-page px-margin pt-7 pb-10 md:pt-10 md:pb-14">
   <div class="mx-auto flex max-w-3xl flex-col items-center gap-2 text-center md:gap-2.5">
-    <p class="m-0 inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#6B4E1E] md:text-[11px]"><span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span>{{ 'collections.directory.eyebrow' | t }}<span class="h-px w-6 bg-[#C5A059] md:w-10" aria-hidden="true"></span></p>
-    <h1 id="collections-directory-heading" class="m-0 font-heading text-[2.1rem] leading-[1.08] text-balance text-[#2B1E16] md:text-5xl lg:text-[3.4rem]">{{ 'collections.directory.heading' | t }}</h1>
+    <p class="m-0 inline-flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#2C1E16] md:text-[11px]"><span class="h-px w-6 bg-[#C9963B] md:w-10" aria-hidden="true"></span>{{ 'collections.directory.eyebrow' | t }}<span class="h-px w-6 bg-[#C9963B] md:w-10" aria-hidden="true"></span></p>
+    <h1 id="collections-directory-heading" class="m-0 font-heading text-[2.1rem] leading-[1.08] text-balance text-[#2C1E16] md:text-5xl lg:text-[3.4rem]">{{ 'collections.directory.heading' | t }}</h1>
     <p class="m-0 max-w-xl text-[13.5px] leading-relaxed text-[#5C4A3E] md:text-base">{{ 'collections.directory.sub' | t }}</p>
   </div>
 
@@ -246,7 +246,7 @@
         <p class="m-0 text-[13px] text-[#5C4A3E] tabular-nums">{{ 'collections.directory.sil_meta' | t }} · {{ 'collections.showcase.from_label' | t }} {{ silahis.price_min | default: 119900 | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: silahis.price_min %}</p>
         <div class="flex items-center justify-between gap-3 pt-1">
           <span class="{{ dir_tag }}">{{ 'collections.directory.sil_tag' | t }}</span>
-          <a href="#collections-silahis" class="mh-dir-cta inline-flex h-10 items-center gap-2 rounded-full bg-[#C5A059] px-5 text-[13px] font-semibold text-[#2B1E16] no-underline">{{ 'collections.directory.sil_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
+          <a href="#collections-silahis" class="mh-dir-cta inline-flex h-10 items-center gap-2 rounded-full bg-[#C9963B] px-5 text-[13px] font-semibold text-[#2C1E16] no-underline">{{ 'collections.directory.sil_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
         </div>
       </div>
     </article>
@@ -256,7 +256,7 @@
         {% block 'image', fallback_src: dir_img_gun, fallback_width: 900, fallback_height: 700, loading: 'lazy', sizes: '(min-width: 1024px) 28vw, 42vw', alt: 'A phone scanning a Gunita photo to play its memory video', class: 'mh-dir-img absolute inset-0 size-full object-cover' %}{% endblock %}
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-3.5 md:p-5">
-        <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memories' }}</h2>
+        <h2 class="m-0 font-heading text-xl leading-tight md:text-2xl">{{ gunita.title | default: 'Gunita: Living Memory' }}</h2>
         <p class="m-0 text-[12.5px] text-[#5C4A3E] tabular-nums md:text-[13px]">{{ 'collections.directory.gun_meta' | t }}{% if dir_gun_min %} · {{ 'collections.showcase.from_label' | t }} {{ dir_gun_min | money_without_trailing_zeros }} {% render 'mh-was', product: gunita, price: dir_gun_min %}{% endif %}</p>
         <span class="{{ dir_tag }} self-start">{{ 'collections.directory.gun_tag' | t }}</span>
         <a href="{{ gunita_url }}" class="{{ dir_link }} mt-auto self-end pt-2">{{ 'collections.directory.gun_cta' | t }} <span aria-hidden="true" class="rtl:-scale-x-100">→</span></a>
@@ -300,7 +300,7 @@
           <h2 id="dir-bases-heading" class="m-0 font-heading text-2xl leading-tight">{{ 'collections.directory.bases_heading' | t }}</h2>
           <p class="m-0 text-[12.5px] text-[#5C4A3E]">{{ 'collections.directory.bases_sub' | t }}</p>
         </div>
-        <p class="m-0 text-[11px] text-[#6B4E1E]">{{ 'collections.directory.bases_hint' | t }} <span aria-hidden="true">↔</span></p>
+        <p class="m-0 text-[11px] text-[#2C1E16]">{{ 'collections.directory.bases_hint' | t }} <span aria-hidden="true">↔</span></p>
       </div>
       <ul role="list" class="-mx-4 mt-3 flex list-none snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] md:-mx-5 md:px-5">
         {%- for b in dir_bases -%}
@@ -315,17 +315,17 @@
                 assign b_img = bf | asset_url
               endif
             -%}
-            <a href="{{ dir_studio }}{{ b }}" class="mh-dir-base flex w-[8.25rem] flex-col overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#FFFDF9] text-center text-[#2B1E16] no-underline md:w-[9.25rem]">
+            <a href="{{ dir_studio }}{{ b }}" class="mh-dir-base flex w-[8.25rem] flex-col overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#FFFDF9] text-center text-[#2C1E16] no-underline md:w-[9.25rem]">
               <span class="block aspect-[100/86] overflow-hidden bg-[#F5EFE6]"><img src="{{ b_img }}" alt="{{ bn | t | escape }} {{ bs | t | escape }}" width="420" height="361" loading="lazy" class="mh-dir-img size-full object-cover object-bottom"></span>
               <span class="flex flex-col gap-0.5 px-2 pt-2 pb-2.5">
-                <span class="text-[13px] font-semibold leading-tight"><span class="me-1 text-[10px] font-medium tabular-nums text-[#6B4E1E]">0{{ forloop.index }}</span>{{ bn | t }}</span>
+                <span class="text-[13px] font-semibold leading-tight"><span class="me-1 text-[10px] font-medium tabular-nums text-[#2C1E16]">0{{ forloop.index }}</span>{{ bn | t }}</span>
                 <span class="text-[10.5px] leading-tight text-[#5C4A3E]">{{ bs | t }}</span>
               </span>
             </a>
           </li>
         {%- endfor -%}
       </ul>
-      <p class="m-0 mt-2 text-[11.5px] text-[#5C4A3E]">{{ 'collections.directory.hardwood_note' | t }} <a href="#collections-silahis" class="font-semibold text-[#8A5A2B]">{{ 'collections.directory.hardwood_link' | t }}</a></p>
+      <p class="m-0 mt-2 text-[11.5px] text-[#5C4A3E]">{{ 'collections.directory.hardwood_note' | t }} <a href="#collections-silahis" class="font-semibold text-[#2C1E16]">{{ 'collections.directory.hardwood_link' | t }}</a></p>
     </section>
 
     <section class="flex flex-col rounded-[18px] border border-[#E3D6C2] bg-[#FFFDF9] p-4 md:p-5 lg:col-span-5" aria-labelledby="dir-tiers-heading">
@@ -340,31 +340,31 @@
         </a>
       {%- endif -%}
       <div class="mt-2 grid flex-1 grid-cols-3 gap-1.5 md:gap-2">
-        <a href="#edition-overview" data-ew-proxy="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2B1E16] no-underline">
+        <a href="#edition-overview" data-ew-proxy="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2C1E16] no-underline">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em]">{{ 'collections.editions.diwa_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.diwa_line' | t }}</span>
-          {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_diwa, match: 'diwa' %}</span>{%- endif -%}
+          {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#2C1E16]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_diwa, match: 'diwa' %}</span>{%- endif -%}
         </a>
-        <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#D9C49A] bg-[#FBF6EC] px-2 py-3 text-center text-[#2B1E16] no-underline">
-          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#6B4E1E]">{{ 'collections.directory.tala_title' | t }}</span>
+        <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9963B] bg-[#FBF6EC] px-2 py-3 text-center text-[#2C1E16] no-underline">
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#2C1E16]">{{ 'collections.directory.tala_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.tala_line' | t }}</span>
-          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#8A5A2B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_tala, match: 'tala' %}</span>{%- endif -%}
+          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#2C1E16]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_tala, match: 'tala' %}</span>{%- endif -%}
         </a>
-        <a href="#edition-overview" data-ew-proxy="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C5A059] bg-[#2B1E16] px-2 py-3 text-center text-[#F8F4EE] no-underline shadow-[0_0_0_1px_rgba(232,207,148,0.25),0_0_16px_-4px_rgba(201,164,92,0.6)]">
-          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#D4B36E]">{{ 'collections.editions.hiraya_title' | t }}</span>
+        <a href="#edition-overview" data-ew-proxy="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9963B] bg-[#2C1E16] px-2 py-3 text-center text-[#F5EFE6] no-underline shadow-[0_0_0_1px_rgba(201,150,59,0.25),0_0_16px_-4px_rgba(201,150,59,0.6)]">
+          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#C9963B]">{{ 'collections.editions.hiraya_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#D8CFC2] md:text-[11px]">{{ 'collections.directory.hiraya_line' | t }}</span>
-          {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#E8CF94]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_hiraya, match: 'hiraya' %}</span>{%- endif -%}
+          {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#C9963B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_hiraya, match: 'hiraya' %}</span>{%- endif -%}
         </a>
       </div>
-      <p class="m-0 mt-2 text-center text-[10.5px] text-[#6B4E1E]">{{ 'collections.directory.tiers_note' | t }}</p>
+      <p class="m-0 mt-2 text-center text-[10.5px] text-[#2C1E16]">{{ 'collections.directory.tiers_note' | t }}</p>
     </section>
 
-    <a href="{{ shop_all_url }}" class="mh-dir-catalog group relative flex items-center justify-between gap-4 overflow-hidden rounded-[18px] border border-[#C5A059] bg-[#2B1E16] px-5 py-4 text-[#F8F4EE] no-underline md:px-7 lg:col-span-12">
+    <a href="{{ shop_all_url }}" class="mh-dir-catalog group relative flex items-center justify-between gap-4 overflow-hidden rounded-[18px] border border-[#C9963B] bg-[#2C1E16] px-5 py-4 text-[#F5EFE6] no-underline md:px-7 lg:col-span-12">
       <span class="flex flex-col gap-0.5">
-        <span class="font-heading text-2xl leading-tight text-[#D4B36E] md:text-[1.75rem]">{{ 'collections.directory.catalog_title' | t }}</span>
+        <span class="font-heading text-2xl leading-tight text-[#C9963B] md:text-[1.75rem]">{{ 'collections.directory.catalog_title' | t }}</span>
         <span class="text-[12.5px] text-[#D8CFC2]">{{ 'collections.directory.catalog_sub_plain' | t }}</span>
       </span>
-      <span class="grid size-11 shrink-0 place-items-center rounded-full border border-[#C5A059] text-[#D4B36E] motion-safe:transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true">→</span>
+      <span class="grid size-11 shrink-0 place-items-center rounded-full border border-[#C9963B] text-[#C9963B] motion-safe:transition-transform group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true">→</span>
     </a>
   </div>
 </div>

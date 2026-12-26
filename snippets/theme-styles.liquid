@@ -10,8 +10,6 @@
 {%- liquid
   # Emit @font-face declarations, deduplicating when body and heading
   # share the same font.
-  assign body_face_id = settings.type_primary_font.family | append: '-' | append: settings.type_primary_font.weight | append: '-' | append: settings.type_primary_font.style
-  assign heading_face_id = settings.type_heading_font.family | append: '-' | append: settings.type_heading_font.weight | append: '-' | append: settings.type_heading_font.style
 
   assign interactive_text = '#ffffff'
   if settings.color_palette.interactive
@@ -54,27 +52,19 @@
 {%- comment -%} font-display swap prevents FOIT on text-LCP templates. {%- endcomment -%}
 <style>
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {%- unless heading_face_id == body_face_id -%}
-    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
-  {%- endunless -%}
-  {%- comment -%} Extra heading and body weights plus heading italics, so editorial accents render true faces, not synthesized ones. {%- endcomment -%}
+  {%- comment -%} Cormorant Garamond is the approved heading font. Shopify's font library only has plain Cormorant, so the real files live in assets. {%- endcomment -%}
+  @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("{{ 'cormorant-garamond.woff2' | asset_url }}") format("woff2"); }
+  @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("{{ 'cormorant-garamond-italic.woff2' | asset_url }}") format("woff2"); }
+  {%- comment -%} Extra body weights, so bold text renders true faces, not synthesized ones. {%- endcomment -%}
   {%- liquid
-    assign heading_400 = settings.type_heading_font | font_modify: 'weight', '400'
-    assign heading_600 = settings.type_heading_font | font_modify: 'weight', '600'
-    assign heading_italic = settings.type_heading_font | font_modify: 'style', 'italic'
-    assign heading_italic_400 = heading_400 | font_modify: 'style', 'italic'
     assign body_500 = settings.type_primary_font | font_modify: 'weight', '500'
     assign body_600 = settings.type_primary_font | font_modify: 'weight', '600'
   -%}
-  {%- if heading_400 %}{{ heading_400 | font_face: font_display: 'swap' }}{% endif -%}
-  {%- if heading_600 %}{{ heading_600 | font_face: font_display: 'swap' }}{% endif -%}
-  {%- if heading_italic %}{{ heading_italic | font_face: font_display: 'swap' }}{% endif -%}
-  {%- if heading_italic_400 %}{{ heading_italic_400 | font_face: font_display: 'swap' }}{% endif -%}
   {%- if body_500 %}{{ body_500 | font_face: font_display: 'swap' }}{% endif -%}
   {%- if body_600 %}{{ body_600 | font_face: font_display: 'swap' }}{% endif -%}
   :root {
     --font-body: {{ settings.type_primary_font.family }}, "Noto Sans Tagalog", {{ settings.type_primary_font.fallback_families }};
-    --font-heading: {{ settings.type_heading_font.family }}, "Noto Sans Tagalog", {{ settings.type_heading_font.fallback_families }};
+    --font-heading: "Cormorant Garamond", {{ settings.type_heading_font.family }}, "Noto Sans Tagalog", {{ settings.type_heading_font.fallback_families }};
     --radius-button: {{ radius_buttons }};
     --radius-card: {{ radius_cards }};
     --radius-input: {{ radius_forms }};

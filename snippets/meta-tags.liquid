@@ -2,7 +2,7 @@
   Renders essential meta tags for SEO, Open Graph, Twitter Cards, structured data, and the page title.
   Automatically adapts og:type based on the current page type (product, article, or website).
   Adds noindex,follow robots directives for search, cart, 404, and tag-filtered collection pages.
-  Includes favicon from shop brand settings.
+  Favicon comes from shop brand settings, with the approved sun icon in assets as the fallback.
 
   @example
   {% render 'meta-tags' %}
@@ -15,6 +15,9 @@
 {%- if shop.brand.favicon -%}
   <link rel="icon" type="image/png" href="{{ shop.brand.favicon | image_url: width: 32, height: 32 }}">
   <link rel="apple-touch-icon" href="{{ shop.brand.favicon | image_url: width: 180, height: 180 }}">
+{%- else -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'mh-favicon-32.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'mh-favicon-180.png' | asset_url }}">
 {%- endif -%}
 
 {%- liquid
@@ -22,7 +25,25 @@
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign mh_meta_fallback = 'general.meta_description' | t
-  assign og_description = page_description | default: shop.description | default: mh_meta_fallback
+  assign mh_shop_desc = shop.description
+  if mh_shop_desc == shop.name
+    assign mh_shop_desc = ''
+  endif
+  assign og_description = page_description | default: mh_shop_desc | default: mh_meta_fallback
+
+  comment
+    The extra pages can open as a view of the full catalog, so they bring their own title and description.
+  endcomment
+  assign mh_view = template.suffix | replace: '-', '_'
+  case template.suffix
+    when 'help', 'track-order', 'gift-sets', 'valentines', 'my-code', 'code-maker'
+      assign mh_view_t = 'general.views.' | append: mh_view | append: '_title'
+      assign mh_view_d = 'general.views.' | append: mh_view | append: '_desc'
+      assign og_title = mh_view_t | t
+      assign og_description = mh_view_d | t
+    else
+      assign mh_view = blank
+  endcase
 
   assign og_image = page_image
   assign og_image_alt = nil
@@ -33,6 +54,17 @@
 
   if og_image
     assign og_image_alt = og_image.alt | default: og_title
+    assign og_image_src = og_image | image_url: width: 1200
+    assign og_image_width = og_image.width
+    assign og_image_height = og_image.height
+  else
+    comment
+      No picture for this page: use the approved Marahuyo link preview.
+    endcomment
+    assign og_image_alt = 'Marahuyo'
+    assign og_image_src = 'mh-link-preview.png' | asset_url
+    assign og_image_width = 1200
+    assign og_image_height = 630
   endif
 
   if request.page_type == 'product'
@@ -65,23 +97,23 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if og_image -%}
+{%- if og_image_src -%}
   <meta
     property="og:image"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
-  {%- if og_image.width -%}
+  {%- if og_image_width -%}
     <meta
       property="og:image:width"
-      content="{{ og_image.width }}"
+      content="{{ og_image_width }}"
     >
     <meta
       property="og:image:height"
-      content="{{ og_image.height }}"
+      content="{{ og_image_height }}"
     >
   {%- endif -%}
 
@@ -120,10 +152,10 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if og_image -%}
+{%- if og_image_src -%}
   <meta
     name="twitter:image"
-    content="https:{{ og_image | image_url: width: 1200 }}"
+    content="https:{{ og_image_src }}"
   >
   <meta
     name="twitter:image:alt"
@@ -133,6 +165,7 @@
 
 <title>
   {%- assign title_base = page_title | default: shop.name -%}
+  {%- if mh_view != blank -%}{%- assign title_base = og_title -%}{%- endif -%}
   {{ title_base }}
   {%- assign joined_tags = current_tags | join: ', ' -%}
   {%- if current_tags %} &ndash; {{ 'general.meta.tagged' | t: tags: joined_tags }}{% endif -%}
@@ -201,14 +234,15 @@
 
 <meta
   name="description"
-  content="{{ page_description | default: shop.description | default: shop.name | escape }}"
+  content="{{ og_description | escape }}"
 >
 
 {%- comment -%} Exclude transient/low-value pages from Google's index: search (infinite query permutations), cart (session-specific, no canonical), 404 (not real content), and tag-filtered collection pages (duplicate content). `follow` keeps link equity flowing through. {%- endcomment -%}
 {%- if request.page_type == 'search'
     or request.page_type == 'cart'
     or request.page_type == '404'
-    or current_tags -%}
+    or current_tags
+    or mh_view != blank and request.page_type == 'collection' -%}
   <meta name="robots" content="noindex, follow">
 {%- endif -%}
 

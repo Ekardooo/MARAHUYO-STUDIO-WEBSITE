@@ -1,39 +1,32 @@
 {%- assign addons_hero = images['marahuyo-addons-hero.png'] | image_url: width: 1800 | default: '' -%}
 {%- liquid
   assign rush_img = images['marahuyo-rush-priority.png'] | image_url: width: 1800 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-rush-priority.png?v=1797052166'
-  assign rush_url = all_products['rush-priority-processing-24-48-hr-dispatch'].url | default: '#addons-grid'
+  assign rush_product = all_products['rush-priority-processing-24-48-hr-dispatch']
+  assign rush_url = rush_product.url | default: '#addons-grid'
   assign gift_label = 'mh.reveal.add_gift_label' | t
   assign up_label = 'mh.reveal.add_up_label' | t
 -%}
-{%- comment -%} Keepsake Add-Ons: centered intro with swipeable edition tabs, then a spotlight showcase of the two add-on editions side by side (Gift Touches on cream, Upgrades & Rush on espresso), where a warm cursor light brings out the textures, then the card grid with Add to Box. Real collection products replace the sample cards automatically. {%- endcomment -%}
-{% block 'container', padding: 'pt-5 pb-2 md:pt-6 md:pb-3 lg:pt-4 lg:pb-2', class: 'w-full bg-surface' %}
+{%- comment -%} Keepsake Add-Ons: a short title, then a picture of every add-on right away. Cards with photo uploads, the Gift Touches and Upgrades spotlight, links to the other collections and the voucher card follow. {%- endcomment -%}
+{% block 'container', padding: 'pt-4 pb-4 md:pt-6', class: 'w-full max-w-page mx-auto px-margin bg-surface' %}
 <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
-  <div class="mx-auto flex w-full max-w-3xl flex-col items-center gap-2 px-margin text-center md:gap-2.5">
-    {% block 'overline', class: 'tracking-[0.15em] text-accent' %}{{ 'mh.add.eyebrow' | t }}{% endblock %}
-    {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-4xl leading-tight text-balance md:text-5xl lg:text-[2.6rem]' %}{{ 'mh.add.heading' | t }}{% endblock %}
-    {% block 'heading', tag: 'p', variant: 'md', class: 'text-xl italic md:text-2xl lg:text-xl' %}{{ 'mh.add.sub' | t }}{% endblock %}
-    {%- if collection.description != blank -%}
-      <div class="richtext max-w-xl text-on-surface-secondary">{{ collection.description }}</div>
-    {%- else -%}
-      {% block 'text', class: 'max-w-xl leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.body' | t }}{% endblock %}
-    {%- endif -%}
+  <div class="mb-3 flex flex-wrap items-baseline justify-center gap-x-4 text-center md:mb-5">
+    {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-3xl leading-tight md:text-4xl' %}{{ 'mh.add.heading' | t }}{% endblock %}
+    {% block 'heading', tag: 'p', variant: 'md', class: 'text-lg italic md:text-xl' %}{{ 'mh.add.sub' | t }}{% endblock %}
   </div>
-  {% render 'mh-edition-tabs', current: collection.handle, class: 'mx-auto mt-3 w-full max-w-page' %}
+  <h2 id="addons-grid" class="sr-only scroll-mt-24">{{ 'collections.products_heading' | t }}</h2>
+  {% render 'mh-addons-picks', collection: collection %}
+  <div class="richtext mx-auto mt-10 max-w-xl text-center text-on-surface-secondary">
+    {%- if collection.description != blank -%}{{ collection.description }}{%- else -%}<p class="m-0">{{ 'mh.add.body' | t }}</p>{%- endif -%}
+  </div>
 </s-view-event>
 {% endblock %}
 
-{%- comment -%} Filter pills: All, Pahina Booklet Slides, Gift Touches & Upgrades. They show or hide the two groups below without leaving the page; the URL hash #pahina-slides opens the slides view directly. {%- endcomment -%}
-{% block 'container', padding: 'pt-3 pb-0 md:pt-3', class: 'w-full max-w-page mx-auto px-margin' %}
-  <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="{{ 'mh.slides.filter_label' | t | escape }}" data-addon-filters>
-    <button type="button" class="mh-tab inline-flex h-11 lg:h-10 items-center rounded-full border px-5 text-sm font-semibold" aria-pressed="true" data-addon-filter="all">{{ 'mh.slides.filter_all' | t }}</button>
-    <button type="button" class="mh-tab inline-flex h-11 lg:h-10 items-center gap-2 rounded-full border px-5 text-sm font-semibold" aria-pressed="false" data-addon-filter="slides"><span class="size-1.5 rotate-45 bg-gilt" aria-hidden="true"></span>{{ 'mh.slides.heading' | t }}</button>
-    <button type="button" class="mh-tab inline-flex h-11 lg:h-10 items-center gap-2 rounded-full border px-5 text-sm font-semibold" aria-pressed="false" data-addon-filter="gunita"><span class="size-1.5 rotate-45 bg-gilt" aria-hidden="true"></span>{{ 'mh.gextras.filter' | t }}</button>
-    <button type="button" class="mh-tab inline-flex h-11 lg:h-10 items-center rounded-full border px-5 text-sm font-semibold" aria-pressed="false" data-addon-filter="other">{{ 'mh.slides.filter_other' | t }}</button>
-  </div>
-  <section id="pahina-slides" class="mt-4 scroll-mt-32 md:mt-5" data-addon-group="slides">
+{%- comment -%} The add-ons that need the buyer's photo or video. Choose in the picture grid above jumps to these cards. {%- endcomment -%}
+{% block 'container', padding: 'pt-10 pb-0', class: 'w-full max-w-page mx-auto px-margin' %}
+  <section id="pahina-slides" class="mt-4 scroll-mt-32 md:mt-5">
     {% render 'mh-pahina-slides-row', uid: '-addons' %}
   </section>
-  <section id="gunita-extras" class="mt-14 scroll-mt-24" data-addon-group="gunita">
+  <section id="gunita-extras" class="mt-14 scroll-mt-24">
     {% render 'mh-gunita-extras-row', uid: '-addons' %}
   </section>
 {% endblock %}
@@ -44,9 +37,9 @@
   {% block 'spotlight-duo', class: 'grid overflow-hidden rounded-[28px] border border-gilt/70 md:grid-cols-2' %}
     <article data-panel="a" class="relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden bg-surface-secondary px-6 pt-20 pb-10 md:min-h-[34rem] md:px-10 md:pb-12">
       <div class="absolute inset-0 -z-20">
-        {% block 'image', fallback_src: addons_hero, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1280px) 1240px, 100vw', alt: 'Marahuyo Studio gift box with a Liham ng Alaala letter and kraft hang tag', class: 'size-full object-cover object-[40%_50%]' %}{% endblock %}
+        {% block 'image', fallback_src: addons_hero, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 1280px) 1240px, 100vw', alt: 'Marahuyo gift box with a Liham ng Alaala letter and kraft hang tag', class: 'size-full object-cover object-[40%_50%]' %}{% endblock %}
       </div>
-      <span class="absolute inset-0 -z-10 bg-linear-to-t from-[#F8F4EE] via-[#F8F4EE]/80 via-40% to-transparent to-75%" aria-hidden="true"></span>
+      <span class="absolute inset-0 -z-10 bg-linear-to-t from-[#F5EFE6] via-[#F5EFE6]/80 via-40% to-transparent to-75%" aria-hidden="true"></span>
       <div class="relative flex max-w-[26rem] flex-col items-start gap-3">
         {% block 'overline', class: 'tracking-[0.18em] text-accent' %}{{- 'mh.reveal.add_gift_label' | t -}}{% endblock %}
         {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-4xl leading-tight md:text-5xl' %}{{- 'mh.reveal.add_gift_heading' | t -}}{% endblock %}
@@ -62,7 +55,7 @@
       <div class="relative flex max-w-[26rem] flex-col items-start gap-3">
         {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh.reveal.add_up_label' | t -}}{% endblock %}
         {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-4xl leading-tight text-gilt-bright md:text-5xl' %}{{- 'mh.reveal.add_up_heading' | t -}}{% endblock %}
-        {% block 'text', class: 'font-heading text-2xl tabular-nums' %}{{- 'mh.reveal.add_up_price' | t -}}{% endblock %}
+        {% block 'text', class: 'font-heading text-2xl tabular-nums' %}{%- if rush_product.price > 0 -%}{{- rush_product.price | money_without_trailing_zeros -}}{%- else -%}{{- 'mh.reveal.add_up_price' | t -}}{%- endif -%}{% endblock %}
         {% block 'text', variant: 'sm', class: 'leading-relaxed text-on-night-secondary' %}{{- 'mh.reveal.add_up_body' | t -}}{% endblock %}
         {% block 'button', url: rush_url, variant: 'button-primary', class: 'mt-2 inline-flex h-12 items-center rounded-button px-7 text-sm font-semibold' %}{{- 'mh.reveal.add_up_cta' | t -}} <span aria-hidden="true">→</span>{% endblock %}
       </div>
@@ -70,89 +63,11 @@
   {% endblock %}
 {% endblock %}
 
-{% block 'container', padding: 'py-14', class: 'w-full max-w-page mx-auto px-margin', attributes: 'data-addon-group="other"' %}
-  <h2 id="addons-grid" class="sr-only scroll-mt-24">{{ 'collections.products_heading' | t }}</h2>
-  {%- if collection.products.size == 0 -%}
-      {%- comment -%} Sample cards show until the collection has published products. {%- endcomment -%}
-      <ul role="list" class="m-0 grid grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-        {%- assign addon_img = images['marahuyo-addon-4r-print.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: '4R reference print in a kraft envelope', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.print_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.print_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.print_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-addon-scented-card.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Sampaguita scented card with dried flowers', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.scent_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.scent_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.scent_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-gift-bag-small-cream.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Marahuyo kraft gift bag', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.bag_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.bag_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.bag_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-addon-polaroid-ar.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Polaroid-style Gunita AR prints', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.polaroid_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.polaroid_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.polaroid_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-addon-rush.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Rush priority processing envelope', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.rush_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.rush_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.rush_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-addon-wooden-base.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Custom engraved wooden LED base', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.base_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.base_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.base_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-        {%- assign addon_img = images['marahuyo-addon-extra-panel.png'] | image_url: width: 800 -%}
-        <li class="flex flex-col overflow-hidden rounded-card border border-border bg-surface shadow-sm">
-          <div class="aspect-[4/3] overflow-hidden bg-surface-secondary">{% block 'image', fallback_src: addon_img, fallback_width: 1024, fallback_height: 1024, loading: 'lazy', alt: 'Extra engraved acrylic panel', sizes: '(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw', class: 'size-full object-cover' %}{% endblock %}</div>
-          <div class="flex grow flex-col gap-2 p-4">
-            <div class="flex items-baseline justify-between gap-2">{% block 'heading', tag: 'h3', variant: 'sm', class: 'text-lg leading-tight' %}{{ 'mh.add.panel_title' | t }}{% endblock %}<span class="shrink-0 font-semibold tabular-nums">{{ 'mh.add.panel_price' | t }}</span></div>
-            {% block 'text', variant: 'sm', class: 'grow text-xs leading-relaxed text-on-surface-secondary' %}{{ 'mh.add.panel_body' | t }}{% endblock %}
-            <span class="mt-2 inline-flex h-9 w-fit items-center gap-1.5 rounded-full border border-border px-4 text-xs text-on-surface-secondary">{{ 'mh.add.coming_soon' | t }}</span>
-          </div>
-        </li>
-      </ul>
-  {%- else -%}
-    {% paginate collection.products by 50 %}
-      {%- liquid
-        assign cat_best = collection.url | append: '?sort_by=best-selling'
-      -%}
-      {% render 'mh-catalog', items: collection.products, uid: 'addons', skip_slides: true, best_url: cat_best %}
-      <div class="mt-10">{% block 'pagination', paginate: paginate %}{% endblock %}</div>
-    {% endpaginate %}
-  {%- endif -%}
-{% endblock %}
+{% render 'mh-edition-tabs', current: collection.handle, class: 'mx-auto mt-14 w-full max-w-page' %}
 
 {%- comment -%} v5 MARAHUYO99 card: night-scheme card framed in gilt. It names the QR voucher code that comes in every edition; no discount amount is stated because the code's terms live on the voucher. Copy: mh.v5.qr_* {%- endcomment -%}
 {% block 'container', padding: 'pt-14 pb-16', class: 'w-full max-w-page mx-auto px-margin', attributes: 'aria-labelledby="addons-qr-heading"' %}
-  {% block 'container', padding: '', class: 'scheme-night bg-[#2B1E16] text-[#F8F4EE] relative overflow-hidden rounded-card border border-gilt/70' %}
+  {% block 'container', padding: '', class: 'scheme-night bg-[#2C1E16] text-[#F5EFE6] relative overflow-hidden rounded-card border border-gilt/70' %}
     <div class="grid items-center gap-8 px-6 py-12 md:grid-cols-12 md:px-12 md:py-14">
       <div class="flex flex-col gap-3 md:col-span-7">
         {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'mh.v5.qr_label' | t -}}{% endblock %}
@@ -170,25 +85,6 @@
   {% endblock %}
 {% endblock %}
 
-<style>
-  .mh-tab { border-color: rgb(200 162 82 / 0.55); color: var(--color-on-surface); background: transparent; }
-  .mh-tab:hover { background: rgb(200 162 82 / 0.14); }
-  .mh-tab[aria-pressed="true"] { background: var(--color-interactive); border-color: var(--color-interactive); color: var(--color-interactive-text); }
-</style>
-<script>
-  (() => {
-    const bar = document.querySelector('[data-addon-filters]');
-    if (!bar) return;
-    const groups = document.querySelectorAll('[data-addon-group]');
-    const apply = (f) => {
-      bar.querySelectorAll('[data-addon-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.addonFilter === f)));
-      groups.forEach((g) => { g.hidden = f !== 'all' && g.dataset.addonGroup !== f; });
-    };
-    bar.addEventListener('click', (e) => { const b = e.target.closest('[data-addon-filter]'); if (b) apply(b.dataset.addonFilter); });
-    if (location.hash === '#pahina-slides') apply('slides');
-    if (location.hash === '#gunita-extras') apply('gunita');
-  })();
-</script>
 <script type="application/ld+json">
   {{ collection | structured_data }}
 </script>

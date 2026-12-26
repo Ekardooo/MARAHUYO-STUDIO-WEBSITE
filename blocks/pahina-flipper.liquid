@@ -32,13 +32,13 @@
         {%- render 'mh-pahina-cover-face', class: 'text-gilt' -%}
         <span class="mh-pf-hinge absolute inset-y-4 -end-2 w-3 rounded-full bg-[linear-gradient(90deg,#1a110b,#5b4430,#1a110b)]"></span>
       </div>
-      <div class="mh-pf-tray relative rounded-e-[18px] rounded-s-[6px] border border-gilt/50 bg-[linear-gradient(160deg,#4a3627,#2B1E16)] p-[7%] shadow-[inset_10px_0_22px_-14px_rgba(0,0,0,0.8)]">
+      <div class="mh-pf-tray relative rounded-e-[18px] rounded-s-[6px] border border-gilt/50 bg-[linear-gradient(160deg,#4a3627,#2C1E16)] p-[7%] shadow-[inset_10px_0_22px_-14px_rgba(0,0,0,0.8)]">
         <span class="mh-pf-slots pointer-events-none absolute inset-x-[7%] bottom-[4%] h-[5%]" aria-hidden="true"></span>
         <div class="mh-pf-slides relative size-full" data-slides>
           {{ content }}
         </div>
 
-        <div class="mh-pf-phone pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[9/17] w-[46%] rounded-[1.6rem] border-[5px] border-[#14100c] bg-[#14100c] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(200,162,82,0.55)]" aria-hidden="true">
+        <div class="mh-pf-phone pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[9/17] w-[46%] rounded-[1.6rem] border-[5px] border-[#14100c] bg-[#14100c] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(201,150,59,0.55)]" aria-hidden="true">
           <span class="absolute start-1/2 top-1.5 z-10 h-1.5 w-10 -translate-x-1/2 rounded-full bg-[#2b221b]"></span>
           <div class="mh-pf-screen relative size-full overflow-hidden rounded-[1.25rem] bg-[#1b140f]">
             <img data-phone-img class="mh-pf-play-img absolute inset-0 size-full object-cover" src="" alt="" width="400" height="760">
@@ -63,13 +63,13 @@
   </div>
 
   <div class="mx-auto mt-5 flex w-full max-w-[40rem] items-center justify-between gap-3">
-    <button type="button" commandfor="{{ flipper_id }}" command="--prev" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2B1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.prev' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-left.svg' | inline_asset_content -}}</span></button>
+    <button type="button" commandfor="{{ flipper_id }}" command="--prev" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2C1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.prev' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-left.svg' | inline_asset_content -}}</span></button>
     <p class="m-0 font-heading text-lg tabular-nums text-gilt" data-counter aria-hidden="true"></p>
-    <button type="button" commandfor="{{ flipper_id }}" command="--scan" data-scan-btn aria-pressed="false" class="mh-pf-scan inline-flex h-10 items-center gap-2 rounded-full border border-gilt/60 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F4EE] transition-colors hover:border-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright">
+    <button type="button" commandfor="{{ flipper_id }}" command="--scan" data-scan-btn aria-pressed="false" class="mh-pf-scan inline-flex h-10 items-center gap-2 rounded-full border border-gilt/60 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5EFE6] transition-colors hover:border-gilt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright">
       <svg class="size-4 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
       <span>{{ 'mh.pahina.scan' | t }}</span>
     </button>
-    <button type="button" commandfor="{{ flipper_id }}" command="--next" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2B1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.next' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span></button>
+    <button type="button" commandfor="{{ flipper_id }}" command="--next" class="inline-flex size-touch-target shrink-0 items-center justify-center rounded-full border border-gilt/60 text-gilt transition-colors hover:bg-gilt hover:text-[#2C1E16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt-bright" aria-label="{{ 'mh.pahina.next' | t }}"><span class="inline-flex size-4 rtl:rotate-180" aria-hidden="true">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span></button>
   </div>
 
   <ul role="list" class="mh-pf-thumbs m-0 mx-auto mt-4 flex w-full max-w-[40rem] snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" data-thumbs aria-label="{{ 'mh.pahina.thumbs_label' | t }}"></ul>
@@ -104,12 +104,12 @@
   .mh-pf[data-playing] .mh-pf-video { opacity: 1; }
   .mh-pf[data-playing] .mh-pf-chip, .mh-pf[data-playing] .mh-pf-bar { opacity: 1; }
   .mh-pf[data-playing] .mh-pf-bar-fill { animation: mh-pf-progress 7s linear infinite; }
-  .mh-pf-scan[aria-pressed="true"] { background: var(--color-gilt); color: #2B1E16; border-color: var(--color-gilt); }
-  .mh-pf-scan[aria-pressed="true"] svg { color: #2B1E16; }
-  .mh-pf-thumb { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 4.25rem; flex-shrink: 0; scroll-snap-align: start; padding: 0.25rem; border-radius: 8px; border: 1px solid rgba(197,160,89,0.3); color: rgba(248,244,238,0.7); font-size: 12px; letter-spacing: 0.06em; transition: border-color 0.25s, color 0.25s, transform 0.25s; }
+  .mh-pf-scan[aria-pressed="true"] { background: var(--color-gilt); color: #2C1E16; border-color: var(--color-gilt); }
+  .mh-pf-scan[aria-pressed="true"] svg { color: #2C1E16; }
+  .mh-pf-thumb { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: 4.25rem; flex-shrink: 0; scroll-snap-align: start; padding: 0.25rem; border-radius: 8px; border: 1px solid rgba(201, 150, 59,0.3); color: rgba(248,244,238,0.7); font-size: 12px; letter-spacing: 0.06em; transition: border-color 0.25s, color 0.25s, transform 0.25s; }
   .mh-pf-thumb img { width: 100%; height: 2.6rem; object-fit: cover; border-radius: 4px; }
-  .mh-pf-thumb:hover { border-color: var(--color-gilt); color: #F8F4EE; transform: translateY(-2px); }
-  .mh-pf-thumb[aria-current="true"] { border-color: var(--color-gilt); background: rgba(197,160,89,0.16); color: var(--color-gilt); }
+  .mh-pf-thumb:hover { border-color: var(--color-gilt); color: #F5EFE6; transform: translateY(-2px); }
+  .mh-pf-thumb[aria-current="true"] { border-color: var(--color-gilt); background: rgba(201, 150, 59,0.16); color: var(--color-gilt); }
   .mh-pf-thumb:focus-visible { outline: 2px solid var(--color-gilt-bright); outline-offset: 2px; }
   @keyframes mh-pf-sweep { from { top: 4%; } to { top: 94%; } }
   @keyframes mh-pf-pulse { 50% { transform: scale(0.94); } }

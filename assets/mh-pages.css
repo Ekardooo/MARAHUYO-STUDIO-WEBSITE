@@ -1,0 +1,102 @@
+/* Gift sets, Valentine's, Help and Track my order. Sits on the shop's own bands (.mh-band) and fonts. */
+[class^="mhx-"], [class^="mhx-"] * { box-sizing: border-box; }
+.mhx-h { margin: 0; font-family: var(--font-heading, "Cormorant Garamond", serif); font-weight: 500; font-size: clamp(2rem, 5.4vw, 2.8rem); line-height: 1.08; text-wrap: balance; }
+.mhx-h--s { font-size: clamp(1.6rem, 4vw, 2rem); }
+.mhx-t { margin: 10px 0 0; max-width: 56ch; font-size: 16px; line-height: 1.55; color: #5C4A3E; }
+.mhx-small { margin: 14px 0 0; max-width: 46ch; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
+.mhx-act { margin: 22px 0 0; }
+.mhx-dark { background: #2C1E16 !important; color: #F5EFE6 !important; }
+.mhx-dark .mhx-t { color: #E3D6C5; }
+.mhx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 99px; background: #C9963B; color: #2C1E16; font: 600 15px/1.2 var(--font-body, "Plus Jakarta Sans", sans-serif); text-decoration: none; cursor: pointer; }
+.mhx-btn:hover { background: #D8AB58; }
+.mhx-btn--dark { background: #2C1E16; color: #F5EFE6; }
+.mhx-btn--dark:hover { background: #443124; }
+.mhx-btn:focus-visible, .mhx-k:focus-visible, .mhx-seg button:focus-visible, .mhx-chips button:focus-visible, .mhx-in:focus-visible, .mhx-picks a:focus-visible { outline: 3px solid #C9963B; outline-offset: 3px; }
+.mhx-l { display: block; margin: 16px 0 6px; font-size: 15px; font-weight: 600; }
+.mhx-in { width: 100%; max-width: 380px; min-height: 48px; padding: 0 14px; border: 1.5px solid #8F7A62; border-radius: 12px; background: #fff; color: #2C1E16; font: 16px/1.2 var(--font-body, "Plus Jakarta Sans", sans-serif); }
+.mhx-duo, .mhx-set, .mhx-when { display: grid; gap: 28px; }
+
+/* Gift set builder */
+.mhx-ks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mhx-k { appearance: none; padding: 0; overflow: hidden; border: 2px solid #E3D6C5; border-radius: 18px; background: #fff; color: #2C1E16; font: inherit; text-align: start; cursor: pointer; }
+.mhx-k img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; opacity: .55; transition: opacity .2s; }
+.mhx-k span { display: block; padding: 10px 12px 12px; font-size: 14px; line-height: 1.35; }
+.mhx-k b { display: block; font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: 20px; font-weight: 600; }
+.mhx-k i { display: block; min-height: 1.35em; font-size: 14px; font-style: normal; font-weight: 600; color: #2C1E16; }
+.mhx-k[aria-pressed="true"] { border-color: #C9963B; box-shadow: 0 0 0 1px #C9963B; }
+.mhx-k[aria-pressed="true"] img { opacity: 1; }
+.mhx-seg { display: flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 99px; background: #E9DFD0; }
+.mhx-seg button { flex: 1; min-height: 44px; border: 0; border-radius: 99px; background: none; color: #2C1E16; font: 600 15px/1 var(--font-body, sans-serif); cursor: pointer; }
+.mhx-seg button[aria-pressed="true"] { background: #2C1E16; color: #F5EFE6; }
+.mhx-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 18px 0 4px; }
+.mhx-price strong { font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: 46px; font-weight: 600; line-height: 1; }
+.mhx-price s { color: #6B5A4D; }
+.mhx-price span { font-weight: 600; color: #2C1E16; }
+.mhx-note { min-height: 3em; margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #5C4A3E; }
+.mhx-btn[aria-disabled="true"] { background: #E3D6C5; color: #5C4A3E; cursor: default; }
+
+/* Photo cards */
+.mhx-picks { display: grid; gap: 16px; margin-top: 24px; }
+.mhx-picks a { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; overflow: hidden; border-radius: 18px; background: #fff; color: #2C1E16; text-decoration: none; }
+.mhx-picks img { display: block; width: 100%; height: 100%; min-height: 130px; object-fit: cover; }
+.mhx-picks div { grid-column: 2; padding: 12px 14px 12px 0; font-size: 15px; line-height: 1.45; }
+.mhx-picks b { display: block; font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: 23px; line-height: 1.1; }
+.mhx-picks strong { display: block; margin-top: 6px; }
+
+/* Order-by dates */
+.mhx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.mhx-chips button { min-height: 44px; padding: 0 16px; border: 1.5px solid #A98A55; border-radius: 99px; background: none; color: inherit; font: 600 14px/1 var(--font-body, sans-serif); cursor: pointer; }
+.mhx-chips button[aria-pressed="true"] { border-color: #C9963B; background: #C9963B; color: #2C1E16; }
+.mhx-when .mhx-in { max-width: 260px; }
+.mhx-when__out { padding: 24px; border-radius: 20px; background: #F5EFE6; color: #2C1E16; }
+.mhx-when__out:has(b:empty) { display: none; }
+.mhx-when__out b { display: block; font-family: var(--font-heading, "Cormorant Garamond", serif); font-size: clamp(30px, 7vw, 44px); font-weight: 600; line-height: 1.05; }
+.mhx-when__out ol { display: grid; margin: 18px 0 0; padding: 0; list-style: none; }
+.mhx-when__out li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 9px 0; border-top: 1px solid #D9C8AE; font-size: 15px; line-height: 1.4; }
+.mhx-when__out li span:first-child { font-weight: 600; }
+
+/* Promises: also used on the dark band of the keepsake pages */
+.mhx-prom { margin: 0; padding: 0; list-style: none; }
+.mhx-prom li { padding: 16px 0; border-top: 1px solid rgb(201 150 59 / .45); font-size: 16px; line-height: 1.5; }
+.mhx-prom b { display: block; font-size: 17px; }
+
+.mhx-hero { padding-block: 56px 48px; }
+.mhx-hero .mh-band__in { display: grid; gap: 28px; }
+.mhx-hero img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+.mhx-hero .mhx-h { font-size: clamp(2.4rem, 8vw, 4rem); }
+
+/* Track my order */
+.mhx-duo .mhx-h--s:not(:first-child) { margin-top: 40px; }
+.mhx-form .mhx-btn { margin-top: 18px; }
+.mhx-ok, .mhx-err { max-width: 46ch; margin: 14px 0 0; padding: 14px 16px; border-inline-start: 4px solid #C9963B; background: #fff; }
+.mhx-err { border-color: #9A3412; }
+.mhx-steps { margin: 20px 0 0; padding: 0; list-style: none; }
+.mhx-steps li { position: relative; padding: 0 0 26px 40px; font-size: 15px; line-height: 1.45; color: #5C4A3E; }
+.mhx-steps li::before { content: ""; position: absolute; left: 4px; top: 3px; z-index: 1; width: 18px; height: 18px; border: 2px solid #C9963B; border-radius: 50%; background: #FCFBF7; }
+.mhx-steps li::after { content: ""; position: absolute; left: 12px; top: 10px; bottom: -4px; width: 2px; background: #D9C8AE; }
+.mhx-steps li:last-child::after { display: none; }
+.mhx-steps b { display: block; font-size: 17px; color: #2C1E16; }
+
+/* Photo guide on the Help page */
+.mhx-pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.mhx-pg figure { margin: 0; }
+.mhx-pg svg { display: block; width: 100%; border-radius: 16px; }
+.mhx-pg figcaption { padding: 10px 2px 0; font-size: 15px; line-height: 1.4; }
+.mhx-pg b { display: block; }
+
+@media (min-width: 768px) {
+  .mhx-set { grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .mhx-when { grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .mhx-duo { grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .mhx-picks { grid-template-columns: repeat(3, 1fr); }
+  .mhx-picks a { grid-template-columns: 1fr; align-items: start; align-content: start; }
+  .mhx-picks img { height: 220px; }
+  .mhx-picks div { grid-column: 1; padding: 4px 18px 20px; }
+  .mhx-hero .mh-band__in { grid-template-columns: 1fr 1.1fr; align-items: center; }
+  .mhx-pg { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 768px) {
+  .mhx-set { grid-template-areas: "ks top" "ks pick"; grid-template-rows: auto 1fr; row-gap: 0; }
+  .mhx-set .mhx-ks { grid-area: ks; }
+  .mhx-set__top { grid-area: top; }
+}
