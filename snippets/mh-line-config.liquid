@@ -50,13 +50,12 @@
       {%- capture photo_strip -%}
         {%- for p in item.properties -%}
           {%- assign p_name = p.first | escape -%}
-          {%- assign p_kind = p.first | slice: 0, 6 -%}
-          {%- if p_kind == 'Photo ' or p_kind == 'Slide ' -%}
+          {%- unless p.first == 'Reference Photo' -%}
             {%- if p.last contains '/uploads/' -%}
               {%- assign photo_count = photo_count | plus: 1 -%}
               <img src="{{ p.last | escape }}?width=96&amp;height=96&amp;crop=center" alt="{{ 'mh.cartcfg.photo_alt_n' | t: name: p_name | escape }}" width="36" height="36" loading="lazy" class="size-9 shrink-0 rounded-md border border-border object-cover">
             {%- endif -%}
-          {%- endif -%}
+          {%- endunless -%}
         {%- endfor -%}
       {%- endcapture -%}
       {%- if photo_count > 0 -%}
