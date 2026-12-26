@@ -506,7 +506,7 @@
           {% if cart.item_count > 0 %}
             {%- comment -%} First orders with a main product and orders of ₱1,250 or more ship free. Shopify's shipping settings and discount do the charging. {%- endcomment -%}
             <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
-              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}</p>
+              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{%- capture ship_line -%}{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}{%- endcapture -%}{% render 'mh-free-ship-words', html: ship_line %}</p>
               <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#C9963B)]" aria-hidden="true"></span>
             </div>
             <div class="divide-y divide-border -mt-4">
@@ -679,7 +679,7 @@
                 <textarea name="note" id="cart-drawer-note" rows="2" class="w-full text-sm" placeholder="{{ 'cart.drawer_note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
               </div>
               <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
-                <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }} <span class="text-gilt" aria-hidden="true">•</span> <span class="font-normal text-on-surface-secondary">{{ 'cart.free_shipping' | t }}</span></span>
+                <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }} <span class="text-gilt" aria-hidden="true">•</span> <span class="font-normal text-on-surface-secondary">{%- assign ship_line = 'cart.free_shipping' | t -%}{% render 'mh-free-ship-words', html: ship_line %}</span></span>
                 <span class="text-base font-medium text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
               </div>
               {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-12 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
@@ -729,7 +729,8 @@
       {%- capture page_html -%}
       {{ content_for_layout }}
       {%- endcapture -%}
-      {% render 'mh-final-pictures', html: page_html %}
+      {%- capture page_html -%}{% render 'mh-final-pictures', html: page_html %}{%- endcapture -%}
+      {% render 'mh-free-ship-words', html: page_html %}
     </main>
 
     {% render 'sr-announcer' %}

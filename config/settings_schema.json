@@ -297,6 +297,13 @@
         "default": false
       },
       {
+        "type": "checkbox",
+        "id": "free_shipping_all",
+        "label": "Free shipping on every order",
+        "info": "Changes the shipping words in the shop. Turn the discount \"Free shipping on all orders\" on or off in Shopify at the same time.",
+        "default": false
+      },
+      {
         "type": "text",
         "id": "shop_phone",
         "label": "Business mobile number",

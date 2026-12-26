@@ -7,6 +7,7 @@
       "accent": "#2C1E16",
       "interactive": "#C9963B"
     },
+    "free_shipping_all": true,
     "type_primary_font": "plus_jakarta_sans_n4",
     "type_heading_font": "cormorant_n5",
     "border_radius_buttons": "pill",

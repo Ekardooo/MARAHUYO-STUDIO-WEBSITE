@@ -1,0 +1,44 @@
+{%- doc -%}
+  While "Free shipping on every order" is ticked in Theme settings > Shop details, this turns the usual shipping lines
+  (first order, or ₱1,250 and up) into "every order ships free". Untick it and the usual lines come back by themselves.
+  It only changes words. The fee itself is set by the discount "Free shipping on all orders" in Shopify.
+
+  Longer lines come first, so a short one never cuts a long one.
+
+  @param {string} html - The finished HTML or text to correct.
+
+  @example
+  {% render 'mh-free-ship-words', html: page_html %}
+{%- enddoc -%}
+{%- liquid
+  assign out = html
+  if settings.free_shipping_all
+    assign hero = 'first order with a Silahis, Gunita or Pahina'
+    assign now = 'Shipping is free on every order right now, any amount.'
+
+    assign from = 'is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. Other orders pay ₱150 for now, unless a promo or voucher says shipping is free. This fee may change later'
+    assign out = out | replace: from, 'is free on every order right now, any amount. This may change later'
+    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. Other orders pay ₱150 for now.'
+    assign out = out | replace: from, now
+    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more.'
+    assign out = out | replace: from, now
+    assign out = out | replace: 'Shipping is free on your first order, and on every order of ₱1,250 or more.', now
+
+    assign out = out | replace: 'First order with a Silahis, Gunita or Pahina? Shipping is free. After that, orders of ₱1,250 or more ship free.', 'This order ships free.'
+    assign out = out | replace: 'This order is ₱1,250 or more, so it ships free.', 'This order ships free.'
+    assign out = out | replace: 'Every order of ₱1,250 or more ships free too.', 'Any amount, for now.'
+    assign out = out | replace: 'Orders of ₱1,250 or more ship free.', 'Every order ships free right now.'
+
+    assign from = 'Your ' | append: hero | append: ' ships free'
+    assign out = out | replace: from, 'Every order ships free right now'
+    assign out = out | replace: 'First order with a Silahis, Gunita or Pahina ships free', 'Free shipping on every order'
+    assign from = 'free on your ' | append: hero
+    assign out = out | replace: from, 'free on every order right now'
+    assign from = 'shipping on your ' | append: hero
+    assign out = out | replace: from, 'shipping on every order'
+    assign out = out | replace: 'Your first order ships free', 'Every order ships free right now'
+    assign out = out | replace: 'your first order ships free', 'every order ships free right now'
+    assign out = out | replace: 'ree shipping on your first order', 'ree shipping on every order'
+  endif
+-%}
+{{- out -}}
