@@ -1,5 +1,6 @@
 {%- comment -%}
-  Order code page, for buyers who ordered and paid in chat. The code opens the box, shows the exact items, puts them
+  Order code page, for buyers who ordered and paid somewhere else (chat, TikTok, Shopee, in person), or who got the
+  order as a gift. The code opens the box, shows the exact items, puts them
   in the cart and pays with the gift card that has the same code. See templates/search.paid-order.liquid for the data,
   and snippets/mh-page-code-maker.liquid for how the codes are made.
 {%- endcomment -%}
@@ -9,7 +10,7 @@
 {{ 'mh-my-code.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'mh-my-code.js' | asset_url }}" defer></script>
 
-<mh-my-code class="mhc" data-search="{{ routes.search_url }}" data-root="{{ routes.root_url }}">
+<mh-my-code class="mhc" data-search="{{ routes.search_url }}" data-root="{{ routes.root_url }}" data-shop="{{ routes.all_products_collection_url }}">
   <section class="mhc-stage">
     <div class="mhc-scene" data-scene aria-hidden="true">
       <div class="mhc-glow"></div>
@@ -40,7 +41,7 @@
     <div class="mhc-panel">
       <div data-step="code">
         <h1 class="mhx-h">Open your order</h1>
-        <p class="mhc-lead">Ordered and paid in our chat? Type the code we sent you. Each letter lights the sun.</p>
+        <p class="mhc-lead">Already paid in our chat or in another shop, or got this as a gift? Type the code. Each letter lights the sun.</p>
         <form class="mhc-form" data-form novalidate>
           <label class="mhc-label" for="mhc-code">Your order code</label>
           <input class="mhc-in" id="mhc-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="MHXX-XXXX-XXXX" aria-describedby="mhc-msg">
@@ -54,10 +55,13 @@
         <h2 class="mhx-h" data-hello tabindex="-1">Here is your order</h2>
         <p class="mhc-lead">Already paid. Please check every name and date before you go on.</p>
         <ul class="mhc-items" data-items></ul>
-        <p class="mhc-note" data-cart-note hidden>Your cart has other things in it. We will take them out first, so this order stays fully paid.</p>
+        <div class="mhc-note" data-cart-note hidden>
+          <label class="mhc-check"><input type="checkbox" data-keep><span>Keep the other things in my cart too. I will pay only for those.</span></label>
+        </div>
         <p class="mhc-msg" data-order-msg role="alert"></p>
         <div class="mhc-acts">
           <button class="mhx-btn" type="button" data-checkout>Go to checkout</button>
+          <button class="mhx-btn mhc-btn--line" type="button" data-more>Add more items first</button>
           <a class="mhc-link" href="{{ contact }}">Something is wrong, message us</a>
         </div>
         <button class="mhc-link mhc-link--quiet" type="button" data-again>Use a different code</button>
@@ -79,9 +83,9 @@
     <div class="mh-band__in">
       <h2 class="mhx-h mhx-h--s">How it works</h2>
       <ol class="mhc-how">
-        <li><b>Type your code</b>It is in our chat, right after we receive your payment. It starts with MH.</li>
+        <li><b>Type your code</b>It is on your tag, or in our chat after we receive your payment. It starts with MH.</li>
         <li><b>Check your order</b>The box opens and shows what you paid for, with your names and dates.</li>
-        <li><b>Tell us where to send it</b>At checkout, type your address, phone and email. There is nothing more to pay, unless you add something.</li>
+        <li><b>Tell us where to send it</b>At checkout, type your address, phone and email. You pay only for things you add yourself.</li>
         <li><b>Follow it here</b>Use that same email in <a href="{{ orders_url }}">My orders</a> to see where your order is.</li>
       </ol>
     </div>
@@ -90,10 +94,10 @@
   <section class="mh-band">
     <div class="mh-band__in mhc-qa">
       <h2 class="mhx-h mhx-h--s">If something does not work</h2>
-      <details><summary>It says my code is not found</summary><p>Check it against our chat message. Codes only have letters, and never O, I or L. If it still does not open, <a href="{{ contact }}">message us</a>.</p></details>
+      <details><summary>It says my code is not found</summary><p>Check it against your tag or our chat message. Codes only have letters, and never O, I or L. If it still does not open, <a href="{{ contact }}">message us</a>.</p></details>
       <details><summary>Checkout is asking me to pay</summary><p>Stop there and do not pay again. <a href="{{ contact }}">Message us</a> with a screenshot and we will fix it.</p></details>
-      <details><summary>Can I send my code to someone else?</summary><p>Please don’t. The code holds the money you paid, so whoever types it first can use it.</p></details>
-      <details><summary>I want to add something</summary><p>Finish this order first, or message us before you check out. We will make a new code for everything.</p></details>
+      <details><summary>Can I give my code as a gift?</summary><p>Yes. Give the tag or send the code, and they type their own name and address at checkout. Send it to one person only, because whoever uses it first gets the order.</p></details>
+      <details><summary>I want to add something</summary><p>Open your order, then tap <b>Add more items first</b>. Your paid order stays in the cart, and you pay only for what you add.</p></details>
     </div>
   </section>
 </mh-my-code>

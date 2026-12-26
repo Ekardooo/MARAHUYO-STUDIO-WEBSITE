@@ -1,0 +1,27 @@
+{%- doc -%}
+  Extra questions on a message form, so the studio knows what it is about and can see photos of a problem.
+  Shows only while the studio site is connected (Theme settings > Studio site): the photos go there, not by email.
+
+  @param {string} [field] - Classes for the inputs
+  @param {string} [label] - Classes for the labels
+
+  @example
+  {% render 'mh-message-more', field: 'mhx-in', label: 'mhx-l' %}
+{%- enddoc -%}
+{%- if settings.studio_site != blank -%}
+  <div class="space-y-1.5">
+    <label for="mh-about" class="{{ label }}">What is it about?</label>
+    <select id="mh-about" name="contact[About]" class="{{ field }}">
+      <option>A question</option>
+      <option>My order</option>
+      <option>Something is wrong with my order</option>
+    </select>
+  </div>
+  <div class="space-y-1.5" data-mh-if="order" hidden>
+    <label for="mh-order" class="{{ label }}">Order number, if you have it</label>
+    <input type="text" id="mh-order" name="contact[Order]" class="{{ field }}" autocomplete="off" maxlength="30" placeholder="#1001">
+  </div>
+  <div class="space-y-1.5" data-mh-if="order" hidden>
+    {% render 'mh-photo-picker', id: 'mh-photos', label: label, text: 'Photos, if they help us see it (up to 3)' %}
+  </div>
+{%- endif -%}

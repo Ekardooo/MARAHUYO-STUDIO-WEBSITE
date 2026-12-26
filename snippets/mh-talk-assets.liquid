@@ -1,0 +1,6 @@
+{%- comment -%} Sends message, complaint and review forms to the studio site. Loads nothing until Theme settings > Studio site has an address. {%- endcomment -%}
+{%- if settings.studio_site != blank -%}
+  {{ 'mh-pages.css' | asset_url | stylesheet_tag }}
+  {{ 'mh-talk.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'mh-talk.js' | asset_url }}" defer></script>
+{%- endif -%}

@@ -11,9 +11,12 @@
       <p class="mhx-t">See every order placed with your email. We send a code to your inbox, so there is no password to remember.</p>
       <p class="mhx-act"><a class="mhx-btn" href="{{ orders_url }}">See my orders</a></p>
       <h2 class="mhx-h mhx-h--s">Ordered by message? Ask us here</h2>
-      {%- form 'contact', id: 'mhx-track', class: 'mhx-form' -%}
+      {% render 'mh-talk-assets' %}
+      {%- if settings.studio_site != blank -%}{%- assign send_to = 'message' -%}{%- endif -%}
+      {%- form 'contact', id: 'mhx-track', class: 'mhx-form', data-mh-send: send_to, data-topic: 'Order status' -%}
         {%- if form.posted_successfully? -%}
           <p class="mhx-ok" role="status">We got it. We will email you where your order is.</p>
+          {% render 'mh-talk-link' %}
         {%- else -%}
           {%- if form.errors -%}<div class="mhx-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
           <input type="hidden" name="contact[body]" value="Order status, please.">

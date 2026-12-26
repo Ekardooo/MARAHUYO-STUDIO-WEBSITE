@@ -1,0 +1,16 @@
+{%- doc -%}
+  Lets a buyer add up to 3 photos. assets/mh-talk.js shows them, makes them smaller and sends them to the studio site.
+
+  @param {string} id - Id of the file input
+  @param {string} text - What the button says
+  @param {string} [label] - Classes for the label
+
+  @example
+  {% render 'mh-photo-picker', id: 'mh-photos', text: 'Add photos' %}
+{%- enddoc -%}
+<div class="mhs-photos" data-mh-photos>
+  <label for="{{ id }}" class="mhs-pick {{ label }}">{{ text }}</label>
+  <input type="file" id="{{ id }}" accept="image/*" multiple>
+  <ul class="mhs-thumbs" data-thumbs></ul>
+  <p class="mhs-msg" data-photo-msg role="alert"></p>
+</div>

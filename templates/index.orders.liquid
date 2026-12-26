@@ -60,6 +60,9 @@
           {% block 'heading', tag: 'h2', variant: 'sm', class: 'text-2xl leading-tight' %}{{- 'mh_account.help_heading' | t -}}{% endblock %}
           {% block 'text', variant: 'sm', class: 'mt-2 text-on-surface-secondary' %}{{- 'mh_account.help_body' | t -}}{% endblock %}
           {% block 'link', url: contact_url, class: 'mt-3 text-sm font-semibold' %}{{- 'mh_account.help_cta' | t -}}{% endblock %}
+          {%- if settings.studio_site != blank -%}
+            {% block 'link', url: '/collections/all?view=talk', class: 'mt-3 ms-5 text-sm font-semibold' %}Your messages{% endblock %}
+          {%- endif -%}
         </div>
         <a href="{{ routes.account_logout_url }}" class="self-start text-sm text-on-surface-secondary underline underline-offset-4 hover:text-on-surface">{{ 'mh_account.sign_out' | t }}</a>
       </aside>
@@ -109,7 +112,16 @@
                           <li class="flex flex-col gap-2"{% if step == 2 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 2 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 2 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_making' | t }}</span></li>
                           <li class="flex flex-col gap-2"{% if step == 3 %} aria-current="step"{% endif %}><span class="h-1 rounded-full {% if step >= 3 %}bg-accent{% else %}bg-border{% endif %}" aria-hidden="true"></span><span class="text-xs {% if step >= 3 %}font-medium{% else %}text-on-surface-secondary{% endif %}">{{ 'mh_account.step_shipped' | t }}</span></li>
                         </ol>
-                        {%- if step == 2 -%}<p class="m-0 text-xs text-on-surface-secondary">{{ 'mh_account.making_note' | t }}</p>{%- endif -%}
+                        {%- if step == 2 -%}
+                          {%- comment -%} The studio site moves an order through these steps (order metafield marahuyo.stage). {%- endcomment -%}
+                          {%- case order.metafields.marahuyo.stage.value -%}
+                            {%- when 'drawing' -%}<p class="m-0 text-sm font-medium">We are drawing yours now.</p>
+                            {%- when 'making' -%}<p class="m-0 text-sm font-medium">Your keepsake is being made.</p>
+                            {%- when 'packing' -%}<p class="m-0 text-sm font-medium">We are checking and packing your order.</p>
+                            {%- when 'ready' -%}<p class="m-0 text-sm font-medium">Your order is ready and waiting for the courier.</p>
+                          {%- endcase -%}
+                          <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh_account.making_note' | t }}</p>
+                        {%- endif -%}
                       {%- endif -%}
                       <ul role="list" class="m-0 flex list-none flex-wrap gap-3 p-0">
                         {% for li in order.line_items limit: 6 %}

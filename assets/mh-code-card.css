@@ -1,0 +1,49 @@
+/* The page behind a scanned QR: a paper tag on a string that turns around in 3D (CSS only, light on phones). */
+.mhk { display: block; }
+.mhk [hidden] { display: none !important; }
+.mhk-stage { display: grid; gap: 28px; justify-items: center; padding: 0 20px 56px; overflow: hidden; background: radial-gradient(80% 60% at 50% 34%, #4F3727, #2C1E16 72%); color: #F5EFE6; }
+.mhk-hang { --w: 200px; position: relative; display: block; width: var(--w); padding: 86px 0 0; border: 0; background: none; cursor: pointer; perspective: 1000px; transform-origin: 50% 0; animation: mhk-sway 3.4s cubic-bezier(.36, 0, .3, 1) both; -webkit-tap-highlight-color: transparent; }
+.mhk-string { position: absolute; left: 50%; top: 0; width: 1.5px; height: calc(86px + var(--w) * .13); background: #C9963B; }
+.mhk-tag { position: relative; display: block; width: var(--w); aspect-ratio: 5 / 9; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform 1.1s cubic-bezier(.3, 1.25, .4, 1); }
+.is-turned .mhk-tag { transform: rotateY(0deg); }
+.mhk-face { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 3px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 26px 50px -18px rgb(0 0 0 / .65), 0 0 0 1px rgb(201 150 59 / .35); }
+.mhk-face--back { transform: rotateY(180deg); }
+.mhk-face--front img { display: block; width: 100%; height: 100%; }
+.mhk-code { position: absolute; left: 20%; top: 39.44%; width: 60%; height: 38.34%; display: grid; align-content: center; gap: .1em; color: #2C1E16; font: 700 calc(var(--w) * .125)/1.15 var(--font-body, "Plus Jakarta Sans", sans-serif); letter-spacing: .08em; text-align: center; text-indent: .08em; }
+.mhk-code b { display: block; opacity: 0; font-weight: inherit; }
+.is-turned .mhk-code b { opacity: 1; transition: opacity .35s calc(.55s + var(--i) * .16s); }
+.mhk-hang:focus-visible { outline: none; }
+.mhk-hang:focus-visible .mhk-tag { outline: 3px solid #F5EFE6; outline-offset: 6px; }
+@media (hover: hover) { .mhk-hang:hover .mhk-tag { filter: brightness(1.06); } }
+
+.mhk-panel { width: 100%; max-width: 440px; text-align: center; }
+.mhk-lead { margin: 10px auto 0; max-width: 38ch; font-size: 16px; line-height: 1.55; color: #E3D6C5; }
+.mhk-out { margin: 20px 0 0; font-size: 22px; font-weight: 700; letter-spacing: .06em; user-select: all; }
+.mhk-acts { display: grid; gap: 8px; margin-top: 22px; }
+.mhk-go { width: 100%; }
+.is-turned .mhk-go { animation: mhk-pop .6s .95s cubic-bezier(.3, 1.5, .5, 1) both; }
+.mhk-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.mhk-link { min-height: 44px; padding: 0; border: 0; background: none; color: #F5EFE6; font: 600 15px/1.3 var(--font-body, "Plus Jakarta Sans", sans-serif); text-decoration: underline; text-decoration-color: #C9963B; text-underline-offset: 4px; cursor: pointer; }
+.mhk-stage :is(a, .mhk-link):focus-visible { outline: 3px solid #F5EFE6; outline-offset: 3px; }
+.mhk-fine { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: #D8CFC2; }
+.mhk-say { min-height: 1.5em; margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #FFD9A0; }
+
+.mhk-know { display: grid; gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.mhk-know li { padding-inline-start: 16px; border-inline-start: 2px solid #C9963B; font-size: 16px; line-height: 1.5; color: #5C4A3E; }
+.mhk-know b { display: block; color: #2C1E16; }
+.mhk-know a { color: #2C1E16; text-decoration: underline; text-decoration-color: #C9963B; text-underline-offset: 4px; }
+
+@keyframes mhk-sway { 0% { transform: rotate(9deg); } 22% { transform: rotate(-6deg); } 44% { transform: rotate(3.6deg); } 64% { transform: rotate(-1.8deg); } 82% { transform: rotate(.7deg); } 100% { transform: none; } }
+@keyframes mhk-pop { from { opacity: 0; transform: translateY(14px) scale(.86); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 900px) {
+  .mhk-stage { grid-template-columns: 1fr 1fr; align-items: center; min-height: 620px; padding: 0 max(32px, calc((100vw - 1080px) / 2)) 40px; }
+  .mhk-hang { --w: 260px; align-self: start; }
+  .mhk-panel { text-align: start; justify-self: start; }
+  .mhk-lead { margin-inline: 0; }
+  .mhk-more { justify-content: flex-start; }
+  .mhk-know { grid-template-columns: repeat(2, 1fr); gap: 24px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mhk *, .mhk-hang { animation: none !important; transition: none !important; }
+}

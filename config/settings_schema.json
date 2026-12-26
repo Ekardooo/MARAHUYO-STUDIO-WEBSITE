@@ -322,5 +322,16 @@
         "info": "Shows in the footer. Do not type the workshop address."
       }
     ]
+  },
+  {
+    "name": "Studio site",
+    "settings": [
+      {
+        "type": "url",
+        "id": "studio_site",
+        "label": "Address of the studio site",
+        "info": "Shows a small Log in link in the menu and at the bottom of every page, and sends messages, complaints and reviews there. Leave it empty until the studio site is running."
+      }
+    ]
   }
 ]

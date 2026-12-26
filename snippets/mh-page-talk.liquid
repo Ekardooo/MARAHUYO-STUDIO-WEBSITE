@@ -1,0 +1,46 @@
+{%- comment -%}
+  A buyer's private conversation with the studio. The link we give them ends with #LINK, which only they and the studio have.
+  Without a link, a signed-in buyer sees the list of their own conversations. Data: the studio site, through /apps/marahuyo.
+{%- endcomment -%}
+{%- assign contact = pages['contact'].url | default: '/pages/contact' -%}
+{% render 'mh-pages-assets' %}
+{{ 'mh-talk.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mh-talk.js' | asset_url }}" defer></script>
+
+<mh-talk class="mhs" data-signed-in="{% if customer %}1{% endif %}">
+  <section class="mh-band mh-band--linen">
+    <div class="mh-band__in mhs-in">
+      <div data-show="wait"><p class="mhx-t" role="status">Opening your messages…</p></div>
+
+      <div data-show="talk" hidden>
+        <h1 class="mhx-h" data-title tabindex="-1">Your conversation</h1>
+        <p class="mhs-meta" data-meta></p>
+        <ol class="mhs-list" data-list></ol>
+        <form class="mhs-form" data-form novalidate>
+          <label class="mhx-l" for="mhs-body">Write back</label>
+          <textarea class="mhx-in mhs-body" id="mhs-body" name="body" rows="4" maxlength="4000"></textarea>
+          {% render 'mh-photo-picker', id: 'mhs-photos', text: 'Add photos (up to 3)' %}
+          <p class="mhs-msg" data-msg role="alert"></p>
+          <button class="mhx-btn mhx-btn--dark" type="submit" data-send>Send</button>
+        </form>
+        <p class="mhx-small">Only you and the studio can open this page. Keep the link private.</p>
+      </div>
+
+      <div data-show="mine" hidden>
+        <h1 class="mhx-h" tabindex="-1">Your messages</h1>
+        <ul class="mhs-mine" data-mine></ul>
+        <p class="mhx-act"><a class="mhx-btn" href="{{ contact }}">Send a new message</a></p>
+      </div>
+
+      <div data-show="none" hidden>
+        <h1 class="mhx-h" tabindex="-1" data-none-title>No messages here yet</h1>
+        <p class="mhx-t" data-none-text>When you write to us, your conversation gets its own private page. Open it with the link we gave you.</p>
+        <p class="mhx-act">
+          <a class="mhx-btn" href="{{ contact }}">Send us a message</a>
+          {%- unless customer %} <a class="mhs-copy" href="/customer_authentication/login?return_to={{ '/collections/all?view=talk' | url_encode }}">Sign in to see mine</a>{% endunless -%}
+        </p>
+      </div>
+      <noscript><p class="mhx-t">This page needs JavaScript. You can also <a href="{{ contact }}">write to us here</a>.</p></noscript>
+    </div>
+  </section>
+</mh-talk>

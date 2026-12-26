@@ -7,6 +7,7 @@
     code   Single line text, also the entry's handle in small letters
     order  JSON, copied from the code maker (snippets/mh-page-code-maker.liquid)
   The money is not here. It sits on a Shopify gift card with the same code.
+  A free order ("free": true, a gift or a remake) has no gift card: its one-time discount codes cover it instead.
 {%- endcomment -%}
 {%- liquid
   assign code = search.terms | handleize | remove: '-' | remove: '_'
@@ -30,6 +31,7 @@
   "ok": true,
   "name": {{ order.name | default: '' | json }},
   "discount": {{ order.discount | default: '' | json }},
+  "free": {% if order.free %}true{% else %}false{% endif %},
   "items": [
     {%- for line in order.items -%}
       {%- liquid

@@ -33,11 +33,14 @@
 
     <div class="bg-surface p-8 md:col-span-3 md:p-12">
       {% block 'heading', tag: 'h2', variant: 'md', class: 'mb-6 text-3xl' %}{{- 'contact.card_heading' | t -}}{% endblock %}
-      {% form 'contact' %}
+      {% render 'mh-talk-assets' %}
+      {%- if settings.studio_site != blank -%}{%- assign send_to = 'message' -%}{%- endif -%}
+      {% form 'contact', data-mh-send: send_to %}
         {%- if form.posted_successfully? -%}
           <div role="status" tabindex="-1" autofocus class="mb-6 border-s-4 border-s-success bg-success/10 p-4 text-on-surface">
             <p class="font-body text-base leading-relaxed text-pretty">{{ 'contact.success' | t }}</p>
           </div>
+          {% render 'mh-talk-link' %}
         {%- endif -%}
 
         {%- if form.errors -%}
@@ -125,6 +128,8 @@
               <p id="contact-phone-error" class="text-sm text-critical">{{ phone_error | escape }}</p>
             {%- endif -%}
           </div>
+
+          {% render 'mh-message-more', field: 'border-gilt/50 bg-surface-secondary', label: 'block text-sm font-medium text-on-surface' %}
 
           <div class="space-y-1.5">
             <label for="contact-message" class="block text-sm font-medium text-on-surface">

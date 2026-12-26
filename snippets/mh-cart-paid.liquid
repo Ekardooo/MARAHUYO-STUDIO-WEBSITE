@@ -1,0 +1,18 @@
+{%- doc -%}
+  For a cart opened with an order code (assets/mh-my-code.js): what is already paid, and what is left to pay.
+  The money itself is the gift card on the cart; Shopify takes it off at checkout, so the cart total alone would look unpaid.
+
+  @param {string} [class] - Utilities for the list
+
+  @example
+  {% render 'mh-cart-paid', class: 'mt-4' %}
+{%- enddoc -%}
+{%- assign paid = cart.attributes['_paid'] | default: 0 | times: 1 -%}
+{%- if paid > 0 and cart.item_count > 0 -%}
+  {%- assign off = paid | at_most: cart.total_price -%}
+  {%- assign left = cart.total_price | minus: off -%}
+  <dl class="m-0 flex flex-col gap-1 text-sm {{ class }}" data-mh-paid>
+    <div class="flex justify-between gap-4"><dt>Already paid with your code</dt><dd class="m-0"><bdi>-{{ off | money }}</bdi></dd></div>
+    <div class="flex justify-between gap-4 font-semibold"><dt>Left to pay</dt><dd class="m-0"><bdi>{{ left | money }}</bdi></dd></div>
+  </dl>
+{%- endif -%}
