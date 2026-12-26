@@ -7,20 +7,33 @@
   properties) cannot terminate this <script> early. {%- endcomment -%}
 <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'page' }}</script>
 {%- liquid
-  assign has_touch = false
+  comment
+    Everything in the Keepsake Add-Ons collection counts as an add-on (finishing touch); anything else is a keepsake.
+  endcomment
+  assign addon_count = 0
   for item in cart.items
     for c in item.product.collections
       if c.handle == 'keepsake-add-ons'
-        assign has_touch = true
+        assign addon_count = addon_count | plus: item.quantity
+        break
       endif
     endfor
   endfor
+  assign keepsake_count = cart.item_count | minus: addon_count
+  assign has_touch = false
+  if addon_count > 0
+    assign has_touch = true
+  endif
+  assign has_keepsake = false
+  if keepsake_count > 0
+    assign has_keepsake = true
+  endif
   assign has_note = false
   if cart.note != blank
     assign has_note = true
   endif
   assign box_done = false
-  if cart.item_count > 0 and has_touch and has_note
+  if has_keepsake and has_touch and has_note
     assign box_done = true
   endif
   assign hero_silahis = all_products['silahis-memory-lamp']
@@ -29,6 +42,22 @@
 -%}
 
 {% if cart.item_count > 0 %}
+  {%- liquid
+    assign keepsakes_text = 'mh.box.count_keepsakes' | t: count: keepsake_count
+    assign addons_text = 'mh.box.count_addons' | t: count: addon_count
+    if has_keepsake and has_touch
+      assign inside_text = 'mh.box.inside_both' | t: keepsakes: keepsakes_text, addons: addons_text
+    elsif has_touch
+      assign inside_text = 'mh.box.inside' | t: things: addons_text
+    else
+      assign inside_text = 'mh.box.inside' | t: things: keepsakes_text
+    endif
+    if has_keepsake
+      assign hint_text = 'mh.box.ribbon_hint' | t
+    else
+      assign hint_text = 'mh.box.ribbon_hint_addons' | t
+    endif
+  -%}
   {%- comment -%} Box lid: heading, count and the gold ribbon that ties as the box is finished. {%- endcomment -%}
   {% block 'container', padding: 'py-16', class: 'relative isolate overflow-hidden scheme-night', attributes: 'aria-labelledby="cart-heading"' %}
     <div class="pointer-events-none absolute -bottom-10 left-1/2 -z-10 -translate-x-1/2 opacity-[0.12]" aria-hidden="true">{% render 'marahuyo-sunburst', class: 'h-56 w-[40rem] text-gilt' %}</div>
@@ -40,14 +69,13 @@
         {%- else -%}
           {% block 'heading', tag: 'h1', variant: 'xl', attributes: 'id="cart-heading"' %}{{ 'mh.box.title' | t }}{% endblock %}
         {%- endif -%}
-        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ 'mh.box.items' | t: count: cart.item_count }}{% endblock %}
+        {% block 'text', variant: 'sm', class: 'text-on-surface-secondary' %}{{ inside_text }}{% endblock %}
       </div>
 
       {%- capture done_text -%}{{ 'mh.box.ribbon_done' | t }}{%- endcapture -%}
-      {%- capture hint_text -%}{{ 'mh.box.ribbon_hint' | t }}{%- endcapture -%}
       <mh-keepsake-box
         class="group/box mx-auto mt-10 block max-w-3xl [--p:0]"
-        data-step-chosen
+        {% if has_keepsake %}data-step-chosen{% endif %}
         {% if has_touch %}data-step-touch{% endif %}
         {% if has_note %}data-step-note{% endif %}
         data-done-text="{{ done_text | escape }}"
@@ -69,9 +97,9 @@
           </svg>
         </div>
         <ol class="mt-5 grid grid-cols-3 gap-2 text-xs sm:text-sm">
-          <li class="flex flex-col items-center gap-2 text-center">
-            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt bg-gilt text-[#2C1E16]" aria-hidden="true"><span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span></span>
-            <span>{{ 'mh.box.step_chosen' | t }}</span>
+          <li class="flex flex-col items-center gap-2 text-center{% unless has_keepsake %} text-on-surface-secondary{% endunless %}">
+            <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt{% if has_keepsake %} bg-gilt text-[#2C1E16]{% else %} text-gilt{% endif %}" aria-hidden="true">{% if has_keepsake %}<span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span>{% else %}<span class="size-1.5 rounded-full bg-current"></span>{% endif %}</span>
+            <span>{{ 'mh.box.step_chosen' | t }}{% if has_keepsake %}<span class="sr-only"> ✓</span>{% endif %}</span>
           </li>
           <li class="flex flex-col items-center gap-2 text-center{% unless has_touch %} text-on-surface-secondary{% endunless %}">
             <span class="inline-flex size-7 items-center justify-center rounded-full border border-gilt{% if has_touch %} bg-gilt text-[#2C1E16]{% else %} text-gilt{% endif %}" aria-hidden="true">{% if has_touch %}<span class="size-3.5">{{- 'icon-check.svg' | inline_asset_content -}}</span>{% else %}<span class="size-1.5 rounded-full bg-current"></span>{% endif %}</span>
@@ -85,7 +113,7 @@
             <span>{{ 'mh.box.step_note' | t }}</span>
           </li>
         </ol>
-        <p class="mt-5 text-center text-sm text-on-surface-secondary" data-ribbon-status aria-live="polite">{% if box_done %}{{ 'mh.box.ribbon_done' | t }}{% else %}{{ 'mh.box.ribbon_hint' | t }}{% endif %}</p>
+        <p class="mt-5 text-center text-sm text-on-surface-secondary" data-ribbon-status aria-live="polite">{% if box_done %}{{ 'mh.box.ribbon_done' | t }}{% else %}{{ hint_text }}{% endif %}</p>
       </mh-keepsake-box>
     </div>
   {% endblock %}
