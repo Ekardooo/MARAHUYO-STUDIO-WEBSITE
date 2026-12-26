@@ -322,5 +322,28 @@
         "info": "Shows in the footer. Do not type the workshop address."
       }
     ]
+  },
+  {
+    "name": "Button animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "press_enabled",
+        "label": "Play a short animation when a button is clicked",
+        "info": "People who ask their phone or computer for less motion never see it.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "press_speed",
+        "label": "Speed",
+        "default": "1",
+        "options": [
+          { "value": "0.75", "label": "Quick" },
+          { "value": "1", "label": "Normal" },
+          { "value": "1.35", "label": "Slow" }
+        ]
+      }
+    ]
   }
 ]
