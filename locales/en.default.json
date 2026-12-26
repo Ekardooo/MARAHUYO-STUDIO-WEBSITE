@@ -2111,16 +2111,23 @@
       "overline": "Your Keepsake Box",
       "title": "Almost ready to be wrapped",
       "title_done": "Wrapped with love, ready to send",
-      "items": {
-        "one": "1 keepsake inside",
-        "other": "{{ count }} keepsakes inside"
+      "count_keepsakes": {
+        "one": "1 keepsake",
+        "other": "{{ count }} keepsakes"
       },
+      "count_addons": {
+        "one": "1 add-on",
+        "other": "{{ count }} add-ons"
+      },
+      "inside": "{{ things }} inside",
+      "inside_both": "{{ keepsakes }} and {{ addons }} inside",
       "ribbon_label": "Your box ribbon",
       "step_chosen": "Keepsake chosen",
       "step_touch": "Finishing touch added",
       "step_note": "Gift note written",
       "ribbon_done": "The ribbon is tied. Your box is complete.",
       "ribbon_hint": "Tie the ribbon: add a finishing touch and a few words below.",
+      "ribbon_hint_addons": "Pick a keepsake below to go with this, or check out with just your add-ons.",
       "slot_label": "Slot",
       "tag_heading": "Gift tag",
       "tag_shipping": "First order with a Silahis, Gunita or Pahina ships free",
