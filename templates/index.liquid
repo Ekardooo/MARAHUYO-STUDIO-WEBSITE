@@ -410,7 +410,8 @@
           (() => {
             const box = document.getElementById('mh-review-open');
             if (box.querySelector('[role="status"], [role="alert"]')) box.open = true;
-            document.querySelectorAll('a[href="#mh-review-form"]').forEach((a) => a.addEventListener('click', () => { box.open = true; }));
+            // Listens on the page, because the moving wall copies its cards after this line has run.
+            document.addEventListener('click', (e) => { if (e.target.closest('a[href="#mh-review-form"]')) box.open = true; }, true);
           })();
         </script>
       </div>
