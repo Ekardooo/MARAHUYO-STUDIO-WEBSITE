@@ -23,20 +23,41 @@
 -%}
 {%- comment -%} Slides are fixed by edition (Diwa 6, Tala 9, Hiraya 12). More slides are the paid "Photo Slide + Regular Photo" add-on, added to the cart as its own line. {%- endcomment -%}
 {%- assign extra_slide = all_products['pahina-photo-slide-regular-photo'] -%}
+{%- comment -%}
+  No-photo booklets: the slides come empty and the buyer adds their own photos. Their lower price lives in a separate,
+  unlisted product, so the "From" prices around the shop keep showing the booklet with photos. The option stays hidden
+  until that product exists. Extra slides for these booklets are the empty "Photo Slide Only" add-on.
+{%- endcomment -%}
+{%- liquid
+  assign bare_handle = 'pahina-booklet-no-photos'
+  assign bare = all_products[bare_handle]
+  assign bare_slide = all_products['pahina-photo-slide-only']
+  assign main_url = product.url
+  assign has_bare = false
+  if product.handle == bare_handle
+    assign main_url = all_products['pahina-memory-booklet'].url | default: showcase_url
+  elsif bare != blank and bare.available
+    assign has_bare = true
+  endif
+-%}
+{%- if product.handle == bare_handle -%}
+  <script>location.replace({{ main_url | append: '?photos=none' | json }});</script>
+{%- endif -%}
 {% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
 {% block 'container', padding: 'pt-3 pb-12 lg:pt-4', class: 'w-full' %}
 <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-pstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="diwa" data-pstudio data-cover="kamagong" data-open="0" data-edition="0" novalidate>
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-pstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="diwa" data-pstudio data-cover="kamagong" data-open="0" data-edition="0" data-photos="printed" novalidate>
   <input type="hidden" name="form_type" value="product">
   <input type="hidden" name="utf8" value="✓">
   <input type="hidden" name="id" value="{{ first_variant.id }}" data-p-variant>
   <input type="hidden" name="quantity" value="1">
   <input type="hidden" name="properties[Cover Colour]" value="" data-p-prop="cover">
   <input type="hidden" name="properties[Slides Uploaded]" value="" data-p-prop="count">
+  <input type="hidden" name="properties[Photos]" value="" data-p-prop="photos">
   <input type="hidden" name="properties[Configured Item]" value="" data-p-prop="title">
   <input type="hidden" name="properties[_Edit URL]" value="" data-p-prop="edit">
   {%- assign opt1_values = product.options_with_values[0].values | map: 'name' -%}{%- assign opt2_values = product.options_with_values[1].values | map: 'name' -%}
-  <script type="application/json" data-p-variants>{"o1":{{ opt1_values | json }},"o2":{{ opt2_values | json }},"money":{{ shop.money_format | json }},"extra":{% if extra_slide != blank and extra_slide.available %}{"id":{{ extra_slide.selected_or_first_available_variant.id }},"price":{{ extra_slide.selected_or_first_available_variant.price }}}{% else %}null{% endif %},"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+  <script type="application/json" data-p-variants>{"o1":{{ opt1_values | json }},"o2":{{ opt2_values | json }},"money":{{ shop.money_format | json }},"extra":{% if extra_slide != blank and extra_slide.available %}{"id":{{ extra_slide.selected_or_first_available_variant.id }},"price":{{ extra_slide.selected_or_first_available_variant.price }}}{% else %}null{% endif %},"extra_bare":{% if bare_slide != blank and bare_slide.available %}{"id":{{ bare_slide.selected_or_first_available_variant.id }},"price":{{ bare_slide.selected_or_first_available_variant.price }}}{% else %}null{% endif %},"bare":[{%- if has_bare -%}{%- for v in bare.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%}],"variants":[{%- for v in product.variants -%}{"id":{{ v.id }},"o1":{{ v.option1 | json }},"o2":{{ v.option2 | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
 
   {%- assign card = 'flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent motion-safe:transition-colors' -%}
   {%- assign chip = 'flex cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
@@ -111,8 +132,16 @@
     <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-required-box data-p-slides-zone>
       <legend class="sr-only">{{ 'mh.pstudio.step_slides' | t }}</legend>
       <p class="{{ legend }}" aria-hidden="true">{{ 'mh.pstudio.step_slides' | t }}</p>
+      {%- if has_bare -%}
+        <div class="mb-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="{{ 'mh.pstudio.photos_label' | t | escape }}">
+          <label class="{{ card }}"><input type="radio" name="mh_photos" value="printed" class="sr-only" checked data-p-opt><span class="flex flex-col"><span class="font-semibold">{{ 'mh.pstudio.photos_printed' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.photos_printed_sub' | t }}</span></span></label>
+          <label class="{{ card }}"><input type="radio" name="mh_photos" value="none" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold">{{ 'mh.pstudio.photos_none' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.photos_none_sub' | t }}</span><span class="mt-1 text-xs font-semibold" data-p-saving></span></span></label>
+        </div>
+      {%- endif -%}
       <p class="mt-0 mb-2 text-sm font-semibold" data-p-included></p>
-      <p class="mt-0 mb-3 text-xs text-on-surface-secondary">{{ 'mh.pstudio.slides_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-p-count>0/6</span></p>
+      <p class="mt-0 mb-3 text-xs text-on-surface-secondary" data-p-bare-hint hidden>{{ 'mh.pstudio.bare_hint' | t }}</p>
+      <p class="mt-0 mb-3 text-xs text-on-surface-secondary" data-p-bare-video hidden>{{ 'mh.pstudio.bare_video_hint' | t }}</p>
+      <p class="mt-0 mb-3 text-xs text-on-surface-secondary" data-p-slides-hint>{{ 'mh.pstudio.slides_hint' | t }} <span class="font-semibold tabular-nums text-on-surface" data-p-count>0/6</span></p>
       <div class="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-6">
         {%- for i in (1..15) -%}
           {%- capture n -%}{% if i < 10 %}0{% endif %}{{ i }}{%- endcapture -%}
@@ -128,16 +157,18 @@
       </div>
       {%- if extra_slide != blank and extra_slide.available -%}
         {%- assign xs_price = extra_slide.selected_or_first_available_variant.price | money_without_trailing_zeros -%}
-        <div class="mt-4 flex flex-col gap-2 rounded-card border border-dashed border-accent bg-surface p-3">
+        <div class="mt-4 flex flex-col gap-2 rounded-card border border-dashed border-accent bg-surface p-3" data-p-extra-box>
           <label for="mh-p-extra" class="text-sm font-semibold">{{ 'mh.pstudio.extra_label' | t }}</label>
           <select id="mh-p-extra" name="properties[Extra Slides]" class="w-full" data-p-extra>
             <option value="">{{ 'mh.pstudio.extra_none' | t }}</option>
             {%- for x in (1..3) -%}
               {%- assign xs_total = extra_slide.selected_or_first_available_variant.price | times: x | money_without_trailing_zeros -%}
-              <option value="{{ x }}">{{ 'mh.pstudio.extra_n' | t: count: x, price: xs_total }}</option>
+              {%- assign xb_total = bare_slide.selected_or_first_available_variant.price | times: x | money_without_trailing_zeros -%}
+              <option value="{{ x }}" data-p-swap data-printed="{{ 'mh.pstudio.extra_n' | t: count: x, price: xs_total | escape }}" data-none="{{ 'mh.pstudio.extra_n_bare' | t: count: x, price: xb_total | escape }}">{{ 'mh.pstudio.extra_n' | t: count: x, price: xs_total }}</option>
             {%- endfor -%}
           </select>
-          <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.pstudio.extra_hint' | t: price: xs_price }}</p>
+          {%- assign xb_price = bare_slide.selected_or_first_available_variant.price | money_without_trailing_zeros -%}
+          <p class="m-0 text-xs text-on-surface-secondary" data-p-swap data-printed="{{ 'mh.pstudio.extra_hint' | t: price: xs_price | escape }}" data-none="{{ 'mh.pstudio.extra_hint_bare' | t: price: xb_price | escape }}">{{ 'mh.pstudio.extra_hint' | t: price: xs_price }}</p>
           <p class="m-0 text-sm text-sale" role="alert" hidden data-p-extra-error>{{ 'mh.pstudio.extra_error' | t }}</p>
         </div>
       {%- endif -%}
@@ -210,7 +241,7 @@
 </div>
 {% endblock %}
 
-<script type="application/json" data-p-strings>{"included":{{ 'mh.pstudio.included' | t: edition: '__E__', count: '__C__' | json }},"cart_add":{{ routes.cart_add_url | append: '.js' | json }},"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ product.url | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
+<script type="application/json" data-p-strings>{"included":{{ 'mh.pstudio.included' | t: edition: '__E__', count: '__C__' | json }},"cart_add":{{ routes.cart_add_url | append: '.js' | json }},"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ main_url | json }},"included_bare":{{ 'mh.pstudio.included_bare' | t: edition: '__E__', count: '__C__' | json }},"no_photos":{{ 'mh.pstudio.no_photos_title' | t | json }},"photos_prop":{{ 'mh.pstudio.no_photos_prop' | t | json }},"saving":{{ 'mh.pstudio.saving' | t: price: '__P__' | json }},"slide_empty":{{ 'mh.pstudio.slide_empty' | t | json }},"slide_bare":{{ 'mh.pstudio.slide_bare' | t | json }},"bare_diwa":{{ 'mh.pstudio.includes_bare_diwa' | t | json }},"bare_tala":{{ 'mh.pstudio.includes_bare_tala' | t | json }},"bare_hiraya":{{ 'mh.pstudio.includes_bare_hiraya' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
 <style>
   [data-pstudio] .mh-pstage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); perspective: 1600px; }
   [data-pstudio] .mh-pstage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 52%, rgba(201,150,59,.22), transparent 70%); pointer-events: none; }
@@ -219,6 +250,7 @@
   [data-pstudio] .mh-inside { background: #F5EFE6; box-shadow: inset 6px 0 12px rgba(0,0,0,.12); }
   [data-pstudio] .mh-slide { background: repeating-linear-gradient(135deg, #efe7da 0 8px, #f4ede2 8px 16px); border: 1px solid #e3d8c6; }
   [data-pstudio] .mh-ar { display: none; }
+  [data-pstudio][data-photos="none"] [data-inc-photos] { display: none; }
   [data-pstudio][data-edition="1"] .mh-ar { display: inline-block; }
   [data-pstudio] .mh-cover { --c1: #3A2A22; --c2: #2C1E16; --ink: #D9B25E; background: linear-gradient(135deg, var(--c1), var(--c2)); color: var(--ink); transform-origin: left center; backface-visibility: hidden; transition: transform .8s cubic-bezier(.2,.7,.2,1), background .4s ease; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), inset -1px 0 0 rgba(255,255,255,.08); }
   [data-pstudio][data-open="1"] .mh-cover { transform: rotateY(-160deg); }
@@ -249,13 +281,16 @@
     let active = 0;
 
     const SLIDES = { diwa: 6, tala: 9, hiraya: 12 };
-    const extraCount = () => (data.extra ? Number(($('[data-p-extra]') || {}).value) || 0 : 0);
+    // No-photo booklets have their own prices, and their extra slides come empty too.
+    const isBare = () => data.bare.length > 0 && checked('mh_photos') === 'none';
+    const extraItem = () => (isBare() ? data.extra_bare : data.extra);
+    const extraCount = () => (extraItem() ? Number(($('[data-p-extra]') || {}).value) || 0 : 0);
 
     // Photos in slots that are not open (for example after switching to a smaller edition) are not sent, so they are not counted.
     const filled = () => Object.keys(urls).map(Number).filter((i) => !form.querySelector('[data-p-file="' + i + '"]').disabled).sort((a, b) => a - b);
     const showMain = () => {
       const list = filled();
-      if (!urls[active]) active = list[0] || 0;
+      if (!list.includes(active)) active = list[0] || 0;
       const img = $('[data-p-main-img]');
       img.classList.toggle('hidden', !active); $('[data-p-main-empty]').classList.toggle('hidden', !!active);
       if (active) img.src = urls[active];
@@ -270,30 +305,50 @@
       const included = SLIDES[key];
       const extra = extraCount();
       const max = included + extra;
-      $('[data-p-included]').textContent = str.included.replace('__E__', edName).replace('__C__', included);
+      const bare = isBare();
+      // A Hiraya booklet keeps its video photo, so its first slot stays open. It can also be sent later.
+      const videoOnly = bare && ed === 1;
+      form.dataset.photos = bare ? 'none' : 'printed';
+      $('[data-p-bare-hint]').hidden = !bare;
+      $('[data-p-bare-video]').hidden = !videoOnly;
+      $('[data-p-slides-hint]').hidden = bare;
+      form.querySelectorAll('[data-p-swap]').forEach((el) => { el.textContent = bare ? el.dataset.none : el.dataset.printed; });
+      const extraBox = $('[data-p-extra-box]'); if (extraBox) extraBox.hidden = !extraItem();
+      $('[data-p-main-empty]').textContent = bare ? str.slide_bare : str.slide_empty;
+      $('[data-p-included]').textContent = (bare ? str.included_bare : str.included).replace('__E__', edName).replace('__C__', included);
       Object.assign(form.dataset, { cover: checked('mh_cover'), edition: String(ed), scene: key });
       const sceneTag = $('[data-scene-tag]'); if (sceneTag) sceneTag.textContent = str['scene_' + key] || str.scene_diwa;
       // Only the chosen number of slide slots is open.
       form.querySelectorAll('[data-p-wrap]').forEach((w) => {
-        const on = Number(w.dataset.pWrap) <= max;
+        const n = Number(w.dataset.pWrap);
+        const on = bare ? videoOnly && n === 1 : n <= max;
         w.hidden = !on;
-        w.querySelectorAll('input').forEach((i) => (i.disabled = !on));
+        w.querySelectorAll('input').forEach((i) => { i.disabled = !on; i.toggleAttribute('data-required', !bare); });
       });
+      const first = $('[data-p-file="1"]');
+      first.dataset.slideName = first.dataset.slideName || first.name;
+      first.name = videoOnly ? 'properties[Video Photo]' : first.dataset.slideName;
       // Live order title: Edition: Pahina Memory Booklet: N Slides: Cover.
       const slideName = max + ' Slides';
-      const title = [edName, str.product, slideName, label('mh_cover')].filter(Boolean).join(': ');
+      const title = [edName, str.product, slideName, bare ? str.no_photos : '', label('mh_cover')].filter(Boolean).join(': ');
       $('[data-p-order-title]').textContent = title;
       $('[data-p-prop="title"]').value = title;
-      $('[data-p-prop="edit"]').value = str.url + '?' + new URLSearchParams({ edition: key, cover: checked('mh_cover') || '' }).toString();
+      $('[data-p-prop="edit"]').value = str.url + '?' + new URLSearchParams({ edition: key, cover: checked('mh_cover') || '', ...(bare ? { photos: 'none' } : {}) }).toString();
       $('[data-p-out-title]').textContent = $('#mh-p-title').value.trim() || str.title;
       const vid = $('[data-p-video]');
-      vid.classList.toggle('hidden', ed !== 1); vid.classList.toggle('flex', ed === 1); $('#mh-p-video').disabled = ed !== 1;
-      $('[data-p-includes]').textContent = str['inc_' + key] || str.inc_diwa;
-      const own = data.variants.filter((x) => String(x.o1).toLowerCase().includes(key));
-      const v = own.find((x) => !x.o2 || parseInt(x.o2, 10) === included) || own[0] || data.variants[0];
+      vid.classList.toggle('hidden', ed !== 1); vid.classList.toggle('flex', ed === 1); $('#mh-p-video').disabled = ed !== 1; $('#mh-p-video').toggleAttribute('data-required', !bare);
+      $('[data-p-includes]').textContent = str[(bare ? 'bare_' : 'inc_') + key] || str.inc_diwa;
+      const pick = (list) => {
+        const own = list.filter((x) => String(x.o1).toLowerCase().includes(key));
+        return own.find((x) => !x.o2 || parseInt(x.o2, 10) === included) || own[0] || list[0];
+      };
+      const withPhotos = pick(data.variants);
+      const v = bare ? pick(data.bare) : withPhotos;
+      const saving = $('[data-p-saving]');
+      if (saving) { const less = withPhotos.price - pick(data.bare).price; saving.textContent = less > 0 ? str.saving.replace('__P__', money(less)) : ''; }
       if (v) {
         $('[data-p-variant]').value = v.id;
-        const total = v.price + (data.extra ? data.extra.price * extra : 0);
+        const total = v.price + (extra ? extraItem().price * extra : 0);
         $('[data-p-price]').textContent = money(total);
         ['[data-p-bar-price]', '[data-p-btn-price]', '[data-tray-price]'].forEach((s) => { const el = $(s) || document.querySelector(s); if (el) el.textContent = money(total); });
         const c = $('[data-p-compare]');
@@ -304,8 +359,9 @@
       const count = filled().length;
       $('[data-p-count]').textContent = count + '/' + max;
       $('[data-p-prop="cover"]').value = label('mh_cover');
-      $('[data-p-prop="count"]').value = String(count);
-      $('[data-p-summary]').textContent = [label('mh_edition'), max + ' Slides', label('mh_cover'), count + '/' + max].filter(Boolean).join(' · ');
+      $('[data-p-prop="count"]').value = bare ? '' : String(count);
+      $('[data-p-prop="photos"]').value = bare ? str.photos_prop : '';
+      $('[data-p-summary]').textContent = [label('mh_edition'), max + ' Slides', label('mh_cover'), bare ? str.no_photos : count + '/' + max].filter(Boolean).join(' · ');
       form.dispatchEvent(new Event('mh:gate'));
     };
 
@@ -325,9 +381,9 @@
           $('[data-p-slides-error]').classList.add('hidden');
           setOpen(true);
         } else { delete urls[i]; }
-        showMain();
       }
       update();
+      showMain();
     });
     form.addEventListener('input', (e) => { if (e.target.matches('[data-p-live]')) update(); });
 
@@ -344,7 +400,7 @@
     let extraAdded = false;
     window.addEventListener('pageshow', () => { extraAdded = false; });
     form.addEventListener('submit', (e) => {
-      if (!filled().length) {
+      if (!isBare() && !filled().length) {
         e.preventDefault();
         $('[data-p-slides-error]').classList.remove('hidden');
         $('[data-p-slides-zone]').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -362,7 +418,7 @@
       fetch(str.cart_add, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ items: [{ id: data.extra.id, quantity: extra, properties: { 'For booklet': $('[data-p-prop="title"]').value } }] }),
+        body: JSON.stringify({ items: [{ id: extraItem().id, quantity: extra, properties: { 'For booklet': $('[data-p-prop="title"]').value } }] }),
       }).then((r) => {
         if (!r.ok) throw new Error('cart');
         extraAdded = true;
@@ -379,6 +435,7 @@
     const ep = (params.get('edition') || '').toLowerCase();
     if (ep) pickP('mh_edition', ['diwa', 'tala', 'hiraya'].includes(ep) ? ep : 'diwa');
     pickP('mh_cover', (params.get('cover') || '').toLowerCase());
+    if (params.get('photos') === 'none') pickP('mh_photos', 'none');
     update(); showMain();
   })();
 </script>

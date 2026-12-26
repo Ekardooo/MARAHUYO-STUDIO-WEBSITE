@@ -6,6 +6,8 @@
   @param {string} edition - 'diwa', 'tala' or 'hiraya' ('simula' maps to diwa)
   @param {string} [item_class] - Optional class for each list item
   @param {string} [item_attrs] - Optional extra attributes for each list item, e.g. data-inc="diwa"
+
+  Pahina's item 8 is its printed photos in every edition. It gets data-inc-photos, so the studio can hide it for no-photo booklets.
 {%- enddoc -%}
 {%- liquid
   assign k = keepsake | downcase | slice: 0, 3
@@ -19,5 +21,5 @@
 -%}
 {%- for i in (1..count) -%}
   {%- assign item_key = base | append: '_' | append: i -%}
-  <li{% if item_class != blank %} class="{{ item_class }}"{% endif %}{% if item_attrs != blank %} {{ item_attrs }}{% endif %}>{{ item_key | t }}</li>
+  <li{% if k == 'pah' and i == 8 %} data-inc-photos{% endif %}{% if item_class != blank %} class="{{ item_class }}"{% endif %}{% if item_attrs != blank %} {{ item_attrs }}{% endif %}>{{ item_key | t }}</li>
 {%- endfor -%}

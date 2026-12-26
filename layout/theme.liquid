@@ -529,7 +529,7 @@
             {%- liquid
               assign booklet_in_cart = false
               for item in cart.items
-                if item.product.handle == 'pahina-memory-booklet'
+                if item.product.handle == 'pahina-memory-booklet' or item.product.handle == 'pahina-booklet-no-photos'
                   assign booklet_in_cart = true
                 endif
               endfor

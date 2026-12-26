@@ -9,11 +9,12 @@ const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 // While Theme settings > free_shipping_all is on, every order ships free (data-free-shipping).
 const MHM_SHIPPING = 15000;
 const MHM_FREE_FROM = 125000;
-const MHM_MAIN = ['silahis-memory-lamp', 'gunita-photo-magnets', 'pahina-memory-booklet'];
+const MHM_MAIN = ['silahis-memory-lamp', 'gunita-photo-magnets', 'pahina-memory-booklet', 'pahina-booklet-no-photos'];
 const MHM_DETAILS = {
   'silahis-memory-lamp': ['Name / Title', 'Quote', 'Base Design', 'Stain Finish', 'Light Color', 'Notes'],
   'gunita-photo-magnets': ['Names', 'Dates', 'Videos', 'Notes'],
   'pahina-memory-booklet': ['Cover Title', 'Cover Colour', 'Message', 'Notes'],
+  'pahina-booklet-no-photos': ['Cover Title', 'Cover Colour', 'Message', 'Notes'],
 };
 const peso = (cents) => `₱${(cents / 100).toLocaleString('en-PH', { minimumFractionDigits: cents % 100 ? 2 : 0 })}`;
 const plain = (cents) => String(cents / 100);
