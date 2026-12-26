@@ -559,7 +559,7 @@
       const lightProp = $('[data-prop="light"]'); if (lightProp) lightProp.value = lightName;
       const set = data[collection] || data.hardwood;
       if (set && set.url) {
-        const q = new URLSearchParams({ view: 'customize', edition, collection, base, stain, light: checked('mh_light'), shape });
+        const q = new URLSearchParams({ view: 'customize', edition, collection, base, stain, light: checked('mh_light'), shape, layout, engrave: eng });
         $('[data-prop="edit"]').value = set.url + '?' + q.toString();
       }
 
@@ -711,6 +711,8 @@
     pick('mh_base', params.get('base'));
     pick('mh_stain', params.get('stain'));
     pick('mh_shape', params.get('shape'));
+    pick('mh_layout', params.get('layout'));
+    pick('mh_engrave', params.get('engrave'));
     const lightAlias = { 'soft-amber': 'sinag', amber: 'sinag', white: 'tanglaw', 'ice-blue': 'bahaghari', blue: 'bahaghari' };
     const lp = (params.get('light') || '').toLowerCase();
     pick('mh_light', lightAlias[lp] || lp);
