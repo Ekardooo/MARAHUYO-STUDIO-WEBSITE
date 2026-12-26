@@ -1,0 +1,7 @@
+/.venv/
+/bin/
+/work/
+/outputs/
+/node_modules/
+__pycache__/
+.pytest_cache/
