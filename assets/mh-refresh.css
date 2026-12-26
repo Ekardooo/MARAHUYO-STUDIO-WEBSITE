@@ -69,6 +69,14 @@
 .mh-logo-header { display: block; width: auto; height: 46px; }
 .mh-logo-footer { display: block; width: 13rem; height: auto; }
 
+/* Phones: Search, Cart and Account sit closer together so the logo keeps its size and place */
+@media (max-width: 47.99rem) {
+  [data-header-nav-group] :is(.mh-hdr-opt, #header-cart-trigger) { width: 2.5rem; min-width: 2.5rem; }
+}
+@media (max-width: 22.99rem) {
+  [data-header-nav-group] :is(.mh-hdr-opt, #header-cart-trigger) { width: 2.25rem; min-width: 2.25rem; }
+}
+
 /* The Menu drawer is cream, so its small links need dark text */
 #mobile-nav-drawer .text-on-night-secondary { color: #5C4A3E; }
 #mobile-nav-drawer a.text-on-night-secondary:hover { color: #2C1E16; }

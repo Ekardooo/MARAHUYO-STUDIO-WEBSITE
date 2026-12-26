@@ -86,7 +86,7 @@
             <shopify-account
               menu="{{ account_menu_handle }}"
               title="{{ 'general.account' | t | escape }}"
-              class="mh-hdr-opt max-md:!hidden inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
+              class="mh-hdr-opt inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
             >
               {% if customer %}
                 <div class="size-7 rounded-full bg-interactive" aria-hidden="true"></div>
@@ -129,7 +129,7 @@
               {{ 'cart.item_count' | t: count: cart.item_count }}
             </span>
           {% endpartial %}
-          {%- comment -%} Sheet 01B order on tablet and desktop: Search, Cart, then Account. Phones show only the Cart here; Account lives in the menu drawer. {%- endcomment -%}
+          {%- comment -%} Sheet 01B order on every screen size: Search, Cart, then Account. The menu drawer also links to the account. {%- endcomment -%}
           {{ header_account }}
         </div>
       </div>
