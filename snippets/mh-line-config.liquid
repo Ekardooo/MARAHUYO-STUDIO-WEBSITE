@@ -120,7 +120,7 @@
           {{ 'mh.cmp.cart_nudge_save' | t | replace: '%G%', gap }}
         {%- endif -%}
       </p>
-      <a href="{{ up_url | escape }}" class="text-xs font-bold text-[#24160F] underline underline-offset-2">{{ 'mh.cmp.cart_nudge_cta' | t }}</a>
+      <a href="{{ up_url | escape_once }}" class="text-xs font-bold text-[#24160F] underline underline-offset-2">{{ 'mh.cmp.cart_nudge_cta' | t }}</a>
     </div>
   {%- endif -%}
 {%- endif -%}
