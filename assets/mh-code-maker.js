@@ -9,6 +9,7 @@ const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 // While Theme settings > free_shipping_all is on, every order ships free (data-free-shipping).
 const MHM_SHIPPING = 15000;
 const MHM_FREE_FROM = 125000;
+// Main products come first in the list, and count for free shipping on a first order.
 const MHM_MAIN = ['silahis-memory-lamp', 'gunita-photo-magnets', 'pahina-memory-booklet', 'pahina-booklet-no-photos'];
 const MHM_DETAILS = {
   'silahis-memory-lamp': ['Name / Title', 'Quote', 'Base Design', 'Stain Finish', 'Light Color', 'Notes'],

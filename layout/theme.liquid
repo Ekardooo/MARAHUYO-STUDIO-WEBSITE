@@ -527,6 +527,9 @@
               {% endfor %}
             </div>
             {%- liquid
+              comment
+                Booklets with and without photos both get the extra slide offers.
+              endcomment
               assign booklet_in_cart = false
               for item in cart.items
                 if item.product.handle == 'pahina-memory-booklet' or item.product.handle == 'pahina-booklet-no-photos'
