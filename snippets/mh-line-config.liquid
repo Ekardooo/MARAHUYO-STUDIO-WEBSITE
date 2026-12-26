@@ -11,6 +11,7 @@
 {%- liquid
   assign config = item.properties['Configured Item']
   assign photo = item.properties['Reference Photo']
+  assign lamp_3d = item.properties['3D Preview']
   assign edit_url = item.properties['_Edit URL']
   if edit_url != blank
     assign edit_key = item.key | url_encode
@@ -21,6 +22,9 @@
   <div class="mt-1.5 flex items-start gap-2">
     {%- if photo != blank and photo contains '/' -%}
       <img src="{{ photo | escape }}" alt="{{ 'mh.cartcfg.photo_alt' | t | escape }}" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-md border border-border object-cover">
+    {%- endif -%}
+    {%- if lamp_3d != blank and lamp_3d contains '/' -%}
+      <img src="{{ lamp_3d | escape }}?width=160" alt="{{ 'mh.cartcfg.lamp_alt' | t | escape }}" width="72" height="80" loading="lazy" class="shrink-0 rounded-md border border-border object-cover" style="width:72px;height:80px">
     {%- endif -%}
     <div class="min-w-0">
       {%- assign edition_word = config | split: ':' | first | strip -%}
@@ -50,7 +54,7 @@
       {%- capture photo_strip -%}
         {%- for p in item.properties -%}
           {%- assign p_name = p.first | escape -%}
-          {%- unless p.first == 'Reference Photo' -%}
+          {%- unless p.first == 'Reference Photo' or p.first == '3D Preview' -%}
             {%- if p.last contains '/uploads/' -%}
               {%- assign photo_count = photo_count | plus: 1 -%}
               <img src="{{ p.last | escape }}?width=96&amp;height=96&amp;crop=center" alt="{{ 'mh.cartcfg.photo_alt_n' | t: name: p_name | escape }}" width="36" height="36" loading="lazy" class="size-9 shrink-0 rounded-md border border-border object-cover">

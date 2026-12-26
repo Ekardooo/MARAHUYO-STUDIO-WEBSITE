@@ -2208,11 +2208,23 @@
     "cartcfg": {
       "edit": "Edit Choices",
       "photo_alt": "Your uploaded reference photo",
+      "lamp_alt": "Your lamp in 3D",
       "photo_alt_n": "Your {{ name }}",
       "photos_added": {
         "one": "{{ count }} photo added",
         "other": "{{ count }} photos added"
       }
+    },
+    "three": {
+      "label": "Your lamp in 3D. Drag to turn it.",
+      "lamp": "Lamp",
+      "sizes": "Sizes",
+      "center": "Center",
+      "drawing": "Drawing your photo…",
+      "done": "Your photo is on the lamp. We finish the drawing by hand before engraving.",
+      "no_face": "Your photo is on the lamp, but we found no clear face. A closer, brighter photo works better.",
+      "failed": "We couldn't draw this photo here. You can still order, and we will draw it by hand.",
+      "unreadable": "This photo type can't be shown here. You can still order, and we will draw it by hand."
     },
     "edit": {
       "loading": "Bringing back your words and photos…",

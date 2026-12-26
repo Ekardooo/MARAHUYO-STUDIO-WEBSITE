@@ -111,7 +111,7 @@
       const photos = [];
       Object.entries(saved).forEach(([name, value]) => {
         field(name).forEach((el) => {
-          if (el.type === 'hidden' || value == null) return;
+          if (el.type === 'hidden' || value == null || el.hasAttribute('data-mh-auto')) return;
           if (el.type === 'file') { if (String(value).includes('/uploads/')) photos.push([name, String(value)]); return; }
           if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === String(value);
           else el.value = String(value);

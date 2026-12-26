@@ -1,0 +1,38 @@
+{%- comment -%}
+  Hidden test copy of the Silahis studio with the live 3D lamp (?view=customize-3d). Not linked anywhere in the shop. The studio itself, with its Theme Customizer image pickers
+  (edition backdrops, sample line art, stain swatches), is the Silahis Customizer block: blocks/marahuyo-silahis-customizer.liquid.
+{%- endcomment -%}
+{% block 'container', padding: 'pt-3 pb-12 lg:pt-4', class: 'w-full' %}
+  {% block 'marahuyo-silahis-customizer', id: 'silahis-studio-3d' %}{% endblock %}
+{% endblock %}
+
+{%- comment -%} About the studio, below the first view. {%- endcomment -%}
+{% block 'container', padding: 'pb-16', class: 'w-full' %}
+<div class="mx-auto grid w-full max-w-page gap-6 px-margin md:grid-cols-2 md:items-start">
+    <div class="flex flex-col gap-3">
+      {% block 'overline', class: 'text-accent' %}{{ 'mh.studio.eyebrow' | t }}{% endblock %}
+      {% block 'heading', tag: 'h1', variant: 'xl', class: 'text-4xl leading-tight text-balance md:text-5xl' %}{{ 'mh.studio.heading' | t }}{% endblock %}
+      {% block 'text', class: 'leading-relaxed text-on-surface-secondary' %}{{ 'mh.studio.sub' | t }}{% endblock %}
+    </div>
+    <ul role="list" class="m-0 flex flex-col gap-3 p-0 text-sm">
+      <li class="flex gap-2"><span class="text-accent" aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.studio.check_1' | t }}{% endblock %}</li>
+      <li class="flex gap-2"><span class="text-accent" aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.studio.check_2' | t }}{% endblock %}</li>
+      <li class="flex gap-2"><span class="text-accent" aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.studio.check_3' | t }}{% endblock %}</li>
+      <li class="flex gap-2"><span class="text-accent" aria-hidden="true">✓</span>{% block 'text', tag: 'span', variant: 'sm' %}{{ 'mh.studio.check_4' | t }}{% endblock %}</li>
+    </ul>
+</div>
+{% endblock %}
+
+{%- comment -%} Switch keepsake: a gold tab on the screen's edge opens a side panel with all three hero keepsakes, so a shopper can move to another studio at any point. {%- endcomment -%}
+{%- capture switch_tab_attrs -%}aria-label="{{ 'mh.switch.heading' | t | escape }}" aria-haspopup="dialog"{%- endcapture -%}
+{% block 'button', commandfor: 'mh-switch-drawer', command: 'show-modal', variant: 'button-primary', class: 'fixed end-0 top-[38%] z-30 inline-flex items-center gap-1.5 rounded-button !rounded-e-none px-2 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-[0_8px_20px_-8px_rgba(35,24,18,0.6)] [writing-mode:vertical-rl] md:top-1/2 md:px-2.5 md:py-4 md:text-xs', attributes: switch_tab_attrs %}{{ 'mh.switch.tab' | t }}{% endblock %}
+{%- capture switch_close_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
+{%- capture switch_close -%}
+  {% block 'button', commandfor: 'mh-switch-drawer', command: 'close', variant: 'button-ghost', class: 'size-touch-target rounded hover:bg-transparent hover:opacity-70', autofocus: true, attributes: switch_close_attrs %}<span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">{{- 'icon-x.svg' | inline_asset_content -}}</span>{% endblock %}
+{%- endcapture -%}
+{%- capture switch_content -%}
+  <p class="m-0 mb-4 text-sm text-on-surface-secondary">{{ 'mh.switch.body' | t }}</p>
+  {% render 'mh-keepsake-switcher', current: 'silahis' %}
+{%- endcapture -%}
+{%- assign switch_title = 'mh.switch.heading' | t -%}
+{% render 'drawer', id: 'mh-switch-drawer', position: 'right', title: switch_title, content: switch_content, close_button: switch_close, close_on_navigate: true, class: 'bg-surface' %}
