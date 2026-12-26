@@ -2042,7 +2042,7 @@
       "saving": "{{ price }} less",
       "no_photos_title": "No Photos",
       "no_photos_prop": "None. Slides come empty for your own photos.",
-      "bare_hint": "Each slide fits a 10 x 14.8 cm photo. That is a 4R print, trimmed a little.",
+      "bare_hint": "Each slide fits a 10 x 14.8 cm photo, which is a 4R print trimmed a little.",
       "bare_video_hint": "Your Hiraya booklet still comes with its 1 video photo. Add the photo and the video link here, or message them to us after you order.",
       "slide_bare": "Your own photo goes here",
       "includes_bare_diwa": "Diwa Edition · 3D-printed booklet cover, 6 empty photo slots, basic packaging and full inclusions. No printed photos.",

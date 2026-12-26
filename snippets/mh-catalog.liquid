@@ -159,7 +159,7 @@
     {%- for item in items -%}
       {%- if skip_slides and item.handle contains 'pahina-photo-slide' -%}{%- continue -%}{%- endif -%}
       {%- if exclude != blank and exclude contains item.handle -%}{%- continue -%}{%- endif -%}
-      {%- comment -%} Sold inside the Pahina studio only (templates/product.pahina.liquid). {%- endcomment -%}
+      {%- comment -%} The no-photo booklet is sold inside the Pahina studio only (templates/product.pahina.liquid). {%- endcomment -%}
       {%- if item.handle == 'pahina-booklet-no-photos' -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
       {%- if item.object_type == 'product' or item.variants -%}
