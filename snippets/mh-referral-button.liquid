@@ -10,6 +10,7 @@
     assign ref_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
     assign ref_view = ref_base | append: '?view=referral'
     assign ref_url = pages['referral'].url | default: ref_view
+    assign ref_top = settings.referral_lamp | at_least: settings.referral_pahina | at_least: settings.referral_gunita | at_least: settings.referral_set_sg | at_least: settings.referral_set_gp | at_least: settings.referral_set_sp | at_least: settings.referral_set_all
   -%}
   {{ 'mh-referral.css' | asset_url | stylesheet_tag }}
   <a class="mh-ref-bar" href="{{ ref_url }}">
@@ -18,7 +19,7 @@
     </span>
     <span class="mh-ref-bar__text">
       <span class="mh-ref-bar__title">{{ 'referral.bar_title' | t }}</span>
-      <span class="mh-ref-bar__sub">{{ 'referral.bar_sub' | t: amount: settings.referral_lamp }}</span>
+      <span class="mh-ref-bar__sub">{{ 'referral.bar_sub' | t: amount: ref_top }}</span>
     </span>
     <span class="mh-ref-bar__go">{{ 'referral.bar_cta' | t }} <span aria-hidden="true">→</span></span>
   </a>

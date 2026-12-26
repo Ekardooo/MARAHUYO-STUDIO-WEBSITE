@@ -253,18 +253,69 @@
         "max": 200,
         "step": 10,
         "unit": "₱",
-        "default": 50
+        "default": 40
       },
       {
         "type": "range",
         "id": "referral_pahina",
         "label": "Commission for each Pahina booklet",
-        "info": "Leave at 0 to pay for lamps only.",
+        "info": "Leave any amount below at 0 to pay nothing for that keepsake.",
         "min": 0,
         "max": 200,
         "step": 10,
         "unit": "₱",
-        "default": 0
+        "default": 50
+      },
+      {
+        "type": "range",
+        "id": "referral_gunita",
+        "label": "Commission for each Gunita Diwa",
+        "info": "Gunita Tala and Hiraya pay nothing on their own.",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "referral_set_sg",
+        "label": "Commission for a Silahis and Gunita set",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 60
+      },
+      {
+        "type": "range",
+        "id": "referral_set_gp",
+        "label": "Commission for a Gunita and Pahina set",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 70
+      },
+      {
+        "type": "range",
+        "id": "referral_set_sp",
+        "label": "Commission for a Silahis and Pahina set",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 90
+      },
+      {
+        "type": "range",
+        "id": "referral_set_all",
+        "label": "Commission for a set of all three",
+        "min": 0,
+        "max": 200,
+        "step": 10,
+        "unit": "₱",
+        "default": 100
       },
       {
         "type": "range",
