@@ -1,0 +1,8 @@
+{%- comment -%}
+  Writes "yes" only for the shop owner's own customer account (Shopify admin > Customers; the number is in the page's address).
+  Not a customer tag on purpose: a visitor can put any tag on their own account through a sign-up form.
+
+    {%- capture is_owner -%}{% render 'mh-is-owner' %}{%- endcapture -%}
+    {%- if is_owner == 'yes' -%} the tool {%- else -%}{% render 'mh-owner-gate', view: 'code-maker' %}{%- endif -%}
+{%- endcomment -%}
+{%- if customer.id == 9876135379005 -%}yes{%- endif -%}

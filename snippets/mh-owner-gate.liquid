@@ -1,0 +1,16 @@
+{%- comment -%}
+  Shown instead of an owner's tool when the visitor is not the owner (see snippets/mh-is-owner.liquid).
+  Shopify decides this before sending the page, so nobody else receives the tool.
+{%- endcomment -%}
+{%- capture back -%}{{ routes.all_products_collection_url }}?view={{ view }}{%- endcapture -%}
+{% render 'mh-pages-assets' %}
+<div style="padding:72px 20px 96px;background:#F5EFE6;color:#2C1E16;text-align:center">
+  <h1 class="mhx-h">Para lang ito sa may-ari ng shop</h1>
+  {%- if customer -%}
+    <p class="mhx-t" style="margin-inline:auto">Hindi pang-may-ari ang account na naka-sign in ngayon.</p>
+    <a class="mhx-btn" style="margin-top:20px" href="{{ routes.account_logout_url }}">Mag-sign out</a>
+  {%- else -%}
+    <p class="mhx-t" style="margin-inline:auto">Mag-sign in gamit ang email mo sa shop. Padadalhan ka ng Shopify ng code.</p>
+    <a class="mhx-btn" style="margin-top:20px" href="{{ routes.account_login_url }}?return_url={{ back | url_encode }}">Mag-sign in</a>
+  {%- endif -%}
+</div>

@@ -6,6 +6,7 @@
 // Letters only: Shopify puts dashes around numbers in an entry's handle, and then the exact lookup would miss it. No O, I or L.
 const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
 // The shop's shipping rule: first order with a main product is free, and so is ₱1,250 or more. Same as Shopify's settings.
+// While Theme settings > free_shipping_all is on, every order ships free (data-free-shipping).
 const MHM_SHIPPING = 15000;
 const MHM_FREE_FROM = 125000;
 const MHM_MAIN = ['silahis-memory-lamp', 'gunita-photo-magnets', 'pahina-memory-booklet'];
@@ -88,7 +89,7 @@ class MhCodeMaker extends HTMLElement {
     const badPrice = Number.isNaN(typed) || typed < 0 || typed > shop;
     const items = typed && !badPrice ? typed : shop;
     const first = this.$('[name="first"]:checked').value === 'yes' && lines.some((line) => MHM_MAIN.includes(line.h));
-    const shipping = first || items >= MHM_FREE_FROM ? 0 : MHM_SHIPPING;
+    const shipping = 'freeShipping' in this.dataset || first || items >= MHM_FREE_FROM ? 0 : MHM_SHIPPING;
     return { lines, shop, less: shop - items, shipping, total: items + shipping, badPrice };
   }
 
