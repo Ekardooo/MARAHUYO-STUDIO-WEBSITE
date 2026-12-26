@@ -169,7 +169,7 @@
                 </div>
                 {% render 'cart-discount-list', cart: cart, class: 'mt-4' %}
                 <ul class="my-6 flex flex-col gap-2 border-y border-border py-4 text-sm">
-                  <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'mh.box.tag_shipping' | t }}{% endblock %}</li>
+                  <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{%- assign ship_line = 'mh.box.tag_shipping' | t -%}{% render 'mh-free-ship-words', html: ship_line %}{% endblock %}</li>
                   <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'mh.box.tag_made' | t }}{% endblock %}</li>
                 </ul>
                 <span id="checkout-description" class="sr-only">{{ 'cart.checkout_description' | t }}</span>
