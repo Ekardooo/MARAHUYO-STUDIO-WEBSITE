@@ -559,7 +559,7 @@
       const lightProp = $('[data-prop="light"]'); if (lightProp) lightProp.value = lightName;
       const set = data[collection] || data.hardwood;
       if (set && set.url) {
-        const q = new URLSearchParams({ view: 'customize', edition, collection, base, stain, light: checked('mh_light'), shape, layout, engrave: eng });
+        const q = new URLSearchParams({ view: {% if template.suffix == 'customize-3d' %}'customize-3d'{% else %}'customize'{% endif %}, edition, collection, base, stain, light: checked('mh_light'), shape, layout, engrave: eng });
         $('[data-prop="edit"]').value = set.url + '?' + q.toString();
       }
 
@@ -835,7 +835,7 @@
     fit(); note();
   })();
 </script>
-
+{%- if template.suffix == 'customize-3d' -%}{% render 'mh-silahis-3d' %}{%- endif -%}
 {% schema %}
 {
   "name": "Silahis Customizer",
