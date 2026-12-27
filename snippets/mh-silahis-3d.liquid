@@ -1,11 +1,25 @@
 {%- doc -%}
-  Live 3D lamp for the Silahis customizer. Rendered by blocks/marahuyo-silahis-customizer.liquid only on ?view=customize-3d.
-  The customizer's form is unchanged and still fills the cart. The 3D view reads its choices and adds one picture,
-  "3D Preview", to the order. If a phone can't show 3D, the usual 2D preview stays.
+  The 2D | 3D switch and the live 3D lamp for the Silahis customizer. Rendered by blocks/marahuyo-silahis-customizer.liquid.
+  The studio opens in 2D. The 3D lamp (assets/mh-silahis-3d.js) is only downloaded when a shopper asks for it.
+  The customizer's form is unchanged and still fills the cart. While 3D is on, one picture, "3D Preview", goes with the order.
+  If a phone can't show 3D, the switch says so and the usual 2D preview stays.
   assets/mh-silahis-3d.js is built from readable source kept in the project files (customizer-3d/shop).
-  The photo is turned into lines on the shopper's own device with MediaPipe, loaded only after a photo is chosen.
+  The photo is turned into lines on the shopper's own device with MediaPipe, loaded only after 3D is chosen.
+
+  @param {boolean} [start_3d] - Open in 3D. Shoppers also start in 3D when the address says preview=3d.
 {%- enddoc -%}
 <style>
+  .mh-view { position: absolute; inset-inline-start: 10px; bottom: 48px; z-index: 6; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(35,24,18,.78); border: 1px solid rgba(201,150,59,.6); }
+  .mh-view[hidden] { display: none; }
+  .mh-view__btn { position: relative; min-width: 40px; min-height: 32px; padding: 4px 10px; border-radius: 999px; color: #F5EFE6; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .mh-view__btn::after { content: ''; position: absolute; inset: -6px 0; }
+  .mh-view__btn[aria-pressed="true"] { background: #C9963B; color: #2C1E16; font-weight: 700; }
+  .mh-view__btn:focus-visible { outline: 2px solid #F5EFE6; outline-offset: 2px; }
+  .mh-view__btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+  .mh-view__say { position: absolute; inset-inline: 12px; top: 60px; z-index: 6; margin: 0 auto; width: fit-content; max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 12px; background: rgba(31,21,15,.9); color: #F5EFE6; font-size: 13px; text-align: center; pointer-events: none; }
+  .mh-view__say:empty { display: none; }
+  @media (max-width: 1023px) { [data-ck-pinned] .mh-view, [data-ck-typing] .mh-view { display: none; } }
+  form:not([data-3d]) .mh-3d { visibility: hidden; pointer-events: none; }
   .mh-3d { position: absolute; inset: 0; z-index: 3; }
   .mh-3d canvas { display: block; width: 100%; height: 100%; border-radius: inherit; cursor: grab; }
   .mh-3d canvas:active { cursor: grabbing; }
@@ -24,11 +38,72 @@
 <script type="application/json" data-mh-3d-config>{"module":{{ 'mh-silahis-3d.js' | asset_url | json }},"fonts":{"MH Serif":{{ 'mh-3d-serif.woff2' | asset_url | json }},"MH Serif Italic":{{ 'mh-3d-serif-italic.woff2' | asset_url | json }},"MH Baybayin":{{ 'mh-3d-baybayin.woff2' | asset_url | json }}},"vision":{"bundle":"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/vision_bundle.mjs","wasm":"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0/wasm","person":"https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite","face":"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"},"text":{"label":{{ 'mh.three.label' | t | json }},"lamp":{{ 'mh.three.lamp' | t | json }},"sizes":{{ 'mh.three.sizes' | t | json }},"center":{{ 'mh.three.center' | t | json }},"drawing":{{ 'mh.three.drawing' | t | json }},"done":{{ 'mh.three.done' | t | json }},"no_face":{{ 'mh.three.no_face' | t | json }},"failed":{{ 'mh.three.failed' | t | json }},"unreadable":{{ 'mh.three.unreadable' | t | json }}}}</script>
 <script type="module">
   const cfg = JSON.parse(document.querySelector('[data-mh-3d-config]').textContent);
+  const say3d = {{ 'mh.three.loading' | t | json }}, sayNo = {{ 'mh.three.unavailable' | t | json }};
   const form = document.getElementById('mh-studio');
-  if (form) {
-    try {
-      const { mount } = await import(cfg.module);
-      window.mhLamp3d = await mount(form, cfg);
-    } catch (e) { console.warn('3D lamp not shown, the 2D preview stays.', e); }
+  const bar = form?.querySelector('[data-view-switch]');
+  // Very old browsers can't draw it at all: they never see the switch.
+  if (bar && window.WebGL2RenderingContext) {
+    const btn = (v) => bar.querySelector(`[data-view="${v}"]`);
+    const note = document.createElement('p');
+    note.className = 'mh-view__say';
+    note.setAttribute('role', 'status');
+    bar.before(note);
+    let lamp = null, busy = false, want = '2d', timer;
+    const say = (text, brief) => {
+      clearTimeout(timer);
+      note.textContent = text;
+      if (brief) timer = setTimeout(() => { note.textContent = ''; }, 5000);
+    };
+    const picture = () => form.querySelector('input[name="properties[3D Preview]"]');
+    // Puts the chosen view on the page, in the order (picture or no picture) and in the cart's "Edit Choices" address.
+    const show = (view) => {
+      form.dataset.view = view;
+      form.toggleAttribute('data-3d', view === '3d');
+      btn('2d').setAttribute('aria-pressed', String(view === '2d'));
+      btn('3d').setAttribute('aria-pressed', String(view === '3d'));
+      const pic = picture();
+      if (pic) pic.disabled = view !== '3d';
+      const edit = form.querySelector('[data-prop="edit"]');
+      if (edit?.value) {
+        const [path, query] = edit.value.split('?');
+        const q = new URLSearchParams(query);
+        if (view === '3d') q.set('preview', '3d'); else q.delete('preview');
+        edit.value = path + '?' + q;
+      }
+    };
+    const open = async () => {
+      want = '3d';
+      if (busy) return;
+      if (lamp) { show('3d'); return; }
+      busy = true;
+      btn('3d').setAttribute('aria-busy', 'true');
+      say(say3d);
+      try {
+        const { mount } = await import(cfg.module);
+        lamp = await mount(form, cfg);
+      } catch (e) { console.warn('3D lamp not shown, the 2D preview stays.', e); }
+      busy = false;
+      btn('3d').removeAttribute('aria-busy');
+      if (lamp) {
+        window.mhLamp3d = lamp;
+        say('');
+        show(want);
+      } else {
+        form.querySelector('.mh-3d')?.remove();
+        picture()?.remove();
+        want = '2d';
+        show('2d');
+        say(sayNo, true);
+      }
+    };
+    btn('3d').addEventListener('click', open);
+    btn('2d').addEventListener('click', () => { want = '2d'; show('2d'); });
+    // A phone short on memory can drop the 3D drawing, and the lamp then takes itself off the page: go back to 2D and say so.
+    new MutationObserver(() => {
+      if (lamp && !form.querySelector('.mh-3d')) { lamp = null; want = '2d'; show('2d'); say(sayNo, true); }
+    }).observe(form.querySelector('[data-stage]'), { childList: true });
+    bar.hidden = false;
+    show('2d');
+    if ({{ start_3d | default: false | json }} || new URLSearchParams(location.search).get('preview') === '3d') open();
   }
 </script>
