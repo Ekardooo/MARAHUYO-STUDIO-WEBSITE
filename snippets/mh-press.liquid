@@ -1,0 +1,12 @@
+{% doc %}
+  Loads the button animations (assets/mh-press.js) on the page. Switched on or off, and made faster or slower,
+  in Theme settings > Button animations. To choose an animation for one button by hand, give it data-press="<kind>";
+  the kinds are listed at the top of assets/mh-press.js.
+
+  @example
+  {% render 'mh-press' %}
+{% enddoc %}
+
+{%- if settings.press_enabled -%}
+  <script src="{{ 'mh-press.js' | asset_url }}" data-speed="{{ settings.press_speed | default: '1' }}" defer></script>
+{%- endif -%}

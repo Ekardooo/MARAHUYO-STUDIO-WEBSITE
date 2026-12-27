@@ -238,10 +238,11 @@
 {%- comment -%} Brand promises: one slim row pinned to the bottom of the screen on every device. Words only, in the heading font with a thin gold frame and a slow glint (see .mh-trust in assets/mh-refresh.css). {%- endcomment -%}
 {% block 'container', padding: '', class: 'scheme-night' %}
   <div class="mh-trust">
-    <ul role="list" class="mx-auto m-0 grid w-full max-w-page list-none grid-cols-3 items-center p-0 px-1.5 sm:px-margin">
+    <ul role="list" class="mx-auto m-0 grid w-full max-w-page list-none grid-cols-4 items-center p-0 px-1.5 sm:px-margin">
       <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.ship_title' | t -}}{% endblock %}</li>
       <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.made_title' | t -}}{% endblock %}</li>
       <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.custom_title' | t -}}{% endblock %}</li>
+      <li>{% block 'text', tag: 'h3', variant: 'sm', class: 'mh-promise' %}{{- 'home.trust.exclusive_title' | t -}}{% endblock %}</li>
     </ul>
   </div>
 {% endblock %}
@@ -410,7 +411,8 @@
           (() => {
             const box = document.getElementById('mh-review-open');
             if (box.querySelector('[role="status"], [role="alert"]')) box.open = true;
-            document.querySelectorAll('a[href="#mh-review-form"]').forEach((a) => a.addEventListener('click', () => { box.open = true; }));
+            // Listens on the page, because the moving wall copies its cards after this line has run.
+            document.addEventListener('click', (e) => { if (e.target.closest('a[href="#mh-review-form"]')) box.open = true; }, true);
           })();
         </script>
       </div>

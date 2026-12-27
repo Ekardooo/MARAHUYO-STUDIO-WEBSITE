@@ -789,9 +789,10 @@
       "cta_order": "Personalize My Order"
     },
     "trust": {
-      "ship_title": "First order with a Silahis, Gunita or Pahina ships free",
+      "ship_title": "Free Shipping Deals",
       "made_title": "Personalized Keepsakes",
       "custom_title": "Made to Order",
+      "exclusive_title": "Exclusive Experience",
       "premium_title": "Premium Experience",
       "quality_title": "Quality Products"
     },
