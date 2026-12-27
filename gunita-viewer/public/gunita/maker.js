@@ -1,5 +1,5 @@
 // The Gunita tab of the admin website: mountMaker(element, { api, headers, prefill })
-import { icon, fx } from './icons.js';
+import { icon, fx, img } from './icons.js';
 import { compile, makeScanner, shrink, preload } from './scanner.js';
 import { squareTo } from './warp.js';
 
@@ -37,7 +37,7 @@ export function mountMaker(root, { api = '/api/admin/gunita', headers = {}, pref
     const fill = guard(async s => {
       info ||= await call(''); const { batches } = await call('/batches?q=' + encodeURIComponent(s)); if (me !== view || gone || find.value !== s) return;
       $('[data-warn]').innerHTML = info.storage ? '' : '<p class="say">Video storage is not switched on yet. You can write the pages now and add photos and videos once it is on.</p>';
-      $('.rows').innerHTML = batches.length ? batches.map(x => `<button data-id="${x.id}"><b>${esc(x.order_ref)}</b><span>${esc(x.title || x.for_name) || PRODUCT[x.product]}</span><span class="note">${x.photos} ${x.photos === 1 ? 'photo' : 'photos'}${x.status === 'draft' ? x.paid_at ? ', paid' : ', not paid yet' : x.opens ? `, opened ${x.opens} ${x.opens === 1 ? 'time' : 'times'}` : ', not opened yet'}</span><span class="chip ${x.status}">${STATUS[x.status]}</span></button>`).join('') : `<div class="empty"><img src="/gunita/img/sun-gold.svg" alt=""><h3>${s ? 'Nothing found' : 'No memory pages yet'}</h3><p>${s ? 'Try another order number or name.' : 'Each paid order gets its own page, QR code and secret number.'}</p></div>`;
+      $('.rows').innerHTML = batches.length ? batches.map(x => `<button data-id="${x.id}"><b>${esc(x.order_ref)}</b><span>${esc(x.title || x.for_name) || PRODUCT[x.product]}</span><span class="note">${x.photos} ${x.photos === 1 ? 'photo' : 'photos'}${x.status === 'draft' ? x.paid_at ? ', paid' : ', not paid yet' : x.opens ? `, opened ${x.opens} ${x.opens === 1 ? 'time' : 'times'}` : ', not opened yet'}</span><span class="chip ${x.status}">${STATUS[x.status]}</span></button>`).join('') : `<div class="empty"><img src="${img('sun-gold')}" alt=""><h3>${s ? 'Nothing found' : 'No memory pages yet'}</h3><p>${s ? 'Try another order number or name.' : 'Each paid order gets its own page, QR code and secret number.'}</p></div>`;
     });
     $('.rows').onclick = guard(async e => { const id = e.target.closest('[data-id]')?.dataset.id; if (id) await openOne(id); }); await fill(q);
   }

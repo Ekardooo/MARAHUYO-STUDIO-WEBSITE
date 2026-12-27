@@ -2,7 +2,7 @@
 import { makeScanner, makeCalm } from './scanner.js';
 import { makeStage } from './stage.js';
 import { mix } from './warp.js';
-import { icon } from './icons.js';
+import { icon, img } from './icons.js';
 
 const SHORT = 480, HOLD = 500, LONGEST = 30000;
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -33,7 +33,7 @@ export async function openCamera({ data, layer, leave, toast, esc, clip, fail })
   const first = data.items.find(i => i.video); vid.muted = true; if (first) { vid.src = first.video; vid.play().then(() => { if (!act) vid.pause(); }).catch(() => {}); }
 
   try { stage = makeStage(canvas); } catch { return stop('graphics'); }
-  picture('/gunita/img/sun-gold.svg').then(i => { const c = document.createElement('canvas'); c.width = 400; c.height = 212; c.getContext('2d').drawImage(i, 0, 0, 400, 212); if (!dead) stage.load('mark', c); }).catch(() => {});
+  picture(img('sun-gold')).then(i => { const c = document.createElement('canvas'); c.width = 400; c.height = 212; c.getContext('2d').drawImage(i, 0, 0, 400, 212); if (!dead) stage.load('mark', c); }).catch(() => {});
 
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error(), { why: 'none' });
@@ -47,7 +47,7 @@ export async function openCamera({ data, layer, leave, toast, esc, clip, fail })
     if (able.focusMode?.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
     track.onended = () => { if (!dead && !document.hidden) stop('busy'); };
   }
-  const files = Promise.all([fetch(data.targets, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), ...data.order.map(id => picture(data.items.find(i => i.id === id).photo))]);
+  const files = Promise.all([data.scanner || fetch(data.targets, { credentials: 'same-origin' }).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), ...data.order.map(id => picture(data.items.find(i => i.id === id).photo))]);
   files.catch(() => {});
   navigator.wakeLock?.request('screen').then(w => { wake = w; if (dead) w.release(); }).catch(() => {});
   try { await start(); } catch (e) { return stop(e.why || 'busy'); }
@@ -84,7 +84,7 @@ export async function openCamera({ data, layer, leave, toast, esc, clip, fail })
   function quit() { act = null; full = false; vid.pause(); nameEl.textContent = ''; bar.hidden = true; $('[data-a=full]').disabled = true; since = performance.now(); scanner?.forget(); }
   vid.onerror = () => { if (act && vid.getAttribute('src') && !dead) { toast('This video could not load. Please check your internet.'); quit(); } };
   (async () => { // fetch the videos one by one while the person looks around
-    if (navigator.connection?.saveData) return; let room = 90e6;
+    if (navigator.connection?.saveData || data.scanner) return; let room = 90e6;
     for (const m of data.items) { if (dead) return; if (!m.video || store.has(m.video) || !m.size || m.size > 20e6 || (room -= m.size) < 0) continue; try { const r = await fetch(m.video, { credentials: 'same-origin' }); if (r.ok) store.set(m.video, URL.createObjectURL(await r.blob())); } catch { return; } }
   })();
 

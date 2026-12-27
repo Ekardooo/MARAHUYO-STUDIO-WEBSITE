@@ -1,5 +1,6 @@
 // The QR code, the Susi card (90 x 50 mm) and the QR tile (50 x 50 mm), drawn at print size.
 import qrcode from './vendor/qrcode.mjs';
+import { img } from './icons.js';
 const G = '#C9963B', E = '#2C1E16', C = '#F5EFE6', picture = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 export const DPI = 600, mm = v => v / 25.4 * DPI;
 
@@ -8,23 +9,23 @@ export function drawQR(x, text, left, top, size) { // dark squares on cream, wit
   x.fillStyle = C; x.fillRect(left, top, size, size); x.fillStyle = E;
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) { const a = Math.round(left + (c + 4) * s), b = Math.round(top + (r + 4) * s); x.fillRect(a, b, Math.round(left + (c + 5) * s) - a, Math.round(top + (r + 5) * s) - b); }
 }
-const test = (x, w, h) => { // so a try-out never reaches a customer
-  x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.atan2(h, w)); x.fillStyle = G; x.fillRect(-w, -h * .1, w * 2, h * .2); x.fillStyle = E; x.font = `700 ${h * .11}px "Plus Jakarta Sans", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('TEST ONLY, DON\'T PRINT', 0, 0); x.restore();
+const test = (x, w, h) => { // a clear mark on try-outs. The QR stays readable, so it can still be tested with a phone
+  const t = mm(6.6); x.fillStyle = G; x.fillRect(0, h - t, w, t); x.fillStyle = E; x.font = `700 ${mm(3)}px "Plus Jakarta Sans", sans-serif`; x.textAlign = 'center'; x.fillText('TEST ONLY, DON\'T PRINT', w / 2, h - mm(2.3));
 };
 const fonts = () => Promise.all(['600 40px "Cormorant Garamond"', '600 40px "Plus Jakarta Sans"'].map(f => document.fonts.load(f))).catch(() => {});
 export async function susiCard({ link, code, title, permanent }) {
-  await fonts(); const [logo] = await Promise.all([picture('/gunita/img/gunita-dark.svg')]);
+  await fonts(); const [logo] = await Promise.all([picture(img('gunita-dark'))]);
   const c = document.createElement('canvas'), W = c.width = Math.round(mm(90)), H = c.height = Math.round(mm(50)), x = c.getContext('2d');
   x.fillStyle = E; x.fillRect(0, 0, W, H); drawQR(x, link, mm(5), mm(7), mm(36));
   const L = mm(46), R = mm(85), mid = (L + R) / 2; x.drawImage(logo, mid - mm(12), mm(3.5), mm(24), mm(24 * 1300 / 2000)); x.textAlign = 'center';
   x.fillStyle = C; x.font = `500 ${mm(2.35)}px "Plus Jakarta Sans", sans-serif`; x.fillText('Scan, then type your secret numbers', mid, mm(24.6));
-  x.fillStyle = G; x.font = `600 ${mm(9.4)}px "Cormorant Garamond", serif`; x.fillText(code.slice(0, 3) + ' ' + code.slice(3), mid, mm(34.4));
+  x.fillStyle = G; x.font = `600 ${mm(7.6)}px "Plus Jakarta Sans", sans-serif`; x.fillText(code.slice(0, 3) + ' ' + code.slice(3), mid, mm(33.6));
   x.fillStyle = C; let size = 3.6; const t = title || 'Alaalang kay ganda, muling makakasama.'; do { x.font = `600 ${mm(size)}px "Cormorant Garamond", serif`; size -= .1; } while (size > 2 && x.measureText(t).width > R - L); x.fillText(t, mid, mm(40.4), R - L);
   x.font = `500 ${mm(1.95)}px "Plus Jakarta Sans", sans-serif`; x.fillText('Keep this card. Anyone with it can open your memories.', W / 2, mm(47)); if (!permanent) test(x, W, H); return c;
 }
 export async function qrTile({ link, permanent }) {
-  await fonts(); const sun = await picture('/gunita/img/sun-espresso.svg'), c = document.createElement('canvas'), W = c.width = c.height = Math.round(mm(50)), x = c.getContext('2d');
-  x.fillStyle = C; x.fillRect(0, 0, W, W); drawQR(x, link, mm(5), mm(1), mm(40)); x.drawImage(sun, mm(8), mm(41.2), mm(12), mm(6.4)); x.fillStyle = E; x.textAlign = 'left'; x.font = `600 ${mm(4)}px "Cormorant Garamond", serif`; x.fillText('Scan to see it move', mm(21.5), mm(45.8)); if (!permanent) test(x, W, W); return c;
+  await fonts(); const sun = await picture(img('sun-espresso')), c = document.createElement('canvas'), W = c.width = c.height = Math.round(mm(50)), x = c.getContext('2d');
+  x.fillStyle = C; x.fillRect(0, 0, W, W); drawQR(x, link, mm(5), mm(1), mm(40)); x.drawImage(sun, mm(5.5), mm(41.6), mm(9.4), mm(5)); x.fillStyle = E; x.textAlign = 'left'; x.font = `600 ${mm(3.7)}px "Cormorant Garamond", serif`; x.fillText('Scan to see it move', mm(16.4), mm(45.6), mm(28.5)); if (!permanent) test(x, W, W); return c;
 }
 // One A4 page at true size: the card, the tile and cut marks.
 export async function printSheet(info) {

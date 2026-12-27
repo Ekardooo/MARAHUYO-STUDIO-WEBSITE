@@ -25,3 +25,5 @@ export function fx(button) {
   button.animate([{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1.02)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
   for (const [sel, frames] of MOVES[button.dataset.fx] || []) for (const n of button.querySelectorAll(sel)) { n.style.transformBox = 'fill-box'; n.style.transformOrigin = 'center'; n.animate(frames, { duration: 420, easing: 'cubic-bezier(.3,.8,.3,1)' }); }
 }
+
+export const img = name => new URL(`img/${name}.svg`, import.meta.url).href;
