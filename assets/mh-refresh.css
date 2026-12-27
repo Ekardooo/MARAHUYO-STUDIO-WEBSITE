@@ -1,9 +1,9 @@
 /* Size and layout touch-ups on the current pages. Loaded after styles.min.css, so removing this file restores the
    earlier look. Header tabs are in mh-tabs.css. */
 
-/* Promise bar: three short promises in the heading font, a gold hairline on top, small gold diamonds between. */
+/* Promise bar: four short promises in the heading font, a gold hairline on top, small gold diamonds between. */
 .mh-trust { border-top: 1px solid rgb(201 150 59 / .7); background: linear-gradient(180deg, #34251B, #1F150F); box-shadow: inset 0 3px 0 -2px rgb(201 150 59 / .35), 0 -14px 34px -18px rgb(0 0 0 / .7); }
-.mh-trust ul { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.mh-trust ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 .mh-trust li { position: relative; display: flex; min-width: 0; align-items: center; justify-content: center; padding-inline: .5rem; text-align: center; }
 .mh-trust li + li::before { content: ""; position: absolute; left: -3px; width: 6px; height: 6px; rotate: 45deg; background: linear-gradient(135deg, #F6E3B4, #A97F38); }
 .mh-trust li .mh-promise {
@@ -14,6 +14,12 @@
   .mh-trust li .mh-promise { animation: mh-glint 1.8s .8s ease-in-out 2 both; }
   .mh-trust li:nth-child(2) .mh-promise { animation-delay: 1.1s; }
   .mh-trust li:nth-child(3) .mh-promise { animation-delay: 1.4s; }
+  .mh-trust li:nth-child(4) .mh-promise { animation-delay: 1.7s; }
+}
+/* Four across on small phones: tighter sides and a smaller size so the longest word still fits. */
+@media (max-width: 26.25rem) {
+  .mh-trust li { padding-inline: .25rem; }
+  .mh-trust li .mh-promise { font-size: 12px !important; letter-spacing: 0; }
 }
 @media (forced-colors: active) { .mh-trust li .mh-promise { color: CanvasText; background: none; } }
 @keyframes mh-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
