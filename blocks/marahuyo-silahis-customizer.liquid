@@ -1,6 +1,6 @@
 {% doc %}
   Marahuyo Silahis Customizer: the Silahis Memory Lamp personalization studio (products/silahis-memory-lamp?view=customize).
-  The lamp preview is strictly 2D and true to size: the 148 × 198 mm plaque (Ø150 mm circle) and all 5 Bamboo + 3 Hardwood
+  The lamp preview opens in 2D, true to size (shoppers can switch to the 3D one in snippets/mh-silahis-3d.liquid): the 148 × 198 mm plaque (Ø150 mm circle) and all 5 Bamboo + 3 Hardwood
   bases share one real millimetre scale. Only the edition packaging backdrop behind it is 3D.
   Images come from the Theme Customizer pickers below; empty pickers fall back to the matching Shopify Files.
   The required-step gate lives in snippets/mh-studio-kit.liquid.
@@ -156,6 +156,11 @@
           </div>
         </div>
         <span class="mh-mm__scale" data-mm-scale aria-live="polite"></span>
+      </div>
+      {%- comment -%} 2D or 3D preview: shown by snippets/mh-silahis-3d.liquid on devices that can draw 3D. {%- endcomment -%}
+      <div class="mh-view" role="group" aria-label="{{ 'mh.three.switch' | t | escape }}" data-view-switch hidden>
+        <button type="button" class="mh-view__btn" data-view="2d" aria-pressed="true">{{ 'mh.three.view_2d' | t }}</button>
+        <button type="button" class="mh-view__btn" data-view="3d" aria-pressed="false">{{ 'mh.three.view_3d' | t }}</button>
       </div>
       </div>
       {%- comment -%} Edition inclusions tray: the list swaps with the edition and each item pops in. Bonus items are highlighted. {%- endcomment -%}
@@ -559,7 +564,8 @@
       const lightProp = $('[data-prop="light"]'); if (lightProp) lightProp.value = lightName;
       const set = data[collection] || data.hardwood;
       if (set && set.url) {
-        const q = new URLSearchParams({ view: {% if template.suffix == 'customize-3d' %}'customize-3d'{% else %}'customize'{% endif %}, edition, collection, base, stain, light: checked('mh_light'), shape, layout, engrave: eng });
+        const q = new URLSearchParams({ view: 'customize', edition, collection, base, stain, light: checked('mh_light'), shape, layout, engrave: eng });
+        if (form.dataset.view === '3d') q.set('preview', '3d');
         $('[data-prop="edit"]').value = set.url + '?' + q.toString();
       }
 
@@ -835,7 +841,13 @@
     fit(); note();
   })();
 </script>
-{%- if template.suffix == 'customize-3d' -%}{% render 'mh-silahis-3d' %}{%- endif -%}
+{%- liquid
+  assign start_3d = false
+  if template.suffix == 'customize-3d'
+    assign start_3d = true
+  endif
+  render 'mh-silahis-3d', start_3d: start_3d
+-%}
 {% schema %}
 {
   "name": "Silahis Customizer",

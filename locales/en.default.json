@@ -2234,6 +2234,11 @@
       }
     },
     "three": {
+      "switch": "Preview in 2D or 3D",
+      "view_2d": "2D",
+      "view_3d": "3D",
+      "loading": "Opening your lamp in 3D…",
+      "unavailable": "This device can't show the 3D lamp, so here is the 2D one.",
       "label": "Your lamp in 3D. Drag to turn it.",
       "lamp": "Lamp",
       "sizes": "Sizes",
