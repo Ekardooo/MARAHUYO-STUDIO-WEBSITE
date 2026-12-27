@@ -160,7 +160,7 @@ const DEFAULTS = {
     { title: 'Sorry, we’ll fix it', text: 'Hi {name}, we’re so sorry this happened. Please send us a clear photo of the item and the box so we can fix it for you.' },
     { title: 'On the way', text: 'Hi {name}! Your order is on its way. You can follow it on our Track my order page.' },
   ],
-  links: [{ name: 'Shopify Inbox', url: 'https://admin.shopify.com/store/marahuyostudioph/apps/inbox' }, { name: 'Facebook and Instagram', url: 'https://business.facebook.com/latest/inbox' }, { name: 'TikTok', url: 'https://www.tiktok.com/messages' }],
+  links: [{ name: 'Shopify Inbox', url: 'https://admin.shopify.com/store/h31sd0-jj/apps/inbox' }, { name: 'Facebook and Instagram', url: 'https://business.facebook.com/latest/inbox' }, { name: 'TikTok', url: 'https://www.tiktok.com/messages' }],
   prefix: 'MV',
 };
 const isWeb = (value) => /^https:\/\/[^\s"'<>]+$/.test(value);

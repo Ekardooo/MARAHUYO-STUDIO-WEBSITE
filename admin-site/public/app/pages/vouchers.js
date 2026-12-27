@@ -23,7 +23,7 @@ export async function list(view) {
   const into = h('div');
   put(view, h('header.top', h('h1', 'Vouchers'), h('div.acts', linkTo('Make vouchers', '#/vouchers/new', { kind: 'main' }))), tabs('Vouchers'), into);
   await pages(into, async (after) => { const r = await api(`vouchers${after ? `?after=${encodeURIComponent(after)}` : ''}`); return { rows: r.vouchers, next: r.next }; },
-    (v) => h('a.row', v.automatic ? { href: `https://admin.shopify.com/store/${state.me.shop.split('.')[0]}/discounts/${v.id}`, target: '_blank', rel: 'noopener noreferrer' } : { href: `#/vouchers/${v.id}` },
+    (v) => h('a.row', v.automatic ? { href: `https://admin.shopify.com/store/${state.me.handle}/discounts/${v.id}`, target: '_blank', rel: 'noopener noreferrer' } : { href: `#/vouchers/${v.id}` },
       h('span.grow', h('b', v.title), h('small', v.gives), h('small', [v.automatic ? 'Works by itself, no code. Opens in Shopify' : count(v.count, 'code'), v.ends ? `${v.status === 'EXPIRED' ? 'ended' : 'until'} ${day(v.ends)}` : 'no end date'].join(', '))),
       h('span.end', tag(...(STATUS[v.status] || [v.status])), !v.automatic && h('small', `Used ${count(v.used, 'time')}`))),
     nothing('No vouchers yet', 'Make one voucher, or a whole batch with different codes to print.', linkTo('Make vouchers', '#/vouchers/new', { kind: 'main' })));

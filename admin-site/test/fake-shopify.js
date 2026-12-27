@@ -6,7 +6,7 @@ import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
-export const SECRET = 'test-secret'; export const SHOP = 'marahuyostudioph.myshopify.com';
+export const SECRET = 'test-secret'; export const SHOP = 'h31sd0-jj.myshopify.com';
 const products = JSON.parse(readFileSync(new URL('./products.json', import.meta.url)));
 const PHOTO = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/';
 const m = (n) => ({ shopMoney: { amount: Number(n).toFixed(2) } });

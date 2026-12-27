@@ -42,7 +42,7 @@ async function admin(request, env, ctx, url, path) {
   if (!me) throw new Problem(401, 'Please log in again.', { login: true });
   const [part, ...rest] = path.split('/'); const sub = rest.join('/'); const params = url.searchParams;
   switch (part) {
-    case 'me': return json({ name: me.name, email: me.email, owner: Boolean(me.owner), hasPassword: Boolean(me.pass && me.totp), shop: env.SHOP });
+    case 'me': return json({ name: me.name, email: me.email, owner: Boolean(me.owner), hasPassword: Boolean(me.pass && me.totp), shop: env.SHOP_SITE || env.SHOP, handle: env.SHOP.split('.')[0] });
     case 'home': return sub === 'counts' ? json(await counts(env)) : home(env);
     case 'orders': return orders(request, env, me, sub, params);
     case 'photos': return photos(env, params);
@@ -62,6 +62,8 @@ async function admin(request, env, ctx, url, path) {
 
 async function route(request, env, ctx) {
   const url = new URL(request.url); const path = url.pathname;
+  // An address with a hidden slash or ".." could reach a file from outside its own folder.
+  if (/%2f|%5c|%2e|\.\./i.test(path)) throw new Problem(404, 'Not found');
   if (!env.SHOPIFY_CLIENT_ID || !env.SHOPIFY_CLIENT_SECRET) {
     if (path === '/' || path.startsWith('/in/')) return file(request, env, path === '/' ? '/in/almost' : path, 'no-store');
     throw new Problem(503, 'The two Shopify keys are not in Cloudflare yet.');

@@ -46,13 +46,14 @@ test('a stranger sees only the login page', async () => {
   assert.match(page.body, /<title>Log in<\/title>/); assert.doesNotMatch(page.body, /admin|staff|employee/i);
   for (const path of ['orders', 'home', 'me', 'security', 'threads/photo/x', 'nothing']) assert.equal((await v.call(`/api/admin/${path}`)).status, 401);
   for (const path of ['/app/', '/app/main.js', '/app/app.css', '/app/pages/orders.js']) assert.equal((await v.call(path)).headers.get('Location'), '/');
+  for (const path of ['/in/..%2fapp/main.js', '/gunita/..%2Fapp%2fmain.js', '/in/%5c..%5capp/main.js']) assert.equal((await v.call(path)).status, 404, path);
   assert.equal((await v.call('/api/admin/vouchers', { kind: 'percent' })).status, 401);
   assert.match(page.headers.get('Content-Security-Policy'), /script-src 'self'/);
 });
 
 test('only Shopify staff get in, and the owner says yes to the rest', async () => {
   assert.equal((await owner.shopify('owner')).headers.get('Location'), '/');
-  assert.deepEqual(await owner.api('me'), { name: 'Test Owner', email: 'owner@example.com', owner: true, hasPassword: false, shop: 'marahuyostudioph.myshopify.com' });
+  assert.deepEqual(await owner.api('me'), { name: 'Test Owner', email: 'owner@example.com', owner: true, hasPassword: false, shop: 'marahuyostudioph.myshopify.com', handle: 'h31sd0-jj' });
   assert.match((await owner.call('/')).body, /\/app\/main\.js/);
   assert.equal((await visitor().shopify('stranger')).headers.get('Location'), '/?why=staff');
   const helper = visitor(); assert.equal((await helper.shopify('helper')).headers.get('Location'), '/?why=wait'); assert.equal((await helper.call('/api/admin/me')).status, 401);
