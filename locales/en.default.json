@@ -485,7 +485,7 @@
   },
   "referral": {
     "bar_title": "Refer a friend",
-    "bar_sub": "Earn ₱{{ amount }} for every Silahis lamp they order",
+    "bar_sub": "Earn up to ₱{{ amount }} when they order",
     "bar_cta": "Get my link",
     "field_title": "Referred by a friend?",
     "field_label": "Friend's code",

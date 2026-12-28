@@ -95,3 +95,5 @@
   .mh-refp__rules dl { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .mh-refp *, .mh-ref-bar * { transition: none !important; } }
+.mh-refp__pay { list-style: none; margin: 0 0 12px; padding: 0; max-width: 420px; }
+.mh-refp__pay li { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; border-bottom: 1px solid #C9963B; }
