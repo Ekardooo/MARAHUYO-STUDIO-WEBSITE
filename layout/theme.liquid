@@ -685,6 +685,7 @@
                 <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }} <span class="text-gilt" aria-hidden="true">•</span> <span class="font-normal text-on-surface-secondary">{%- assign ship_line = 'cart.free_shipping' | t -%}{% render 'mh-free-ship-words', html: ship_line %}</span></span>
                 <span class="text-base font-medium text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
               </div>
+              {% render 'mh-cart-paid' %}
               {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-12 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
               <p class="m-0 flex items-start gap-2 text-xs text-on-surface-secondary"><svg class="mt-0.5 size-3.5 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
 
@@ -832,7 +833,10 @@
           </nav>
 
           <div class="flex flex-col items-center gap-4 border-t border-gilt/40 pt-6 md:flex-row md:justify-between">
-            {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'footer.copyright' | t -}}{% endblock %}
+            <div class="flex flex-wrap items-center justify-center gap-x-5">
+              {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'footer.copyright' | t -}}{% endblock %}
+              {% render 'mh-private-link', class: 'text-xs text-on-surface-secondary' %}
+            </div>
             {%- comment -%} Payment names show only while Theme settings > Shop details says they work at checkout. {%- endcomment -%}
             {%- if settings.pay_online -%}
             <ul role="list" aria-label="{{ 'footer.payments_label' | t | escape }}" class="flex flex-wrap items-center justify-center gap-2">

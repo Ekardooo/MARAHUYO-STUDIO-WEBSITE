@@ -1,0 +1,12 @@
+{%- doc -%}
+  The small "Log in" link to the studio's own site (menu drawer and the bottom of the footer).
+  Shows only when Theme settings > Studio site has an address, so the shop works the same without it.
+
+  @param {string} [class] - Utilities for the link
+
+  @example
+  {% render 'mh-private-link', class: 'text-xs' %}
+{%- enddoc -%}
+{%- if settings.studio_site != blank -%}
+  <a href="{{ settings.studio_site }}" rel="nofollow noopener" class="inline-flex min-h-11 items-center no-underline hover:text-gilt motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt {{ class }}">Log in</a>
+{%- endif -%}

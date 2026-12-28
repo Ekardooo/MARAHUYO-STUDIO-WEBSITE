@@ -16,7 +16,9 @@
 {%- assign field = 'w-full rounded-[14px] border border-[rgba(44,30,22,0.18)] bg-white px-4 py-3 text-base text-[#2C1E16] placeholder:text-[#8B7666] focus:border-[#C9963B] focus:outline-none focus:ring-2 focus:ring-[rgba(201,150,59,0.35)]' -%}
 {%- assign lbl = 'text-xs font-semibold uppercase tracking-[0.16em] text-[#6A5444]' -%}
 <div class="mh-rform relative rounded-[24px] border border-[rgba(201,150,59,0.5)] bg-[#FBF8F3] p-6 text-[#2C1E16] shadow-[0_30px_70px_-34px_rgba(0,0,0,0.7)] md:p-8 {{ class }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
-  {%- form 'contact', id: 'mh-review-form', class: 'flex flex-col gap-5' -%}
+  {% render 'mh-talk-assets' %}
+  {%- if settings.studio_site != blank -%}{%- assign send_to = 'review' -%}{%- endif -%}
+  {%- form 'contact', id: 'mh-review-form', class: 'flex flex-col gap-5', data-mh-send: send_to -%}
     {%- if form.posted_successfully? -%}
       <div class="mh-rform__thanks flex flex-col items-center gap-3 py-8 text-center" role="status" tabindex="-1" autofocus>
         <span class="mh-rform__burst text-5xl text-[#C9963B]" aria-hidden="true">✦</span>

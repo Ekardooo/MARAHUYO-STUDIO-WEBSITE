@@ -4,6 +4,8 @@
  * 2. Puts those items in the cart, then applies the gift card that has the same code, so the order is already paid.
  * If the gift card can't be applied from here, the buyer is shown how to paste the code at checkout.
  * A rejected or empty gift card never reaches checkout, so nobody is asked to pay twice.
+ * A free order has no gift card; its one-time discount codes must bring the items to zero instead.
+ * The buyer can go to checkout, or keep shopping: extra items are the only thing left to pay (snippets/mh-cart-paid.liquid).
  */
 const MH_CODE_LENGTH = 12;
 const MH_API = '/api/2026-10/graphql.json';
@@ -15,11 +17,12 @@ const MH_APPLY = `mutation ApplyOrderCode($cartId: ID!, $codes: [String!]!) {
   }
 }`;
 const MH_TEXT = {
-  short: 'The code has 12 letters. Please check it against our chat message.',
-  missing: 'We could not find that code. Please check it against our chat message.',
+  short: 'The code has 12 letters. Please check it against your tag or our chat message.',
+  missing: 'We could not find that code. Please check it against your tag or our chat message.',
   offline: 'We could not check your code just now. Please check your internet and try again.',
   sold: 'One of these items can’t be ordered right now. Your payment is safe. Please message us so we can fix it.',
   used: 'This code can’t be used now. If you already checked out, your order is in My orders. If not, please message us and don’t pay again.',
+  again: 'This code has already been used, or it was turned off. Please message us if you did not use it.',
   cart: 'We could not put your items in the cart. Please try again.',
 };
 
@@ -37,7 +40,8 @@ class MhMyCode extends HTMLElement {
 
     this.input.addEventListener('input', () => this.#typed());
     this.form.addEventListener('submit', (event) => { event.preventDefault(); this.#open(); });
-    this.querySelector('[data-checkout]').addEventListener('click', () => this.#checkout());
+    this.querySelector('[data-checkout]').addEventListener('click', (event) => this.#fill(event.currentTarget));
+    this.querySelector('[data-more]').addEventListener('click', (event) => this.#fill(event.currentTarget, this.dataset.shop));
     this.querySelector('[data-again]').addEventListener('click', () => this.#reset());
     this.querySelector('[data-copy]').addEventListener('click', (event) => this.#copy(event.currentTarget));
     this.#turnable();
@@ -155,46 +159,79 @@ class MhMyCode extends HTMLElement {
 
     const soldOut = items.some((item) => !item.available);
     this.querySelector('[data-checkout]').hidden = soldOut;
-    this.querySelector('[data-cart-note]').hidden = soldOut || !cart?.item_count;
+    this.querySelector('[data-more]').hidden = soldOut;
+    this.querySelector('[data-keep]').checked = false;
+    this.querySelector('[data-cart-note]').hidden = soldOut || !this.#others(cart).length;
     this.#say('[data-order-msg]', soldOut ? MH_TEXT.sold : '');
     this.#show('order');
     requestAnimationFrame(() => requestAnimationFrame(() => this.scene.classList.add('is-open')));
     this.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
-  async #checkout() {
-    const button = this.querySelector('[data-checkout]');
+  /** What is in the cart now, without items from an order code: those go in again when their code is opened. */
+  #others(cart) { return (cart?.items || []).filter((line) => !line.properties?._code); }
+
+  /** Puts the order in the cart, pays it, then goes to checkout, or to `next` to add more. */
+  async #fill(button, next = '') {
+    const buttons = [this.querySelector('[data-checkout]'), this.querySelector('[data-more]')];
+    const done = () => { this.#busy(button, ''); buttons.forEach((b) => { b.disabled = false; }); };
     this.#say('[data-order-msg]', '');
+    buttons.forEach((b) => { b.disabled = true; });
     this.#busy(button, 'Filling your cart…');
+    const last = this.#code.slice(-4);
     let old = null;
+    let filled = null;
     try {
       old = await this.#json(this.#path('cart.js'));
+      const kept = this.querySelector('[data-keep]').checked ? this.#others(old) : [];
       await this.#post('cart/clear.js', {});
       await this.#post('cart/add.js', {
-        items: this.#order.items.map(({ id, quantity, properties }) => ({ id, quantity, properties })),
+        items: [
+          ...this.#order.items.map(({ id, quantity, properties }) => ({ id, quantity, properties: { ...properties, _code: last } })),
+          ...kept.map(MhMyCode.#line),
+        ],
       });
-      const update = { attributes: { 'Paid in chat': `Code ending ${this.#code.slice(-4)}` } };
-      if (this.#order.discount) update.discount = this.#order.discount;
-      await this.#post('cart/update.js', update);
+      filled = await this.#post('cart/update.js', {
+        attributes: { 'Paid in chat': `Code ending ${last}`, _paid: '' },
+        ...(this.#order.discount ? { discount: this.#order.discount } : {}),
+      });
     } catch {
       await this.#restore(old);
-      this.#busy(button, '');
+      done();
       this.#say('[data-order-msg]', MH_TEXT.cart);
       return;
     }
 
     this.#busy(button, 'Adding your payment…');
-    const paid = await this.#pay();
-    if (paid.status === 'ok') { location.href = paid.url; return; }
-    this.#busy(button, '');
+    const paid = this.#order.free ? this.#covered(filled) : await this.#pay();
+    if (paid.status === 'ok') {
+      if (paid.cents) await this.#post('cart/update.js', { attributes: { _paid: String(paid.cents) } }).catch(() => {});
+      location.href = next || paid.url;
+      // Coming back with the phone's back button shows this page as it was left.
+      setTimeout(done, 4000);
+      return;
+    }
+    done();
     if (paid.status === 'rejected') {
       await this.#restore(old);
-      this.#say('[data-order-msg]', MH_TEXT.used);
-      button.hidden = true;
+      this.#say('[data-order-msg]', this.#order.free ? MH_TEXT.again : MH_TEXT.used);
+      buttons.forEach((b) => { b.hidden = true; });
       return;
     }
     this.querySelector('[data-code-out]').textContent = this.#pretty(this.#code);
     this.#show('paste');
+  }
+
+  static #line(line) { return { id: line.variant_id, quantity: line.quantity, properties: line.properties || {} }; }
+
+  /** A free order: Shopify must have accepted every code, and taken the full price of these items off the cart. */
+  #covered(cart) {
+    const asked = this.#order.discount.toUpperCase().split(',');
+    const taken = (cart.discount_codes || []).filter((d) => d.applicable).map((d) => d.code.toUpperCase());
+    const main = asked[0]; // the second code, if any, is for the shipping, which Shopify only checks with an address
+    const price = cart.items.filter((line) => line.properties?._code).reduce((sum, line) => sum + line.original_line_price, 0);
+    const ok = main && taken.includes(main) && cart.original_total_price - cart.total_price >= price;
+    return ok ? { status: 'ok', url: '/checkout' } : { status: 'rejected' };
   }
 
   /** ok: the card is on the cart. rejected: Shopify refused it or it is empty. unknown: we could not ask. */
@@ -213,7 +250,11 @@ class MhMyCode extends HTMLElement {
         ({ lastCharacters }) => this.#code.endsWith(String(lastCharacters).toUpperCase()),
       );
       if (card && Number(card.amountUsed.amount) + Number(card.balance.amount) > 0) {
-        return { status: 'ok', url: result.cart.checkoutUrl || '/checkout' };
+        return {
+          status: 'ok',
+          url: result.cart.checkoutUrl || '/checkout',
+          cents: Math.round((Number(card.amountUsed.amount) + Number(card.balance.amount)) * 100),
+        };
       }
       if (card || (result.cart && !result.cart.appliedGiftCards?.length)) return { status: 'rejected' };
       return { status: 'unknown' };
@@ -226,12 +267,12 @@ class MhMyCode extends HTMLElement {
     if (!old) return;
     try {
       await this.#post('cart/clear.js', {});
-      await this.#post('cart/update.js', { attributes: { 'Paid in chat': '' }, discount: '' });
-      if (old.items.length) {
-        await this.#post('cart/add.js', {
-          items: old.items.map((line) => ({ id: line.variant_id, quantity: line.quantity, properties: line.properties || {} })),
-        });
-      }
+      const codes = (old.discount_codes || []).map((d) => d.code).join(',');
+      await this.#post('cart/update.js', {
+        attributes: { 'Paid in chat': old.attributes?.['Paid in chat'] || '', _paid: old.attributes?._paid || '' },
+        discount: codes,
+      });
+      if (old.items.length) await this.#post('cart/add.js', { items: old.items.map(MhMyCode.#line) });
     } catch { /* The message on screen matters more than the old cart. */ }
   }
 

@@ -1,0 +1,64 @@
+{%- comment -%}
+  The page a scanned QR opens. The QR holds the code after a # sign, so the code never reaches a server from here.
+  MH... is an order code (already paid somewhere else), GC... is a gift card. The tag looks like the printed one:
+  it hangs with its back to you, turns around to show the code, and then the button pops up.
+{%- endcomment -%}
+{%- assign contact = pages['contact'].url | default: '/pages/contact' -%}
+{%- capture code_url -%}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
+{% render 'mh-pages-assets' %}
+{{ 'mh-code-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mh-code-card.js' | asset_url }}" defer></script>
+
+<mh-code-card class="mhk" data-go="{{ code_url }}">
+  <section class="mhk-stage">
+    <button class="mhk-hang" type="button" data-tag aria-label="Turn the tag around">
+      <span class="mhk-string" aria-hidden="true"></span>
+      <span class="mhk-tag">
+        <img class="mhk-face mhk-face--back" src="{{ 'mh-tag-back.svg' | asset_url }}" alt="" width="250" height="450">
+        <span class="mhk-face mhk-face--front">
+          <img data-front="order" src="{{ 'mh-tag-order.svg' | asset_url }}" alt="" width="250" height="450">
+          <img data-front="gift" src="{{ 'mh-tag-gift.svg' | asset_url }}" alt="" width="250" height="450" hidden>
+          <span class="mhk-code" data-code aria-hidden="true"></span>
+        </span>
+      </span>
+    </button>
+
+    <div class="mhk-panel">
+      <div data-kind="order" hidden>
+        <h1 class="mhx-h">This keepsake is yours</h1>
+        <p class="mhk-lead">It is already paid. Open it to see what is inside, then tell us where to send it.</p>
+      </div>
+      <div data-kind="gift" hidden>
+        <h1 class="mhx-h">You have a gift card</h1>
+        <p class="mhk-lead">Choose any keepsake. At checkout, paste this code in the box named <b>Discount code or gift card</b>.</p>
+      </div>
+      <div data-kind="none">
+        <h1 class="mhx-h">Scan the code on your tag</h1>
+        <p class="mhk-lead">This page opens from the QR on a Marahuyo tag. Do you have the 12 letters instead? Type them on the next page.</p>
+      </div>
+      <p class="mhk-out" data-out hidden></p>
+      <div class="mhk-acts" data-acts>
+        <a class="mhx-btn mhk-go" href="{{ code_url }}" data-open>Type my code</a>
+        <a class="mhx-btn mhk-go" href="{{ routes.all_products_collection_url }}" data-shop hidden>Choose a keepsake</a>
+        <div class="mhk-more" data-more hidden>
+          <button class="mhk-link" type="button" data-copy>Copy the code</button>
+          <button class="mhk-link" type="button" data-give>Give it to someone</button>
+        </div>
+      </div>
+      <p class="mhk-fine" data-care hidden>Keep this code private. Whoever uses it first gets what is inside.</p>
+      <p class="mhk-say" data-say role="status"></p>
+    </div>
+  </section>
+
+  <section class="mh-band mh-band--linen">
+    <div class="mh-band__in">
+      <h2 class="mhx-h mhx-h--s">Good to know</h2>
+      <ul class="mhk-know">
+        <li><b>It can be a gift</b>Give the tag or send the code. The person who opens it types their own name and address.</li>
+        <li><b>You can add more</b>Put other keepsakes in the same cart. You pay only for what you add.</li>
+        <li><b>It works without the QR</b>Open the menu, tap Order code, and type the letters.</li>
+        <li><b>Something looks wrong?</b><a href="{{ contact }}">Message us</a> and we will check it. Please don’t pay twice.</li>
+      </ul>
+    </div>
+  </section>
+</mh-code-card>
