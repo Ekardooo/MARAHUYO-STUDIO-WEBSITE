@@ -64,7 +64,9 @@ async function route(request, env, ctx) {
   const url = new URL(request.url); const path = url.pathname;
   // An address with a hidden slash or ".." could reach a file from outside its own folder.
   if (/%2f|%5c|%2e|\.\./i.test(path)) throw new Problem(404, 'Not found');
-  if (!env.SHOPIFY_CLIENT_ID || !env.SHOPIFY_CLIENT_SECRET) {
+  // The Client ID is sent to the browser at login. If the secret was pasted there by mistake, stay closed so it never leaves this server.
+  const swapped = /^shp[a-z]{2}_/.test(env.SHOPIFY_CLIENT_ID || '') || env.SHOPIFY_CLIENT_ID === env.SHOPIFY_CLIENT_SECRET;
+  if (!env.SHOPIFY_CLIENT_ID || !env.SHOPIFY_CLIENT_SECRET || swapped) {
     if (path === '/' || path.startsWith('/in/')) return file(request, env, path === '/' ? '/in/almost' : path, 'no-store');
     throw new Problem(503, 'The two Shopify keys are not in Cloudflare yet.');
   }
