@@ -17,11 +17,14 @@
   <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-margin pb-10 pt-14 md:flex-row md:items-end md:justify-between">
     <div class="flex items-center gap-5">
       {%- if customer -%}
-        {%- assign initial_source = customer.first_name | default: customer.email -%}
-        <span class="inline-flex size-20 shrink-0 items-center justify-center rounded-full border border-gilt/70 font-heading text-4xl uppercase text-gilt" aria-hidden="true">{{ initial_source | slice: 0 }}</span>
+        <button type="button" data-open-avatar-modal class="relative z-[2] flex shrink-0 cursor-pointer flex-col items-center gap-1 border-0 bg-transparent p-0" aria-label="{{ 'mh_avatar.edit' | t | escape }}">
+          <span class="mry-av-slot size-20 md:size-24" aria-hidden="true"><img data-mry-avatar-img alt="" width="96" height="96"><span class="mry-av-slot__empty">{{ customer.first_name | default: customer.email | slice: 0 }}</span></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gilt" style="font-size:11px;letter-spacing:.14em">{{ 'mh_avatar.edit_short' | t }}</span>
+        </button>
       {%- endif -%}
       <div class="flex flex-col gap-3">
         {% block 'overline', class: 'tracking-[0.18em] text-gilt' %}{{- 'mh_account.eyebrow' | t -}}{% endblock %}
+        {%- if customer -%}<p class="m-0 font-heading text-2xl leading-none text-gilt" data-mry-avatar-name></p>{%- endif -%}
         {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-5xl leading-tight md:text-6xl', attributes: 'id="profile-hero-heading"' %}{{- 'mh_account.profile_heading' | t -}}{% endblock %}
         {% block 'text', class: 'max-w-lg text-on-night-secondary' %}{{- 'mh_account.profile_sub' | t -}}{% endblock %}
       </div>
@@ -34,6 +37,33 @@
 {% endblock %}
 
 {%- if customer -%}
+  {% block 'container', padding: 'pt-12 pb-0', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="avatar-heading"' %}
+    <div class="mx-auto flex w-full max-w-page px-margin">
+      <div class="mhav-profile-card">
+        <button type="button" class="mhav-profile-pic" data-open-avatar-modal aria-label="{{ 'mh_avatar.open' | t | escape }}">
+          <span class="mry-av-slot" aria-hidden="true"><img data-mry-avatar-img alt="" width="96" height="96"><span class="mry-av-slot__empty">{{ customer.first_name | default: customer.email | slice: 0 }}</span></span>
+        </button>
+        <div class="mhav-profile-copy">
+          <h2 id="avatar-heading">{{ 'mh_avatar.heading' | t }}</h2>
+          <p class="mhav-profile-nick" data-mry-avatar-name></p>
+          <p>{{ 'mh_avatar.card_sub' | t }}</p>
+          <button type="button" class="mhav-profile-btn" data-open-avatar-modal>{{ 'mh_avatar.open' | t }}</button>
+        </div>
+      </div>
+    </div>
+    {% style %}
+      .mhav-profile-card { display: flex; align-items: center; gap: 20px; width: 100%; padding: 18px 20px; background: #FAF6EF; border: 1px solid #E5DAC7; border-radius: 20px; }
+      .mhav-profile-pic { flex: none; width: 96px; height: 96px; padding: 0; border: 0; border-radius: 999px; background: transparent; cursor: pointer; }
+      .mhav-profile-pic .mry-av-slot { width: 96px; height: 96px; }
+      .mhav-profile-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; }
+      .mhav-profile-copy h2 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.1; color: #2B2118; }
+      .mhav-profile-copy p { margin: 0; font-size: 14px; color: #7A6B5D; }
+      .mhav-profile-copy .mhav-profile-nick { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; color: #9E7B3E; }
+      .mhav-profile-btn { margin-top: 4px; min-height: 44px; padding: 0 22px; border: 1px solid #B89352; border-radius: 999px; background: #B89352; color: #2B2118; font-weight: 600; font-size: 14px; cursor: pointer; touch-action: manipulation; }
+      .mhav-profile-btn:hover { background: #9E7B3E; border-color: #9E7B3E; }
+      @media (max-width: 480px) { .mhav-profile-card { gap: 14px; padding: 14px; } .mhav-profile-pic, .mhav-profile-pic .mry-av-slot { width: 76px; height: 76px; } }
+    {% endstyle %}
+  {% endblock %}
   {% block 'container', padding: 'py-12', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="profile-details-heading"' %}
     <div class="mx-auto grid w-full max-w-page gap-6 px-margin lg:grid-cols-12">
       <section class="relative flex flex-col gap-6 rounded-[24px] border border-gilt/50 bg-surface p-8 lg:col-span-5" aria-labelledby="profile-details-heading">

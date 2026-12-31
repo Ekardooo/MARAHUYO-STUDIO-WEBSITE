@@ -74,7 +74,7 @@
 {% endblock %}
 
 {%- comment -%} FAQ: native details/summary accordion on cream; each question and answer is its own text block. {%- endcomment -%}
-{% block 'container', padding: 'py-24', class: 'w-full max-w-page mx-auto px-margin' %}
+{% block 'container', padding: 'py-24', class: 'w-full max-w-page mx-auto px-margin scroll-mt-24', attributes: 'id="faq"' %}
   <div class="grid gap-10 md:grid-cols-12">
     <div class="md:col-span-4">
       {% block 'heading', tag: 'h2', variant: 'xl', class: 'text-5xl leading-tight md:sticky md:top-28 md:text-6xl' %}{{ 'page.story.faq_heading' | t }}{% endblock %}

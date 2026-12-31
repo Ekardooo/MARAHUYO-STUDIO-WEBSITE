@@ -12,11 +12,11 @@
     if v.title contains 'Normal'
       continue
     endif
-    if v.title contains 'Diwa'
+    if v.title contains 'Diwa' or v.title contains 'Vintage'
       if min_diwa == 0 or v.price < min_diwa
         assign min_diwa = v.price
       endif
-    elsif v.title contains 'Hiraya'
+    elsif v.title contains 'Hiraya' or v.title contains 'Premium Edition'
       if min_hiraya == 0 or v.price < min_hiraya
         assign min_hiraya = v.price
       endif
@@ -176,7 +176,7 @@
     };
     if (ed) ed.querySelectorAll('[data-gs-edition]').forEach((b) => b.addEventListener('click', () => setEdition(b.dataset.gsEdition)));
     // ?edition=diwa|hiraya (from the menu) opens that edition: Diwa shows prints, Hiraya shows magnets.
-    const wanted = new URLSearchParams(window.location.search).get('edition');
+    const wantedRaw = new URLSearchParams(window.location.search).get('edition'); const wanted = ({ vintage: 'diwa', premium: 'hiraya' })[wantedRaw] || wantedRaw;
     if (wanted === 'diwa' || wanted === 'hiraya') {
       setEdition(wanted);
       const fmt = wanted === 'diwa' ? 'print' : 'magnet';

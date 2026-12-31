@@ -1,26 +1,26 @@
-{%- doc -%}
-  Plain, readable page for a shop policy: title, one-line summary and the text.
-  Used by templates/page.shipping-policy, page.refund-policy and page.terms.
+{% doc %}
+  Shared layout for the theme's policy pages (Shipping Policy, Refunds & Remakes, Terms of Service).
+  Each page template writes its own text and passes it in as `body`.
 
   @param {string} title - Page heading
-  @param {string} lead - One-line summary
-  @param {string} body - Policy text as HTML
-{%- enddoc -%}
-{% block 'container', class: 'w-full' %}
-<article class="mh-policy">
-  <h1>{{ title }}</h1>
-  <p class="mh-policy__lead">{{ lead }}</p>
-  {{ body }}
+  @param {string} [lead] - Short intro line under the heading
+  @param {string} body - Policy text (HTML)
+{% enddoc %}
+<article class="mh-policy w-full max-w-page mx-auto px-margin">
+  <div class="mx-auto max-w-[46rem] py-12 md:py-16">
+    <header class="mb-8 border-b border-[#C5A059]/40 pb-6 text-center">
+      <h1 class="m-0 font-heading text-4xl leading-tight md:text-5xl">{{ title }}</h1>
+      {%- if lead != blank -%}
+        <p class="mx-auto mt-3 mb-0 max-w-[36rem] text-base text-on-surface-secondary">{{ lead }}</p>
+      {%- endif -%}
+    </header>
+    <div class="richtext mh-policy__body">{{ body }}</div>
+  </div>
 </article>
-<style>
-  .mh-policy { max-width: 44rem; margin: 0 auto; padding: 40px 20px 80px; color: #2C1E16; font-size: 1rem; line-height: 1.7; }
-  .mh-policy h1 { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.05; text-wrap: balance; }
-  .mh-policy__lead { margin: 12px 0 0; padding-bottom: 24px; border-bottom: 1px solid #C9963B; font-size: 1.1rem; }
-  .mh-policy h2 { margin: 32px 0 6px; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: 1.6rem; line-height: 1.2; }
-  .mh-policy p { margin: 0 0 10px; }
-  .mh-policy ul { margin: 0 0 10px; padding-inline-start: 1.2rem; list-style: disc; }
-  .mh-policy li { margin: 6px 0; }
-  .mh-policy li::marker { color: #C9963B; }
-  .mh-policy a { color: #2C1E16; font-weight: 600; text-decoration: underline; text-decoration-color: #C9963B; text-underline-offset: 3px; overflow-wrap: anywhere; }
-</style>
-{% endblock %}
+{%- style -%}
+  .mh-policy__body h2 { margin: 2rem 0 .6rem; font-family: var(--font-heading-family, inherit); font-size: 1.5rem; line-height: 1.25; }
+  .mh-policy__body h2:first-child { margin-top: 0; }
+  .mh-policy__body p, .mh-policy__body li { line-height: 1.65; }
+  .mh-policy__body ul { padding-inline-start: 1.25rem; }
+  .mh-policy__body a { color: inherit; text-decoration: underline; text-decoration-color: #C5A059; text-underline-offset: 3px; }
+{%- endstyle -%}

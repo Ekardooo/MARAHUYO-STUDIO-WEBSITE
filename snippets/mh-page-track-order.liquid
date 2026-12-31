@@ -1,6 +1,8 @@
 {%- comment -%}
-  Track my order. Shopify only shows an order's status to the person who proves the email is theirs, so there are two ways:
-  the order list (a code sent by email, no password) and a short message to us, answered by hand.
+  Track my order. Guest-first: no account or sign-in is needed.
+  1) Guests open the order status link in their order email/text; if Shopify asks, they confirm with order number + checkout email or phone (no password).
+  2) A short message to us, answered by hand.
+  3) Optional: signed-in customers can see every order on /?view=orders.
 {%- endcomment -%}
 {%- assign orders_url = routes.root_url | append: '?view=orders' -%}
 {% render 'mh-pages-assets' %}
@@ -8,9 +10,15 @@
   <div class="mh-band__in mhx-duo">
     <div>
       <h1 class="mhx-h">Where is my keepsake?</h1>
-      <p class="mhx-t">See every order placed with your email. We send a code to your inbox, so there is no password to remember.</p>
-      <p class="mhx-act"><a class="mhx-btn" href="{{ orders_url }}">See my orders</a></p>
-      <h2 class="mhx-h mhx-h--s">Ordered by message? Ask us here</h2>
+      <p class="mhx-t"><b>No account needed.</b> You can track your order as a guest, without signing in.</p>
+      <h2 class="mhx-h mhx-h--s">Track as a guest</h2>
+      <ol class="mhx-steps">
+        <li><b>Open your order email or text</b>Look for the order confirmation from Marahuyo Studio.</li>
+        <li><b>Tap the button to view your order</b>It shows your order status, and the courier’s tracking number once it ships.</li>
+        <li><b>If it asks you to confirm it is you</b>Enter your order code and the email or phone number you used at checkout. No password, no account.</li>
+      </ol>
+      <p class="mhx-t" style="font-size:.9em"><b>Your order code</b> starts with #, like #1001. It is in your order confirmation email or text. The code shown right after paying is a confirmation number; your order code arrives by email a moment later.</p>
+      <h2 class="mhx-h mhx-h--s">Can’t find the email? Ask us here</h2>
       {% render 'mh-talk-assets' %}
       {%- if settings.studio_site != blank -%}{%- assign send_to = 'message' -%}{%- endif -%}
       {%- form 'contact', id: 'mhx-track', class: 'mhx-form', data-mh-send: send_to, data-topic: 'Order status' -%}
@@ -27,6 +35,7 @@
           <button class="mhx-btn mhx-btn--dark" type="submit">Ask for an update</button>
         {%- endif -%}
       {%- endform -%}
+      <p class="mhx-t" style="margin-top:18px;font-size:.9em">Have an account? <a href="{{ orders_url }}" style="text-decoration:underline;text-underline-offset:4px">See all your orders</a> (optional).</p>
     </div>
     <div>
       <h2 class="mhx-h mhx-h--s">What happens to your order</h2>

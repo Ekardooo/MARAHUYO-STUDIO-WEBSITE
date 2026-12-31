@@ -1,0 +1,23 @@
+{%- doc -%}
+  Site-wide checkout guard for the promotional-use consent (see snippets/mh-consent-choice.liquid).
+  Holds the "before checkout" dialog used by studio "Checkout now" buttons and checkout links, and hides
+  express checkout buttons (Shop Pay etc.) until the buyer has answered. Render once, at the end of the layout body.
+
+  @example
+  {% render 'mh-consent-guard' %}
+{%- enddoc -%}
+<style>
+  html:not([data-mh-consent="done"]) .additional-checkout-buttons,
+  html:not([data-mh-consent="done"]) .shopify-payment-button { display: none !important; }
+</style>
+<dialog id="mh-consent-dialog" aria-labelledby="mh-consent-dialog-title" class="m-auto w-[min(92vw,26rem)] rounded-card border border-border bg-surface p-6 text-on-surface shadow-xl backdrop:bg-black/60">
+  <h2 id="mh-consent-dialog-title" class="m-0 font-heading text-2xl leading-tight">{{ 'cart.consent_modal_title' | t }}</h2>
+  <p class="m-0 mt-2 text-sm text-on-surface-secondary">{{ 'cart.consent_modal_body' | t }}</p>
+  <div class="mt-5 flex flex-col gap-2">
+    <button type="button" data-mh-consent-answer="Yes" class="h-12 w-full cursor-pointer rounded-full bg-interactive px-4 text-sm font-medium text-interactive-text">{{ 'cart.consent_modal_yes' | t }}</button>
+    <button type="button" data-mh-consent-answer="No" class="h-12 w-full cursor-pointer rounded-full border border-border bg-transparent px-4 text-sm font-medium text-on-surface hover:border-gilt">{{ 'cart.consent_modal_no' | t }}</button>
+    <button type="button" data-mh-consent-answer="back" class="h-10 w-full cursor-pointer bg-transparent text-xs text-on-surface-secondary underline">{{ 'cart.consent_modal_back' | t }}</button>
+  </div>
+</dialog>
+<script>window.mhConsent = {{ cart.attributes['Promotional use consent'] | default: '' | json }};</script>
+<script type="module" src="{{ 'mh-consent.js' | asset_url }}"></script>

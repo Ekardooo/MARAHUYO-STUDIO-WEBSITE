@@ -50,7 +50,7 @@
   .mh-stack__fill { width: calc(var(--p) * 100%); }
   .mh-stack[data-side="a"] [data-jump="a"], .mh-stack[data-side="b"] [data-jump="b"] { background: var(--color-gilt); color: #1f150f; }
   @media (prefers-reduced-motion: no-preference) { .mh-stack__chev { animation: mh-stack-bob 1.6s ease-in-out infinite; } }
-  @keyframes mh-stack-bob { 50% { translate: 0 5px; } }
+  @keyframes mh-stack-bob { 50% { opacity: .5; } }
 {%- endstyle -%}
 <script type="module" src="{{ 'mh-scroll-stack.js' | asset_url }}"></script>
 {%- schema %}

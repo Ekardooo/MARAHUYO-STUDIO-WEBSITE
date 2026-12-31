@@ -93,6 +93,8 @@
               {% block 'button', type: 'button', inert: true, variant: 'button-primary', class: 'h-13 w-full rounded-button px-6 text-base font-semibold', disabled: true %}{{- 'product.sold_out' | t -}}{% endblock %}
             {%- endif -%}
             <p id="{{ product_form_error_id }}" data-add-to-cart-error role="alert" hidden class="mt-3 text-sm text-sale"></p>
+            {%- comment -%} "Buy it now" goes straight to checkout, so the promo-consent question comes first (the button shows once it's answered). {%- endcomment -%}
+            {% render 'mh-consent-choice', id: 'giftcard', standalone: true, class: 'mt-4 rounded-card border border-border px-3 py-3' %}
             <div class="mt-3 [--shopify-accelerated-checkout-button-block-size:var(--spacing-touch-target)] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)] [--shopify-accelerated-checkout-button-box-shadow:none]">
               {{ form | payment_button }}
             </div>

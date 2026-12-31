@@ -207,30 +207,38 @@
     ], { duration: 460 * speed, easing: 'ease-out' })));
   };
 
+  // Calm motion (29 Dec 2026, merchant request): nothing hops, wiggles, tilts, shakes or springs.
+  // Every press is a soft dim-and-return, plus a gentle gold light on main buttons and choices.
+  const soft = (el, low = 0.8, duration = 280) => {
+    running.get(el)?.cancel();
+    const run = el.animate([{ opacity: 1 }, { opacity: low }, { opacity: 1 }], { duration: duration * speed, easing: 'ease-in-out' });
+    running.set(el, run);
+    return run;
+  };
   const PLAY = {
-    order: (el) => { squish(el, 5, 4, 420); rays(el); },
-    go: (el) => { squish(el, 4, 2, 340); sweep(el); },
+    order: (el) => { soft(el, 0.85, 320); sweep(el); },
+    go: (el) => { soft(el, 0.85); sweep(el); },
     link: (el) => thread(el),
-    tab: (el) => move(el, ['translateY(0)', 'translateY(-4px)', 'translateY(1px)', 'translateY(0)'], 340),
-    pick: (el) => { squish(el, 3, 2, 320); ring(el); },
-    check: (el) => move(el, ['rotate(0)', 'rotate(-1.5deg) translateY(-1px)', 'rotate(1deg)', 'rotate(0)'], 320),
-    fold: (el) => move(el, ['translateY(0)', 'translateY(3px)', 'translateY(-1px)', 'translateY(0)'], 320),
-    menu: (el) => move(iconOf(el), ['scaleX(1)', 'scaleX(.6)', 'scaleX(1.2)', 'scaleX(1)'], 360),
-    cart: (el) => move(iconOf(el), ['rotate(0)', 'rotate(-14deg)', 'rotate(10deg)', 'rotate(-5deg)', 'rotate(0)'], 480, 'ease-in-out'),
-    search: (el) => move(iconOf(el), ['rotate(0) scale(1)', 'rotate(-18deg) scale(1.2)', 'rotate(0) scale(1)'], 360),
-    account: (el) => move(iconOf(el), ['translateY(0)', 'translateY(3px)', 'translateY(-1px)', 'translateY(0)'], 360),
-    close: (el) => move(iconOf(el), ['rotate(0) scale(1)', 'rotate(90deg) scale(.8)', 'rotate(180deg) scale(1)'], 300),
-    prev: (el) => move(iconOf(el), ['translateX(0)', 'translateX(-5px)', 'translateX(1px)', 'translateX(0)'], 320),
-    next: (el) => move(iconOf(el), ['translateX(0)', 'translateX(5px)', 'translateX(-1px)', 'translateX(0)'], 320),
-    up: (el) => move(el, ['translateY(0)', 'translateY(-4px) scale(1.06)', 'translateY(0)'], 260),
-    down: (el) => move(el, ['translateY(0)', 'translateY(4px) scale(.94)', 'translateY(0)'], 260),
-    remove: (el) => move(iconOf(el), ['rotate(0)', 'rotate(-10deg)', 'rotate(8deg)', 'rotate(-4deg)', 'rotate(0)'], 340, 'ease-in-out'),
-    photo: (el) => { move(el, ['rotate(0)', 'rotate(-2deg) translateY(-3px)', 'rotate(.8deg)', 'rotate(0)'], 420); sweep(el, true); },
-    copy: (el) => { move(el, ['rotate(0)', 'rotate(-2deg)', 'rotate(1.5deg)', 'rotate(0)'], 360); sweep(el); },
-    send: (el) => { move(el, ['translateX(0)', 'translateX(-3px)', 'translateX(6px) skewX(-4deg)', 'translateX(0)'], 420); sweep(el); },
-    play: (el) => move(el, ['scale(1)', `scale(${grow(el, 3)})`, 'scale(1)', `scale(${grow(el, 2)})`, 'scale(1)'], 460, 'ease-in-out'),
-    card: (el) => move(el, ['scale(1)', `scale(${grow(el, -4)})`, 'scale(1)'], 340),
-    nope: (el) => move(el, ['translateX(0)', 'translateX(-5px)', 'translateX(4px)', 'translateX(-2px)', 'translateX(0)'], 340, 'ease-in-out'),
+    tab: (el) => soft(el),
+    pick: (el) => { soft(el, 0.85); ring(el); },
+    check: (el) => soft(el),
+    fold: (el) => soft(el),
+    menu: (el) => soft(iconOf(el), 0.6),
+    cart: (el) => soft(iconOf(el), 0.6),
+    search: (el) => soft(iconOf(el), 0.6),
+    account: (el) => soft(iconOf(el), 0.6),
+    close: (el) => soft(iconOf(el), 0.6),
+    prev: (el) => soft(iconOf(el), 0.6),
+    next: (el) => soft(iconOf(el), 0.6),
+    up: (el) => soft(el, 0.7),
+    down: (el) => soft(el, 0.7),
+    remove: (el) => soft(iconOf(el), 0.6),
+    photo: (el) => sweep(el, true),
+    copy: (el) => { soft(el, 0.85); sweep(el); },
+    send: (el) => { soft(el, 0.85); sweep(el); },
+    play: (el) => soft(el, 0.75, 360),
+    card: (el) => soft(el, 0.9),
+    nope: (el) => soft(el, 0.6, 420),
   };
 
   const play = (el, kind) => {

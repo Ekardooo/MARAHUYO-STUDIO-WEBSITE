@@ -33,9 +33,9 @@
       for v in product.variants
         assign n = v.option2 | split: ' ' | first
         if n == c
-          if v.option1 contains 'Diwa'
+          if v.option1 contains 'Diwa' or v.option1 contains 'Vintage'
             assign p_d = v.price
-          elsif v.option1 contains 'Hiraya'
+          elsif v.option1 contains 'Hiraya' or v.option1 contains 'Premium Edition'
             assign p_h = v.price
           endif
         endif

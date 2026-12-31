@@ -35,7 +35,7 @@
       elsif vt contains 'hardwood'
         assign t_hw = v.price
       endif
-    elsif vt contains 'hiraya'
+    elsif vt contains 'hiraya' or vt contains 'premium'
       if l_h == nil or v.price < l_h
         assign l_h = v.price
       endif
@@ -44,7 +44,7 @@
       elsif vt contains 'hardwood'
         assign h_hw = v.price
       endif
-    elsif vt contains 'diwa'
+    elsif vt contains 'diwa' or vt contains 'vintage'
       if l_d == nil or v.price < l_d
         assign l_d = v.price
       endif
@@ -66,7 +66,7 @@
 {%- if has_t and l_d and l_h -%}
   <div class="mh-tl mh-tl--{{ tone_c }}" role="group" aria-label="{{ 'mh.tier.label' | t | escape }}">
     <ol role="list" class="mh-tl__row">
-      {%- assign eds = 'diwa,tala,hiraya' | split: ',' -%}
+      {%- assign eds = 'diwa,hiraya,tala' | split: ',' -%}
       {%- for e in eds -%}
         {%- liquid
           case e
@@ -97,7 +97,7 @@
         -%}
         <li class="mh-tl__step{% if e == 'hiraya' %} is-best{% elsif e == 'tala' %} is-mid{% endif %}">
           <a href="{% if target != blank %}{{ target }}{% else %}{{ go }}{{ sep }}edition={{ e }}{% endif %}"{% if target != blank %} data-cmp-go="{{ e }}"{% endif %} class="mh-tl__link">
-            {%- if e == 'hiraya' -%}<span class="mh-tl__badge">{{ 'mh.tier.best' | t }}</span>{%- endif -%}
+
             <span class="mh-tl__name">{{ e_n | t }}</span>
             <span class="mh-tl__sub">{{ e_s | t }}</span>
             <span class="mh-tl__price">{{ e_p | money_without_trailing_zeros }}</span>
@@ -108,7 +108,7 @@
     </ol>
     {%- unless compact -%}
       {%- assign gap = l_h | minus: l_t -%}
-      {%- if gap > 0 -%}
+      {%- if gap > 0 and l_t != blank -%}
         {%- assign gap_m = gap | money_without_trailing_zeros -%}
         <p class="mh-tl__nudge">{{ 'mh.tier.nudge' | t: price: gap_m }}</p>
       {%- endif -%}

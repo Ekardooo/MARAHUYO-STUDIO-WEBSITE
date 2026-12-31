@@ -165,3 +165,40 @@
 
 /* Account page: on phones the orders come first, the greeting and help cards after. */
 @media (max-width: 1023.98px) { .mh-acct-side { order: 2; } }
+
+/* Shop grid, phones, 2-column view (29 Dec 2026): every card keeps a full-width action button
+   (Add to cart for simple add-ons; Personalize / Choose options when details are needed first). */
+@media (max-width: 47.99rem) {
+  .mh-cat[data-dm="2"] .mh-cat-big { display: flex; margin-top: .5rem; }
+  .mh-cat[data-dm="2"] .mh-cat-big > *, .mh-cat[data-dm="2"] .mh-cat-big .mh-cat-qa, .mh-cat[data-dm="2"] .mh-cat-big form { width: 100%; }
+  .mh-cat[data-dm="2"] .mh-cat-big .mh-cat-btn { height: 2.75rem; min-height: 44px; padding-inline: .4rem; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .mh-cat[data-dm="2"] .mh-cat-body { display: flex; flex-direction: column; }
+  .mh-cat[data-dm="2"] .mh-cat-big { margin-top: auto; padding-top: .5rem; }
+  .mh-cat[data-dm="2"] .mh-cat-big .mh-cat-btn [aria-hidden="true"] { display: none; }
+}
+
+/* Shop landing, phones (29 Dec 2026): the three keepsake showcases are compact rows so all three fit
+   on one screen. Short photo on the left; title, the three edition prices in one row, and one 44px button. */
+@media (max-width: 47.99rem) {
+  .mh-sh { padding-top: .75rem; padding-bottom: 1rem; }
+  .mh-sh > div:first-child { margin-bottom: .6rem; }
+  .mh-sh #mh-sh-heading { font-size: 1.6rem; }
+  .mh-sh > ul { gap: .55rem; }
+  .mh-sh .mh-sh-card { grid-template-columns: 30% 1fr; border-radius: 14px; min-height: 0; }
+  .mh-sh .mh-sh-media { min-height: 9.5rem; }
+  .mh-sh .mh-sh-num { top: .35rem; inset-inline-start: .45rem; font-size: 11px; }
+  .mh-sh .mh-sh-body { gap: .2rem; padding: .55rem .65rem .6rem; }
+  .mh-sh .mh-sh-tag { font-size: 9.5px; letter-spacing: .12em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mh-sh .mh-sh-title { font-size: 1.12rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mh-sh .mh-sh-text { display: none; }
+  .mh-sh .mh-sh-eds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; margin-top: .2rem; }
+  .mh-sh .mh-sh-ed { flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; padding: .22rem .2rem; border-radius: 9px; font-size: 9px; letter-spacing: .08em; line-height: 1.2; text-align: center; }
+  .mh-sh .mh-sh-ed > span:first-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mh-sh .mh-sh-ed b { font-size: 12px; line-height: 1.25; }
+  .mh-sh .mh-sh-ed .mh-was, .mh-sh .mh-sh-ed .mh-save { display: none; }
+  .mh-sh .mh-sh-ed:only-child { grid-column: 1 / -1; }
+  .mh-sh .mh-sh-acts { gap: .6rem; padding-top: .35rem; flex-wrap: nowrap; }
+  .mh-sh .mh-sh-btn { flex: 1 1 auto; justify-content: center; height: 2.75rem; min-height: 44px; padding-inline: .7rem; font-size: 12.5px; white-space: nowrap; }
+  .mh-sh .mh-sh-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 11.5px; }
+  .mh-sh .mh-sh-card:hover, .mh-sh .mh-sh-card:focus-within { transform: none; }
+}

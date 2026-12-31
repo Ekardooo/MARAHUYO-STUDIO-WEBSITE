@@ -86,10 +86,35 @@
                     endif
                   endif
                 -%}
+                {%- if link.url contains 'story' or link.url contains 'faq' -%}
+                  {%- comment -%}
+                    Our Story & FAQ as a small card: the Marahuyo sun, the title, a line that softly cycles through
+                    real FAQ questions, and quick chips to the story or straight to the FAQ. Colors follow the
+                    drawer's scheme (currentColor and the gilt accent). Styles: .mh-storycard in config/styles.css.
+                  {%- endcomment -%}
+                  <div class="mh-storycard{% if row_current %} is-current{% endif %}">
+                    <a href="{{ link.url }}" class="mh-storycard__main"{% if row_current %} aria-current="page"{% endif %}>
+                      <span class="mh-storycard__sun">{% render 'marahuyo-sunburst', class: 'h-6 w-11' %}</span>
+                      <span class="mh-storycard__text">
+                        <span class="mh-storycard__title">{{ row_title | escape }}</span>
+                        <span class="mh-storycard__ticker" aria-hidden="true">
+                          <span>{{ 'page.story.faq_1_q' | t }}</span>
+                          <span>{{ 'page.story.faq_2_q' | t }}</span>
+                          <span>{{ 'page.story.faq_3_q' | t }}</span>
+                        </span>
+                      </span>
+                    </a>
+                    <span class="mh-storycard__chips">
+                      <a href="{{ link.url }}#story-heading" class="mh-storycard__chip">{{ 'header.drawer_story_chip' | t }}</a>
+                      <a href="{{ link.url }}#faq" class="mh-storycard__chip">{{ 'header.drawer_faq_chip' | t }}</a>
+                    </span>
+                  </div>
+                {%- else -%}
                 <a href="{{ link.url }}" class="{{ link_row }}{% if row_current %} text-gilt-bright{% endif %}"{% if row_current %} aria-current="page"{% endif %}>
                   <span>{{ row_title | escape }}</span>
                   <span class="size-1.5 shrink-0 rotate-45 bg-gilt/50 group-hover/row:bg-gilt" aria-hidden="true"></span>
                 </a>
+                {%- endif -%}
               {% endif %}
             </li>
           {% endfor %}

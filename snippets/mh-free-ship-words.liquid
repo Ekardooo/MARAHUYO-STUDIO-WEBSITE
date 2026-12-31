@@ -16,9 +16,9 @@
     assign hero = 'first order with a Silahis, Gunita or Pahina'
     assign now = 'Shipping is free on every order right now, any amount.'
 
-    assign from = 'is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. Other orders pay ₱150 for now, unless a promo or voucher says shipping is free. This fee may change later'
+    assign from = 'is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, unless a promo or voucher says shipping is free. Checkout always shows the exact amount before you pay'
     assign out = out | replace: from, 'is free on every order right now, any amount. This may change later'
-    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. Other orders pay ₱150 for now.'
+    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay.'
     assign out = out | replace: from, now
     assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more.'
     assign out = out | replace: from, now

@@ -124,8 +124,8 @@
       <p class="{{ legend }}" aria-hidden="true">{{ 'mh.pstudio.step_edition' | t }}</p>
       <div class="grid gap-2 {% if p_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
         <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only" checked data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.diwa_sub' | t }}</span></span></label>
-        {%- if p_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
         <label class="{{ card }} relative"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pahina.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.hiraya_sub' | t }}</span></span><span class="absolute -top-2 end-3 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-semibold text-[#2C1E16]">{{ 'mh.pahina.hiraya_badge' | t }}</span></label>
+        {%- if p_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-p-opt><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.pstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.pstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
       </div>
     </fieldset>
     </div>
@@ -242,7 +242,7 @@
 </div>
 {% endblock %}
 
-<script type="application/json" data-p-strings>{"included":{{ 'mh.pstudio.included' | t: edition: '__E__', count: '__C__' | json }},"cart_add":{{ routes.cart_add_url | append: '.js' | json }},"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ main_url | json }},"included_bare":{{ 'mh.pstudio.included_bare' | t: edition: '__E__', count: '__C__' | json }},"no_photos":{{ 'mh.pstudio.no_photos_title' | t | json }},"photos_prop":{{ 'mh.pstudio.no_photos_prop' | t | json }},"saving":{{ 'mh.pstudio.saving' | t: price: '__P__' | json }},"slide_empty":{{ 'mh.pstudio.slide_empty' | t | json }},"slide_bare":{{ 'mh.pstudio.slide_bare' | t | json }},"bare_diwa":{{ 'mh.pstudio.includes_bare_diwa' | t | json }},"bare_tala":{{ 'mh.pstudio.includes_bare_tala' | t | json }},"bare_hiraya":{{ 'mh.pstudio.includes_bare_hiraya' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
+<script type="application/json" data-p-strings>{"ed_vintage":{{ 'mh.ed2.vintage' | t | json }},"ed_premium":{{ 'mh.ed2.premium' | t | json }},"included":{{ 'mh.pstudio.included' | t: edition: '__E__', count: '__C__' | json }},"cart_add":{{ routes.cart_add_url | append: '.js' | json }},"product":{{ 'mh.ck.pahina_name' | t | json }},"url":{{ main_url | json }},"included_bare":{{ 'mh.pstudio.included_bare' | t: edition: '__E__', count: '__C__' | json }},"no_photos":{{ 'mh.pstudio.no_photos_title' | t | json }},"photos_prop":{{ 'mh.pstudio.no_photos_prop' | t | json }},"saving":{{ 'mh.pstudio.saving' | t: price: '__P__' | json }},"slide_empty":{{ 'mh.pstudio.slide_empty' | t | json }},"slide_bare":{{ 'mh.pstudio.slide_bare' | t | json }},"bare_diwa":{{ 'mh.pstudio.includes_bare_diwa' | t | json }},"bare_tala":{{ 'mh.pstudio.includes_bare_tala' | t | json }},"bare_hiraya":{{ 'mh.pstudio.includes_bare_hiraya' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"inc_tala":{{ 'mh.pstudio.includes_tala' | t | json }},"title":{{ 'mh.pstudio.cover_default' | t | json }},"open":{{ 'mh.pstudio.open' | t | json }},"close":{{ 'mh.pstudio.close' | t | json }},"slide":{{ 'mh.pstudio.slide_of' | t: number: '__N__', count: '__C__' | json }},"inc_diwa":{{ 'mh.pstudio.includes_diwa' | t | json }},"inc_hiraya":{{ 'mh.pstudio.includes_hiraya' | t | json }}}</script>
 <style>
   [data-pstudio] .mh-pstage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); perspective: 1600px; }
   [data-pstudio] .mh-pstage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 40% at 50% 52%, rgba(201,150,59,.22), transparent 70%); pointer-events: none; }
@@ -281,7 +281,8 @@
     const urls = {};
     let active = 0;
 
-    const SLIDES = { diwa: 6, tala: 9, hiraya: 12 };
+    // Vintage and Premium include the same 6 slides; more slides come from the slide add-ons.
+    const SLIDES = { diwa: 6, tala: 6, hiraya: 6 };
     // No-photo booklets have their own prices, and their extra slides come empty too.
     const isBare = () => data.bare.length > 0 && checked('mh_photos') === 'none';
     const extraItem = () => (isBare() ? data.extra_bare : data.extra);
@@ -301,8 +302,8 @@
 
     const update = () => {
       const key = ['diwa', 'tala', 'hiraya'].includes(checked('mh_edition')) ? checked('mh_edition') : 'diwa';
-      const ed = key === 'hiraya' ? 1 : 0;
-      const edName = key.charAt(0).toUpperCase() + key.slice(1);
+      const ed = 0; // No edition includes a WebAR video photo any more; it is an add-on.
+      const edName = key === 'diwa' ? str.ed_vintage : str.ed_premium;
       const included = SLIDES[key];
       const extra = extraCount();
       const max = included + extra;
@@ -433,7 +434,7 @@
     // Pre-select from a clicked card, e.g. ?edition=hiraya&cover=sage.
     const params = new URLSearchParams(window.location.search);
     const pickP = (name, val) => { if (!val) return; const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(val) + '"]'); if (r) { r.checked = true; r.setAttribute('data-ck-picked', ''); } };
-    const ep = (params.get('edition') || '').toLowerCase();
+    const epRaw = (params.get('edition') || '').toLowerCase(); const ep = ({ vintage: 'diwa', premium: 'hiraya' })[epRaw] || epRaw;
     if (ep) pickP('mh_edition', ['diwa', 'tala', 'hiraya'].includes(ep) ? ep : 'diwa');
     pickP('mh_cover', (params.get('cover') || '').toLowerCase());
     if (params.get('photos') === 'none') pickP('mh_photos', 'none');

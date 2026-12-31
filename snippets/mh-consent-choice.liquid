@@ -1,0 +1,34 @@
+{%- doc -%}
+  Required Yes/No: may Marahuyo feature the buyer's finished keepsake publicly (website, social media, promos).
+  Saved on the cart as the attribute "Promotional use consent", so it shows on the order under Additional details.
+  assets/mh-consent.js saves the answer as soon as it's picked and blocks every checkout until it's answered.
+
+  @param {string} id - Unique prefix for the inputs. @required
+  @param {string} [class] - Extra utilities for the box.
+  @param {boolean} [standalone] - Outside a cart form (e.g. a product "Buy it now"): the inputs don't post with the form; the script saves the answer.
+
+  @example
+  {% render 'mh-consent-choice', id: 'drawer' %}
+{%- enddoc -%}
+{%- assign consent = cart.attributes['Promotional use consent'] -%}
+{%- assign field_name = 'attributes[Promotional use consent]' -%}
+{%- if standalone -%}{%- assign field_name = 'mh-consent-' | append: id -%}{%- endif -%}
+<fieldset class="m-0 min-w-0 border-0 p-0 {{ class }}" data-mh-consent>
+  <legend class="sr-only">{{ 'cart.consent_question' | t }}</legend>
+  <div class="flex items-center justify-between gap-3">
+    <div class="min-w-0" aria-hidden="true">
+      <p class="m-0 text-[13px] font-medium leading-snug">{{ 'cart.consent_question' | t }}</p>
+      <p class="m-0 text-[11px] leading-snug text-on-surface-secondary">{{ 'cart.consent_hint' | t }}</p>
+    </div>
+    <div class="flex shrink-0 gap-1.5">
+      {%- for v in (1..2) -%}
+        {%- if forloop.first -%}{%- assign val = 'Yes' -%}{%- assign label_key = 'cart.consent_yes' -%}{%- else -%}{%- assign val = 'No' -%}{%- assign label_key = 'cart.consent_no' -%}{%- endif -%}
+        <label for="mh-consent-{{ id }}-{{ val | downcase }}" class="inline-flex h-9 min-w-13 cursor-pointer items-center justify-center rounded-full border border-border px-3 text-sm font-medium motion-safe:transition-colors hover:border-gilt has-[:checked]:border-gilt has-[:checked]:bg-gilt has-[:checked]:text-[#2B1E16] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+          <input type="radio" class="sr-only" id="mh-consent-{{ id }}-{{ val | downcase }}" name="{{ field_name }}" value="{{ val }}"{% unless standalone %} required{% endunless %}{% if consent == val %} checked{% endif %}>
+          {{ label_key | t }}
+        </label>
+      {%- endfor -%}
+    </div>
+  </div>
+  <p class="m-0 mt-1 text-[11px] font-medium text-sale" role="alert" hidden data-mh-consent-error>{{ 'cart.consent_needed' | t }}</p>
+</fieldset>

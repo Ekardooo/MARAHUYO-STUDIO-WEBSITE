@@ -1,413 +1,324 @@
 {%- comment -%}
-  Compare Editions & What's Inside: the 3-tier showcase (Diwa · Basic, Tala · Plus, Hiraya · Premium).
+  Compare Editions & What's Inside: Vintage Edition vs Premium Edition, side by side.
+  Both editions hold the same keepsake and the same inclusions; only the packaging differs.
   Params: only ('sil' | 'gun' | 'pah', optional, locks one keepsake and hides the keepsake pills),
+          start ('sil' | 'gun' | 'pah', optional, keepsake shown first while the pills stay switchable),
+          sil_product (optional, the Silahis product being viewed, so Silahis prices and buttons follow it),
           heading (bool, default true), id (anchor id).
-  Prices are read live from each product's variants (lowest per edition; Silahis split by Hardwood/Bamboo base).
-  Tala shows only once a product has "Tala" variants. Packaging visuals are crops of the Files image
-  marahuyo-pack-3tier-editions.jpg; replace that file to change every crop. Copy lives under mh.cmp in the locale.
-  No JavaScript: radios + :has() switch keepsake, base and (on phones) the edition tab.
+  Prices are read live from each product's variants (lowest per edition). Silahis shows the Hardwood price;
+  Bamboo is the +₱100 base upgrade. Variants are matched by name: "Vintage" (or the old Diwa) and "Premium"
+  (or the old Hiraya). Copy lives under mh.ed2 in the locale. No JavaScript: radios + :has() switch keepsake.
 {%- endcomment -%}
 {%- liquid
   assign cmp_uid = id | default: 'cmp'
   assign cmp_sil = all_products['silahis-memory-lamp']
+  if sil_product != blank and sil_product.variants.size > 0
+    if sil_product.handle contains 'silahis'
+      assign cmp_sil = sil_product
+    endif
+  endif
   assign cmp_gun = all_products['gunita-photo-magnets']
   assign cmp_pah = all_products['pahina-memory-booklet']
-  assign cmp_show_sil = true
-  assign cmp_show_gun = true
-  assign cmp_show_pah = true
+
+  assign show_sil = true
+  assign show_gun = true
+  assign show_pah = true
   if only == 'sil'
-    assign cmp_show_gun = false
-    assign cmp_show_pah = false
+    assign show_gun = false
+    assign show_pah = false
   elsif only == 'gun'
-    assign cmp_show_sil = false
-    assign cmp_show_pah = false
+    assign show_sil = false
+    assign show_pah = false
   elsif only == 'pah'
-    assign cmp_show_sil = false
-    assign cmp_show_gun = false
+    assign show_sil = false
+    assign show_gun = false
   endif
   if cmp_sil == blank or cmp_sil.variants.size == 0
-    assign cmp_show_sil = false
+    assign show_sil = false
   endif
   if cmp_gun == blank or cmp_gun.variants.size == 0
-    assign cmp_show_gun = false
+    assign show_gun = false
   endif
   if cmp_pah == blank or cmp_pah.variants.size == 0
-    assign cmp_show_pah = false
+    assign show_pah = false
   endif
-  assign cmp_pack = images['marahuyo-pack-3tier-editions.jpg'] | image_url: width: 2000 | default: ''
-  comment
-    Card packaging photos (Batch 04): one solo photo per edition, from Shopify Files. Replace a file to change its card.
-  endcomment
-  assign cmp_solo_diwa = images['marahuyo-packaging-diwa-basic-solo.jpg'] | default: images['Packaging_Diwa_Basic_Solo.jpg'] | image_url: width: 640 | default: cmp_pack
-  assign cmp_solo_tala = images['marahuyo-packaging-tala-plus-solo.jpg'] | default: images['Packaging_Tala_Plus_Solo.jpg'] | image_url: width: 640 | default: cmp_pack
-  assign cmp_solo_hiraya = images['marahuyo-packaging-hiraya-premium-solo.jpg'] | default: images['Packaging_Hiraya_Premium_Solo.jpg'] | image_url: width: 640 | default: cmp_pack
-  assign cmp_photo_sil = images['marahuyo-hero-mom-son-lamp.png'] | image_url: width: 700 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-hero-silahis-arch.png?v=1796943702'
-  assign cmp_photo_gun = 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-gunita-living-magnets.png?v=1796943702&width=700'
-  assign cmp_photo_pah = images['marahuyo-pahina-open-fan.png'] | image_url: width: 700 | default: 'https://cdn.shopify.com/s/files/1/0681/1271/1741/files/marahuyo-pahina-open-fan.png'
-  assign cmp_has_tala = false
+
   assign first_k = 'sil'
-  unless cmp_show_sil
+  unless show_sil
     assign first_k = 'gun'
-    unless cmp_show_gun
+    unless show_gun
       assign first_k = 'pah'
     endunless
   endunless
+  if only == blank and start != blank
+    if start == 'sil' and show_sil
+      assign first_k = 'sil'
+    elsif start == 'gun' and show_gun
+      assign first_k = 'gun'
+    elsif start == 'pah' and show_pah
+      assign first_k = 'pah'
+    endif
+  endif
 
-  assign sil_d = 0
-  assign sil_t = 0
-  assign sil_h = 0
-  assign sil_d_bb = 0
-  assign sil_t_bb = 0
-  assign sil_h_bb = 0
+  assign shown_count = 0
+  if show_sil
+    assign shown_count = shown_count | plus: 1
+  endif
+  if show_gun
+    assign shown_count = shown_count | plus: 1
+  endif
+  if show_pah
+    assign shown_count = shown_count | plus: 1
+  endif
+
+  comment
+    Lowest live price per edition. Silahis reads Hardwood (the included base) and works out the Bamboo upgrade.
+  endcomment
+  assign sil_v = 0
+  assign sil_p = 0
+  assign sil_v_bb = 0
   for vr in cmp_sil.variants
     assign vt = vr.title | downcase
-    assign is_bb = false
     if vt contains 'bamboo'
-      assign is_bb = true
+      if vt contains 'vintage' or vt contains 'diwa'
+        if sil_v_bb == 0 or vr.price < sil_v_bb
+          assign sil_v_bb = vr.price
+        endif
+      endif
+      continue
     endif
-    if vt contains 'tala'
-      if is_bb
-        if sil_t_bb == 0 or vr.price < sil_t_bb
-          assign sil_t_bb = vr.price
-        endif
-      elsif sil_t == 0 or vr.price < sil_t
-        assign sil_t = vr.price
+    if vt contains 'vintage' or vt contains 'diwa'
+      if sil_v == 0 or vr.price < sil_v
+        assign sil_v = vr.price
       endif
-    elsif vt contains 'hiraya'
-      if is_bb
-        if sil_h_bb == 0 or vr.price < sil_h_bb
-          assign sil_h_bb = vr.price
-        endif
-      elsif sil_h == 0 or vr.price < sil_h
-        assign sil_h = vr.price
-      endif
-    elsif vt contains 'diwa'
-      if is_bb
-        if sil_d_bb == 0 or vr.price < sil_d_bb
-          assign sil_d_bb = vr.price
-        endif
-      elsif sil_d == 0 or vr.price < sil_d
-        assign sil_d = vr.price
+    elsif vt contains 'premium'
+      if sil_p == 0 or vr.price < sil_p
+        assign sil_p = vr.price
       endif
     endif
   endfor
-  if sil_d == 0
-    assign sil_d = sil_d_bb
-  endif
-  if sil_t == 0
-    assign sil_t = sil_t_bb
-  endif
-  if sil_h == 0
-    assign sil_h = sil_h_bb
-  endif
-  if sil_d_bb == 0
-    assign sil_d_bb = sil_d
-  endif
-  if sil_t_bb == 0
-    assign sil_t_bb = sil_t
-  endif
-  if sil_h_bb == 0
-    assign sil_h_bb = sil_h
-  endif
-  assign sil_gap = sil_h | minus: sil_t
-  if sil_t > 0
-    assign cmp_has_tala = true
+  assign sil_bb_add = 0
+  if sil_v_bb > sil_v and sil_v > 0
+    assign sil_bb_add = sil_v_bb | minus: sil_v
   endif
 
-  assign gun_d = 0
-  assign gun_t = 0
-  assign gun_h = 0
-  assign gun_d_bb = 0
-  assign gun_t_bb = 0
-  assign gun_h_bb = 0
+  assign gun_v = 0
+  assign gun_p = 0
   for vr in cmp_gun.variants
     assign vt = vr.title | downcase
-    assign is_bb = false
-    if vt contains 'bamboo'
-      assign is_bb = true
-    endif
-    if vt contains 'tala'
-      if is_bb
-        if gun_t_bb == 0 or vr.price < gun_t_bb
-          assign gun_t_bb = vr.price
-        endif
-      elsif gun_t == 0 or vr.price < gun_t
-        assign gun_t = vr.price
+    if vt contains 'vintage' or vt contains 'diwa'
+      if gun_v == 0 or vr.price < gun_v
+        assign gun_v = vr.price
       endif
-    elsif vt contains 'hiraya'
-      if is_bb
-        if gun_h_bb == 0 or vr.price < gun_h_bb
-          assign gun_h_bb = vr.price
-        endif
-      elsif gun_h == 0 or vr.price < gun_h
-        assign gun_h = vr.price
-      endif
-    elsif vt contains 'diwa'
-      if is_bb
-        if gun_d_bb == 0 or vr.price < gun_d_bb
-          assign gun_d_bb = vr.price
-        endif
-      elsif gun_d == 0 or vr.price < gun_d
-        assign gun_d = vr.price
+    elsif vt contains 'premium'
+      if gun_p == 0 or vr.price < gun_p
+        assign gun_p = vr.price
       endif
     endif
   endfor
-  if gun_d == 0
-    assign gun_d = gun_d_bb
-  endif
-  if gun_t == 0
-    assign gun_t = gun_t_bb
-  endif
-  if gun_h == 0
-    assign gun_h = gun_h_bb
-  endif
-  if gun_d_bb == 0
-    assign gun_d_bb = gun_d
-  endif
-  if gun_t_bb == 0
-    assign gun_t_bb = gun_t
-  endif
-  if gun_h_bb == 0
-    assign gun_h_bb = gun_h
-  endif
-  assign gun_gap = gun_h | minus: gun_t
-  if gun_t > 0
-    assign cmp_has_tala = true
-  endif
 
-  assign pah_d = 0
-  assign pah_t = 0
-  assign pah_h = 0
-  comment
-    Pahina's slide count is fixed by edition (Diwa 6, Tala 9, Hiraya 12), so each card reads that exact variant's price.
-  endcomment
+  assign pah_v = 0
+  assign pah_p = 0
   for vr in cmp_pah.variants
     assign vt = vr.title | downcase
-    if vt contains 'diwa' and vt contains '6 slides'
-      assign pah_d = vr.price
-    elsif vt contains 'tala' and vt contains '9 slides'
-      assign pah_t = vr.price
-    elsif vt contains 'hiraya' and vt contains '12 slides'
-      assign pah_h = vr.price
+    if vt contains 'vintage' or vt contains 'diwa'
+      if pah_v == 0 or vr.price < pah_v
+        assign pah_v = vr.price
+      endif
+    elsif vt contains 'premium'
+      if pah_p == 0 or vr.price < pah_p
+        assign pah_p = vr.price
+      endif
     endif
   endfor
-  assign pah_gap = pah_h | minus: pah_t
-  if pah_t > 0
-    assign cmp_has_tala = true
-  endif
+
+  assign img_vintage = images['marahuyo-packaging-diwa-basic-solo.jpg'] | default: images['Packaging_Diwa_Basic_Solo.jpg'] | image_url: width: 720 | default: ''
+  assign img_premium = images['marahuyo-packaging-hiraya-premium-solo.jpg'] | default: images['Packaging_Hiraya_Premium_Solo.jpg'] | image_url: width: 720 | default: ''
+  assign keys = 'sil,gun,pah' | split: ','
 -%}
-{%- if cmp_show_sil or cmp_show_gun or cmp_show_pah -%}
-<section class="mh-cmp{% unless cmp_has_tala %} is-two{% endunless %}" id="{{ cmp_uid }}" style="--cmp-pack:url('{{ cmp_pack }}')" aria-labelledby="{{ cmp_uid }}-h">
+<section id="{{ cmp_uid }}" class="mh-c2" aria-labelledby="{{ cmp_uid }}-h">
+  {%- style -%}
+    .mh-c2 { --c2-cream: #F5EFE6; --c2-esp: #2C1E16; --c2-gold: #C9963B; --c2-kraft: #E9DCC7; --c2-kraft-line: #B89B76;
+      max-width: 72rem; margin-inline: auto; padding: 3rem 1rem; color: var(--c2-esp); font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif); }
+    .mh-c2 * { box-sizing: border-box; }
+    .mh-c2__head { text-align: center; margin: 0 auto 1.75rem; max-width: 40rem; }
+    .mh-c2__eye { margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #6B5444; }
+    .mh-c2__h { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; color: var(--c2-esp); }
+    .mh-c2__sub { margin: .75rem 0 0; font-size: 15px; line-height: 1.55; color: #5C4A3E; }
+    .mh-c2__radio { position: absolute; opacity: 0; pointer-events: none; }
+    .mh-c2__pills { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; padding: 0; border: 0; }
+    .mh-c2__pill { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; border: 1px solid #CDBBA2; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+    .mh-c2__panel { display: none; }
+    {%- for k in keys %}
+    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:checked) .mh-c2__panel[data-k="{{ k }}"] { display: block; }
+    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:checked) .mh-c2__pill[for="{{ cmp_uid }}-k-{{ k }}"] { background: var(--c2-esp); color: var(--c2-cream); border-color: var(--c2-esp); }
+    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:focus-visible) .mh-c2__pill[for="{{ cmp_uid }}-k-{{ k }}"] { outline: 2px solid var(--c2-gold); outline-offset: 2px; }
+    {%- endfor %}
+    .mh-c2__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .mh-c2__card { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; border-radius: 20px; min-width: 0; }
+    .mh-c2__card--v { background: var(--c2-kraft); border: 1.5px dashed var(--c2-kraft-line); }
+    .mh-c2__card--p { background: var(--c2-esp); color: var(--c2-cream); border: 1px solid var(--c2-gold); box-shadow: inset 0 0 0 6px var(--c2-esp), inset 0 0 0 7px rgb(201 150 59 / .45); }
+    .mh-c2__media { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgb(44 30 22 / .08); }
+    .mh-c2__card--p .mh-c2__media { background: rgb(245 239 230 / .06); }
+    .mh-c2__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mh-c2__chip { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 .7rem; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .mh-c2__card--v .mh-c2__chip { border: 1px dashed var(--c2-kraft-line); color: var(--c2-esp); }
+    .mh-c2__card--p .mh-c2__chip { border: 1px solid var(--c2-gold); color: var(--c2-gold); }
+    .mh-c2__name { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: 2rem; line-height: 1; }
+    .mh-c2__card--p .mh-c2__name { color: var(--c2-gold); }
+    .mh-c2__tag { margin: -.5rem 0 0; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
+    .mh-c2__card--p .mh-c2__tag { color: #D8CFC2; }
+    .mh-c2__price { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+    .mh-c2__price small { display: block; margin-top: .3rem; font-size: 12px; font-weight: 500; color: #5C4A3E; }
+    .mh-c2__card--p .mh-c2__price small { color: #D8CFC2; }
+    .mh-c2__lbl { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+    .mh-c2__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: 14px; line-height: 1.45; }
+    .mh-c2__list li { display: flex; gap: .6rem; align-items: flex-start; }
+    .mh-c2__list li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: .45rem; border-radius: 999px; background: currentColor; opacity: .55; }
+    .mh-c2__card--p .mh-c2__list li::before { background: var(--c2-gold); opacity: 1; }
+    .mh-c2__cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; transition: opacity .3s ease; }
+    .mh-c2__cta:hover { opacity: .88; }
+    .mh-c2__card--v .mh-c2__cta { background: var(--c2-esp); color: var(--c2-cream); }
+    .mh-c2__card--p .mh-c2__cta { background: var(--c2-gold); color: var(--c2-esp); }
+    .mh-c2__same { margin-top: 1rem; padding: 1.25rem; border-radius: 20px; background: #fff; border: 1px solid #E4D8C6; }
+    .mh-c2__same-h { margin: 0 0 .85rem; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: 1.5rem; line-height: 1.1; }
+    .mh-c2__same .mh-c2__list { grid-template-columns: 1fr; }
+    .mh-c2__addons { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #E4D8C6; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
+    .mh-c2__addons strong { color: var(--c2-esp); }
+    @media (min-width: 700px) {
+      .mh-c2 { padding: 4rem 1.5rem; }
+      .mh-c2__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .mh-c2__card { padding: 1.75rem; }
+      .mh-c2__same { padding: 1.75rem; }
+      .mh-c2__same .mh-c2__list { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mh-c2__pill, .mh-c2__cta { transition: none; } }
+  {%- endstyle -%}
+
   {%- unless heading == false -%}
-  <header class="mh-cmp-head">
-    <p class="mh-cmp-eyebrow">{{ 'mh.cmp.eyebrow' | t }}</p>
-    <h2 class="mh-cmp-title" id="{{ cmp_uid }}-h">{{ 'mh.cmp.heading' | t }}</h2>
-  </header>
+    <header class="mh-c2__head">
+      <p class="mh-c2__eye">{{ 'mh.ed2.eyebrow' | t }}</p>
+      <h2 id="{{ cmp_uid }}-h" class="mh-c2__h">{{ 'mh.ed2.heading' | t }}</h2>
+      <p class="mh-c2__sub">{{ 'mh.ed2.sub' | t }}</p>
+    </header>
   {%- else -%}
-  <h2 class="sr-only" id="{{ cmp_uid }}-h">{{ 'mh.cmp.heading' | t }}</h2>
+    <h2 id="{{ cmp_uid }}-h" class="sr-only">{{ 'mh.ed2.heading' | t }}</h2>
   {%- endunless -%}
-  <div class="mh-cmp-controls">
-    {%- unless only != blank -%}
-    <fieldset class="mh-cmp-pills">
-      <legend class="sr-only">{{ 'mh.cmp.keepsake_label' | t }}</legend>
-      {%- if cmp_show_sil -%}<label class="mh-cmp-pill"><input type="radio" class="sr-only" name="cmp-k-{{ cmp_uid }}" data-cmp-k="sil"{% if first_k == 'sil' %} checked{% endif %}>{{ 'mh.cmp.k_sil' | t }}</label>{%- endif -%}
-      {%- if cmp_show_gun -%}<label class="mh-cmp-pill"><input type="radio" class="sr-only" name="cmp-k-{{ cmp_uid }}" data-cmp-k="gun"{% if first_k == 'gun' %} checked{% endif %}>{{ 'mh.cmp.k_gun' | t }}</label>{%- endif -%}
-      {%- if cmp_show_pah -%}<label class="mh-cmp-pill"><input type="radio" class="sr-only" name="cmp-k-{{ cmp_uid }}" data-cmp-k="pah"{% if first_k == 'pah' %} checked{% endif %}>{{ 'mh.cmp.k_pah' | t }}</label>{%- endif -%}
-    </fieldset>
-    {%- else -%}
-    <input type="radio" class="sr-only" name="cmp-k-{{ cmp_uid }}" data-cmp-k="{{ only }}" checked tabindex="-1" aria-hidden="true">
-    {%- endunless -%}
-    {%- comment -%} Silahis base switch (Hardwood / Bamboo Collection) removed Dec 2026 at the merchant's request; cards show Hardwood prices and links. {%- endcomment -%}
-  </div>
-  <fieldset class="mh-cmp-tabs">
-    <legend class="sr-only">{{ 'mh.cmp.tier_label' | t }}</legend>
-      <label class="mh-cmp-tab is-diwa"><input type="radio" class="sr-only" name="cmp-t-{{ cmp_uid }}" data-cmp-t="diwa"><span class="mh-cmp-tab__n">{{ 'mh.cmp.tab_diwa' | t }}</span><span class="mh-cmp-tab__p">{%- if cmp_show_sil -%}<span data-k="sil"><span data-b="hw">{{ sil_d | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_d_bb | money_without_trailing_zeros }}</span></span>{%- endif -%}{%- if cmp_show_gun -%}<span data-k="gun">{{ gun_d | money_without_trailing_zeros }}</span>{%- endif -%}{%- if cmp_show_pah -%}<span data-k="pah">{{ pah_d | money_without_trailing_zeros }}</span>{%- endif -%}</span></label>
-      {%- if cmp_has_tala -%}<label class="mh-cmp-tab is-tala"><input type="radio" class="sr-only" name="cmp-t-{{ cmp_uid }}" data-cmp-t="tala"><span class="mh-cmp-tab__n">{{ 'mh.cmp.tab_tala' | t }}</span><span class="mh-cmp-tab__p">{%- if cmp_show_sil -%}<span data-k="sil"><span data-b="hw">{{ sil_t | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_t_bb | money_without_trailing_zeros }}</span></span>{%- endif -%}{%- if cmp_show_gun -%}<span data-k="gun">{{ gun_t | money_without_trailing_zeros }}</span>{%- endif -%}{%- if cmp_show_pah -%}<span data-k="pah">{{ pah_t | money_without_trailing_zeros }}</span>{%- endif -%}</span></label>{%- endif -%}
-      <label class="mh-cmp-tab is-hiraya"><input type="radio" class="sr-only" name="cmp-t-{{ cmp_uid }}" data-cmp-t="hiraya" checked><span class="mh-cmp-tab__n">{{ 'mh.cmp.tab_hiraya' | t }}</span><span class="mh-cmp-tab__p">{%- if cmp_show_sil -%}<span data-k="sil"><span data-b="hw">{{ sil_h | money_without_trailing_zeros }}</span><span data-b="bb">{{ sil_h_bb | money_without_trailing_zeros }}</span></span>{%- endif -%}{%- if cmp_show_gun -%}<span data-k="gun">{{ gun_h | money_without_trailing_zeros }}</span>{%- endif -%}{%- if cmp_show_pah -%}<span data-k="pah">{{ pah_h | money_without_trailing_zeros }}</span>{%- endif -%}</span></label>
-  </fieldset>
-  <div class="mh-cmp-grid">
-    <article class="mh-cmp-card is-diwa" data-t="diwa">
-      <header class="mh-cmp-card__head">
-        <h3 class="mh-cmp-name">{{ 'mh.cmp.name_diwa' | t }}</h3>
-        <p class="mh-cmp-level">{{ 'mh.cmp.level_diwa' | t }}</p>
-      </header>
-      {%- if cmp_show_sil -%}
-      <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_d, match: 'diwa', save: true %}</span><span data-b="bb">{{ sil_d_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_d_bb, match: 'diwa', save: true %}</span></p>
-        {%- assign bbd = sil_d_bb | minus: sil_d | money_without_trailing_zeros -%}<p class="mh-cmp-badge">{{ 'mh.cmp.bamboo_plus' | t | replace: '%A%', bbd }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_sil }}" alt="{{ 'mh.cmp.alt_sil' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'sil', edition: 'diwa' %}</ul>
 
-        <a class="mh-cmp-cta" data-b="hw" href="{{ cmp_sil.url }}?view=customize&edition=diwa">{{ 'mh.cmp.cta_diwa' | t }}</a><a class="mh-cmp-cta" data-b="bb" href="{{ cmp_sil.url }}?view=customize&edition=diwa&collection=bamboo">{{ 'mh.cmp.cta_diwa' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_gun -%}
-      <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_d, match: 'diwa', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_diwa' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_gun }}" alt="{{ 'mh.cmp.alt_gun' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'gun', edition: 'diwa' %}</ul>
+  {%- for k in keys -%}
+    {%- liquid
+      assign k_on = false
+      if k == 'sil' and show_sil
+        assign k_on = true
+      elsif k == 'gun' and show_gun
+        assign k_on = true
+      elsif k == 'pah' and show_pah
+        assign k_on = true
+      endif
+    -%}
+    {%- if k_on -%}
+      <input type="radio" class="mh-c2__radio" name="{{ cmp_uid }}-k" id="{{ cmp_uid }}-k-{{ k }}" value="{{ k }}"{% if k == first_k %} checked{% endif %}>
+    {%- endif -%}
+  {%- endfor -%}
 
-        <a class="mh-cmp-cta" href="{{ cmp_gun.url }}?view=gunita-studio&edition=diwa">{{ 'mh.cmp.cta_diwa' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_pah -%}
-      <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span>{{ pah_d | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_d, match: 'diwa', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_diwa' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_diwa }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_diwa' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_pah }}" alt="{{ 'mh.cmp.alt_pah' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'pah', edition: 'diwa' %}</ul>
-
-        <a class="mh-cmp-cta" href="{{ cmp_pah.url }}?edition=diwa">{{ 'mh.cmp.cta_diwa' | t }}</a>
-      </div>
-      {%- endif -%}
-    </article>
-{%- if cmp_has_tala -%}
-    <article class="mh-cmp-card is-tala" data-t="tala">
-      <header class="mh-cmp-card__head">
-        <h3 class="mh-cmp-name">{{ 'mh.cmp.name_tala' | t }}</h3>
-        <p class="mh-cmp-level">{{ 'mh.cmp.level_tala' | t }}</p>
-      </header>
-      {%- if cmp_show_sil -%}
-      <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_t, match: 'tala', save: true %}</span><span data-b="bb">{{ sil_t_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_t_bb, match: 'tala', save: true %}</span></p>
-        {%- assign bbd = sil_t_bb | minus: sil_t | money_without_trailing_zeros -%}<p class="mh-cmp-badge">{{ 'mh.cmp.bamboo_plus' | t | replace: '%A%', bbd }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_sil }}" alt="{{ 'mh.cmp.alt_sil' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'sil', edition: 'tala' %}</ul>
-        {%- assign ng = sil_gap | money_without_trailing_zeros -%}{%- assign nt = sil_t | money_without_trailing_zeros -%}{%- assign nbb = sil_t_bb | minus: sil_h_bb | money_without_trailing_zeros -%}
-          <p class="mh-cmp-nudge" data-b="hw">{{ 'mh.cmp.nudge_sil' | t | replace: '%T%', nt | replace: '%G%', ng }}</p>
-          <p class="mh-cmp-nudge" data-b="bb">{{ 'mh.cmp.nudge_sil_bb' | t | replace: '%G%', nbb }}</p>
-        <a class="mh-cmp-cta" data-b="hw" href="{{ cmp_sil.url }}?view=customize&edition=tala">{{ 'mh.cmp.cta_tala' | t }}</a><a class="mh-cmp-cta" data-b="bb" href="{{ cmp_sil.url }}?view=customize&edition=tala&collection=bamboo">{{ 'mh.cmp.cta_tala' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_gun -%}
-      <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_t, match: 'tala', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_tala' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_gun }}" alt="{{ 'mh.cmp.alt_gun' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'gun', edition: 'tala' %}</ul>
-        {%- assign ng = gun_gap | money_without_trailing_zeros -%}{%- assign nt = gun_t | money_without_trailing_zeros -%}
-          <p class="mh-cmp-nudge">{{ 'mh.cmp.nudge_other' | t | replace: '%T%', nt | replace: '%G%', ng }}</p>
-        <a class="mh-cmp-cta" href="{{ cmp_gun.url }}?view=gunita-studio&edition=tala">{{ 'mh.cmp.cta_tala' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_pah -%}
-      <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span>{{ pah_t | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_t, match: 'tala', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_tala' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_tala }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_tala' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_pah }}" alt="{{ 'mh.cmp.alt_pah' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'pah', edition: 'tala' %}</ul>
-        {%- assign ng = pah_gap | money_without_trailing_zeros -%}{%- assign nt = pah_t | money_without_trailing_zeros -%}
-          <p class="mh-cmp-nudge">{{ 'mh.cmp.nudge_other' | t | replace: '%T%', nt | replace: '%G%', ng }}</p>
-        <a class="mh-cmp-cta" href="{{ cmp_pah.url }}?edition=tala">{{ 'mh.cmp.cta_tala' | t }}</a>
-      </div>
-      {%- endif -%}
-    </article>
+  {%- if shown_count > 1 -%}
+    <div class="mh-c2__pills" role="group" aria-label="{{ 'mh.ed2.keepsake_label' | t | escape }}">
+      {%- if show_sil -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-sil">{{ 'mh.cmp.k_sil' | t }}</label>{%- endif -%}
+      {%- if show_gun -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-gun">{{ 'mh.cmp.k_gun' | t }}</label>{%- endif -%}
+      {%- if show_pah -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-pah">{{ 'mh.cmp.k_pah' | t }}</label>{%- endif -%}
+    </div>
   {%- endif -%}
-    <article class="mh-cmp-card is-hiraya" data-t="hiraya">
-      <p class="mh-cmp-ribbon">{%- if cmp_show_sil -%}<span data-k="sil">{%- assign rg = sil_gap | money_without_trailing_zeros -%}<span data-b="hw">{{ 'mh.cmp.ribbon' | t | replace: '%G%', rg }}</span><span data-b="bb">{{ 'mh.cmp.ribbon_bb' | t }}</span></span>{%- endif -%}{%- if cmp_show_gun -%}<span data-k="gun">{%- assign rg = gun_gap | money_without_trailing_zeros -%}<span>{{ 'mh.cmp.ribbon' | t | replace: '%G%', rg }}</span></span>{%- endif -%}{%- if cmp_show_pah -%}<span data-k="pah">{%- assign rg = pah_gap | money_without_trailing_zeros -%}<span>{{ 'mh.cmp.ribbon' | t | replace: '%G%', rg }}</span></span>{%- endif -%}</p>
-      <header class="mh-cmp-card__head">
-        <h3 class="mh-cmp-name">{{ 'mh.cmp.name_hiraya' | t }}</h3>
-        <p class="mh-cmp-level">{{ 'mh.cmp.level_hiraya' | t }}</p>
-      </header>
-      {%- if cmp_show_sil -%}
-      <div class="mh-cmp-k" data-k="sil">
-        <p class="mh-cmp-price"><span data-b="hw">{{ sil_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_h, match: 'hiraya', save: true %}</span><span data-b="bb">{{ sil_h_bb | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_sil, price: sil_h_bb, match: 'hiraya', save: true %}</span></p>
-        {%- assign bbs = sil_d_bb | minus: sil_d | money_without_trailing_zeros -%}<p class="mh-cmp-badge is-free">{{ 'mh.cmp.bamboo_free' | t | replace: '%A%', bbs }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_sil }}" alt="{{ 'mh.cmp.alt_sil' | t | escape }}" loading="lazy" width="600" height="750">
-        </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'sil', edition: 'hiraya' %}</ul>
 
-        <a class="mh-cmp-cta" data-b="hw" href="{{ cmp_sil.url }}?view=customize&edition=hiraya">{{ 'mh.cmp.cta_hiraya' | t }}</a><a class="mh-cmp-cta" data-b="bb" href="{{ cmp_sil.url }}?view=customize&edition=hiraya&collection=bamboo">{{ 'mh.cmp.cta_hiraya' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_gun -%}
-      <div class="mh-cmp-k" data-k="gun">
-        <p class="mh-cmp-price"><span class="mh-cmp-from">{{ 'mh.cmp.from' | t }}</span> <span>{{ gun_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_gun, price: gun_h, match: 'hiraya', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_gun_hiraya' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_gun }}" alt="{{ 'mh.cmp.alt_gun' | t | escape }}" loading="lazy" width="600" height="750">
+  {%- for k in keys -%}
+    {%- liquid
+      assign k_on = false
+      if k == 'sil' and show_sil
+        assign k_on = true
+        assign pv = sil_v
+        assign pp = sil_p
+        assign base_url = cmp_sil.url | append: '?view=customize&edition='
+      elsif k == 'gun' and show_gun
+        assign k_on = true
+        assign pv = gun_v
+        assign pp = gun_p
+        assign base_url = cmp_gun.url | append: '?view=gunita-studio&edition='
+      elsif k == 'pah' and show_pah
+        assign k_on = true
+        assign pv = pah_v
+        assign pp = pah_p
+        assign base_url = cmp_pah.url | append: '?edition='
+      endif
+    -%}
+    {%- if k_on -%}
+      <div class="mh-c2__panel" data-k="{{ k }}">
+        <div class="mh-c2__grid">
+          {%- for ed in (1..2) -%}
+            {%- liquid
+              if ed == 1
+                assign e = 'vintage'
+                assign price = pv
+                assign img = img_vintage
+                assign t_alt = 'mh.ed2.alt_vintage' | t
+                assign t_chip = 'mh.ed2.chip_vintage' | t
+                assign t_name = 'mh.ed2.vintage' | t
+                assign t_tag = 'mh.ed2.tag_vintage' | t
+                assign t_p1 = 'mh.ed2.vintage_pack_1' | t
+                assign t_p2 = 'mh.ed2.vintage_pack_2' | t
+                assign t_p3 = 'mh.ed2.vintage_pack_3' | t
+                assign t_cta = 'mh.ed2.cta_vintage' | t
+              else
+                assign e = 'premium'
+                assign price = pp
+                assign img = img_premium
+                assign t_alt = 'mh.ed2.alt_premium' | t
+                assign t_chip = 'mh.ed2.chip_premium' | t
+                assign t_name = 'mh.ed2.premium' | t
+                assign t_tag = 'mh.ed2.tag_premium' | t
+                assign t_p1 = 'mh.ed2.premium_pack_1' | t
+                assign t_p2 = 'mh.ed2.premium_pack_2' | t
+                assign t_p3 = 'mh.ed2.premium_pack_3' | t
+                assign t_cta = 'mh.ed2.cta_premium' | t
+              endif
+            -%}
+            <article class="mh-c2__card mh-c2__card--{{ e | slice: 0 }}" aria-labelledby="{{ cmp_uid }}-{{ k }}-{{ e }}">
+              {%- if img != blank -%}
+                <div class="mh-c2__media"><img src="{{ img }}" alt="{{ t_alt | escape }}" width="720" height="540" loading="lazy"></div>
+              {%- endif -%}
+              <span class="mh-c2__chip">{{ t_chip }}</span>
+              <h3 id="{{ cmp_uid }}-{{ k }}-{{ e }}" class="mh-c2__name">{{ t_name }}</h3>
+              <p class="mh-c2__tag">{{ t_tag }}</p>
+              {%- if price > 0 -%}
+                <p class="mh-c2__price">{{ price | money_without_trailing_zeros }}
+                  {%- if k == 'sil' -%}
+                    <small>{{ 'mh.ed2.price_note_sil' | t }}{% if sil_bb_add > 0 %}{% assign bb_money = sil_bb_add | money_without_trailing_zeros %} · {{ 'mh.ed2.bamboo_upgrade' | t: amount: bb_money }}{% endif %}</small>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+              <p class="mh-c2__lbl">{{ 'mh.ed2.pack_label' | t }}</p>
+              <ul class="mh-c2__list" role="list">
+                <li>{{ t_p1 }}</li>
+                <li>{{ t_p2 }}</li>
+                <li>{{ t_p3 }}</li>
+              </ul>
+              <a class="mh-c2__cta" href="{{ base_url }}{{ e }}">{{ t_cta }}</a>
+            </article>
+          {%- endfor -%}
         </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'gun', edition: 'hiraya' %}</ul>
 
-        <a class="mh-cmp-cta" href="{{ cmp_gun.url }}?view=gunita-studio&edition=hiraya">{{ 'mh.cmp.cta_hiraya' | t }}</a>
-      </div>
-      {%- endif -%}
-      {%- if cmp_show_pah -%}
-      <div class="mh-cmp-k" data-k="pah">
-        <p class="mh-cmp-price"><span>{{ pah_h | money_without_trailing_zeros }} {% render 'mh-was', product: cmp_pah, price: pah_h, match: 'hiraya', save: true %}</span></p>
-        <p class="mh-cmp-badge">{{ 'mh.cmp.badge_pah_hiraya' | t }}</p>
-        <div class="mh-cmp-media">
-          <span class="mh-cmp-media__pack" style="background-image:url('{{ cmp_solo_hiraya }}')" role="img" aria-label="{{ 'mh.cmp.alt_pack_hiraya' | t | escape }}"></span>
-          <img class="mh-cmp-media__prod" src="{{ cmp_photo_pah }}" alt="{{ 'mh.cmp.alt_pah' | t | escape }}" loading="lazy" width="600" height="750">
+        <div class="mh-c2__same">
+          <h3 class="mh-c2__same-h">{{ 'mh.ed2.same_heading' | t }}</h3>
+          <ul class="mh-c2__list" role="list">
+            {%- if k == 'sil' %}{% assign inc_n = 6 %}{% else %}{% assign inc_n = 4 %}{% endif -%}
+            {%- for i in (1..inc_n) -%}
+              {%- assign inc_key = 'mh.ed2.inc_' | append: k | append: '_' | append: i -%}
+              {%- assign inc = inc_key | t -%}
+              <li>{{ inc }}</li>
+            {%- endfor -%}
+          </ul>
+          {%- if k == 'sil' %}{% assign t_add = 'mh.ed2.addons_sil' | t %}{% elsif k == 'gun' %}{% assign t_add = 'mh.ed2.addons_gun' | t %}{% else %}{% assign t_add = 'mh.ed2.addons_pah' | t %}{% endif -%}
+          <p class="mh-c2__addons">{{ t_add }}</p>
         </div>
-        <ul class="mh-cmp-list" role="list">{% render 'mh-inclusions', keepsake: 'pah', edition: 'hiraya' %}</ul>
-
-        <a class="mh-cmp-cta" href="{{ cmp_pah.url }}?edition=hiraya">{{ 'mh.cmp.cta_hiraya' | t }}</a>
       </div>
-      {%- endif -%}
-    </article>
-  </div>
-  <p class="mh-cmp-note">{{ 'mh.cmp.note' | t }}</p>
+    {%- endif -%}
+  {%- endfor -%}
 </section>
-{%- comment -%}
-  Edition buttons elsewhere on the page (a[data-cmp-go="diwa|tala|hiraya"] pointing at #mh-editions or this section)
-  scroll here, open that edition's tab on phones and briefly highlight its card. They never open the studio.
-{%- endcomment -%}
-<script>
-  (() => {
-    if (window.__mhCmpGo) return;
-    window.__mhCmpGo = true;
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[data-cmp-go]');
-      if (!a) return;
-      const hash = (a.getAttribute('href') || '').split('#')[1];
-      const anchor = hash ? document.getElementById(hash) : null;
-      const cmp = anchor ? (anchor.matches('.mh-cmp') ? anchor : anchor.parentElement.querySelector('.mh-cmp')) : document.querySelector('.mh-cmp');
-      if (!cmp) return;
-      e.preventDefault();
-      const tier = a.dataset.cmpGo;
-      const radio = cmp.querySelector('[data-cmp-t="' + tier + '"]');
-      if (radio) radio.checked = true;
-      const card = cmp.querySelector('.mh-cmp-card[data-t="' + tier + '"]');
-      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      (anchor || cmp).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      if (card) {
-        cmp.querySelectorAll('.mh-cmp-card.is-focus').forEach((c) => c.classList.remove('is-focus'));
-        void card.offsetWidth;
-        card.classList.add('is-focus');
-        setTimeout(() => card.classList.remove('is-focus'), 2200);
-      }
-      if (hash) history.replaceState(null, '', '#' + hash);
-    });
-  })();
-</script>
-{%- endif -%}
-{%- comment -%} Phones (19 Dec 2026): the Best value ribbon gets its own room, so it never touches the edition prices above it. {%- endcomment -%}
-<style>
-  @media (max-width: 767px) {
-    .mh-cmp-card:has(> .mh-cmp-ribbon), .mh-cmp-card.is-hiraya { margin-top: 1.35rem !important; }
-    .mh-cmp-ribbon { top: -.85rem !important; max-width: calc(100% - 2rem); overflow: hidden; text-overflow: ellipsis; box-shadow: 0 6px 14px -8px rgba(26,15,10,.7); }
-  }
-</style>

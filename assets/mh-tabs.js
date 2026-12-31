@@ -1,5 +1,6 @@
-// Header tabs: glides the lamp light between tabs (and from one page to the next), plays the gold glint on a tap,
-// and moves the preview card. The tabs are plain links without this file.
+// Header tabs: glides the lamp light to the tab you point at or tap, plays the gold glint on a tap, and moves the
+// preview card. On a tap the light moves once to the new tab and the next page opens with it already there, so it
+// never slides back to the old tab first. The tabs are plain links without this file.
 const nav = document.querySelector('.mh-rail');
 const list = nav?.querySelector('ul');
 const lamp = nav?.querySelector('.mh-rail-lamp');
@@ -9,12 +10,18 @@ if (nav && list && lamp) {
   const links = [...list.querySelectorAll('.mh-tab-link')];
   const current = links.find((a) => a.getAttribute('aria-current') === 'page');
   const KEY = 'mh-tab-from';
+  let leaving = null; // the tab the shopper tapped, while its page loads
+  let at = null; // the tab the light sits under
 
   const place = (link) => {
+    if (leaving && link !== leaving) return;
     if (!link) {
       lamp.style.opacity = '0';
+      at = null;
       return;
     }
+    if (link === at && lamp.style.opacity !== '0') return;
+    at = link;
     lamp.style.opacity = '';
     const item = link.parentElement;
     lamp.style.width = `${item.offsetWidth}px`;
@@ -22,6 +29,7 @@ if (nav && list && lamp) {
   };
   const jump = (link) => {
     lamp.setAttribute('data-instant', '');
+    at = null;
     place(link);
     lamp.getBoundingClientRect();
     lamp.removeAttribute('data-instant');
@@ -32,41 +40,52 @@ if (nav && list && lamp) {
     setTimeout(() => link.classList.remove('is-playing'), 1700);
   };
 
-  // Start on the tab the shopper came from, then glide to this page's tab.
+  // The light opens under this page's tab. It glides in only when the shopper arrived from another tab by some
+  // other way than tapping it (the back button, a link in the page).
   let from;
   try {
     const key = sessionStorage.getItem(KEY);
     sessionStorage.removeItem(KEY);
     from = links.find((a) => a.dataset.tab === key);
   } catch {}
-  jump(calm.matches ? current : from || current);
+  const glide = !calm.matches && from && current && from !== current;
+  jump(glide ? from : current);
   nav.setAttribute('data-ready', '');
-  requestAnimationFrame(() => {
-    place(current);
-    play(current);
+  if (glide) requestAnimationFrame(() => place(current));
+
+  const remember = (link) => {
+    try {
+      if (link) sessionStorage.setItem(KEY, link.dataset.tab);
+    } catch {}
+  };
+  addEventListener('pagehide', () => !leaving && remember(current));
+  // Coming back with the back button can restore this page as it was left, light and all.
+  addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    leaving = null;
+    jump(current);
   });
 
-  addEventListener('pagehide', () => {
-    try {
-      if (current) sessionStorage.setItem(KEY, current.dataset.tab);
-    } catch {}
-  });
   // The observer always reports once at the start; only later reports are real size changes.
   let seen = false;
   if (window.ResizeObserver) {
     new ResizeObserver(() => {
-      if (seen) jump(current);
+      if (seen && !leaving) jump(at || current);
       seen = true;
     }).observe(list);
   }
-  document.fonts?.ready.then(() => place(current));
+  document.fonts?.ready.then(() => !leaving && jump(at || current));
 
   for (const link of links) {
     link.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && place(link));
     link.addEventListener('focus', () => link.matches(':focus-visible') && place(link));
-    link.addEventListener('pointerdown', () => {
+    link.addEventListener('pointerdown', () => place(link));
+    link.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       place(link);
-      play(link);
+      leaving = link;
+      remember(link);
+      if (link !== current) play(link);
     });
   }
   list.addEventListener('pointerleave', () => !nav.querySelector('[data-mh-peek][data-open]') && place(current));

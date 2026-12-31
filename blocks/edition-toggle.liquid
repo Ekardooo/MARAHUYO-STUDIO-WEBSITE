@@ -17,15 +17,15 @@
   @renders mh-edition-toggle
 
   @example
-  {% block 'edition-toggle', label_a: 'Diwa', label_b: 'Hiraya' %}
+  {% block 'edition-toggle', label_a: 'Vintage', label_b: 'Premium' %}
     <article data-edition="a">...</article>
     <article data-edition="b">...</article>
   {% endblock %}
 {% enddoc -%}
 {%- liquid
   assign toggle_id = id | default: block.id | prepend: 'edition-toggle-'
-  assign label_a = label_a | default: block.settings.label_a | default: 'Diwa Edition'
-  assign label_b = label_b | default: block.settings.label_b | default: 'Hiraya Edition'
+  assign label_a = label_a | default: block.settings.label_a | default: 'Vintage Edition'
+  assign label_b = label_b | default: block.settings.label_b | default: 'Premium Edition'
   assign active = active | default: 'a'
 -%}
 <mh-edition-toggle id="{{ toggle_id }}" class="mh-et block {{ class }}" data-active="{{ active }}"{% if attributes != blank %} {{ attributes }}{% endif %}>
@@ -66,8 +66,8 @@
   "name": "t:blocks.edition_toggle",
   "settings": [
     { "type": "paragraph", "content": "t:blocks.duo_settings.info" },
-    { "type": "text", "id": "label_a", "label": "t:blocks.duo_settings.label_a", "default": "Diwa Edition" },
-    { "type": "text", "id": "label_b", "label": "t:blocks.duo_settings.label_b", "default": "Hiraya Edition" }
+    { "type": "text", "id": "label_a", "label": "t:blocks.duo_settings.label_a", "default": "Vintage Edition" },
+    { "type": "text", "id": "label_b", "label": "t:blocks.duo_settings.label_b", "default": "Premium Edition" }
   ]
 }
 {% endschema -%}

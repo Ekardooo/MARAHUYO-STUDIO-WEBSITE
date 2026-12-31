@@ -208,17 +208,26 @@
    v5 SHOWCASE INTERACTIVES (23 Dec 2026)
    Silahis room dimmer + "Make it truly yours." · Gunita print styles + waveform · Pahina chapters + covers
    ========================================================================== */
-/* Silahis: room dimmer and aura */
-.mh-dim { display: grid; gap: 6px; padding: 12px; border: 1px solid #E8DCC8; border-radius: 14px; background: #fff; }
-.mh-dim__lbl { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: #2C1E16; }
-.mh-dim__ends { font-weight: 400; font-size: 12px; color: #6A5444; }
-.mh-dim__range { width: 100%; height: 28px; accent-color: #C9963B; cursor: pointer; }
-.mh-dim__range:focus-visible { outline: 2px solid #C9963B; outline-offset: 2px; border-radius: 6px; }
+/* Silahis: acrylic shape picker. The same mother-and-son lamp in each shape; the chosen photo cross-fades in. */
+.mh-shapes { display: grid; gap: 8px; padding: 12px; border: 1px solid #E8DCC8; border-radius: 14px; background: #fff; }
+.mh-shapes__lbl { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-size: 13px; font-weight: 600; color: #2C1E16; }
+.mh-shapes__note { font-weight: 400; font-size: 12px; color: #6A5444; }
+.mh-shapes__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mh-shapes__opt { display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border: 1px solid #E8DCC8; border-radius: 12px; background: #FFFDF9; color: #2C1E16; text-align: center; cursor: pointer; transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+.mh-shapes__opt:hover { border-color: #C9963B; }
+.mh-shapes__opt:has(input:checked) { border-color: #C9963B; background: rgb(201 150 59 / .12); box-shadow: 0 0 0 1px #C9963B; }
+.mh-shapes__opt:has(input:focus-visible) { outline: 2px solid #2C1E16; outline-offset: 2px; }
+.mh-shapes__ico { display: block; width: 24px; height: 24px; color: #8A6334; }
+.mh-shapes__opt:has(input:checked) .mh-shapes__ico { color: #2C1E16; }
+.mh-shapes__name { font-size: 11px; line-height: 1.2; font-weight: 600; }
 .mh-glow-scope { --aura: 255 196 110; }
-.mh-glow-scope:has(input[value="tanglaw"]:checked) { --aura: 245 249 255; }
-.mh-glow-scope:has(input[value="bahaghari"]:checked) { --aura: 124 232 255; }
-.mh-dim__room { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse 34% 46% at 58% 42%, transparent 0 45%, rgb(14 9 6 / calc(var(--room, .4) * .85)) 100%); transition: background .3s ease; }
-.mh-dim__aura { position: absolute; inset: 0; z-index: 5; pointer-events: none; mix-blend-mode: screen; opacity: calc(.25 + var(--room, .4) * .75); background: radial-gradient(ellipse 30% 40% at 58% 42%, rgb(var(--aura) / .45), rgb(var(--aura) / .12) 55%, transparent 75%); transition: opacity .3s ease, background .6s ease; }
+.mh-proof__stage .mh-proof__shot:not(.is-arch) { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.mh-proof__stage .mh-proof__shot.is-arch { transition: opacity .45s ease; }
+.mh-glow-scope:has(input[value="rect"]:checked) .mh-proof__shot.is-rect,
+.mh-glow-scope:has(input[value="circle"]:checked) .mh-proof__shot.is-circle,
+.mh-glow-scope:has(input[value="silhouette"]:checked) .mh-proof__shot.is-silhouette { opacity: 1; }
+.mh-glow-scope:has(input[value="rect"]:checked, input[value="circle"]:checked, input[value="silhouette"]:checked) .mh-proof__shot.is-arch { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .mh-proof__stage .mh-proof__shot { transition: none !important; } }
 /* Silahis: Make it truly yours. */
 .mh-yours { display: grid; gap: 20px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgb(134 101 42 / .25); }
 .mh-yours__styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }

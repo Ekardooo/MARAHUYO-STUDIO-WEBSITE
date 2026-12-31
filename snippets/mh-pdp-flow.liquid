@@ -36,7 +36,7 @@
   assign h_bb = nil
   for v in pp.variants
     assign vt = v.title | downcase
-    if vt contains 'diwa'
+    if vt contains 'diwa' or vt contains 'vintage'
       if d_min == nil or v.price < d_min
         assign d_min = v.price
       endif
@@ -54,7 +54,7 @@
       elsif vt contains 'hardwood'
         assign t_hw = v.price
       endif
-    elsif vt contains 'hiraya'
+    elsif vt contains 'hiraya' or vt contains 'premium'
       if h_min == nil or v.price < h_min
         assign h_min = v.price
       endif
@@ -163,13 +163,13 @@
     {%- assign cmp_id = 'pdp-cmp-' | append: uid -%}
     <section id="pdp-eds-{{ uid }}" class="scroll-mt-28 bg-[#F5EFE6]" aria-label="{{ 'mh.cmp.heading' | t | escape }}">
       <span id="mh-editions" class="block scroll-mt-28" aria-hidden="true"></span>
-      {% render 'mh-edition-compare', only: key, id: cmp_id %}
+      {% render 'mh-edition-compare', start: key, sil_product: pp, id: cmp_id %}
     </section>
   {%- elsif has_eds -%}
     {%- assign pack_d = images['marahuyo-pack-diwa-kraft.png'] -%}
     {%- assign pack_t = images['marahuyo-pack-tala-box.png'] -%}
     {%- assign pack_h = images['marahuyo-pack-hiraya-box.png'] -%}
-    {%- if has_tala -%}{%- assign eds = 'diwa,tala,hiraya' | split: ',' -%}{%- else -%}{%- assign eds = 'diwa,hiraya' | split: ',' -%}{%- endif -%}
+    {%- if has_tala -%}{%- assign eds = 'diwa,hiraya,tala' | split: ',' -%}{%- else -%}{%- assign eds = 'diwa,hiraya' | split: ',' -%}{%- endif -%}
     <section id="pdp-eds-{{ uid }}" class="mh-pdp-eds scroll-mt-28 bg-[#F5EFE6] py-8 md:py-12" aria-labelledby="pdp-eds-h-{{ uid }}">
       <div class="{{ sec }}">
         <div class="mb-4 flex flex-wrap items-end justify-between gap-3 md:mb-6">
@@ -227,7 +227,7 @@
               <div class="mh-pdp-ed-img">
                 {%- if e_pack -%}{{ e_pack | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 768px) 32vw, 92vw', loading: 'lazy', alt: e_box, class: 'size-full object-cover' }}{%- endif -%}
                 <span class="mh-pdp-ed-box">{{ e_box }}</span>
-                {%- if e == 'hiraya' -%}<span class="mh-pdp-ed-best">{{ 'mh.pdp.best_value' | t }}</span>{%- endif -%}
+
               </div>
               <div class="flex flex-1 flex-col gap-2 p-4 md:p-5">
                 <div class="flex items-baseline justify-between gap-3">

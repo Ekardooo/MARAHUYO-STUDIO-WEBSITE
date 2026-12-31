@@ -4,12 +4,6 @@
 {%- endcomment -%}
 {%- capture policy_body -%}
   {%- liquid
-    assign pol_base = pages['our-story-faq'].url | default: '/pages/our-story-faq'
-    assign pol_shipping_view = pol_base | append: '?view=shipping-policy'
-    assign pol_refund_view = pol_base | append: '?view=refund-policy'
-    assign pol_shipping = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: pol_shipping_view
-    assign pol_refund = shop.refund_policy.url | default: pages['refund-policy'].url | default: pol_refund_view
-    assign pol_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
     assign pol_contact = pages['contact'].url | default: '/pages/contact'
   -%}
     <h2>If it arrives damaged, faulty or wrong</h2>

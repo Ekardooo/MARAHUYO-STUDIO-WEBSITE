@@ -11,7 +11,7 @@
 .mhs-list .is-studio { justify-self: start; border-end-start-radius: 4px; background: #2C1E16; color: #F5EFE6; }
 .mhs-list p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mhs-list small { display: block; margin-top: 6px; font-size: 13px; opacity: .8; }
-.mhs-list .is-new { animation: mhs-in .45s cubic-bezier(.3, 1.3, .5, 1) both; }
+.mhs-list .is-new { animation: mhs-in .45s cubic-bezier(.22, 1, .36, 1) both; }
 .mhs-pics { display: flex; flex-wrap: wrap; gap: 8px; }
 p + .mhs-pics { margin-top: 10px; }
 .mhs-pics img { display: block; width: 108px; height: 108px; border-radius: 12px; object-fit: cover; }

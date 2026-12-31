@@ -85,7 +85,6 @@
       {% partial 'search-content' %}
         <span data-results-count hidden>{{ search.results_count }}</span>
         {%- liquid
-          assign result_sizes = '(min-width: 1280px) 297px, (min-width: 1024px) calc((100vw - 92px) / 4), (min-width: 768px) calc((100vw - 84px) / 2), calc(100vw - 32px)'
           assign show_suggestions = true
           assign suggest_heading = 'mh.finder.start_heading'
           if search.performed and search.terms != blank

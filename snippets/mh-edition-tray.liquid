@@ -9,8 +9,8 @@
 {%- assign pill = 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs' -%}
 <div class="rounded-card border border-border bg-surface p-3" data-p-tray>
   <div class="mb-2 flex items-center justify-between gap-3">
-    <span class="text-sm font-semibold" data-inc="diwa">{{ 'mh.studio.tray_title' | t: edition: 'Diwa' }}</span>
-    <span class="text-sm font-semibold" data-inc="hiraya">{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' }}</span>
+    <span class="text-sm font-semibold" data-inc="diwa">{{ 'mh.studio.tray_title' | t: edition: 'Vintage' }}</span>
+    <span class="text-sm font-semibold" data-inc="hiraya">{{ 'mh.studio.tray_title' | t: edition: 'Premium' }}</span>
     {%- if show_tala -%}<span class="text-sm font-semibold" data-inc="tala">{{ 'mh.studio.tray_title' | t: edition: 'Tala' }}</span>{%- endif -%}
     {%- if price -%}<span class="rounded-full bg-[#C9963B] px-3 py-0.5 text-xs font-semibold text-[#2C1E16] tabular-nums" data-tray-price>{{ price | money_without_trailing_zeros }}</span>{%- endif -%}
   </div>

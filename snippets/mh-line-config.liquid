@@ -27,13 +27,24 @@
       <img src="{{ lamp_3d | escape }}?width=160" alt="{{ 'mh.cartcfg.lamp_alt' | t | escape }}" width="72" height="80" loading="lazy" class="shrink-0 rounded-md border border-border object-cover" style="width:72px;height:80px">
     {%- endif -%}
     <div class="min-w-0">
-      {%- assign edition_word = config | split: ':' | first | strip -%}
-      {%- if edition_word == 'Hiraya' or edition_word == 'Diwa' or edition_word == 'Tala' -%}
-        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide {% if edition_word == 'Hiraya' %}bg-[#2C1E16] text-[#C9963B]{% elsif edition_word == 'Tala' %}bg-[#FBF6EC] text-[#2C1E16] border border-[#C9963B]{% else %}bg-[#E9DCC7] text-[#2C1E16]{% endif %}">{{ edition_word }}</span>
+      {%- liquid
+        assign edition_word = item.properties['Edition'] | default: ''
+        if edition_word == blank
+          assign edition_word = config | split: ':' | first | strip
+        endif
+        assign ed_kind = ''
+        if edition_word contains 'Vintage' or edition_word == 'Diwa'
+          assign ed_kind = 'vintage'
+        elsif edition_word contains 'Premium' or edition_word == 'Hiraya' or edition_word == 'Tala'
+          assign ed_kind = 'premium'
+        endif
+      -%}
+      {%- if ed_kind != blank -%}
+        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style="{% if ed_kind == 'premium' %}background:#2C1E16;color:#C9963B{% else %}background:#E9DCC7;color:#2C1E16{% endif %}">{% if ed_kind == 'premium' %}{{ 'mh.ed2.premium' | t }}{% else %}{{ 'mh.ed2.vintage' | t }}{% endif %}</span>
       {%- endif -%}
       <p class="m-0 {% if compact %}text-xs{% else %}text-sm{% endif %} font-semibold leading-snug text-on-surface">{{ config | escape }}</p>
       {%- comment -%} Lamp choices that are not in the title. The engraving type is skipped when its own text is listed below. {%- endcomment -%}
-      {%- assign lamp_choices = 'Acrylic Shape,Acrylic Layout,Base Engraving' | split: ',' -%}
+      {%- assign lamp_choices = 'Base Material,Add-Ons,Acrylic Shape,Acrylic Layout,Base Engraving' | split: ',' -%}
       {%- for key in lamp_choices -%}
         {%- assign choice = item.properties[key] -%}
         {%- if key == 'Base Engraving' and item.properties['Base Engraving Text'] != blank -%}{%- continue -%}{%- endif -%}
@@ -73,54 +84,30 @@
   </div>
 {%- endif -%}
 {%- comment -%}
-  Tala upsell nudge: for a Tala line, find the Hiraya variant with the same other options and show the real price gap.
-  Silahis Bamboo lines get the "save" version, because Hiraya includes the Bamboo base for free.
+  Gunita: both editions come as glossy prints. Offer the photo magnet upgrade (one per set) under the line,
+  until the cart already holds an upgrade for this set.
 {%- endcomment -%}
-{%- if item.variant.title contains 'Tala' -%}
+{%- if item.product.handle == 'gunita-photo-magnets' -%}
   {%- liquid
-    assign up = nil
-    for v in item.product.variants
-      if v.title contains 'Hiraya' and v.available
-        comment
-          Match the same size or base. Pahina's slides are fixed by edition, so its Hiraya is always the 12-slide booklet.
-        endcomment
-        assign up_ok = false
-        if v.title contains 'Slides'
-          if v.title contains '12 Slides'
-            assign up_ok = true
-          endif
-        elsif v.option1 == item.variant.option1 or v.option2 == item.variant.option2
-          assign up_ok = true
-        endif
-        if up_ok
-          assign up = v
-          break
-        endif
+    assign mag = all_products['gunita-photo-magnet-upgrade']
+    assign mag_for = config | default: item.product.title
+    assign mag_in_cart = false
+    for li in cart.items
+      if li.product.handle == 'gunita-photo-magnet-upgrade' and li.properties['For set'] == mag_for
+        assign mag_in_cart = true
+        break
       endif
     endfor
   -%}
-  {%- if up -%}
-    {%- liquid
-      assign up_url = item.product.url | append: '?variant=' | append: up.id
-      if edit_url != blank
-        assign up_url = edit_url | replace: 'edition=tala', 'edition=hiraya'
-      endif
-      assign is_sil = false
-      if item.variant.title contains 'Bamboo' or item.variant.title contains 'Hardwood'
-        assign is_sil = true
-      endif
-    -%}
-    <div class="mh-cart-nudge mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-gradient-to-r from-[#F3E3BD] to-[#C9963B] px-3 py-2 text-[#24160F]">
-      <p class="m-0 text-xs font-bold leading-snug">
-        {%- if up.price > item.variant.price -%}
-          {%- assign gap = up.price | minus: item.variant.price | money_without_trailing_zeros -%}
-          {%- if is_sil -%}{{ 'mh.cmp.cart_nudge_sil' | t | replace: '%G%', gap }}{%- else -%}{{ 'mh.cmp.cart_nudge_other' | t | replace: '%G%', gap }}{%- endif -%}
-        {%- else -%}
-          {%- assign gap = item.variant.price | minus: up.price | money_without_trailing_zeros -%}
-          {{ 'mh.cmp.cart_nudge_save' | t | replace: '%G%', gap }}
-        {%- endif -%}
-      </p>
-      <a href="{{ up_url | escape_once }}" class="text-xs font-bold text-[#24160F] underline underline-offset-2">{{ 'mh.cmp.cart_nudge_cta' | t }}</a>
-    </div>
+  {%- if mag != blank and mag.available and mag_in_cart == false -%}
+    <form action="{{ routes.cart_add_url }}" method="post" class="mt-2 flex flex-wrap items-center gap-2 rounded-xl px-3 py-2" style="background:#2C1E16;color:#F5EFE6">
+      <input type="hidden" name="id" value="{{ mag.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="{{ item.quantity }}">
+      <input type="hidden" name="properties[For set]" value="{{ mag_for | escape }}">
+      <input type="hidden" name="return_to" value="{{ routes.cart_url }}">
+      {%- assign mag_price = mag.price | money_without_trailing_zeros -%}
+      <span class="text-xs leading-snug">{{ 'mh.ed2.magnet_offer' | t: price: mag_price }}</span>
+      <button type="submit" class="ms-auto inline-flex items-center rounded-full px-4 text-xs font-bold" style="min-height:44px;background:#C9963B;color:#2C1E16">{{ 'mh.ed2.magnet_cta' | t }}</button>
+    </form>
   {%- endif -%}
 {%- endif -%}

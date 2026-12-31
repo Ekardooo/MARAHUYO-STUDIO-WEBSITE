@@ -78,7 +78,6 @@
           <div class="mh-glow-dock__dots">
             <button type="button" class="mh-glow-dot" data-glow-btn="sinag" aria-pressed="true" style="--dot:#FFD38A"><span class="sr-only" data-glow-name>{{ 'mh.glow.sinag' | t }}</span></button>
             <button type="button" class="mh-glow-dot" data-glow-btn="tanglaw" aria-pressed="false" style="--dot:#F5F9FF"><span class="sr-only" data-glow-name>{{ 'mh.glow.tanglaw' | t }}</span></button>
-            <button type="button" class="mh-glow-dot" data-glow-btn="bahaghari" aria-pressed="false" style="--dot:#7CE8FF"><span class="sr-only" data-glow-name>{{ 'mh.glow.bahaghari' | t }}</span></button>
           </div>
         </div>
         <style>
@@ -95,8 +94,8 @@
           .mh-glow-dock__name { font-size: 13px; color: #C9963B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           .mh-glow-dock__dots { display: flex; flex-direction: column; gap: 2px; }
           .mh-glow-dot { position: relative; width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-          .mh-glow-dot::before { content: ''; width: 24px; height: 24px; border-radius: 999px; background: var(--dot); box-shadow: 0 0 10px var(--dot); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
-          .mh-glow-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; border: 1.5px solid transparent; transition: border-color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1); transform: scale(.85); }
+          .mh-glow-dot::before { content: ''; width: 24px; height: 24px; border-radius: 999px; background: var(--dot); box-shadow: 0 0 10px var(--dot); transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease; }
+          .mh-glow-dot::after { content: ''; position: absolute; inset: 6px; border-radius: 999px; border: 1.5px solid transparent; transition: border-color .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); transform: scale(.85); }
           .mh-glow-dot[aria-pressed="true"]::before { transform: scale(1.08); box-shadow: 0 0 16px 3px var(--dot); }
           .mh-glow-dot[aria-pressed="true"]::after { border-color: #C9963B; transform: scale(1); }
           .mh-glow-dot:focus-visible { outline: 2px solid #C9963B; outline-offset: 1px; }

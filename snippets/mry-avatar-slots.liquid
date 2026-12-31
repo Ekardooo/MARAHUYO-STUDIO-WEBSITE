@@ -1,0 +1,16 @@
+{%- doc -%}
+  Round avatar slots filled by sections/marahuyo-avatar-builder.liquid (img[data-mry-avatar-img]).
+  The saved SVG is a 320x400 bust, so the image is zoomed onto the face to keep it centred in the circle.
+{%- enddoc -%}
+<style>
+  .mry-av-slot { position: relative; display: block; overflow: hidden; border-radius: 9999px; aspect-ratio: 1; background: #FAF5EC; box-shadow: inset 0 0 0 1.5px #C49A4B; }
+  .mry-av-slot > img[data-mry-avatar-img] { position: absolute; left: 50%; top: -38%; width: 168%; max-width: none; height: auto; transform: translateX(-50%); }
+  .mry-av-slot > img[data-mry-avatar-img]:not([src]), .mry-av-slot > img[data-mry-avatar-img][src=""] { display: none; }
+  .mry-av-slot__empty { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.2em; text-transform: uppercase; color: #C49A4B; }
+  .mry-av-slot:has(> img[src^="data:"]) .mry-av-slot__empty { display: none; }
+  /* Header: the saved avatar sits over Shopify's own signed-in icon; taps pass through to the account menu. */
+  .mry-av-hdr { position: relative; display: inline-flex; }
+  .mry-av-slot--hdr { position: absolute; z-index: 2; left: 50%; top: 50%; width: 1.9rem; height: 1.9rem; transform: translate(-50%, -50%); pointer-events: none; display: none; }
+  .mry-av-slot--hdr:has(> img[src^="data:"]) { display: block; }
+  [data-mry-avatar-name]:empty { display: none; }
+</style>

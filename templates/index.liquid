@@ -149,7 +149,6 @@
                   <div class="mh-kh__orbs" role="group" aria-label="{{ 'home.khero.mode_label' | t | escape }}">
                     <button type="button" class="mh-kh__orb" data-kh-mode="warm" aria-pressed="true" style="--orb:#F6C46F"><span class="sr-only">{{ 'home.khero.mode_warm' | t }}</span></button>
                     <button type="button" class="mh-kh__orb" data-kh-mode="day" aria-pressed="false" style="--orb:#FBF6EC"><span class="sr-only">{{ 'home.khero.mode_day' | t }}</span></button>
-                    <button type="button" class="mh-kh__orb" data-kh-mode="cool" aria-pressed="false" style="--orb:#8FDDF7"><span class="sr-only">{{ 'home.khero.mode_cool' | t }}</span></button>
                   </div>
                 </div>
               {%- when 2 -%}
@@ -340,7 +339,7 @@
 {%- comment -%} Occasion finder, the craft story with 3 steps that hold for every keepsake, and a compact add-on strip with Quick add. These replace the Silahis-only Made Slowly, Choose Your Glow, Engraved in Light and Finishing Touches (glow and anatomy now live on the Memory Lamp page). {%- endcomment -%}
 {% render 'mh-home-occasions' %}
 {% render 'mh-home-story' %}
-{% render 'mh-addons-strip', handles: 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,5v-usb-wall-adapter-plug,printed-reference-photo-4r-keepsake-print', id: 'home-addons' %}
+{% render 'mh-addons-strip', handles: 'marahuyo-keepsake-gift-bag,5v-usb-wall-adapter-plug,printed-reference-photo-4r-keepsake-print', id: 'home-addons' %}
 
 {%- comment -%} Screen 8, "Every memory, lovingly kept.": the customer review home at the very bottom. A spotlight slider of featured reviews, a drifting masonry wall that mixes approved reviews (Marahuyo review metaobjects) with keepsake photos and prompt cards, and a share-your-story form that sends each review to the store inbox for approval. {%- endcomment -%}
 {%- liquid

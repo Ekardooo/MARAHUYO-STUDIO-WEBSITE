@@ -46,7 +46,7 @@
     if v.title contains 'Bamboo'
       continue
     endif
-    if v.title contains 'Hiraya'
+    if v.title contains 'Hiraya' or v.title contains 'Premium Edition'
       if hw_h == nil or v.price < hw_h
         assign hw_h = v.price
         assign hw_hc = v.compare_at_price
@@ -74,7 +74,7 @@
     if v.title contains 'Hardwood'
       continue
     endif
-    if v.title contains 'Hiraya'
+    if v.title contains 'Hiraya' or v.title contains 'Premium Edition'
       if bb_h == nil or v.price < bb_h
         assign bb_h = v.price
         assign bb_hc = v.compare_at_price
@@ -90,9 +90,9 @@
     Pahina's slide count is fixed by edition: Diwa 6, Tala 9, Hiraya 12.
   endcomment
   for v in pahina.variants
-    if v.title contains 'Hiraya' and v.title contains '12 Slides'
+    if v.title contains 'Premium'
       assign pa_h = v.price
-    elsif v.title contains 'Diwa' and v.title contains '6 Slides'
+    elsif v.title contains 'Diwa' or v.title contains 'Vintage'
       assign pa_d = v.price
     endif
   endfor
@@ -153,7 +153,7 @@
     assign ew_st = 'collections.editions.showing_tala' | t
   endif
 -%}
-{% block 'edition-world', active: 'diwa', bar_label: ew_bar, diwa_label: ew_d, diwa_sub: ew_ds, hiraya_label: ew_h, hiraya_sub: ew_hs, float_label: ew_f, status_diwa: ew_sd, status_hiraya: ew_sh, tala_label: ew_t, tala_sub: ew_ts, status_tala: ew_st %}
+{% block 'edition-world', active: 'hiraya', bar_label: ew_bar, diwa_label: ew_d, diwa_sub: ew_ds, hiraya_label: ew_h, hiraya_sub: ew_hs, float_label: ew_f, status_diwa: ew_sd, status_hiraya: ew_sh, tala_label: ew_t, tala_sub: ew_ts, status_tala: ew_st %}
 
 {%- comment -%} Collections directory, the first thing on the page: "Explore by Keepsake World" with world filter pills, a bento of the four keepsake worlds (Silahis, Gunita, Pahina, Add-Ons) with live prices, then a scrollable flow: the 5 bamboo bases (each opens the studio with that base chosen), a Diwa vs Hiraya chooser that switches the page edition and jumps to the edition explorer, and a Browse Full Catalog bar with a live variation count. Everything below it on the page is unchanged. {%- endcomment -%}
 {%- liquid
@@ -184,9 +184,9 @@
   assign dir_link = 'mh-dir-link inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2C1E16] no-underline after:absolute after:inset-0 after:rounded-[18px]'
   assign dir_card = 'mh-dir-card group relative isolate flex overflow-hidden rounded-[18px] border border-[#E3D6C2] bg-[#FFFDF9] shadow-[0_20px_40px_-34px_rgba(35,24,18,0.55)]'
   comment
-    The 5 bamboo bases in their design order (1 Duyan → 5 Bakod). Photos: Files mh-v3-base-<name>.jpg (replace a file under the same name to update it), with the same files in theme assets as a fallback.
+    The bamboo bases shown (Bigkis and Bakod are hidden for now; add them back to this list to show them). Photos: Files mh-v3-base-<name>.jpg (replace a file under the same name to update it), with the same files in theme assets as a fallback.
   endcomment
-  assign dir_bases = 'duyan,bigkis,haligi,arko,bakod' | split: ','
+  assign dir_bases = 'duyan,haligi,arko' | split: ','
   comment
     Lowest live Silahis price per edition, matched by variant title, for the Diwa · Tala · Hiraya bar.
   endcomment
@@ -195,7 +195,7 @@
   assign dir_t_hiraya = nil
   for v in silahis.variants
     assign vt = v.title | downcase
-    if vt contains 'diwa'
+    if vt contains 'diwa' or vt contains 'vintage'
       if dir_t_diwa == nil or v.price < dir_t_diwa
         assign dir_t_diwa = v.price
       endif
@@ -203,7 +203,7 @@
       if dir_t_tala == nil or v.price < dir_t_tala
         assign dir_t_tala = v.price
       endif
-    elsif vt contains 'hiraya'
+    elsif vt contains 'hiraya' or vt contains 'premium'
       if dir_t_hiraya == nil or v.price < dir_t_hiraya
         assign dir_t_hiraya = v.price
       endif
@@ -332,25 +332,25 @@
       <h2 id="dir-tiers-heading" class="m-0 text-center font-heading text-2xl leading-tight">{{ 'collections.directory.tiers_heading' | t }}</h2>
       <p class="m-0 text-center text-[12.5px] text-[#5C4A3E]">{{ 'collections.directory.tiers_sub' | t }}</p>
       {%- comment -%} Batch 04: the 3-tier packaging photo (Files: marahuyo-packaging-3tier-diwa-tala-hiraya.jpg), left to right Diwa · Tala · Hiraya, sitting above the matching tier buttons. {%- endcomment -%}
-      {%- assign dir_pack3 = images['marahuyo-packaging-3tier-diwa-tala-hiraya.jpg'] -%}
-      {%- if dir_pack3 -%}
-        {%- assign dir_pack3_alt = 'collections.directory.tiers_photo_alt' | t -%}
-        <a href="#edition-overview" class="mt-3 block overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#EFE6D8]" aria-label="{{ 'collections.directory.tiers_heading' | t | escape }}">
-          {{ dir_pack3 | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 1024px) 40vw, 92vw', loading: 'lazy', alt: dir_pack3_alt, class: 'block aspect-[16/9] w-full object-cover object-center motion-safe:transition-transform motion-safe:duration-700 hover:scale-[1.03]' }}
+      {%- assign dir_pack_v = images['marahuyo-packaging-diwa-basic-solo.jpg'] | default: images['Packaging_Diwa_Basic_Solo.jpg'] -%}{%- assign dir_pack_p = images['marahuyo-packaging-hiraya-premium-solo.jpg'] | default: images['Packaging_Hiraya_Premium_Solo.jpg'] -%}
+      {%- if dir_pack_v or dir_pack_p -%}
+        {%- assign dir_pack_alt = 'collections.directory.tiers_photo_alt' | t -%}
+        <a href="#edition-overview" class="mt-3 grid grid-cols-2 gap-1.5 md:gap-2 no-underline" aria-label="{{ 'collections.directory.tiers_heading' | t | escape }}">
+          {%- for img in (1..2) -%}
+            {%- if forloop.first -%}{%- assign pk = dir_pack_v -%}{%- else -%}{%- assign pk = dir_pack_p -%}{%- endif -%}
+            <span class="block overflow-hidden rounded-[14px] border border-[#E3D6C2] bg-[#EFE6D8]" style="aspect-ratio:4/3">
+              {%- if pk -%}{{ pk | image_url: width: 720 | image_tag: widths: '360, 540, 720', sizes: '(min-width: 1024px) 20vw, 46vw', loading: 'lazy', alt: dir_pack_alt, style: 'display:block;width:100%;height:100%;object-fit:cover' }}{%- endif -%}
+            </span>
+          {%- endfor -%}
         </a>
       {%- endif -%}
-      <div class="mt-2 grid flex-1 grid-cols-3 gap-1.5 md:gap-2">
-        <a href="#edition-overview" data-ew-proxy="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2C1E16] no-underline">
+      <div class="mt-2 grid flex-1 grid-cols-2 gap-1.5 md:gap-2">
+        <a href="#edition-overview" data-cmp-go="diwa" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9B79C] bg-[#F5EFE6] px-2 py-3 text-center text-[#2C1E16] no-underline">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em]">{{ 'collections.editions.diwa_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.diwa_line' | t }}</span>
           {%- if dir_t_diwa -%}<span class="text-[11px] font-semibold tabular-nums text-[#2C1E16]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_diwa | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_diwa, match: 'diwa' %}</span>{%- endif -%}
         </a>
-        <a href="#edition-overview" data-ew-proxy="tala" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9963B] bg-[#FBF6EC] px-2 py-3 text-center text-[#2C1E16] no-underline">
-          <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#2C1E16]">{{ 'collections.directory.tala_title' | t }}</span>
-          <span class="text-[10.5px] leading-snug text-[#5C4A3E] md:text-[11px]">{{ 'collections.directory.tala_line' | t }}</span>
-          {%- if dir_t_tala -%}<span class="text-[11px] font-semibold tabular-nums text-[#2C1E16]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_tala | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_tala, match: 'tala' %}</span>{%- endif -%}
-        </a>
-        <a href="#edition-overview" data-ew-proxy="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9963B] bg-[#2C1E16] px-2 py-3 text-center text-[#F5EFE6] no-underline shadow-[0_0_0_1px_rgba(201,150,59,0.25),0_0_16px_-4px_rgba(201,150,59,0.6)]">
+        <a href="#edition-overview" data-cmp-go="hiraya" class="mh-dir-tier flex flex-col items-center justify-center gap-1 rounded-[14px] border border-[#C9963B] bg-[#2C1E16] px-2 py-3 text-center text-[#F5EFE6] no-underline shadow-[0_0_0_1px_rgba(201,150,59,0.25),0_0_16px_-4px_rgba(201,150,59,0.6)]">
           <span class="text-[12px] font-bold uppercase tracking-[0.18em] text-[#C9963B]">{{ 'collections.editions.hiraya_title' | t }}</span>
           <span class="text-[10.5px] leading-snug text-[#D8CFC2] md:text-[11px]">{{ 'collections.directory.hiraya_line' | t }}</span>
           {%- if dir_t_hiraya -%}<span class="text-[11px] font-semibold tabular-nums text-[#C9963B]">{{ 'collections.showcase.from_label' | t }} {{ dir_t_hiraya | money_without_trailing_zeros }} {% render 'mh-was', product: silahis, price: dir_t_hiraya, match: 'hiraya' %}</span>{%- endif -%}

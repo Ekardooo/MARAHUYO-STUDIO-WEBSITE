@@ -13,6 +13,11 @@
 
     {% render 'lcp-preload' %}
 
+    {%- comment -%} Faster page changes: browsers that support it fetch a store page as soon as a shopper hovers or starts to tap its link, so it opens almost at once. Cart, checkout and account links are left out. {%- endcomment -%}
+    <script type="speculationrules">
+      {"prefetch": [{"source": "document", "eagerness": "moderate", "where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": ["/cart", "/cart/*", "/checkout*", "/checkouts/*", "/account*", "/customer_authentication/*", "/apps/*"]}}, {"not": {"selector_matches": "[data-no-prefetch], [target=_blank], [download]"}}]}}]}
+    </script>
+
     {%- comment -%}
       Standard Actions configuration must register before content_for_header so
       platform cart mutations use the theme handler instead of the full-page fallback.
@@ -26,7 +31,7 @@
 
   <body class="flex flex-col min-h-svh bg-surface text-on-surface font-body antialiased">
     {% render 'skip-link' %}
-    {% block 'header', class: 'sticky top-0 z-40 scheme-night [--scheme-night-bg:var(--color-header)] !bg-header/90 backdrop-blur-md backdrop-saturate-150 border-b border-gilt/25 [--icon-stroke-width:1.5]' %}
+    {% block 'header', class: '[view-transition-name:mh-site-header] sticky top-0 z-40 scheme-night [--scheme-night-bg:var(--color-header)] !bg-header/90 backdrop-blur-md backdrop-saturate-150 border-b border-gilt/25 [--icon-stroke-width:1.5]' %}
       {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
       {%- comment -%} Two-tier gallery header: utility icons, centred logo and account/cart on top; the navigation rail sits on its own row below on desktop. {%- endcomment -%}
       <div class="mx-auto w-full max-w-page" data-header-nav-group>
@@ -83,7 +88,7 @@
           {% if shop.customer_accounts_enabled %}
             {%- comment -%} The storefront account menu links Orders and Profile to the theme's own account pages (/?view=orders and /?view=profile); until that menu exists it falls back to Shopify's default customer-account menu. {%- endcomment -%}
             {%- if linklists['storefront-account-menu'].links.size > 0 -%}{%- assign account_menu_handle = 'storefront-account-menu' -%}{%- else -%}{%- assign account_menu_handle = 'customer-account-main-menu' -%}{%- endif -%}
-            <shopify-account
+            {% if customer %}<span class="mry-av-hdr">{% endif %}<shopify-account
               menu="{{ account_menu_handle }}"
               title="{{ 'general.account' | t | escape }}"
               class="mh-hdr-opt inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
@@ -99,7 +104,7 @@
                   {{- 'icon-account.svg' | inline_asset_content -}}
                 </span>
               {% endif %}
-            </shopify-account>
+            </shopify-account>{% if customer %}<span class="mry-av-slot mry-av-slot--hdr" aria-hidden="true"><img data-mry-avatar-img alt="" width="32" height="32"></span></span>{% endif %}
           {% endif %}
           {%- endcapture -%}
 
@@ -269,7 +274,8 @@
             -%}
             {%- comment -%} Promos sits right before Our Story, or last when the menu has no story page. {%- endcomment -%}
             {%- if rail_kind == 'story' and rail_promos_done == false -%}{{- rail_promos_tab -}}{%- assign rail_promos_done = true -%}{%- endif -%}
-            <li class="shrink-0"{% if rail_kind == 'collections' %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="mh-tab-link" data-tab="{{ rail_kind }}"{% if rail_kind == 'collections' %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{{ rail_title | escape }}</a></li>
+            {%- comment -%} Our Story & FAQ lives in the Menu pop-up only, not in this tab row. {%- endcomment -%}
+            {%- unless rail_kind == 'story' -%}<li class="shrink-0"{% if rail_kind == 'collections' %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="mh-tab-link" data-tab="{{ rail_kind }}"{% if rail_kind == 'collections' %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{{ rail_title | escape }}</a></li>{%- endunless -%}
             {%- if link.url == routes.root_url -%}{{- rail_core_tabs -}}{%- endif -%}
           {%- endfor -%}
           {%- unless rail_promos_done -%}{{- rail_promos_tab -}}{%- endunless -%}
@@ -496,7 +502,7 @@
         is included so the footer refreshes with cart mutations (additional checkout buttons
         depend on cart state). {%- endcomment -%}
       {%- capture cart_drawer_content -%}
-        <s-cart class="block" id="cart-drawer-items" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
+        <s-cart class="block min-w-0 overflow-x-clip" id="cart-drawer-items" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
           {% partial 'cart-drawer' %}
           {%- capture drawer_html -%}
           {%- comment -%} standard_event_data encodes the less-than character as <,
@@ -505,15 +511,15 @@
           <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'dialog' }}</script>
           {% if cart.item_count > 0 %}
             {%- comment -%} First orders with a main product and orders of ₱1,250 or more ship free. Shopify's shipping settings and discount do the charging. {%- endcomment -%}
-            <div class="mb-6 rounded-card border border-border bg-surface-secondary px-3 py-2.5">
-              <p class="m-0 flex items-center gap-2 text-sm"><span class="text-accent" aria-hidden="true">✓</span>{%- capture ship_line -%}{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}{%- endcapture -%}{% render 'mh-free-ship-words', html: ship_line %}</p>
+            <div class="mb-1 rounded-card border border-border bg-surface-secondary px-3 py-2">
+              <p class="m-0 flex items-start gap-2 text-[13px] leading-snug"><span class="text-accent" aria-hidden="true">✓</span>{%- capture ship_line -%}{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}{%- endcapture -%}{% render 'mh-free-ship-words', html: ship_line %}</p>
               <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#C9963B)]" aria-hidden="true"></span>
             </div>
-            <div class="divide-y divide-border -mt-4">
+            <div class="divide-y divide-border">
               {% for item in cart.items %}
                 {%- comment -%} Drawer images lazy — display:none until opened, 64px thumbs defer imperceptibly {%- endcomment -%}
                 {%- capture line_media -%}
-                  {% if item.image %}{% block 'image', fallback_image: item.image, sizes: '64px', widths: '64,128', alt: item.product.title, class: 'size-full object-contain', attributes: 'loading="lazy"' %}{% endblock %}{% endif %}
+                  {% if item.image %}{% block 'image', fallback_image: item.image, sizes: '80px', widths: '80,160,240', alt: item.product.title, class: 'size-full object-cover', attributes: 'loading="lazy"' %}{% endblock %}{% endif %}
                 {%- endcapture -%}
                 {%- capture line_unit_price -%}
                   {% block 'price', price: item.original_price, class: 'text-xs font-medium [&_span]:text-on-surface-secondary' %}{% endblock %}
@@ -618,7 +624,7 @@
               {% render 'mh-keepsake-switcher', compact: true %}
             </div>
             {%- comment -%} One-tap finishing touches: Rush, Gift Bag, Scented Card. Product handles are the store's add-on products; prices come from Admin. {%- endcomment -%}
-            {%- assign touch_handles = 'rush-priority-processing-24-48-hr-dispatch,marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card' | split: ',' -%}
+            {%- assign touch_handles = 'rush-priority-processing-24-48-hr-dispatch,marahuyo-keepsake-gift-bag,printed-reference-photo-4r-keepsake-print' | split: ',' -%}
             <fieldset class="mt-4 rounded-card border border-border px-3 py-3" data-pahina-addons>
               <legend class="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-accent">{{ 'mh.cart.touches_heading' | t }}</legend>
               <div class="flex flex-col gap-1">
@@ -660,6 +666,25 @@
               </div>
               <p class="m-0 mt-1 hidden px-1 text-xs text-sale" role="alert" data-pahina-addon-error>{{ 'cart.update_error' | t }}</p>
             </fieldset>
+            {%- comment -%} Order extras live here, under the items, so the pinned checkout area stays small. The note posts with the drawer's cart form through form="cart-drawer-form". {%- endcomment -%}
+            <div class="mt-4 flex flex-col border-t border-border">
+              <details class="group/note border-b border-border">
+                <summary class="list-none [&::-webkit-details-marker]:hidden flex cursor-pointer items-center justify-between gap-3 py-3 text-sm font-medium text-on-surface">
+                  <span>{{ 'cart.drawer_note_label' | t }}</span>
+                  <span class="size-4 shrink-0 motion-safe:transition-transform group-open/note:rotate-180" aria-hidden="true">{{- 'icon-chevron-down.svg' | inline_asset_content -}}</span>
+                </summary>
+                <label for="cart-drawer-note" class="sr-only">{{ 'cart.drawer_note_label' | t }}</label>
+                <textarea name="note" id="cart-drawer-note" form="cart-drawer-form" rows="3" class="mb-3 w-full resize-y text-sm" placeholder="{{ 'cart.drawer_note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
+              </details>
+              {% render 'cart-discount-code', cart_id: 'cart-drawer-items', input_id: 'cart-drawer-discount-input', class: '!border-t-0 border-b border-border' %}
+              {%- comment -%} Express checkout buttons are server-rendered by Shopify; mh-consent-guard keeps them hidden until the buyer answers the consent question. {%- endcomment -%}
+              {% if additional_checkout_buttons %}
+                <div class="additional-checkout-buttons pt-3 [--shopify-accelerated-checkout-button-block-size:var(--spacing-touch-target)] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)] [--shopify-accelerated-checkout-button-box-shadow:none] [--shopify-accelerated-checkout-skeleton-background-color:var(--color-surface-secondary)]">
+                  {{ content_for_additional_checkout_buttons }}
+                </div>
+              {% endif %}
+              <p class="m-0 mt-3 flex items-start gap-2 text-[11px] leading-snug text-on-surface-secondary"><svg class="mt-0.5 size-3 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
+            </div>
           {% else %}
             <p class="text-on-surface-secondary text-sm py-8 text-center">{{ 'cart.empty' | t }}</p>
           {% endif %}
@@ -673,30 +698,17 @@
         {% partial 'cart-drawer-footer' %}
         {% if cart.item_count > 0 %}
           {%- comment -%} The footer has its own s-cart so discount input events and disclosure state stay locally owned while this pinned region refreshes. {%- endcomment -%}
-          <s-cart class="block" id="cart-drawer-summary" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
-            {% form 'cart', cart, class: 'flex flex-col gap-3' %}
+          {%- comment -%} Pinned and kept to about a quarter of the drawer: consent choice, subtotal, checkout. Note, discount code, express buttons and privacy line sit in the scrolling area under the items. {%- endcomment -%}
+          <s-cart class="block max-h-[34dvh] overflow-y-auto overscroll-contain" id="cart-drawer-summary" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
+            {% form 'cart', cart, id: 'cart-drawer-form', class: 'flex flex-col gap-2' %}
               {% render 'cart-discount-list', cart: cart %}
-              {%- comment -%} The note posts with the native cart form, so it saves when the buyer checks out. {%- endcomment -%}
-              <div class="flex flex-col gap-2">
-                <label for="cart-drawer-note" class="text-sm font-medium text-on-surface">{{ 'cart.drawer_note_label' | t }}</label>
-                <textarea name="note" id="cart-drawer-note" rows="2" class="w-full text-sm" placeholder="{{ 'cart.drawer_note_placeholder' | t | escape }}">{{ cart.note | escape }}</textarea>
-              </div>
-              <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
-                <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }} <span class="text-gilt" aria-hidden="true">•</span> <span class="font-normal text-on-surface-secondary">{%- assign ship_line = 'cart.free_shipping' | t -%}{% render 'mh-free-ship-words', html: ship_line %}</span></span>
-                <span class="text-base font-medium text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
+              {% render 'mh-consent-choice', id: 'drawer' %}
+              <div class="flex items-center justify-between gap-3 border-t border-border pt-2">
+                <span class="text-sm font-medium text-on-surface">{{ 'cart.subtotal_label' | t }}</span>
+                <span class="text-base font-semibold text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
               </div>
               {% render 'mh-cart-paid' %}
-              {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-12 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
-              <p class="m-0 flex items-start gap-2 text-xs text-on-surface-secondary"><svg class="mt-0.5 size-3.5 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
-
-              {%- comment -%} Additional checkout buttons are server-rendered by Shopify when accelerated checkout methods are available. The platform class is required by Shopify's injected markup. {%- endcomment -%}
-              {% if additional_checkout_buttons %}
-                <div class="additional-checkout-buttons border-t border-border pt-3 [--shopify-accelerated-checkout-button-block-size:var(--spacing-touch-target)] [--shopify-accelerated-checkout-button-border-radius:var(--radius-button)] [--shopify-accelerated-checkout-button-box-shadow:none] [--shopify-accelerated-checkout-skeleton-background-color:var(--color-surface-secondary)]">
-                  {{ content_for_additional_checkout_buttons }}
-                </div>
-              {% endif %}
-
-              {% render 'cart-discount-code', cart_id: 'cart-drawer-summary', input_id: 'cart-drawer-discount-input' %}
+              {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-11 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
               {% render 'mh-referral-field', input_id: 'cart-drawer-referral' %}
             {% endform %}
           </s-cart>
@@ -745,8 +757,8 @@
       assign footer_silahis_url = all_products['silahis-memory-lamp'].url | default: footer_shop_url
       assign footer_gunita_url = all_products['gunita-photo-magnets'].url | default: all_products['gunita-photo-magnets'].url | default: footer_shop_url
       assign footer_pahina_url = all_products['pahina-memory-booklet'].url | default: footer_shop_url
-      assign footer_addons_url = collections['keepsake-add-ons'].url | default: footer_shop_url
       assign footer_story_url = pages['our-story-faq'].url | default: footer_shop_url
+      assign footer_addons_url = collections['keepsake-add-ons'].url | default: footer_shop_url
       assign footer_contact_url = pages['contact'].url | default: '/pages/contact'
       comment
         Shopify's own policies win once they are filled in under Settings > Policies. Until then the links open the
@@ -760,92 +772,188 @@
       assign footer_refund_url = shop.refund_policy.url | default: pages['refund-policy'].url | default: policy_refund
       assign footer_terms_url = shop.terms_of_service.url | default: pages['terms'].url | default: policy_terms
       assign footer_privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
-      assign footer_email_url = 'mailto:' | append: shop.email
     -%}
     {%- capture footer_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
+    {%- capture footer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
     {%- capture footer_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
     {%- capture footer_code_url -%}{% render 'mh-page-url', to: 'my-code' %}{%- endcapture -%}
-    {%- capture footer_sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
-    {%- capture footer_val_url -%}{% render 'mh-page-url', to: 'valentines' %}{%- endcapture -%}
-    {% block 'footer', class: 'w-full scheme-night [content-visibility:auto] [contain-intrinsic-block-size:auto_var(--section-height,640px)] [--section-height:640px]' %}
-      <div class="text-sm">
-        {%- comment -%} Ningas edge (approved brand asset, copied as is) between the cream page and the espresso footer. {%- endcomment -%}
-        <div class="h-4 w-full" style="background: url('{{ 'mh-edge-ningas.svg' | asset_url }}') repeat-x center bottom / auto 100%" aria-hidden="true"></div>
+    {%- liquid
+      assign ft_baybayin_slot = 'footer.baybayin_slot' | t
+      assign ft_baybayin_alt = 'footer.baybayin_alt' | t
+      assign ft_dti_label = 'footer.dti_label' | t
+      assign ft_dti_caption = 'footer.dti_caption' | t
+      assign ft_dti_slot = 'footer.dti_slot' | t
+      assign ft_dti_alt = 'footer.dti_alt' | t
+    -%}
+    {%- comment -%} Marahuyo Studio footer (29 Dec 2026): espresso, centered sun + wordmark, gold rule, three columns (tagline + Baybayin artwork / six links / newsletter, socials, DTI QR badge), three-part legal row. Every text, link and image is editable in the editor. Styles: the {% style %} tag below (private mh-ft selectors). {%- endcomment -%}
+    {%- style -%}
+      .mh-ft { background: #2C1E16; color: #F5EFE6; box-shadow: none; border: 0; }
+      .mh-ft__in { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.5rem; }
+      .mh-ft__brand { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: 3rem 0 2rem; }
+      .mh-ft__sun { display: flex; flex-shrink: 0; color: #C9963B; border-radius: 4px; }
+      .mh-ft__sun svg { width: 4.2rem; height: 2.25rem; }
+      .mh-ft__word { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 2.15rem; line-height: 1; letter-spacing: .005em; white-space: nowrap; }
+      .mh-ft .mh-ft__wa, .mh-ft .mh-ft__wb, .mh-ft .mh-ft__tl { font: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
+      .mh-ft .mh-ft__wa { color: #F5EFE6; }
+      .mh-ft .mh-ft__wb { color: #C9963B; }
+      .mh-ft__rule { margin: 0; height: 1px; width: 100%; border: 0; background: rgb(201 150 59 / .7); }
+      .mh-ft__grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 0; text-align: center; }
+      .mh-ft__col { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; min-width: 0; }
+      .mh-ft__tag { margin: 0; font-family: var(--font-heading); font-style: italic; font-size: 2rem; line-height: 1.08; color: #F5EFE6; }
+      .mh-ft .mh-ft__tl { display: block; color: #F5EFE6; font-style: italic; }
+      .mh-ft__nav ul, .mh-ft__social, .mh-ft__pol ul { list-style: none; margin: 0; padding: 0; }
+      .mh-ft__nav ul { display: flex; flex-direction: column; align-items: center; gap: .125rem; }
+      .mh-ft .mh-ft__link { min-height: 48px; font-family: var(--font-body); font-size: 15px; line-height: 1.35; color: #F5EFE6; text-decoration: none; transform: none; }
+      .mh-ft .mh-ft__link:hover, .mh-ft .mh-ft__soc:hover, .mh-ft .mh-ft__plink:hover { color: #C9963B; }
+      .mh-ft__form { width: 100%; max-width: 22rem; }
+      .mh-ft__field { display: flex; align-items: center; border-bottom: 1px solid #C9963B; transition: border-color .3s ease; }
+      .mh-ft__field:focus-within { border-bottom-color: rgb(245 239 230 / .9); }
+      .mh-ft__email { height: 48px; min-width: 0; flex: 1; border: 0; border-radius: 0; background: transparent; padding: 0; font-family: var(--font-body); font-size: 16px; color: #F5EFE6; box-shadow: none; outline: none; }
+      .mh-ft__email::placeholder { color: rgb(245 239 230 / .75); opacity: 1; }
+      .mh-ft__go { margin-inline-end: -.5rem; display: flex; width: 48px; height: 48px; flex-shrink: 0; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: transparent; color: #F5EFE6; cursor: pointer; transition: color .3s ease; }
+      .mh-ft__go:hover, .mh-ft__go:focus-visible { color: #C9963B; }
+      .mh-ft__go:focus-visible, .mh-ft__sun:focus-visible { outline: 2px solid #C9963B; outline-offset: 2px; }
+      .mh-ft__go svg { width: 1.75rem; height: 1rem; }
+      .mh-ft__msg { margin: .5rem 0 0; font-family: var(--font-body); font-size: 13px; color: rgb(245 239 230 / .85); }
+      .mh-ft__ok { margin: 0; font-family: var(--font-body); font-size: 14px; color: #C9963B; }
+      .mh-ft__social { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+      .mh-ft__social > li { display: flex; align-items: center; }
+      .mh-ft__social > li + li::before { content: "•"; margin-inline: .75rem; color: rgb(245 239 230 / .7); }
+      .mh-ft .mh-ft__soc { min-height: 48px; font-family: var(--font-body); font-size: 13.5px; color: #F5EFE6; text-decoration: none; transform: none; }
+      .mh-ft__legal { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding-bottom: 1.75rem; text-align: center; font-family: var(--font-body); font-size: 12px; line-height: 1.6; }
+      .mh-ft .mh-ft__lt { font: inherit; line-height: inherit; margin: 0; color: #F5EFE6; }
+      .mh-ft .mh-ft__lt--gold { color: #C9963B; }
+      .mh-ft__legal-l { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; }
+      .mh-ft__pol { padding-bottom: 1.5rem; }
+      .mh-ft__pol ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1.25rem; }
+      .mh-ft .mh-ft__plink { min-height: 44px; font-family: var(--font-body); font-size: 12px; color: rgb(245 239 230 / .7); text-decoration: none; transform: none; }
+      .mh-ft .mh-ft__h { margin: 0; width: 100%; padding-bottom: .4rem; border-bottom: 1px solid rgb(201 150 59 / .35); font-family: var(--font-heading); font-size: 1.3rem; font-weight: 500; font-style: normal; line-height: 1.1; letter-spacing: .01em; color: #C9963B; }
+      .mh-ft__grid { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.25rem; }
+      .mh-ft__grid > .mh-ft__col:first-child, .mh-ft__col--pol, .mh-ft__col--stay { grid-column: 1 / -1; }
+      .mh-ft__nav { align-items: flex-start; gap: .5rem; text-align: start; }
+      .mh-ft__nav ul { align-items: flex-start; gap: 0; width: 100%; }
+      .mh-ft__col--pol ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+      .mh-ft .mh-ft__link { min-height: 44px; font-size: 14px; line-height: 1.3; }
+      @media (min-width: 768px) {
+        .mh-ft__in { padding-inline: 2.5rem; }
+        .mh-ft__brand { gap: 1.25rem; padding: 4rem 0 2.5rem; }
+        .mh-ft__sun svg { width: 6.5rem; height: 3.5rem; }
+        .mh-ft__word { font-size: 3.4rem; }
+        .mh-ft__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 2.5rem; padding: 3.5rem 0; text-align: start; }
+        .mh-ft__grid > .mh-ft__col:first-child, .mh-ft__col--stay { grid-column: 1 / -1; }
+        .mh-ft__col--pol { grid-column: auto; }
+        .mh-ft__col--pol ul { display: flex; }
+        .mh-ft__col--stay { max-width: 30rem; }
+        .mh-ft__col { align-items: flex-start; }
+        .mh-ft__tag { font-size: 2.25rem; }
+        .mh-ft__nav ul { align-items: flex-start; gap: .25rem; }
+        .mh-ft .mh-ft__link { min-height: 44px; font-size: 16px; }
+        .mh-ft__form { max-width: none; }
+        .mh-ft__social { justify-content: flex-start; }
+        .mh-ft .mh-ft__soc { min-height: 44px; font-size: 14px; }
+        .mh-ft__legal { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; padding-bottom: 2rem; font-size: 13px; }
+        .mh-ft__legal-l { justify-content: flex-start; text-align: start; }
+        .mh-ft__legal-r { text-align: end; }
+      }
+      @media (min-width: 1024px) {
+        .mh-ft__grid { grid-template-columns: 1.25fr 1fr 1fr .85fr 1.3fr; gap: 2.5rem; padding: 4rem 0; }
+        .mh-ft__grid > .mh-ft__col:first-child, .mh-ft__col--stay { grid-column: auto; }
+        .mh-ft__col--stay { max-width: none; }
+        .mh-ft .mh-ft__link { min-height: 40px; font-size: 15px; }
+        .mh-ft__tag { font-size: 2.1rem; }
+      }
+      @media (prefers-reduced-motion: reduce) { .mh-ft__field, .mh-ft__go { transition: none; } }
+    {%- endstyle -%}
+    {% block 'footer', class: 'mh-ft w-full [content-visibility:auto] [contain-intrinsic-block-size:auto_var(--section-height,640px)] [--section-height:640px]' %}
+      <div class="mh-ft__in">
+        <div class="mh-ft__brand">
+          <a href="{{ routes.root_url }}" class="mh-ft__sun" aria-label="{{ shop.name | escape }}">{% render 'marahuyo-sunburst', class: 'mh-ft__sunsvg' %}</a>
+          <p class="mh-ft__word">
+            {% block 'text', tag: 'span', class: 'mh-ft__wa' %}{{- 'footer.wordmark_a' | t -}}{% endblock %}
+            {% block 'text', tag: 'span', class: 'mh-ft__wb' %}{{- 'footer.wordmark_b' | t -}}{% endblock %}
+          </p>
+        </div>
+        <hr class="mh-ft__rule" aria-hidden="true">
 
-        <div class="mx-auto flex w-full max-w-page flex-col gap-12 px-margin pt-14 pb-8">
-          <div class="flex flex-col items-center gap-2 text-center">
-            <a href="{{ routes.root_url }}" class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gilt">{% render 'mh-logo', class: 'mh-logo-footer', alt: 'Marahuyo', loading: 'lazy' %}</a>
-            {% block 'text', variant: 'sm', class: 'font-heading text-base italic text-on-surface-secondary' %}{{- 'footer.tagline' | t -}}{% endblock %}
-            <p class="m-0 mt-1 font-['Noto_Sans_Tagalog'] text-3xl leading-none text-gilt" lang="tl-Tglg" aria-label="{{ 'footer.baybayin_label' | t | escape }}">{{ 'footer.baybayin' | t }}</p>
+        <div class="mh-ft__grid">
+          <div class="mh-ft__col">
+            <p class="mh-ft__tag">
+              {% block 'text', tag: 'span', class: 'mh-ft__tl' %}{{- 'footer.tagline_l1' | t -}}{% endblock %}
+              {% block 'text', tag: 'span', class: 'mh-ft__tl' %}{{- 'footer.tagline_l2' | t -}}{% endblock %}
+            </p>
+            {% block 'mh-footer-image', placeholder: ft_baybayin_slot, alt: ft_baybayin_alt %}{% endblock %}
           </div>
 
-          <nav aria-label="{{ 'footer.nav_label' | t | escape }}" class="mh-ft-cols grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-            <div class="flex flex-col gap-3">
-              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_keepsakes' | t -}}{% endblock %}
-              <ul role="list" class="flex flex-col">
-                <li>{% block 'link', url: footer_silahis_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_silahis' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_gunita_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_gunita' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_pahina_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_pahina' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_sets_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_sets' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_val_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_valentines' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_addons_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_addons' | t -}}{% endblock %}</li>
-              </ul>
-            </div>
-            <div class="flex flex-col gap-3">
-              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_about' | t -}}{% endblock %}
-              <ul role="list" class="flex flex-col">
-                <li>{% block 'link', url: footer_story_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_story' | t -}}{% endblock %}</li>
-              </ul>
-            </div>
-            <div class="flex flex-col gap-3">
-              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_support' | t -}}{% endblock %}
-              <ul role="list" class="flex flex-col">
-                <li>{% block 'link', url: footer_help_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_help' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_track_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_track' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_code_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_my_code' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_shipping_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_refund_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_terms_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_privacy_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_privacy' | t -}}{% endblock %}</li>
-                <li>{% block 'link', url: footer_contact_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
-              </ul>
-            </div>
-            <div class="mh-ft-join flex flex-col gap-3">
-              {% block 'text', tag: 'h2', class: 'font-heading text-xl text-gilt' %}{{- 'footer.col_connect' | t -}}{% endblock %}
-              <ul role="list" class="flex flex-col">
-                <li>{% block 'link', url: footer_email_url, class: '!min-h-8 !text-sm !no-underline hover:!text-gilt' %}{{- 'footer.link_email' | t -}}{% endblock %}</li>
-                {% render 'mh-shop-details' %}
-              </ul>
-              {%- form 'customer', id: 'footer-newsletter', class: 'mt-2' -%}
-                <input type="hidden" name="contact[tags]" value="newsletter">
-                {%- if form.posted_successfully? -%}
-                  <p class="m-0 text-sm text-gilt" role="status">{{ 'footer.newsletter_success' | t }}</p>
-                {%- else -%}
-                  <label for="footer-newsletter-email" class="sr-only">{{ 'footer.newsletter_label' | t }}</label>
-                  <div class="flex items-center gap-2 rounded-full border border-gilt/50 bg-surface-secondary p-1 ps-4">
-                    <input id="footer-newsletter-email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'footer.newsletter_placeholder' | t | escape }}" class="h-9 min-w-0 flex-1 bg-transparent text-sm text-on-surface placeholder:text-on-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gilt">
-                    {% block 'button', type: 'submit', variant: 'button-primary', class: 'h-9 shrink-0 rounded-full px-5 text-sm font-semibold' %}{{- 'footer.newsletter_join' | t -}}{% endblock %}
-                  </div>
-                  {%- if form.errors -%}<p class="m-0 mt-2 text-xs text-on-surface-secondary" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
-                {%- endif -%}
-              {%- endform -%}
-            </div>
+          <nav class="mh-ft__nav mh-ft__col mh-ft__col--keep" aria-labelledby="mh-ft-h-keep">
+            {% block 'text', tag: 'h2', class: 'mh-ft__h', attributes: 'id="mh-ft-h-keep"' %}{{- 'footer.col_keepsakes' | t -}}{% endblock %}
+            <ul role="list">
+              <li>{% block 'link', url: footer_silahis_url, class: 'mh-ft__link' %}{{- 'footer.link_silahis' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_gunita_url, class: 'mh-ft__link' %}{{- 'footer.link_gunita' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_pahina_url, class: 'mh-ft__link' %}{{- 'footer.link_pahina_short' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_sets_url, class: 'mh-ft__link' %}{{- 'footer.link_sets' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_addons_url, class: 'mh-ft__link' %}{{- 'footer.link_addons_short' | t -}}{% endblock %}</li>
+            </ul>
           </nav>
 
-          <div class="flex flex-col items-center gap-4 border-t border-gilt/40 pt-6 md:flex-row md:justify-between">
-            <div class="flex flex-wrap items-center justify-center gap-x-5">
-              {% block 'text', variant: 'sm', class: 'text-xs text-on-surface-secondary' %}{{- 'footer.copyright' | t -}}{% endblock %}
-              {% render 'mh-private-link', class: 'text-xs text-on-surface-secondary' %}
-            </div>
-            {%- comment -%} Payment names show only while Theme settings > Shop details says they work at checkout. {%- endcomment -%}
-            {%- if settings.pay_online -%}
-            <ul role="list" aria-label="{{ 'footer.payments_label' | t | escape }}" class="flex flex-wrap items-center justify-center gap-2">
-              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_gcash' | t -}}{% endblock %}</li>
-              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_maya' | t -}}{% endblock %}</li>
-              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_qrph' | t -}}{% endblock %}</li>
-              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold italic tracking-wide' %}{{- 'footer.pay_visa' | t -}}{% endblock %}</li>
-              <li class="rounded-md border border-gilt/30 bg-surface-secondary px-2.5 py-1">{% block 'text', tag: 'span', variant: 'sm', class: 'text-[11px] font-semibold tracking-wide' %}{{- 'footer.pay_mastercard' | t -}}{% endblock %}</li>
+          <nav class="mh-ft__nav mh-ft__col mh-ft__col--help" aria-labelledby="mh-ft-h-help">
+            {% block 'text', tag: 'h2', class: 'mh-ft__h', attributes: 'id="mh-ft-h-help"' %}{{- 'footer.col_support' | t -}}{% endblock %}
+            <ul role="list">
+              <li>{% block 'link', url: footer_story_url, class: 'mh-ft__link' %}{{- 'footer.link_story' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_help_url, class: 'mh-ft__link' %}{{- 'footer.link_help' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_track_url, class: 'mh-ft__link' %}{{- 'footer.link_track' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_code_url, class: 'mh-ft__link' %}{{- 'footer.link_my_code' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_contact_url, class: 'mh-ft__link' %}{{- 'footer.link_contact' | t -}}{% endblock %}</li>
             </ul>
+          </nav>
+
+          <nav class="mh-ft__nav mh-ft__col mh-ft__col--pol" aria-labelledby="mh-ft-h-pol">
+            {% block 'text', tag: 'h2', class: 'mh-ft__h', attributes: 'id="mh-ft-h-pol"' %}{{- 'footer.col_policies' | t -}}{% endblock %}
+            <ul role="list">
+              <li>{% block 'link', url: footer_shipping_url, class: 'mh-ft__link' %}{{- 'footer.link_shipping' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_refund_url, class: 'mh-ft__link' %}{{- 'footer.link_refund' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_terms_url, class: 'mh-ft__link' %}{{- 'footer.link_terms' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: footer_privacy_url, class: 'mh-ft__link' %}{{- 'footer.link_privacy' | t -}}{% endblock %}</li>
+            </ul>
+          </nav>
+
+          <div class="mh-ft__col mh-ft__col--stay">
+            {% block 'text', tag: 'h2', class: 'mh-ft__h' %}{{- 'footer.col_stay' | t -}}{% endblock %}
+            {%- form 'customer', id: 'footer-newsletter', class: 'mh-ft__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <p class="mh-ft__ok" role="status">{{ 'footer.newsletter_success' | t }}</p>
+              {%- else -%}
+                <label for="footer-newsletter-email" class="sr-only">{{ 'footer.newsletter_label' | t }}</label>
+                <div class="mh-ft__field">
+                  <input id="footer-newsletter-email" class="mh-ft__email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'footer.email_placeholder' | t | escape }}">
+                  <button type="submit" class="mh-ft__go" aria-label="{{ 'footer.email_submit' | t | escape }}">
+                    <svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h25M19 1.5 26 8l-7 6.5"/></svg>
+                  </button>
+                </div>
+                {%- if form.errors -%}<p class="mh-ft__msg" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+              {%- endif -%}
+            {%- endform -%}
+
+            <ul role="list" class="mh-ft__social" aria-label="{{ 'footer.social_label' | t | escape }}">
+              <li>{% block 'link', url: '', class: 'mh-ft__soc', attributes: 'target="_blank" rel="noopener"' %}{{- 'footer.social_instagram' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: '', class: 'mh-ft__soc', attributes: 'target="_blank" rel="noopener"' %}{{- 'footer.social_tiktok' | t -}}{% endblock %}</li>
+              <li>{% block 'link', url: '', class: 'mh-ft__soc', attributes: 'target="_blank" rel="noopener"' %}{{- 'footer.social_facebook' | t -}}{% endblock %}</li>
+            </ul>
+
+            {% block 'mh-footer-image', variant: 'badge', label: ft_dti_label, caption: ft_dti_caption, placeholder: ft_dti_slot, alt: ft_dti_alt %}{% endblock %}
+          </div>
+        </div>
+
+        <div class="mh-ft__legal">
+          <div class="mh-ft__legal-l">
+            {% block 'text', tag: 'span', class: 'mh-ft__lt' %}{{- 'footer.legal_left' | t -}}{% endblock %}
+            {% render 'mh-private-link', class: 'text-xs' %}
+          </div>
+          {% block 'text', tag: 'span', class: 'mh-ft__lt mh-ft__lt--gold' %}{{- 'footer.legal_center' | t -}}{% endblock %}
+          {%- comment -%} Payment names show only while Theme settings > Shop details says they work at checkout. {%- endcomment -%}
+          <div class="mh-ft__legal-r">
+            {%- if settings.pay_online -%}
+              {% block 'text', tag: 'span', class: 'mh-ft__lt' %}{{- 'footer.legal_right' | t -}}{% endblock %}
             {%- endif -%}
           </div>
         </div>
@@ -862,5 +970,8 @@
     <script src="{{ 'mh-step-guard.js' | asset_url }}" defer></script>
     {% render 'mh-referral-script' %}
     {% render 'mh-press' %}
+    {% render 'mh-consent-guard' %}
+    {% render 'mry-avatar-slots' %}
+    {% section 'marahuyo-avatar-builder' %}
   </body>
 </html>

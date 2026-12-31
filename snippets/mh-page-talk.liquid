@@ -37,7 +37,7 @@
         <p class="mhx-t" data-none-text>When you write to us, your conversation gets its own private page. Open it with the link we gave you.</p>
         <p class="mhx-act">
           <a class="mhx-btn" href="{{ contact }}">Send us a message</a>
-          {%- unless customer %} <a class="mhs-copy" href="/customer_authentication/login?return_to={{ '/collections/all?view=talk' | url_encode }}">Sign in to see mine</a>{% endunless -%}
+          {%- unless customer %} <a class="mhs-copy" href="{{ routes.storefront_login_url }}?return_to={{ '/collections/all?view=talk' | url_encode }}">Sign in to see mine</a>{% endunless -%}
         </p>
       </div>
       <noscript><p class="mhx-t">This page needs JavaScript. You can also <a href="{{ contact }}">write to us here</a>.</p></noscript>

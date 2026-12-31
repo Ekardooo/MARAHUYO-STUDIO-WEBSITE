@@ -1767,7 +1767,7 @@ main .min-h-\[28rem\] { min-height: min(28rem, max(19rem, 66svh)); }
 .mh-kh__dust i:nth-child(11) { left: 12%; animation-delay: 5.6s; animation-duration: 22s; opacity: 0; } .mh-kh__dust i:nth-child(12) { left: 28%; animation-delay: 11.2s; animation-duration: 20s; width: 2px; height: 2px; }
 .mh-kh__dust i:nth-child(13) { left: 40%; animation-delay: 7.7s; } .mh-kh__dust i:nth-child(14) { left: 97%; animation-delay: 13.5s; animation-duration: 15s; }
 @keyframes mh-kh-dust { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .85; } 60% { transform: translate(18px, -60vh); opacity: .55; } 100% { transform: translate(-6px, -105vh); opacity: 0; } }
-@keyframes mh-kh-breathe { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes mh-kh-breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 .mh-kh__sun { animation-name: mh-kh-sun; } @keyframes mh-kh-sun { 0%, 100% { opacity: .05; } 50% { opacity: .09; } }
 
 /* Keepsake switcher cards */
@@ -1902,8 +1902,8 @@ main .min-h-\[28rem\] { min-height: min(28rem, max(19rem, 66svh)); }
 .mh-rail a[aria-current="page"]::after { box-shadow: 0 0 10px 1px rgb(201 150 59 / .85), 0 0 2px rgb(201 150 59 / .9); }
 .mh-rail a[aria-current="page"] { text-shadow: 0 0 12px rgb(201 150 59 / .45); }
 .mh-kh__orb { position: relative; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
-.mh-kh__orb::before { content: ''; width: 1.45rem; height: 1.45rem; border-radius: 999px; background: var(--orb); box-shadow: 0 0 10px var(--orb); transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
-.mh-kh__orb::after { content: ''; position: absolute; inset: .3rem; border-radius: 999px; border: 1.5px solid transparent; transform: scale(.85); transition: border-color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.mh-kh__orb::before { content: ''; width: 1.45rem; height: 1.45rem; border-radius: 999px; background: var(--orb); box-shadow: 0 0 10px var(--orb); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.mh-kh__orb::after { content: ''; position: absolute; inset: .3rem; border-radius: 999px; border: 1.5px solid transparent; transform: scale(.85); transition: border-color .3s ease, transform .35s cubic-bezier(.22,1,.36,1); }
 .mh-kh__orb[aria-pressed="true"]::before { transform: scale(1.06); box-shadow: 0 0 18px 4px var(--orb); }
 .mh-kh__orb[aria-pressed="true"]::after { border-color: #C9963B; transform: scale(1); }
 .mh-kh__orb:focus-visible { outline: 2px solid #C9963B; outline-offset: 1px; }
@@ -2377,7 +2377,7 @@ details[open] > .mh-cat-pop { display: block; animation: mh-cat-pop .18s ease-ou
 /* ==== Customization step guard (19 Dec 2026): green check on finished steps, red alert on unfinished ones ====
    Shared by the 3D Silahis studio, the classic Silahis / Gunita / Pahina studios (mh-studio-kit) and Pahina slide add-ons. */
 :root { --mh-ok: #2F7D4F; --mh-err: #C0392B; }
-.mh-guard-tick { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-inline-start: .45rem; border-radius: 999px; border: 1.5px dashed rgb(35 24 18 / .25); vertical-align: middle; transition: background-color .3s ease, border-color .3s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
+.mh-guard-tick { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; margin-inline-start: .45rem; border-radius: 999px; border: 1.5px dashed rgb(35 24 18 / .25); vertical-align: middle; transition: background-color .3s ease, border-color .3s ease, transform .35s cubic-bezier(.22,1,.36,1); }
 .m3d-label .mh-guard-tick { margin-inline-start: auto; order: 9; }
 .m3d-label:has(.mh-guard-tick) { display: flex; align-items: center; gap: .5rem; }
 [data-mh-done] > [data-mh-step-head] .mh-guard-tick, [data-mh-done] [data-mh-step-head] .mh-guard-tick { background: var(--mh-ok); border: 0; transform: scale(1.05); }
@@ -2387,7 +2387,7 @@ details[open] > .mh-cat-pop { display: block; animation: mh-cat-pop .18s ease-ou
 .mh-guard-alert::before { content: '!'; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 1.1rem; height: 1.1rem; border-radius: 999px; background: var(--mh-err); color: #fff; font-size: 12px; font-weight: 800; }
 .mh-guard-banner { margin: .5rem 0 0; padding: .5rem .75rem; border-radius: 10px; background: var(--mh-err); color: #fff; font-size: 13px; font-weight: 600; text-align: center; }
 .mh-guard-shake { animation: mh-guard-shake .45s ease; }
-@keyframes mh-guard-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes mh-guard-shake { 50% { opacity: .55; } }
 @keyframes mh-guard-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 /* Classic studios: the step number turns into a green check when the step is done; unfinished steps go red after a blocked order. */
 [data-ck-step-done] .mh-ck-num { background: var(--mh-ok) !important; color: transparent !important; position: relative; }
@@ -2422,3 +2422,101 @@ details[open] > .mh-cat-pop { display: block; animation: mh-cat-pop .18s ease-ou
   .mh-rail > span[aria-hidden="true"] { display: flex !important; }
   .mh-rail:not(:has(> ul[data-overflow])) > span[aria-hidden="true"] { display: none !important; }
 }
+
+/* Calm motion (29 Dec 2026, merchant request): buttons, links and choices don't shrink or spring when pressed.
+   Press feedback is a soft fade from assets/mh-press.js instead. */
+:where(a, button, label, summary, input, [role="button"], [role="tab"], [data-press]):active { scale: none !important; }
+
+/* Smooth page changes (29 Dec 2026): instead of a blank flash, the old page fades into the next one and the header stays put.
+   Browsers without support simply load pages as before. No movement for shoppers who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease-out; }
+  ::view-transition-group(mh-site-header) { animation: none; }
+  ::view-transition-old(mh-site-header) { display: none; }
+  ::view-transition-new(mh-site-header) { animation: none; }
+}
+
+/* Hiraya, everywhere the editions sit side by side: Hiraya in the middle (Diwa, Hiraya, Tala), a little bigger,
+   with a soft gold glow that slowly breathes. Calm fades only, no bounce. Covers product pages (.mh-pdp-ed),
+   the comparison (.mh-cmp-card), the price ladder (.mh-tl__step), shop pills (.mh-sh-ed) and the lamp/photo
+   cards while the Hiraya edition is chosen (.mh-ew). */
+@keyframes mh-hiraya-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgb(201 150 59 / .5), 0 0 22px -6px rgb(201 150 59 / .45), 0 18px 38px -22px rgb(35 24 18 / .6); }
+  50% { box-shadow: 0 0 0 1px rgb(201 150 59 / .8), 0 0 34px -4px rgb(201 150 59 / .65), 0 18px 38px -22px rgb(35 24 18 / .6); }
+}
+.mh-pdp-ed.is-h, .mh-cmp-card.is-hiraya, .mh-tl__step.is-best .mh-tl__link, .mh-sh-ed.is-h, .mh-ew[data-edition="hiraya"] .mh-tier {
+  position: relative; z-index: 1;
+  box-shadow: 0 0 0 1px rgb(201 150 59 / .6), 0 0 26px -6px rgb(201 150 59 / .5);
+}
+.mh-pdp-ed.is-t, .mh-cmp-card.is-tala, .mh-tl__step.is-mid, .mh-sh-ed.is-t { order: 2; }
+.mh-pdp-ed.is-h, .mh-cmp-card.is-hiraya, .mh-tl__step.is-best, .mh-sh-ed.is-h { order: 1; }
+.mh-tl__row:has(.is-best):has(.is-mid) { grid-template-columns: 1fr 1.12fr 1fr; }
+@media (min-width: 48rem) {
+  .mh-pdp-ed.is-h, .mh-cmp-card.is-hiraya, .mh-tl__step.is-best .mh-tl__link { transform: scale(1.04); transform-origin: 50% 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mh-pdp-ed.is-h, .mh-cmp-card.is-hiraya, .mh-tl__step.is-best .mh-tl__link, .mh-sh-ed.is-h, .mh-ew[data-edition="hiraya"] .mh-tier {
+    animation: mh-hiraya-glow 4.8s ease-in-out infinite;
+  }
+  .mh-cmp-card.is-hiraya.is-focus { animation: mh-hiraya-glow 4.8s ease-in-out infinite; }
+}
+
+/* Our Story & FAQ card in the Menu pop-up (snippets/mobile-nav-drawer.liquid). Built from currentColor and the
+   gilt accent, so it follows whatever color scheme the drawer uses. Motion: the sun rises softly in as the menu
+   opens, the question line fades through real FAQ questions, and a faint gold sheen passes on hover. */
+.mh-storycard {
+  --sc-gold: var(--color-gilt, #C9963B);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; gap: .55rem;
+  margin-block: .65rem .35rem; padding: .7rem .8rem .75rem;
+  border-radius: 16px; border: 1px solid color-mix(in srgb, var(--sc-gold) 45%, transparent);
+  background:
+    radial-gradient(120% 140% at 0% 100%, color-mix(in srgb, var(--sc-gold) 16%, transparent), transparent 60%),
+    color-mix(in srgb, currentColor 4%, transparent);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+.mh-storycard::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--sc-gold) 22%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%); opacity: 0;
+}
+.mh-storycard:hover, .mh-storycard:focus-within, .mh-storycard.is-current {
+  border-color: var(--sc-gold); box-shadow: 0 0 22px -8px color-mix(in srgb, var(--sc-gold) 70%, transparent);
+}
+.mh-storycard__main { display: flex; align-items: center; gap: .75rem; min-height: 48px; color: inherit; text-decoration: none; border-radius: 10px; }
+.mh-storycard__main:focus-visible, .mh-storycard__chip:focus-visible { outline: 2px solid var(--sc-gold); outline-offset: 2px; }
+.mh-storycard__sun {
+  display: inline-grid; place-items: center; flex: none; width: 3.25rem; height: 2.75rem; border-radius: 999px 999px 12px 12px;
+  color: var(--sc-gold); background: color-mix(in srgb, var(--sc-gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sc-gold) 35%, transparent);
+}
+.mh-storycard__text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .15rem; }
+.mh-storycard__title { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.1; letter-spacing: .02em; }
+.mh-storycard__ticker { position: relative; display: block; height: 1.25rem; overflow: hidden; font-size: 12.5px; line-height: 1.25rem; opacity: .75; }
+.mh-storycard__ticker > span { position: absolute; inset: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; }
+.mh-storycard__ticker > span:first-child { opacity: 1; }
+.mh-storycard__chips { display: flex; gap: .4rem; padding-inline-start: 4rem; }
+.mh-storycard__chip {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 .8rem; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; color: inherit; text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--sc-gold) 45%, transparent);
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease;
+}
+.mh-storycard__chip:hover { background: var(--sc-gold); border-color: var(--sc-gold); color: var(--color-deep, #2C1E16); }
+/* Chips keep a 48px tap area without looking bigger. */
+.mh-storycard__chip { position: relative; }
+.mh-storycard__chip::before { content: ""; position: absolute; inset: -8px -2px; }
+
+@keyframes mh-sc-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes mh-sc-line { 0% { opacity: 0; transform: translateY(5px); } 5%, 28% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; transform: translateY(-5px); } }
+@keyframes mh-sc-sheen { from { transform: translateX(-100%); opacity: 1; } to { transform: translateX(100%); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mh-storycard { animation: mh-sc-rise .5s cubic-bezier(.22, 1, .36, 1) .12s both; }
+  .mh-storycard__sun svg { animation: mh-sc-rise .7s cubic-bezier(.22, 1, .36, 1) .3s both; }
+  .mh-storycard__ticker > span { animation: mh-sc-line 10.5s ease-in-out infinite both; }
+  .mh-storycard__ticker > span:nth-child(2) { animation-delay: 3.5s; }
+  .mh-storycard__ticker > span:nth-child(3) { animation-delay: 7s; }
+  .mh-storycard:hover::after { animation: mh-sc-sheen 1.1s ease-out both; }
+}
+/* Footer rebuild 29 Dec 2026: layout utilities live in layout/theme.liquid. */

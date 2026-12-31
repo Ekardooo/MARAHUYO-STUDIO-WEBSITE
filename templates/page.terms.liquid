@@ -10,7 +10,6 @@
     assign pol_shipping = shop.shipping_policy.url | default: pages['shipping-policy'].url | default: pol_shipping_view
     assign pol_refund = shop.refund_policy.url | default: pages['refund-policy'].url | default: pol_refund_view
     assign pol_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
-    assign pol_contact = pages['contact'].url | default: '/pages/contact'
   -%}
     <h2>Who we are</h2>
     <p>Marahuyo is owned and operated by Marahuyo Online Store, a business registered in the Philippines. When you order here, your agreement is with Marahuyo Online Store.</p>

@@ -89,7 +89,7 @@
             <span class="absolute inset-0 block bg-[linear-gradient(110deg,transparent_30%,rgba(255,240,200,0.65)_50%,transparent_70%)] bg-[length:250%_100%] opacity-0 group-data-[done]/box:opacity-100 motion-safe:group-data-[done]/box:animate-[mh-shimmer_2.4s_ease-in-out_infinite]"></span>
           </span>
           {%- comment -%} The bow ties (scales in with a twist) once all three steps are done. {%- endcomment -%}
-          <svg class="-ms-1 h-12 w-16 shrink-0 text-gilt-bright scale-0 -rotate-45 opacity-0 group-data-[ready]/box:group-data-[done]/box:scale-100 group-data-[ready]/box:group-data-[done]/box:rotate-0 group-data-[ready]/box:group-data-[done]/box:opacity-100 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] [filter:drop-shadow(0_0_10px_rgba(201,150,59,0.55))]" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
+          <svg class="-ms-1 h-12 w-16 shrink-0 text-gilt-bright scale-0 -rotate-45 opacity-0 group-data-[ready]/box:group-data-[done]/box:scale-100 group-data-[ready]/box:group-data-[done]/box:rotate-0 group-data-[ready]/box:group-data-[done]/box:opacity-100 motion-safe:transition-[transform,opacity] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(.22, 1, .36, 1)] [filter:drop-shadow(0_0_10px_rgba(201,150,59,0.55))]" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">
             <path d="M32 24C22 10 8 8 6 16s10 14 26 8Z" fill="rgba(201,150,59,0.25)"/>
             <path d="M32 24c10-14 24-16 26-8s-10 14-26 8Z" fill="rgba(201,150,59,0.25)"/>
             <path d="M30 26l-8 18M34 26l8 18"/>
@@ -173,6 +173,7 @@
                   <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{%- assign ship_line = 'mh.box.tag_shipping' | t -%}{% render 'mh-free-ship-words', html: ship_line %}{% endblock %}</li>
                   <li class="flex items-center gap-2"><span class="text-gilt" aria-hidden="true">✦</span>{% block 'text', variant: 'sm', tag: 'span' %}{{ 'mh.box.tag_made' | t }}{% endblock %}</li>
                 </ul>
+                {% render 'mh-consent-choice', id: 'page', class: 'mb-4 rounded-card border border-border px-3 py-3' %}
                 <span id="checkout-description" class="sr-only">{{ 'cart.checkout_description' | t }}</span>
                 {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'w-full h-12 text-sm rounded-full motion-safe:active:scale-[0.97] motion-safe:transition-[transform,background-color]', attributes: 'aria-describedby="checkout-description"' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
                 {% if additional_checkout_buttons %}
@@ -203,7 +204,7 @@
 
   {%- comment -%} Finishing touches: one-tap add-ons not already in the box. Outside the cart form so each add form stands alone. {%- endcomment -%}
   {%- liquid
-    assign touch_handles = 'sampaguita-ylang-ylang-scented-card,marahuyo-keepsake-gift-bag,rush-priority-processing-24-48-hr-dispatch,printed-reference-photo-4r-keepsake-print' | split: ','
+    assign touch_handles = 'marahuyo-keepsake-gift-bag,rush-priority-processing-24-48-hr-dispatch,printed-reference-photo-4r-keepsake-print' | split: ','
     assign touch_count = 0
   -%}
   {% block 'container', padding: 'py-16', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="touches-heading"' %}
@@ -268,10 +269,10 @@
         <path d="M44 112h168v64a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8z" fill="#38281e"/>
         <path d="M44 112l20-14h128l20 14" />
         <path d="M128 112v72" stroke-dasharray="3 5" opacity=".6"/>
-        <g class="origin-[0%_100%] [transform-box:fill-box] -rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:starting:rotate-0">
+        <g class="origin-[0%_100%] [transform-box:fill-box] -rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22, 1, .36, 1)] motion-safe:starting:rotate-0">
           <path d="M30 98h92v-14H30z" fill="#2C1E16"/>
         </g>
-        <g class="origin-[100%_100%] [transform-box:fill-box] rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:starting:rotate-0">
+        <g class="origin-[100%_100%] [transform-box:fill-box] rotate-[28deg] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(.22, 1, .36, 1)] motion-safe:starting:rotate-0">
           <path d="M134 98h92v-14h-92z" fill="#2C1E16"/>
         </g>
       </svg>

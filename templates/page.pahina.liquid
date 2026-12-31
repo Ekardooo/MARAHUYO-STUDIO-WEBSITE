@@ -13,12 +13,12 @@
   assign seen_diwa = false
   assign seen_hiraya = false
   for v in pahina_p.variants
-    if v.option1 contains 'Diwa'
+    if v.option1 contains 'Diwa' or v.option1 contains 'Vintage'
       if seen_diwa == false or v.price < min_diwa
         assign min_diwa = v.price
         assign seen_diwa = true
       endif
-    elsif v.option1 contains 'Hiraya'
+    elsif v.option1 contains 'Hiraya' or v.option1 contains 'Premium Edition'
       if seen_hiraya == false or v.price < min_hiraya
         assign min_hiraya = v.price
         assign seen_hiraya = true

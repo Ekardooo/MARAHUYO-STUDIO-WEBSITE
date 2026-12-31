@@ -52,7 +52,7 @@
   .mh-light { --mh-bloom: 0%; transition: --mh-bloom 0.85s cubic-bezier(0.65, 0, 0.35, 1); }
   .mh-light[data-state="b"] { --mh-bloom: 150%; }
   .mh-light [data-panel="b"] { clip-path: circle(var(--mh-bloom) at var(--sx, 90%) var(--sy, 12%)); }
-  .mh-light__lever { transition: translate 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .mh-light__lever { transition: translate 0.25s cubic-bezier(.22, 1, .36, 1); }
   .mh-light[data-state="b"] .mh-light__lever { translate: 0 1.375rem; }
   .mh-light__state { transition: opacity 0.3s; }
   .mh-light[data-state="a"] .mh-light__state[data-for="b"], .mh-light[data-state="b"] .mh-light__state[data-for="a"] { display: none; }

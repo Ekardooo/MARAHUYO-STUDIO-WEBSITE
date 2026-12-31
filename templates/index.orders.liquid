@@ -94,6 +94,7 @@
                   <div class="flex flex-wrap items-start justify-between gap-4 border-b border-gilt/30 bg-surface-secondary px-6 py-4">
                     <div class="flex flex-col">
                       <p class="m-0 font-heading text-2xl leading-tight">{{ 'mh_account.order_label' | t: name: order.name }}</p>
+                      <p class="mh-ocode m-0 mt-1 inline-flex items-center gap-2 self-start rounded-full border border-gilt/60 bg-surface py-1 pe-1 ps-3 text-sm"><span class="text-xs uppercase tracking-[0.12em] text-on-surface-secondary">{{ 'mh_account.code_label' | t }}</span> <b class="font-semibold tabular-nums" translate="no">{{ order.name }}</b><button type="button" class="inline-flex min-h-8 cursor-pointer items-center rounded-full bg-deep px-3 text-xs font-semibold text-surface" data-mh-copy="{{ order.name | escape }}" data-done="{{ 'mh_account.copied' | t | escape }}">{{ 'mh_account.copy' | t }}</button></p>
                       <p class="m-0 text-xs text-on-surface-secondary">{%- assign placed_date = order.created_at | date: format: 'date' -%}{{ 'mh_account.placed_on' | t: date: placed_date }} · {{ 'mh_account.items_count' | t: count: order.item_count }}</p>
                     </div>
                     <p class="m-0 text-end">
@@ -115,7 +116,7 @@
                         {%- if step == 2 -%}
                           {%- comment -%} The studio site moves an order through these steps (order metafield marahuyo.stage). {%- endcomment -%}
                           {%- case order.metafields.marahuyo.stage.value -%}
-                            {%- when 'drawing' -%}<p class="m-0 text-sm font-medium">We are drawing yours now.</p>
+                            {%- when 'drawing' -%}<p class="m-0 text-sm font-medium">Our artists are turning your photo into vector line art.</p>
                             {%- when 'making' -%}<p class="m-0 text-sm font-medium">Your keepsake is being made.</p>
                             {%- when 'packing' -%}<p class="m-0 text-sm font-medium">We are checking and packing your order.</p>
                             {%- when 'ready' -%}<p class="m-0 text-sm font-medium">Your order is ready and waiting for the courier.</p>
@@ -187,3 +188,14 @@
     </div>
   {% endblock %}
 {%- endif -%}
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mh-copy]');
+    if (!b) return;
+    var text = b.getAttribute('data-mh-copy'), label = b.textContent;
+    var done = function () { b.textContent = b.getAttribute('data-done'); setTimeout(function () { b.textContent = label; }, 1800); };
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, done); return; }
+    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (err) {} t.remove(); done();
+  });
+</script>

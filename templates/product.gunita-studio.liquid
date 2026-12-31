@@ -10,7 +10,7 @@
   assign sample = images['marahuyo-family-1.jpg'] | image_url: width: 400 | default: ''
   assign styles = 'Classic Polaroid|Minimalist Gold-Border|Vintage Filmstrip|Spotify Code|Full-Bleed Custom' | split: '|'
   assign g_src = all_products['gunita-photo-magnets'] | default: product
-  assign start_format = 'magnet'
+  assign start_format = 'print'
   assign card = 'relative flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent'
   assign chip = 'flex cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs text-center hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent'
   assign legend = 'mb-2 font-heading text-lg'
@@ -46,7 +46,7 @@
   <input type="hidden" name="properties[Template]" value="" data-g-prop="style">
   <input type="hidden" name="properties[Experience]" value="" data-g-prop="exp">
   <input type="hidden" name="properties[_Edit URL]" value="" data-g-prop="edit">
-  <script type="application/json" data-g-data>{"money":{{ shop.money_format | json }},"url":{{ product.url | json }},"product":{{ 'mh.ck.gunita_name' | t | json }},"fmt_magnet":{{ 'mh.gstudio.format_magnet' | t | json }},"fmt_print":{{ 'mh.gstudio.format_print' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"variants":[{%- liquid
+  <script type="application/json" data-g-data>{"ed_vintage":{{ 'mh.ed2.vintage' | t | json }},"ed_premium":{{ 'mh.ed2.premium' | t | json }},"money":{{ shop.money_format | json }},"url":{{ product.url | json }},"product":{{ 'mh.ck.gunita_name' | t | json }},"fmt_magnet":{{ 'mh.gstudio.format_magnet' | t | json }},"fmt_print":{{ 'mh.gstudio.format_print' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"variants":[{%- liquid
     for v in g_src.variants
       unless forloop.first
         echo ','
@@ -109,8 +109,8 @@
           <p class="{{ legend }}" aria-hidden="true">{{ 'mh.gstudio.step_edition' | t }}</p>
           <div class="grid gap-2 {% if g_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
             <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.diwa_sub' | t }}</span></span></label>
+            <label class="{{ card }}"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.hiraya_sub' | t }}</span></span></label>
             {%- if g_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
-            <label class="{{ card }}"><span class="absolute -top-2 end-2 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2C1E16]">{{ 'mh.studio.most_popular' | t }}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.hiraya_sub' | t }}</span></span></label>
           </div>
           <p class="mt-2 mb-0 text-xs text-on-surface-secondary">{{ 'mh.gstudio.edition_note' | t }}</p>
         </fieldset>
@@ -264,12 +264,12 @@
     const checked = (n) => (form.querySelector('input[name="' + n + '"]:checked') || form.querySelector('input[name="' + n + '"][data-ck-default]') || {}).value;
     const label = (n) => { const r = form.querySelector('input[name="' + n + '"]:checked'); const l = r && r.closest('label').querySelector('[data-label]'); return l ? l.textContent.trim() : ''; };
 
-    // Pick the variant whose title best matches the choices. Edition sets the format (Diwa prints, Hiraya magnets).
+    // Pick the variant whose title best matches the choices. Both editions are glossy prints.
     const pickVariant = (edition, set, exp) => {
       let best = data.variants[0], bestScore = -1;
       data.variants.forEach((v) => {
         let s = 0;
-        if (/diwa|tala|hiraya/.test(v.t)) s += v.t.includes(edition) ? 8 : -20;
+        if (/diwa|tala|hiraya|vintage|premium/.test(v.t)) s += (v.t.includes(edition) || (edition === 'diwa' && v.t.includes('vintage')) || (edition === 'hiraya' && v.t.includes('premium'))) ? 8 : -20;
         if (/set of \d/.test(v.t)) s += new RegExp('set of ' + set + '(?!\\d)').test(v.t) ? 4 : -10;
         // Format variants: Standard Set (6 pcs) or Large Format Set (6 pcs); the second size chip picks Large Format.
         if (/standard|large/.test(v.t)) s += (String(set) === '12' ? /large/.test(v.t) : /standard/.test(v.t)) ? 4 : -10;
@@ -298,14 +298,14 @@
       const exp = checked('mh_exp') || 'webar';
       const styleR = form.querySelector('input[name="mh_style"]:checked');
       const edition = checked('mh_edition') || 'hiraya';
-      const format = edition === 'hiraya' ? 'magnet' : 'print';
+      const format = 'print'; // Both editions are glossy prints; magnets are a +₱145 cart upgrade.
       const formatName = format === 'magnet' ? data.fmt_magnet : data.fmt_print;
       const styleName = label('mh_style');
       Object.assign(form.dataset, { scene: edition, format, set, pieces, exp, style: styleR ? styleR.value : 's0' });
       syncSlots();
       $('[data-scene-tag]').textContent = data['scene_' + edition];
 
-      const ed = edition === 'hiraya' ? 'Hiraya' : edition === 'tala' ? 'Tala' : 'Diwa';
+      const ed = edition === 'diwa' ? data.ed_vintage : data.ed_premium;
       const title = [ed, data.product, pieces + ' ' + formatName, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
       $('[data-g-order-title]').textContent = title;
       $('[data-g-format-tag]').textContent = formatName;
@@ -350,7 +350,7 @@
     const params = new URLSearchParams(window.location.search);
     const pick = (name, val) => { if (!val) return; const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(String(val).toLowerCase()) + '"]'); if (r) { r.checked = true; r.setAttribute('data-ck-picked', ''); } };
     const fmtParam = params.get('format');
-    pick('mh_edition', params.get('edition') || (fmtParam === 'print' ? 'diwa' : fmtParam === 'magnet' ? 'hiraya' : null));
+    pick('mh_edition', ({ vintage: 'diwa', premium: 'hiraya' })[params.get('edition')] || params.get('edition'));
     pick('mh_set', params.get('set'));
     pick('mh_exp', params.get('exp'));
     pick('mh_style', params.get('style'));

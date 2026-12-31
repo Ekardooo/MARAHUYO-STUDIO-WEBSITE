@@ -1,6 +1,6 @@
 /* Header tabs: words in the heading font, a gold glint that crosses the word you point at, a lamp light that glides
    to that tab, and a preview card. Markup: layout/theme.liquid, snippets/mh-tab-peek.liquid. */
-.mh-rail { --rail-gold: #C9963B; --rail-bright: #C9963B; --rail-ease: cubic-bezier(.3, 1.35, .5, 1); }
+.mh-rail { --rail-gold: #C9963B; --rail-bright: #C9963B; --rail-ease: cubic-bezier(.22, 1, .36, 1); }
 .mh-rail > ul { position: relative; }
 @media (min-width: 48rem) { .mh-rail > ul { column-gap: clamp(0rem, 2.6vw - 1.6rem, 1.5rem) !important; padding-inline: .25rem !important; } }
 @media (max-width: 47.99rem) {
@@ -28,7 +28,7 @@
 @media (forced-colors: active) { .mh-rail .mh-tab-link { color: LinkText; background: none; } }
 
 /* The lamp: a gold base under the tab with light rising from it. */
-.mh-rail-lamp { position: absolute; z-index: 0; inset-block: 0; left: 0; width: 100px; margin: 0; pointer-events: none; opacity: 0; transition: transform .55s var(--rail-ease), width .45s ease, opacity .3s; }
+.mh-rail-lamp { position: absolute; z-index: 0; inset-block: 0; left: 0; width: 100px; margin: 0; pointer-events: none; opacity: 0; transition: transform .38s var(--rail-ease), width .38s var(--rail-ease), opacity .25s ease; will-change: transform, width; }
 .mh-rail[data-ready] .mh-rail-lamp { opacity: 1; }
 .mh-rail-lamp::before { content: ""; position: absolute; inset: 0 -4px 3px; background: radial-gradient(60% 95% at 50% 100%, rgb(201 150 59 / .34), rgb(201 150 59 / .1) 55%, transparent 75%); }
 .mh-rail-lamp::after { content: ""; position: absolute; inset-inline: 12px; bottom: 3px; height: 2px; border-radius: 9px; background: linear-gradient(90deg, transparent, var(--rail-gold) 15%, #F6E3B4 50%, var(--rail-gold) 85%, transparent); box-shadow: 0 0 12px 1px rgb(201 150 59 / .55); }

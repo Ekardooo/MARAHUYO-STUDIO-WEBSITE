@@ -61,7 +61,7 @@
             assign k_url2 = pk_add.url
           when 'promos'
             assign k_url = routes.all_products_collection_url | append: '?view=promos'
-            assign k_img = images['marahuyo-pack-3tier-editions.jpg']
+            assign k_img = images['marahuyo-packaging-hiraya-premium-solo.jpg'] | default: images['Packaging_Hiraya_Premium_Solo.jpg']
             assign k_title = 'header.peek.promo_title' | t
             assign k_note = 'header.peek.promo' | t
             assign k_cta = 'header.peek.promo_cta' | t

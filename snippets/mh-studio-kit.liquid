@@ -427,10 +427,9 @@
         const target = first.box || (first.el && (form.querySelector('label[for="' + first.el.id + '"]') || first.el.closest('label'))) || first.el;
         if (target) target.scrollIntoView({ behavior: 'smooth', block: stepBlock() });
         if (first.box) { first.box.classList.remove('mh-guard-shake'); void first.box.offsetWidth; first.box.classList.add('mh-guard-shake'); }
-        // The pressed button shakes (and the phone buzzes) so it's clear the order is blocked, and the red note names the step.
+        // The pressed button softly flashes so it's clear the order is blocked, and the red note names the step.
         const btn = e.submitter || form.querySelector('[data-ck-submit]');
         if (btn) { btn.classList.remove('mh-guard-shake'); void btn.offsetWidth; btn.classList.add('mh-guard-shake'); }
-        try { if (navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate([70, 50, 70]); } catch (_) {}
         if (msg && msg.dataset.stepMsg && first.box) {
           const h = heading(first.box);
           if (h) {

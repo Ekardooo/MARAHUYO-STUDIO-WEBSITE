@@ -96,6 +96,8 @@
   <input type="hidden" name="id" value="{{ first_variant.id }}" data-studio-variant>
   <input type="hidden" name="quantity" value="1">
   <input type="hidden" name="properties[Configured Item]" value="" data-prop="title">
+  <input type="hidden" name="properties[Edition]" value="" data-prop="edition">
+  <input type="hidden" name="properties[Base Material]" value="" data-prop="material">
   <input type="hidden" name="properties[Collection]" value="" data-prop="collection">
   <input type="hidden" name="properties[Base Design]" value="" data-prop="base">
   <input type="hidden" name="properties[Stain Finish]" value="" data-prop="stain">
@@ -129,7 +131,6 @@
         <div class="mh-hud__pills" role="group" aria-label="{{ 'mh.studio.step_light' | t | escape }}">
           <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="sinag" aria-pressed="true"><span class="mh-hud__dot bg-[#FFB347]" aria-hidden="true"></span>{{ 'mh.ck.light_amber' | t }}</button>
           <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="tanglaw" aria-pressed="false"><span class="mh-hud__dot bg-[#F5F9FF]" aria-hidden="true"></span>{{ 'mh.ck.light_white' | t }}</button>
-          <button type="button" class="mh-hud__pill" data-hud-for="mh_light" data-value="bahaghari" aria-pressed="false"><span class="mh-hud__dot bg-[#7CE8FF]" aria-hidden="true"></span>{{ 'mh.ck.light_blue' | t }}</button>
         </div>
         <button type="button" class="mh-hud__room" aria-pressed="false" data-room-toggle>{{ 'mh.studio.view_day' | t }}</button>
       </div>
@@ -166,7 +167,7 @@
       {%- comment -%} Edition inclusions tray: the list swaps with the edition and each item pops in. Bonus items are highlighted. {%- endcomment -%}
       <div class="rounded-card border border-border bg-surface p-3" data-tray>
         <div class="mb-2 flex items-center justify-between gap-3">
-          <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' }}</span>
+          <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t: edition: 'Premium' }}</span>
           <span class="rounded-full bg-[#C9963B] px-3 py-0.5 text-xs font-semibold text-[#2C1E16] tabular-nums" data-tray-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
         </div>
         <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0" data-tray-list>
@@ -206,19 +207,18 @@
       <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_edition' | t }}</p>
       <div class="mh-ck-edcards grid gap-2 {% if has_tala %}grid-cols-1 sm:grid-cols-3{% else %}grid-cols-2{% endif %}">
         <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="diwa" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_simula' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_simula_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="diwa"></b><i data-ed-bamboo="diwa"></i></span></span><img src="{{ pack_diwa }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
+        <label class="{{ card }} relative mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
         {%- if has_tala -%}
         <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_tala' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_tala_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="tala"></b><i data-ed-bamboo="tala"></i></span></span><img src="{{ pack_tala }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
         {%- endif -%}
-        <label class="{{ card }} relative mh-ed-best mh-opt mh-opt--ed"><span class="absolute -top-2 end-2 rounded-full bg-[#C9963B] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#2C1E16]">{% if has_tala %}{{ 'mh.studio.best_value' | t }}{% else %}{{ 'mh.studio.most_popular' | t }}{% endif %}</span><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
       </div>
     </fieldset>
     <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
       <legend class="sr-only">{{ 'mh.studio.step_light' | t }}</legend>
       <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_light' | t }}</p>
-      <div class="mh-ck-tiles grid grid-cols-3 gap-2">
+      <div class="mh-ck-tiles grid grid-cols-2 gap-2">
         <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="sinag" class="sr-only" checked data-opt="glow"><span class="size-3 rounded-full bg-[#FFB347] shadow-[0_0_8px_#FFB347]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.sinag' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'sinag' %}</span></label>
         <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="tanglaw" class="sr-only" data-opt="glow"><span class="size-3 rounded-full border border-border bg-[#F5F9FF] shadow-[0_0_8px_#cfe0ff]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.tanglaw' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'tanglaw' %}</span></label>
-        <label class="{{ chip }} mh-opt mh-opt--light"><input type="radio" name="mh_light" value="bahaghari" class="sr-only" data-opt="glow"><span class="size-3 rounded-full bg-[#7CE8FF] shadow-[0_0_10px_#7CE8FF]" aria-hidden="true"></span><span data-label>{{ 'mh.glow.bahaghari' | t }}</span><span class="mh-opt-art">{% render 'mh-ck-art', kind: 'light', v: 'bahaghari' %}</span></label>
       </div>
     </fieldset>
     <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
@@ -268,12 +268,16 @@
         <label class="{{ chip }}"><input type="radio" name="mh_collection" value="hardwood" class="sr-only" data-opt="collection" {% if start_collection == 'hardwood' %}checked{% endif %}><span data-label data-full="{{ 'mh.studio.col_hardwood' | t | escape }}">{{ 'mh.studio.col_hardwood_short' | t }}</span></label>
       </div>
       {%- assign swatch = 'flex cursor-pointer flex-col items-center gap-1.5 rounded-card border border-border bg-surface p-2 text-center text-xs hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent' -%}
-      <div class="grid grid-cols-3 gap-2 sm:grid-cols-5" data-bases-for="bamboo">
+      <div class="grid grid-cols-3 gap-2" data-bases-for="bamboo">
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="arko" class="sr-only" data-opt="base" {% if start_collection == 'bamboo' %}checked{% endif %}><span class="font-semibold" data-label>{{ 'mh.studio.base_arko' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_arko_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-arko-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="duyan" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_duyan' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_duyan_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-duyan-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        {%- comment -%} Bigkis is hidden for now; remove this comment to bring it back. {%- endcomment -%}{%- comment -%}
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="bigkis" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_bigkis' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_bigkis_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-bigkis-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        {%- endcomment -%}
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="haligi" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_haligi' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_haligi_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-haligi-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        {%- comment -%} Bakod is hidden for now; remove this comment to bring it back. {%- endcomment -%}{%- comment -%}
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="bakod" class="sr-only" data-opt="base"><span class="font-semibold" data-label>{{ 'mh.studio.base_bakod' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_bakod_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-bamboo-bakod-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
+        {%- endcomment -%}
       </div>
       <div class="grid grid-cols-3 gap-2" data-bases-for="hardwood">
         <label class="{{ swatch }} mh-opt mh-opt--base"><input type="radio" name="mh_base" value="rect" class="sr-only" data-opt="base" {% if start_collection == 'hardwood' %}checked{% endif %}><span class="font-semibold" data-label>{{ 'mh.studio.base_rect' | t }}</span><span class="text-[10px] leading-tight text-on-surface-secondary">{{ 'mh.studio.base_rect_sub' | t }}</span><span class="mh-opt-art mh-opt-thumbs">{%- for st in mm_stains -%}{%- assign sp = st | split: ':' -%}{%- assign tf = 'silahis-thumb-hardwood-classic-rect-' | append: sp[1] | append: '.png' -%}{%- if images[tf] -%}<img src="{{ images[tf] | image_url: width: 360 }}" alt="" width="406" height="322" loading="lazy" class="mh-opt-thumb" data-s="{{ sp[0] }}">{%- endif -%}{%- endfor -%}</span></label>
@@ -337,7 +341,7 @@
 </form>
 </s-view-event>
 
-<script type="application/json" data-studio-strings>{"scale_note":{{ 'mh.studio.scale_note' | t | json }},"base_names":{"arko":{{ 'mh.studio.base_arko' | t | json }},"duyan":{{ 'mh.studio.base_duyan' | t | json }},"bigkis":{{ 'mh.studio.base_bigkis' | t | json }},"haligi":{{ 'mh.studio.base_haligi' | t | json }},"bakod":{{ 'mh.studio.base_bakod' | t | json }},"rect":{{ 'mh.studio.base_rect' | t | json }},"oval":{{ 'mh.studio.base_oval' | t | json }},"round":{{ 'mh.studio.base_round' | t | json }}},"size_arch":{{ 'mh.studio.size_arch' | t | json }},"size_circle":{{ 'mh.studio.size_circle' | t | json }},"size_landscape":{{ 'mh.studio.size_landscape' | t | json }},"size_silhouette":{{ 'mh.studio.size_silhouette' | t | json }},"baybayin_preset":{{ 'footer.baybayin' | t | json }},"logo":{{ 'footer.brand_name' | t | json }},"silahis":{{ 'mh.studio.engrave_silahis_out' | t | json }},"spotify":{{ 'mh.studio.engrave_spotify_out' | t | json }},"name":{{ 'mh.studio.default_name' | t | json }},"text":{{ 'mh.studio.default_text' | t | json }},"quote":{{ 'mh.studio.quote_placeholder' | t | json }},"upload_required":{{ 'mh.studio.upload_required' | t | json }},"error":{{ 'cart.update_error' | t | json }},"unavailable":{{ 'mh.studio.unavailable' | t | json }},"cmp_simula":{{ 'mh.sil.compare' | t | json }},"cmp_hiraya":{{ 'mh.studio.compare_hiraya' | t | json }},"size_rrect":{{ 'mh.studio.size_rrect' | t | json }},"tray_diwa":{{ 'mh.studio.tray_title' | t: edition: 'Diwa' | json }},"tray_hiraya":{{ 'mh.studio.tray_title' | t: edition: 'Hiraya' | json }},"tray_tala":{{ 'mh.studio.tray_title' | t: edition: 'Tala' | json }},"cmp_tala":{{ 'mh.studio.compare_tala' | t: price: '%P%' | json }},"bb_plus":{{ 'mh.studio.bamboo_plus' | t: price: '%P%' | json }},"bb_free":{{ 'mh.studio.bamboo_free' | t | json }},"view_day":{{ 'mh.studio.view_day' | t | json }},"view_night":{{ 'mh.studio.view_night' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }}}</script>
+<script type="application/json" data-studio-strings>{"ed_vintage":{{ 'mh.ed2.vintage' | t | json }},"ed_premium":{{ 'mh.ed2.premium' | t | json }},"mat_hardwood":{{ 'mh.ed2.mat_hardwood' | t | json }},"mat_bamboo":{{ 'mh.ed2.mat_bamboo' | t | json }},"scale_note":{{ 'mh.studio.scale_note' | t | json }},"base_names":{"arko":{{ 'mh.studio.base_arko' | t | json }},"duyan":{{ 'mh.studio.base_duyan' | t | json }},"bigkis":{{ 'mh.studio.base_bigkis' | t | json }},"haligi":{{ 'mh.studio.base_haligi' | t | json }},"bakod":{{ 'mh.studio.base_bakod' | t | json }},"rect":{{ 'mh.studio.base_rect' | t | json }},"oval":{{ 'mh.studio.base_oval' | t | json }},"round":{{ 'mh.studio.base_round' | t | json }}},"size_arch":{{ 'mh.studio.size_arch' | t | json }},"size_circle":{{ 'mh.studio.size_circle' | t | json }},"size_landscape":{{ 'mh.studio.size_landscape' | t | json }},"size_silhouette":{{ 'mh.studio.size_silhouette' | t | json }},"baybayin_preset":{{ 'footer.baybayin' | t | json }},"logo":{{ 'footer.brand_name' | t | json }},"silahis":{{ 'mh.studio.engrave_silahis_out' | t | json }},"spotify":{{ 'mh.studio.engrave_spotify_out' | t | json }},"name":{{ 'mh.studio.default_name' | t | json }},"text":{{ 'mh.studio.default_text' | t | json }},"quote":{{ 'mh.studio.quote_placeholder' | t | json }},"upload_required":{{ 'mh.studio.upload_required' | t | json }},"error":{{ 'cart.update_error' | t | json }},"unavailable":{{ 'mh.studio.unavailable' | t | json }},"cmp_simula":{{ 'mh.sil.compare' | t | json }},"cmp_hiraya":{{ 'mh.studio.compare_hiraya' | t | json }},"size_rrect":{{ 'mh.studio.size_rrect' | t | json }},"tray_diwa":{{ 'mh.studio.tray_title' | t: edition: 'Vintage' | json }},"tray_hiraya":{{ 'mh.studio.tray_title' | t: edition: 'Premium' | json }},"tray_tala":{{ 'mh.studio.tray_title' | t: edition: 'Tala' | json }},"cmp_tala":{{ 'mh.studio.compare_tala' | t: price: '%P%' | json }},"bb_plus":{{ 'mh.studio.bamboo_plus' | t: price: '%P%' | json }},"bb_free":{{ 'mh.studio.bamboo_free' | t | json }},"view_day":{{ 'mh.studio.view_day' | t | json }},"view_night":{{ 'mh.studio.view_night' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }}}</script>
 <style>
   [data-studio] .mh-stage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); color: var(--mh-glow, #FFE2A8); }
   [data-studio][data-glow="sinag"] { --mh-glow: #FFD58A; --mh-glow-soft: rgba(255,200,110,.45); --mh-art: invert(1) sepia(1) saturate(2.6) hue-rotate(-12deg) brightness(1.08); }
@@ -458,7 +462,7 @@
     const $ = (s) => form.querySelector(s);
     const data = JSON.parse(form.querySelector('[data-studio-variants]').textContent);
     const str = JSON.parse(document.querySelector('[data-studio-strings]').textContent);
-    const glowOrder = ['sinag', 'tanglaw', 'bahaghari'];
+    const glowOrder = ['sinag', 'tanglaw'];
     const money = (cents) => {
       const n = (cents / 100).toFixed(cents % 100 ? 2 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
       const fmt = data.money || ''; return fmt.indexOf('amount') > -1 ? fmt.replace(/\{\{\s*\w+\s*\}\}/, n) : '₱' + n;
@@ -490,7 +494,7 @@
 
     // Editions are matched by name (Diwa / Tala / Hiraya), so the option order in Admin doesn't matter.
     const edKey = () => { const v = String(checked('mh_edition') || 'hiraya').toLowerCase(); return v === '0' || v === 'simula' ? 'diwa' : (v === '1' ? 'hiraya' : v); };
-    const edOf = (o1) => { const t = String(o1 || '').toLowerCase(); return t.includes('tala') ? 'tala' : (t.includes('hiraya') ? 'hiraya' : (t.includes('diwa') || t.includes('simula') ? 'diwa' : '')); };
+    const edOf = (o1) => { const t = String(o1 || '').toLowerCase(); return t.includes('tala') ? 'tala' : (t.includes('hiraya') || t.includes('premium') ? 'hiraya' : (t.includes('diwa') || t.includes('vintage') || t.includes('simula') ? 'diwa' : '')); };
     const priceFor = (ek, col) => { const st = data[col] || data.hardwood; if (!st) return null; const vs = st.variants.filter((x) => edOf(x.o1) === ek && (!/^(bamboo|hardwood)$/i.test(x.o2 || '') || (x.o2 || '').toLowerCase() === col)); return vs.length ? Math.min.apply(null, vs.map((x) => x.price)) : null; };
     // Edition cards: live price for the chosen base, and what Bamboo costs in that edition (+₱100, or free in Hiraya).
     const edMeta = () => {
@@ -556,7 +560,10 @@
       const colEl = form.querySelector('input[name="mh_collection"]:checked');
       const colName = colEl ? colEl.closest('label').querySelector('[data-label]').dataset.full : '';
       const lightName = label('mh_light').split(' · ')[0];
-      const title = [edition.charAt(0).toUpperCase() + edition.slice(1), colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
+      const edName = edition === 'diwa' ? str.ed_vintage : str.ed_premium;
+      const title = [edName, colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
+      const edProp = $('[data-prop="edition"]'); if (edProp) edProp.value = edName;
+      const matProp = $('[data-prop="material"]'); if (matProp) matProp.value = collection === 'bamboo' ? str.mat_bamboo : str.mat_hardwood;
       $('[data-order-title]').textContent = title;
       $('[data-prop="title"]').value = title;
       $('[data-prop="collection"]').value = colName;
@@ -710,7 +717,7 @@
       const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(String(val).toLowerCase()) + '"]');
       if (r && !r.disabled) { r.checked = true; r.setAttribute('data-ck-picked', ''); }
     };
-    const edParam = (params.get('edition') || '').toLowerCase();
+    const edParam = ({ vintage: 'diwa', premium: 'hiraya' })[(params.get('edition') || '').toLowerCase()] || (params.get('edition') || '').toLowerCase();
     if (edParam === 'hiraya' || edParam === 'tala' || edParam === 'diwa') pick('mh_edition', edParam);
     else if (edParam === 'simula') pick('mh_edition', 'diwa');
     pick('mh_collection', params.get('collection'));
@@ -719,7 +726,7 @@
     pick('mh_shape', params.get('shape'));
     pick('mh_layout', params.get('layout'));
     pick('mh_engrave', params.get('engrave'));
-    const lightAlias = { 'soft-amber': 'sinag', amber: 'sinag', white: 'tanglaw', 'ice-blue': 'bahaghari', blue: 'bahaghari' };
+    const lightAlias = { 'soft-amber': 'sinag', amber: 'sinag', white: 'tanglaw', };
     const lp = (params.get('light') || '').toLowerCase();
     pick('mh_light', lightAlias[lp] || lp);
     const baseParam = params.get('base') ? form.querySelector('input[name="mh_base"]:checked') : null;
@@ -853,9 +860,9 @@
   "name": "Silahis Customizer",
   "settings": [
     { "type": "header", "content": "Edition packaging backdrops (3D)" },
-    { "type": "image_picker", "id": "bg_diwa", "label": "Diwa backdrop" },
-    { "type": "image_picker", "id": "bg_tala", "label": "Tala backdrop" },
-    { "type": "image_picker", "id": "bg_hiraya", "label": "Hiraya backdrop" },
+    { "type": "image_picker", "id": "bg_diwa", "label": "Vintage backdrop" },
+    { "type": "image_picker", "id": "bg_tala", "label": "Old middle-tier backdrop (unused)" },
+    { "type": "image_picker", "id": "bg_hiraya", "label": "Premium backdrop" },
     { "type": "header", "content": "Sample line art (2D, transparent)" },
     { "type": "image_picker", "id": "sample_caleb_img", "label": "Mom and son sample" },
     { "type": "image_picker", "id": "sample_julius_img", "label": "Husband and wife sample" },

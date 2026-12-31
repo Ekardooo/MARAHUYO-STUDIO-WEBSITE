@@ -17,9 +17,9 @@
   for v in pm_sil.variants
     if v.title contains 'Tala' and v.title contains 'Hardwood'
       assign tala = v.price
-    elsif v.title contains 'Hiraya' and v.title contains 'Hardwood'
+    elsif v.title contains 'Hardwood' and v.title contains 'Premium'
       assign hira_hard = v.price
-    elsif v.title contains 'Hiraya' and v.title contains 'Bamboo'
+    elsif v.title contains 'Bamboo' and v.title contains 'Premium'
       assign hira_bam = v.price
     endif
   endfor
@@ -45,8 +45,8 @@
 {%- assign pm_max = 0 -%}
 {%- assign pm_first = true -%}
 {%- capture sale_cards -%}
-  {%- assign pm_eds = 'Diwa,Tala,Hiraya' | split: ',' -%}
-  {%- assign pm_photos = 'marahuyo-packaging-diwa-basic-solo.jpg,marahuyo-packaging-tala-plus-solo.jpg,marahuyo-packaging-hiraya-premium-solo.jpg' | split: ',' -%}
+  {%- assign pm_eds = 'Diwa,Hiraya,Tala' | split: ',' -%}
+  {%- assign pm_photos = 'marahuyo-packaging-diwa-basic-solo.jpg,marahuyo-packaging-hiraya-premium-solo.jpg,marahuyo-packaging-tala-plus-solo.jpg' | split: ',' -%}
   {%- for p in collection.products -%}
     {%- liquid
       assign best = nil

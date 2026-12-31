@@ -28,9 +28,9 @@ class MhEditionWorld extends HTMLElement {
       if (proxy) this.#set(this.#valid(proxy.dataset.ewProxy) ? proxy.dataset.ewProxy : 'diwa', true);
     }, { signal });
 
-    let start = (new URLSearchParams(window.location.search).get('edition') || '').toLowerCase();
+    let start = (new URLSearchParams(window.location.search).get('edition') || '').toLowerCase(); start = ({ vintage: 'diwa', premium: 'hiraya' })[start] || start;
     if (!this.#valid(start)) {
-      try { start = sessionStorage.getItem('mh-edition') || ''; } catch (_) { start = ''; }
+      try { start = sessionStorage.getItem('mh-edition-v2') || ''; } catch (_) { start = ''; }
     }
     this.#set(this.#valid(start) ? start : (this.dataset.edition || 'diwa'), false);
 
@@ -58,7 +58,7 @@ class MhEditionWorld extends HTMLElement {
     const status = this.querySelector('[data-ew-status]');
     if (status) status.textContent = status.dataset[edition] || '';
     if (remember) {
-      try { sessionStorage.setItem('mh-edition', edition); } catch (_) { /* storage blocked */ }
+      try { sessionStorage.setItem('mh-edition-v2', edition); } catch (_) { /* storage blocked */ }
     }
   }
 }

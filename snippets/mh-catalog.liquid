@@ -39,9 +39,9 @@
 -%}
 <mh-catalog class="mh-cat block" data-dm="2" data-dt="3" data-dd="4" data-best-url="{{ best_url | escape }}"
   data-t-one="{{ 'mh.cat.items_one' | t | escape }}" data-t-other="{{ 'mh.cat.items_other' | t | escape }}" data-t-show="{{ 'mh.cat.show' | t | escape }}" data-t-found="{{ 'mh.cat.found' | t | escape }}" data-t-all="{{ 'mh.cat.all' | t | escape }}" data-t-in="{{ 'mh.cat.in_stock' | t | escape }}" data-t-remove="{{ 'mh.cat.remove' | t | escape }}">
-  <script>(function(e){try{var g=JSON.parse(localStorage.getItem('mh-grid-density')||'{}');if(g.m)e.dataset.dm=g.m;if(g.t)e.dataset.dt=g.t;if(g.d)e.dataset.dd=g.d;}catch(_){}})(document.currentScript.parentElement);</script>
+  <script>(function(e){try{var g=JSON.parse(localStorage.getItem('mh-grid-density')||'{}');if(g.t)e.dataset.dt=g.t;if(g.d)e.dataset.dd=g.d;}catch(_){}})(document.currentScript.parentElement);</script>
 
-  {%- comment -%} Toolbar: phones get Filter & Sort (bottom sheet) and a 1/2 column toggle; tablets and up get the inline bar. {%- endcomment -%}
+  {%- comment -%} Toolbar: phones get Filter & Sort (bottom sheet) and always show 2 columns (1-column option removed at the merchant request, 29 Dec 2026); tablets and up get the inline bar. {%- endcomment -%}
   <div class="mh-cat-bar relative z-20 -mx-margin mb-3 border-y border-[#E3D6C2] bg-[#F5EFE6]/95 px-margin py-2 backdrop-blur md:mb-4">
     <div class="flex items-center gap-2 md:hidden">
       <button type="button" class="mh-cat-trig inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold" data-cat-open-sheet>
@@ -49,10 +49,6 @@
         {{ 'mh.cat.filter_sort' | t }}<span class="mh-cat-badge" data-cat-badge hidden></span>
       </button>
       <span class="ms-auto text-[12px] tabular-nums text-[#5C4A3E]" data-cat-count aria-live="polite"></span>
-      <div class="mh-cat-dens inline-flex rounded-full border border-[#D9CBB4] bg-[#FFFDF9] p-0.5" role="group" aria-label="{{ 'mh.cat.grid_label' | t | escape }}">
-        <button type="button" class="mh-cat-dbtn mh-cat-dtxt" data-grid-bp="m" data-cols="1" aria-label="{{ 'mh.cat.cols_one' | t | escape }}">{{ 'mh.cat.col_1' | t }}</button>
-        <button type="button" class="mh-cat-dbtn mh-cat-dtxt" data-grid-bp="m" data-cols="2" aria-label="{{ 'mh.cat.cols' | t: n: 2 | escape }}">{{ 'mh.cat.col_2' | t }}</button>
-      </div>
     </div>
 
     <div class="flex items-center gap-2 max-md:hidden" data-cat-inline>
@@ -183,13 +179,13 @@
             assign on = o.name | downcase
             if on == 'edition'
               assign ov = o.values | join: ' ' | downcase
-              if ov contains 'diwa'
+              if ov contains 'diwa' or ov contains 'vintage'
                 assign eds = eds | append: 'diwa '
               endif
               if ov contains 'tala'
                 assign eds = eds | append: 'tala '
               endif
-              if ov contains 'hiraya'
+              if ov contains 'hiraya' or ov contains 'premium'
                 assign eds = eds | append: 'hiraya '
               endif
             endif
@@ -263,7 +259,9 @@
                 {%- endif -%}
                 {%- assign big_key = 'mh.cat.big_' | append: cat -%}
                 {%- for slot in (1..2) -%}
-                {%- if slot == 2 -%}</div><div class="mh-cat-big">{%- endif -%}
+                {%- comment -%} The action renders twice: once in the foot row, once in the full-width button row used by the 1-column phone layout. {%- endcomment -%}
+                {%- capture act_2 -%}{%- endcapture -%}
+                {%- capture act_html -%}
                 {%- case act -%}
                   {%- when 'personalize' -%}
                     <a href="{{ act_url }}" class="mh-cat-btn"><span class="mh-cat-lbl-s">{{ 'mh.cat.personalize' | t }}</span><span class="mh-cat-lbl-l">{{ big_key | t }} <span aria-hidden="true">→</span></span></a>
@@ -284,7 +282,10 @@
                       <p id="mh-err-{{ u }}-{{ p.id }}-{{ slot }}" data-add-to-cart-error role="alert" hidden class="m-0 mt-1 text-[11px] text-sale"></p>
                     </s-product-form>
                 {%- endcase -%}
+                {%- endcapture -%}
+                {%- if slot == 1 -%}{{ act_html }}{%- else -%}{%- assign act_2 = act_html -%}{%- endif -%}
                 {%- endfor -%}
+                </div><div class="mh-cat-big">{{ act_2 }}
               </div>
             </div>
           </article>

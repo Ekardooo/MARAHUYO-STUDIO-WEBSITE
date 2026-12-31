@@ -37,9 +37,9 @@
   assign world_id = block.id | prepend: 'edition-world-'
   assign active = active | default: block.settings.active | default: 'diwa'
   assign bar_label = bar_label | default: block.settings.bar_label
-  assign diwa_label = diwa_label | default: block.settings.diwa_label | default: 'Diwa Edition'
+  assign diwa_label = diwa_label | default: block.settings.diwa_label | default: 'Vintage Edition'
   assign diwa_sub = diwa_sub | default: block.settings.diwa_sub
-  assign hiraya_label = hiraya_label | default: block.settings.hiraya_label | default: 'Hiraya Edition'
+  assign hiraya_label = hiraya_label | default: block.settings.hiraya_label | default: 'Premium Edition'
   assign hiraya_sub = hiraya_sub | default: block.settings.hiraya_sub
   assign float_label = float_label | default: block.settings.float_label
 -%}
@@ -145,8 +145,8 @@
   "name": "t:blocks.edition_world",
   "settings": [
     { "type": "select", "id": "active", "label": "t:blocks.edition_world_settings.active", "default": "diwa", "options": [
-      { "value": "diwa", "label": "Diwa" },
-      { "value": "hiraya", "label": "Hiraya" }
+      { "value": "diwa", "label": "Vintage" },
+      { "value": "hiraya", "label": "Premium" }
     ] },
     { "type": "text", "id": "bar_label", "label": "t:blocks.edition_world_settings.bar_label" },
     { "type": "text", "id": "diwa_label", "label": "t:blocks.edition_world_settings.diwa_label" },
