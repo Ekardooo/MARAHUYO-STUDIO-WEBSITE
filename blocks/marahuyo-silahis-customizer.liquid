@@ -544,7 +544,7 @@
       const lightName = label('mh_light').split(' · ')[0];
       const title = [colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
       const matProp = $('[data-prop="material"]'); if (matProp) matProp.value = collection === 'bamboo' ? str.mat_bamboo : str.mat_hardwood;
-      $('[data-order-title]').textContent = title;
+      $('[data-order-title]').textContent = title || {{ product.title | json }};
       $('[data-prop="title"]').value = title;
       $('[data-prop="collection"]').value = colName;
       $('[data-prop="stain"]').value = label('mh_stain');
