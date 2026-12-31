@@ -1,324 +1,111 @@
 {%- comment -%}
-  Compare Editions & What's Inside: Vintage Edition vs Premium Edition, side by side.
-  Both editions hold the same keepsake and the same inclusions; only the packaging differs.
-  Params: only ('sil' | 'gun' | 'pah', optional, locks one keepsake and hides the keepsake pills),
-          start ('sil' | 'gun' | 'pah', optional, keepsake shown first while the pills stay switchable),
-          sil_product (optional, the Silahis product being viewed, so Silahis prices and buttons follow it),
-          heading (bool, default true), id (anchor id).
-  Prices are read live from each product's variants (lowest per edition). Silahis shows the Hardwood price;
-  Bamboo is the +₱100 base upgrade. Variants are matched by name: "Vintage" (or the old Diwa) and "Premium"
-  (or the old Hiraya). Copy lives under mh.ed2 in the locale. No JavaScript: radios + :has() switch keepsake.
+  Keepsake or gift set: the same keepsake on its own (kraft box, build it up with add-ons) beside its ready-made gift set.
+  This took the place of the old Vintage and Premium comparison; the file name and its links stay the same.
+  Params: only ('sil' | 'gun' | 'pah', optional, shows one keepsake and hides the pills),
+          start ('sil' | 'gun' | 'pah', optional, keepsake shown first), heading (bool, default true), id (anchor id).
+  Prices come from the products and snippets/mh-set-facts.liquid. Copy: mh.ed2 and mh.sets. No JavaScript: radios + :has().
 {%- endcomment -%}
 {%- liquid
-  assign cmp_uid = id | default: 'cmp'
-  assign cmp_sil = all_products['silahis-memory-lamp']
-  if sil_product != blank and sil_product.variants.size > 0
-    if sil_product.handle contains 'silahis'
-      assign cmp_sil = sil_product
-    endif
-  endif
-  assign cmp_gun = all_products['gunita-photo-magnets']
-  assign cmp_pah = all_products['pahina-memory-booklet']
-
-  assign show_sil = true
-  assign show_gun = true
-  assign show_pah = true
-  if only == 'sil'
-    assign show_gun = false
-    assign show_pah = false
-  elsif only == 'gun'
-    assign show_sil = false
-    assign show_pah = false
-  elsif only == 'pah'
-    assign show_sil = false
-    assign show_gun = false
-  endif
-  if cmp_sil == blank or cmp_sil.variants.size == 0
-    assign show_sil = false
-  endif
-  if cmp_gun == blank or cmp_gun.variants.size == 0
-    assign show_gun = false
-  endif
-  if cmp_pah == blank or cmp_pah.variants.size == 0
-    assign show_pah = false
-  endif
-
-  assign first_k = 'sil'
-  unless show_sil
-    assign first_k = 'gun'
-    unless show_gun
-      assign first_k = 'pah'
-    endunless
-  endunless
-  if only == blank and start != blank
-    if start == 'sil' and show_sil
-      assign first_k = 'sil'
-    elsif start == 'gun' and show_gun
-      assign first_k = 'gun'
-    elsif start == 'pah' and show_pah
-      assign first_k = 'pah'
-    endif
-  endif
-
-  assign shown_count = 0
-  if show_sil
-    assign shown_count = shown_count | plus: 1
-  endif
-  if show_gun
-    assign shown_count = shown_count | plus: 1
-  endif
-  if show_pah
-    assign shown_count = shown_count | plus: 1
-  endif
-
-  comment
-    Lowest live price per edition. Silahis reads Hardwood (the included base) and works out the Bamboo upgrade.
-  endcomment
-  assign sil_v = 0
-  assign sil_p = 0
-  assign sil_v_bb = 0
-  for vr in cmp_sil.variants
-    assign vt = vr.title | downcase
-    if vt contains 'bamboo'
-      if vt contains 'vintage' or vt contains 'diwa'
-        if sil_v_bb == 0 or vr.price < sil_v_bb
-          assign sil_v_bb = vr.price
-        endif
-      endif
-      continue
-    endif
-    if vt contains 'vintage' or vt contains 'diwa'
-      if sil_v == 0 or vr.price < sil_v
-        assign sil_v = vr.price
-      endif
-    elsif vt contains 'premium'
-      if sil_p == 0 or vr.price < sil_p
-        assign sil_p = vr.price
-      endif
-    endif
-  endfor
-  assign sil_bb_add = 0
-  if sil_v_bb > sil_v and sil_v > 0
-    assign sil_bb_add = sil_v_bb | minus: sil_v
-  endif
-
-  assign gun_v = 0
-  assign gun_p = 0
-  for vr in cmp_gun.variants
-    assign vt = vr.title | downcase
-    if vt contains 'vintage' or vt contains 'diwa'
-      if gun_v == 0 or vr.price < gun_v
-        assign gun_v = vr.price
-      endif
-    elsif vt contains 'premium'
-      if gun_p == 0 or vr.price < gun_p
-        assign gun_p = vr.price
-      endif
-    endif
-  endfor
-
-  assign pah_v = 0
-  assign pah_p = 0
-  for vr in cmp_pah.variants
-    assign vt = vr.title | downcase
-    if vt contains 'vintage' or vt contains 'diwa'
-      if pah_v == 0 or vr.price < pah_v
-        assign pah_v = vr.price
-      endif
-    elsif vt contains 'premium'
-      if pah_p == 0 or vr.price < pah_p
-        assign pah_p = vr.price
-      endif
-    endif
-  endfor
-
-  assign img_vintage = images['marahuyo-packaging-diwa-basic-solo.jpg'] | default: images['Packaging_Diwa_Basic_Solo.jpg'] | image_url: width: 720 | default: ''
-  assign img_premium = images['marahuyo-packaging-hiraya-premium-solo.jpg'] | default: images['Packaging_Hiraya_Premium_Solo.jpg'] | image_url: width: 720 | default: ''
+  assign uid = id | default: 'cmp'
   assign keys = 'sil,gun,pah' | split: ','
+  assign first_k = start | default: only | default: 'sil'
 -%}
-<section id="{{ cmp_uid }}" class="mh-c2" aria-labelledby="{{ cmp_uid }}-h">
+{% render 'mh-sets-style' %}
+<section id="{{ uid }}" class="mh-c2 scroll-mt-28" aria-labelledby="{{ uid }}-h">
   {%- style -%}
-    .mh-c2 { --c2-cream: #F5EFE6; --c2-esp: #2C1E16; --c2-gold: #C9963B; --c2-kraft: #E9DCC7; --c2-kraft-line: #B89B76;
-      max-width: 72rem; margin-inline: auto; padding: 3rem 1rem; color: var(--c2-esp); font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif); }
-    .mh-c2 * { box-sizing: border-box; }
-    .mh-c2__head { text-align: center; margin: 0 auto 1.75rem; max-width: 40rem; }
-    .mh-c2__eye { margin: 0 0 .5rem; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #6B5444; }
-    .mh-c2__h { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; color: var(--c2-esp); }
-    .mh-c2__sub { margin: .75rem 0 0; font-size: 15px; line-height: 1.55; color: #5C4A3E; }
+    .mh-c2 { max-width: 68rem; margin: 0 auto; padding: 2.5rem 1rem; color: #2C1E16; }
+    .mh-c2__head { max-width: 40rem; margin: 0 auto 1.5rem; text-align: center; }
+    .mh-c2__h { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.08; text-wrap: balance; }
+    .mh-c2__sub { margin: .75rem 0 0; font-size: 16px; line-height: 1.5; color: #5C4A3E; }
     .mh-c2__radio { position: absolute; opacity: 0; pointer-events: none; }
-    .mh-c2__pills { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; padding: 0; border: 0; }
-    .mh-c2__pill { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; border: 1px solid #CDBBA2; background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+    .mh-c2__pills { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .mh-c2__pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #C9963B; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
     .mh-c2__panel { display: none; }
     {%- for k in keys %}
-    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:checked) .mh-c2__panel[data-k="{{ k }}"] { display: block; }
-    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:checked) .mh-c2__pill[for="{{ cmp_uid }}-k-{{ k }}"] { background: var(--c2-esp); color: var(--c2-cream); border-color: var(--c2-esp); }
-    .mh-c2:has(#{{ cmp_uid }}-k-{{ k }}:focus-visible) .mh-c2__pill[for="{{ cmp_uid }}-k-{{ k }}"] { outline: 2px solid var(--c2-gold); outline-offset: 2px; }
+    #{{ uid }}:has(#{{ uid }}-k-{{ k }}:checked) .mh-c2__panel[data-k="{{ k }}"] { display: block; }
+    #{{ uid }}:has(#{{ uid }}-k-{{ k }}:checked) .mh-c2__pill[for="{{ uid }}-k-{{ k }}"] { background: #2C1E16; color: #F5EFE6; border-color: #2C1E16; }
+    #{{ uid }}:has(#{{ uid }}-k-{{ k }}:focus-visible) .mh-c2__pill[for="{{ uid }}-k-{{ k }}"] { outline: 3px solid #C9963B; outline-offset: 3px; }
     {%- endfor %}
-    .mh-c2__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    .mh-c2__card { position: relative; display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem; border-radius: 20px; min-width: 0; }
-    .mh-c2__card--v { background: var(--c2-kraft); border: 1.5px dashed var(--c2-kraft-line); }
-    .mh-c2__card--p { background: var(--c2-esp); color: var(--c2-cream); border: 1px solid var(--c2-gold); box-shadow: inset 0 0 0 6px var(--c2-esp), inset 0 0 0 7px rgb(201 150 59 / .45); }
-    .mh-c2__media { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgb(44 30 22 / .08); }
-    .mh-c2__card--p .mh-c2__media { background: rgb(245 239 230 / .06); }
-    .mh-c2__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .mh-c2__chip { align-self: flex-start; display: inline-flex; align-items: center; min-height: 26px; padding: 0 .7rem; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .mh-c2__card--v .mh-c2__chip { border: 1px dashed var(--c2-kraft-line); color: var(--c2-esp); }
-    .mh-c2__card--p .mh-c2__chip { border: 1px solid var(--c2-gold); color: var(--c2-gold); }
-    .mh-c2__name { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: 2rem; line-height: 1; }
-    .mh-c2__card--p .mh-c2__name { color: var(--c2-gold); }
-    .mh-c2__tag { margin: -.5rem 0 0; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
-    .mh-c2__card--p .mh-c2__tag { color: #D8CFC2; }
-    .mh-c2__price { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
-    .mh-c2__price small { display: block; margin-top: .3rem; font-size: 12px; font-weight: 500; color: #5C4A3E; }
-    .mh-c2__card--p .mh-c2__price small { color: #D8CFC2; }
-    .mh-c2__lbl { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
-    .mh-c2__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: 14px; line-height: 1.45; }
-    .mh-c2__list li { display: flex; gap: .6rem; align-items: flex-start; }
-    .mh-c2__list li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: .45rem; border-radius: 999px; background: currentColor; opacity: .55; }
-    .mh-c2__card--p .mh-c2__list li::before { background: var(--c2-gold); opacity: 1; }
-    .mh-c2__cta { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; font-size: 15px; font-weight: 700; text-decoration: none; transition: opacity .3s ease; }
-    .mh-c2__cta:hover { opacity: .88; }
-    .mh-c2__card--v .mh-c2__cta { background: var(--c2-esp); color: var(--c2-cream); }
-    .mh-c2__card--p .mh-c2__cta { background: var(--c2-gold); color: var(--c2-esp); }
-    .mh-c2__same { margin-top: 1rem; padding: 1.25rem; border-radius: 20px; background: #fff; border: 1px solid #E4D8C6; }
-    .mh-c2__same-h { margin: 0 0 .85rem; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: 1.5rem; line-height: 1.1; }
-    .mh-c2__same .mh-c2__list { grid-template-columns: 1fr; }
-    .mh-c2__addons { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #E4D8C6; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
-    .mh-c2__addons strong { color: var(--c2-esp); }
-    @media (min-width: 700px) {
-      .mh-c2 { padding: 4rem 1.5rem; }
-      .mh-c2__grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-      .mh-c2__card { padding: 1.75rem; }
-      .mh-c2__same { padding: 1.75rem; }
-      .mh-c2__same .mh-c2__list { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-    }
-    @media (prefers-reduced-motion: reduce) { .mh-c2__pill, .mh-c2__cta { transition: none; } }
+    .mh-c2 .mh-gs { grid-template-columns: 1fr; margin: 0; }
+    .mh-c2 .mh-gs__card { grid-column: auto; }
+    .mh-c2__cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 0 1.25rem; border-radius: 999px; background: #2C1E16; color: #F5EFE6; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .is-set .mh-c2__cta { background: #C9963B; color: #2C1E16; }
+    .mh-c2__add { margin: 0; padding-top: 12px; border-top: 1px solid #E4D8C6; font-size: 14px; line-height: 1.5; color: #5C4A3E; }
+    @media (min-width: 700px) { .mh-c2 { padding: 4rem 1.5rem; } .mh-c2 .mh-gs { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
   {%- endstyle -%}
-
-  {%- unless heading == false -%}
+  {%- if heading == false -%}
+    <h2 id="{{ uid }}-h" class="sr-only">{{ 'mh.ed2.heading' | t }}</h2>
+  {%- else -%}
     <header class="mh-c2__head">
-      <p class="mh-c2__eye">{{ 'mh.ed2.eyebrow' | t }}</p>
-      <h2 id="{{ cmp_uid }}-h" class="mh-c2__h">{{ 'mh.ed2.heading' | t }}</h2>
+      <h2 id="{{ uid }}-h" class="mh-c2__h">{{ 'mh.ed2.heading' | t }}</h2>
       <p class="mh-c2__sub">{{ 'mh.ed2.sub' | t }}</p>
     </header>
-  {%- else -%}
-    <h2 id="{{ cmp_uid }}-h" class="sr-only">{{ 'mh.ed2.heading' | t }}</h2>
-  {%- endunless -%}
-
+  {%- endif -%}
   {%- for k in keys -%}
-    {%- liquid
-      assign k_on = false
-      if k == 'sil' and show_sil
-        assign k_on = true
-      elsif k == 'gun' and show_gun
-        assign k_on = true
-      elsif k == 'pah' and show_pah
-        assign k_on = true
-      endif
-    -%}
-    {%- if k_on -%}
-      <input type="radio" class="mh-c2__radio" name="{{ cmp_uid }}-k" id="{{ cmp_uid }}-k-{{ k }}" value="{{ k }}"{% if k == first_k %} checked{% endif %}>
-    {%- endif -%}
+    {%- if only == blank or only == k -%}<input type="radio" class="mh-c2__radio" name="{{ uid }}-k" id="{{ uid }}-k-{{ k }}" value="{{ k }}"{% if k == first_k %} checked{% endif %}>{%- endif -%}
   {%- endfor -%}
-
-  {%- if shown_count > 1 -%}
+  {%- if only == blank -%}
     <div class="mh-c2__pills" role="group" aria-label="{{ 'mh.ed2.keepsake_label' | t | escape }}">
-      {%- if show_sil -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-sil">{{ 'mh.cmp.k_sil' | t }}</label>{%- endif -%}
-      {%- if show_gun -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-gun">{{ 'mh.cmp.k_gun' | t }}</label>{%- endif -%}
-      {%- if show_pah -%}<label class="mh-c2__pill" for="{{ cmp_uid }}-k-pah">{{ 'mh.cmp.k_pah' | t }}</label>{%- endif -%}
+      {%- for k in keys -%}{%- assign nk = 'mh.cmp.k_' | append: k -%}<label class="mh-c2__pill" for="{{ uid }}-k-{{ k }}">{{ nk | t }}</label>{%- endfor -%}
     </div>
   {%- endif -%}
-
   {%- for k in keys -%}
+    {%- if only != blank and only != k -%}{%- continue -%}{%- endif -%}
     {%- liquid
-      assign k_on = false
-      if k == 'sil' and show_sil
-        assign k_on = true
-        assign pv = sil_v
-        assign pp = sil_p
-        assign base_url = cmp_sil.url | append: '?view=customize&edition='
-      elsif k == 'gun' and show_gun
-        assign k_on = true
-        assign pv = gun_v
-        assign pp = gun_p
-        assign base_url = cmp_gun.url | append: '?view=gunita-studio&edition='
-      elsif k == 'pah' and show_pah
-        assign k_on = true
-        assign pv = pah_v
-        assign pp = pah_p
-        assign base_url = cmp_pah.url | append: '?edition='
-      endif
+      case k
+        when 'sil'
+          assign p = all_products['silahis-memory-lamp']
+          assign go = p.url | append: '?view=customize'
+          assign inc_n = 6
+          assign pic = 'marahuyo-silahis-dark-hero.png'
+        when 'gun'
+          assign p = all_products['gunita-photo-magnets']
+          assign go = p.url | append: '?view=gunita-studio'
+          assign inc_n = 4
+          assign pic = 'marahuyo-gunita-phone-scan.png'
+        else
+          assign p = all_products['pahina-memory-booklet']
+          assign go = p.url
+          assign inc_n = 4
+          assign pic = 'marahuyo-pahina-open-fan.png'
+      endcase
+      assign add_key = 'mh.ed2.addons_' | append: k
     -%}
-    {%- if k_on -%}
-      <div class="mh-c2__panel" data-k="{{ k }}">
-        <div class="mh-c2__grid">
-          {%- for ed in (1..2) -%}
-            {%- liquid
-              if ed == 1
-                assign e = 'vintage'
-                assign price = pv
-                assign img = img_vintage
-                assign t_alt = 'mh.ed2.alt_vintage' | t
-                assign t_chip = 'mh.ed2.chip_vintage' | t
-                assign t_name = 'mh.ed2.vintage' | t
-                assign t_tag = 'mh.ed2.tag_vintage' | t
-                assign t_p1 = 'mh.ed2.vintage_pack_1' | t
-                assign t_p2 = 'mh.ed2.vintage_pack_2' | t
-                assign t_p3 = 'mh.ed2.vintage_pack_3' | t
-                assign t_cta = 'mh.ed2.cta_vintage' | t
-              else
-                assign e = 'premium'
-                assign price = pp
-                assign img = img_premium
-                assign t_alt = 'mh.ed2.alt_premium' | t
-                assign t_chip = 'mh.ed2.chip_premium' | t
-                assign t_name = 'mh.ed2.premium' | t
-                assign t_tag = 'mh.ed2.tag_premium' | t
-                assign t_p1 = 'mh.ed2.premium_pack_1' | t
-                assign t_p2 = 'mh.ed2.premium_pack_2' | t
-                assign t_p3 = 'mh.ed2.premium_pack_3' | t
-                assign t_cta = 'mh.ed2.cta_premium' | t
-              endif
-            -%}
-            <article class="mh-c2__card mh-c2__card--{{ e | slice: 0 }}" aria-labelledby="{{ cmp_uid }}-{{ k }}-{{ e }}">
-              {%- if img != blank -%}
-                <div class="mh-c2__media"><img src="{{ img }}" alt="{{ t_alt | escape }}" width="720" height="540" loading="lazy"></div>
-              {%- endif -%}
-              <span class="mh-c2__chip">{{ t_chip }}</span>
-              <h3 id="{{ cmp_uid }}-{{ k }}-{{ e }}" class="mh-c2__name">{{ t_name }}</h3>
-              <p class="mh-c2__tag">{{ t_tag }}</p>
-              {%- if price > 0 -%}
-                <p class="mh-c2__price">{{ price | money_without_trailing_zeros }}
-                  {%- if k == 'sil' -%}
-                    <small>{{ 'mh.ed2.price_note_sil' | t }}{% if sil_bb_add > 0 %}{% assign bb_money = sil_bb_add | money_without_trailing_zeros %} · {{ 'mh.ed2.bamboo_upgrade' | t: amount: bb_money }}{% endif %}</small>
-                  {%- endif -%}
-                </p>
-              {%- endif -%}
-              <p class="mh-c2__lbl">{{ 'mh.ed2.pack_label' | t }}</p>
-              <ul class="mh-c2__list" role="list">
-                <li>{{ t_p1 }}</li>
-                <li>{{ t_p2 }}</li>
-                <li>{{ t_p3 }}</li>
-              </ul>
-              <a class="mh-c2__cta" href="{{ base_url }}{{ e }}">{{ t_cta }}</a>
-            </article>
-          {%- endfor -%}
-        </div>
-
-        <div class="mh-c2__same">
-          <h3 class="mh-c2__same-h">{{ 'mh.ed2.same_heading' | t }}</h3>
-          <ul class="mh-c2__list" role="list">
-            {%- if k == 'sil' %}{% assign inc_n = 6 %}{% else %}{% assign inc_n = 4 %}{% endif -%}
-            {%- for i in (1..inc_n) -%}
-              {%- assign inc_key = 'mh.ed2.inc_' | append: k | append: '_' | append: i -%}
-              {%- assign inc = inc_key | t -%}
-              <li>{{ inc }}</li>
-            {%- endfor -%}
-          </ul>
-          {%- if k == 'sil' %}{% assign t_add = 'mh.ed2.addons_sil' | t %}{% elsif k == 'gun' %}{% assign t_add = 'mh.ed2.addons_gun' | t %}{% else %}{% assign t_add = 'mh.ed2.addons_pah' | t %}{% endif -%}
-          <p class="mh-c2__addons">{{ t_add }}</p>
-        </div>
-      </div>
-    {%- endif -%}
+    {%- capture f -%}{% render 'mh-set-facts', set: k %}{%- endcapture -%}
+    {%- liquid
+      assign f = f | strip | split: '|'
+      assign price = f[1] | plus: 0
+      assign one = f[2] | plus: 0
+      assign save = one | minus: price
+      assign inside = f[4] | split: ';'
+    -%}
+    <div class="mh-c2__panel" data-k="{{ k }}">
+      <ul class="mh-gs" role="list">
+        <li class="mh-gs__card">
+          <div class="mh-gs__pic">{% render 'mh-page-img', file: pic, product: p %}</div>
+          <div class="mh-gs__body">
+            <h3 class="mh-gs__name">{{ 'mh.ed2.keepsake_card' | t }}</h3>
+            <ul class="mh-gs__in" role="list">
+              {%- for i in (1..inc_n) -%}{%- assign ik = 'mh.ed2.inc_' | append: k | append: '_' | append: i -%}<li>{{ ik | t }}</li>{%- endfor -%}
+              <li>{{ 'mh.ed2.kraft_in' | t }}</li>
+            </ul>
+            <p class="mh-c2__add">{{ add_key | t }}</p>
+            <p class="mh-gs__price"><strong>{{ p.price_min | money_without_trailing_zeros }}</strong></p>
+            <a class="mh-c2__cta" href="{{ go }}">{{ 'mh.ed2.cta_keepsake' | t }}</a>
+          </div>
+        </li>
+        {%- if f[10] == '1' -%}
+          <li class="mh-gs__card is-all is-set">
+            <div class="mh-gs__pic">{%- if images['marahuyo-packaging-hiraya-premium-solo.jpg'] -%}{{ images['marahuyo-packaging-hiraya-premium-solo.jpg'] | image_url: width: 1000 | image_tag: loading: 'lazy', alt: '', widths: '300,500,750,1000', sizes: '(min-width: 700px) 32rem, 92vw' }}{%- endif -%}</div>
+            <div class="mh-gs__body">
+              <h3 class="mh-gs__name">{{ f[3] }}</h3>
+              <ul class="mh-gs__in" role="list">{%- for i in inside -%}<li>{{ i | strip }}</li>{%- endfor -%}</ul>
+              <p class="mh-gs__price"><strong>{{ price | money_without_trailing_zeros }}</strong>{% if save > 0 %}{% assign one_m = one | money_without_trailing_zeros %}{% assign save_m = save | money_without_trailing_zeros %}<span>{{ 'mh.sets.one_by_one' | t: price: one_m }}</span><b>{{ 'mh.sets.save' | t: price: save_m }}</b>{% endif %}</p>
+              <a class="mh-c2__cta" href="{{ f[0] }}">{{ 'mh.sets.cta' | t }}</a>
+            </div>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
   {%- endfor -%}
 </section>

@@ -1,14 +1,14 @@
 {%- comment -%}
   Valentine's page. The order-by date is counted by assets/mh-pages.js, and the page says so when it is too late.
-  Prices come from the products and from snippets/mh-page-gift-sets.liquid (the lamp and booklet set, Diwa).
+  Prices come from the products.
 {%- endcomment -%}
 {%- liquid
   assign sil = all_products['silahis-memory-lamp']
   assign gun = all_products['gunita-photo-magnets']
-  assign pah = all_products['pahina-memory-booklet']
   assign sil_p = sil.price_min | money_without_trailing_zeros
   assign gun_p = gun.price_min | money_without_trailing_zeros
-  assign set_p = 246500 | money_without_trailing_zeros
+  assign duo = all_products['silahis-gunita-gift-set']
+  assign set_p = duo.price | default: 205500 | money_without_trailing_zeros
 -%}
 {%- capture sets_url -%}{% render 'mh-page-url', to: 'gift-sets' %}{%- endcapture -%}
 {% render 'mh-pages-assets' %}
@@ -28,7 +28,7 @@
     <h2 class="mhx-h">Three ways to say it</h2>
     <div class="mhx-picks">
       <a href="{{ sil.url }}">{% render 'mh-page-img', file: 'marahuyo-silahis-dark-hero.png', product: sil %}<div><b>Silahis lamp</b>Your photo in glowing lines. Best for a bedside table.<strong>From {{ sil_p }}</strong></div></a>
-      <a href="{{ sets_url }}">{% render 'mh-page-img', file: 'marahuyo-pahina-open-fan.png', product: pah %}<div><b>Lamp and booklet</b>Add six photos that tell how it started.<strong>{{ set_p }}, Diwa</strong></div></a>
+      <a href="{{ duo.url | default: sets_url }}">{% render 'mh-page-img', file: 'marahuyo-pack-hiraya-box.png', product: duo %}<div><b>{{ 'mh.sets.sg_name' | t }}</b>The lamp and six living photos, in a premium gift box and gift bag.<strong>{{ set_p }}</strong></div></a>
       <a href="{{ gun.url }}">{% render 'mh-page-img', file: 'marahuyo-gunita-phone-scan.png', product: gun %}<div><b>Gunita living photos</b>Six photos that play your videos when scanned.<strong>From {{ gun_p }}</strong></div></a>
     </div>
   </div>

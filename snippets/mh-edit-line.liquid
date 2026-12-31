@@ -57,6 +57,9 @@
       const saved = old.properties || {};
       // Pahina's paid extra slides are their own cart line, tied to the booklet by its title.
       const extraCount = Number(saved['Extra Slides']) || 0;
+      // The premium box and gift add-ons are their own lines too.
+      const oldGifts = window.mhExtras ? window.mhExtras.linked(form, cart.items, saved['Configured Item']) : [];
+      form.dataset.editQty = String(old.quantity);
       const oldExtra = extraCount ? cart.items.find((i) => (i.properties || {})['For booklet'] === saved['Configured Item']) : null;
 
       const note = document.createElement('p');
@@ -91,6 +94,7 @@
         // The new line is in. Take the old amount out, also when Shopify joined both into one line.
         try {
           await takeOut(old, old.quantity);
+          for (const line of oldGifts) await takeOut(line, Math.min(old.quantity, line.quantity));
           if (oldExtra) await takeOut(oldExtra, Math.min(extraCount, oldExtra.quantity));
         } catch (_) {
           // Never go to checkout with both the old and the new one: say so and point to the cart.
@@ -118,6 +122,7 @@
           changed(el);
         });
       });
+      if (window.mhExtras) window.mhExtras.restore(form, oldGifts);
       // Photos come back from the shop's own storage and are attached again, so the shopper doesn't have to look for them.
       const results = await Promise.all(photos.map(async ([name, url]) => {
         try {

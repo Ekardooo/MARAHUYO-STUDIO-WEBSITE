@@ -67,7 +67,7 @@
 <p class="mh-cl__quick-h">{{ 'header.mega.quick' | t }}</p>
 <ul role="list" class="m-0 flex list-none flex-col p-0">
   <li><a class="mh-cl__link" href="{{ routes.collections_url }}#collections-directory">{{ 'header.mega.directory' | t }}</a></li>
-  <li><a class="mh-cl__link" href="{{ routes.collections_url }}#edition-overview">{{ 'header.mega.tiers' | t }}</a></li>
+  <li><a class="mh-cl__link" href="{% render 'mh-page-url', to: 'gift-sets' %}">{{ 'header.mega.tiers' | t }}</a></li>
   <li><a class="mh-cl__link" href="{{ routes.all_products_collection_url }}">{{ 'header.mega.catalog' | t }}</a></li>
 </ul>
 <a href="{{ routes.collections_url }}" class="mh-cl__all">{{ 'header.mega.all' | t }} <span aria-hidden="true">→</span></a>

@@ -1,0 +1,106 @@
+{%- doc -%}
+  Script and styles for the gift steps in snippets/mh-gift-extras.liquid. Rendered once by mh-studio-kit, before mh-edit-line.
+  window.mhExtras.total(form) gives the price of every chosen add-on in cents, so each studio can show one full price.
+  On Add to cart, the chosen add-ons go into the cart first, tied to the keepsake by its title, then the studio's own form is sent.
+{%- enddoc -%}
+<style>
+  .mh-gx__price { flex: none; margin-inline-start: auto; font-weight: 700; font-size: 14px; color: #2C1E16; font-variant-numeric: tabular-nums; }
+  .mh-ck-edcards .mh-gx__price { margin: 4px 0 0; }
+  .mh-gx__row { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 8px; padding: 10px 14px; border: 1px solid #E3D6C2; border-radius: 14px; background: #FFFDF9; cursor: pointer; }
+  .mh-gx__row:has(:checked) { border-color: #C9963B; background: rgba(201,150,59,.12); }
+  .mh-gx__row:has(:focus-visible) { outline: 2px solid #C9963B; outline-offset: 2px; }
+  .mh-gx__row input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: #2C1E16; }
+  .mh-gx__txt { display: flex; flex-direction: column; min-width: 0; font-size: 15px; line-height: 1.3; }
+  .mh-gx__txt small { font-size: 13px; color: #5C4A3E; }
+  .mh-gx__color { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 0 4px; font-size: 14px; }
+  .mh-gx__color[hidden], .mh-gx__sum[hidden] { display: none; }
+  .mh-gx__color select { min-height: 44px; max-width: 62%; padding: 0 34px 0 14px; border: 1px solid #C9963B; border-radius: 12px; background-color: #FFFDF9; color: #2C1E16; font-size: 16px; }
+  .mh-gx__sum { padding: 12px 16px; border-radius: 14px; background: #2C1E16; color: #F5EFE6; font-size: 14px; }
+  .mh-gx__sum p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .mh-gx__sum p:last-child { margin-top: 5px; padding-top: 8px; border-top: 1px solid rgba(201,150,59,.5); color: #C9963B; font-weight: 700; }
+</style>
+<script type="application/json" data-mh-extras-config>{"add":{{ routes.cart_add_url | append: '.js' | json }},"keepsake":{{ 'mh.gx.keepsake' | t | json }},"total":{{ 'mh.gx.total' | t | json }}}</script>
+<script>
+  (() => {
+    if (window.mhExtras) return;
+    const cfg = JSON.parse(document.querySelector('[data-mh-extras-config]').textContent);
+    const peso = (c) => '₱' + (c / 100).toFixed(c % 100 ? 2 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const all = (form) => [...form.querySelectorAll('[data-mh-extra]')];
+    const variantOf = (form, el) => form.querySelector('[data-mh-extra-variant="' + el.dataset.mhExtra + '"]');
+    const list = (form) => all(form).filter((el) => el.checked && !el.disabled).map((el) => {
+      const sel = variantOf(form, el);
+      return { id: Number((sel && sel.value) || el.dataset.id), price: Number(el.dataset.price) || 0, name: el.dataset.name, link: el.dataset.mhLink || 'For keepsake' };
+    });
+    const total = (form) => list(form).reduce((sum, x) => sum + x.price, 0);
+    // The studio's own price without the add-ons, set by each studio through base().
+    const draw = (form) => {
+      form.querySelectorAll('[data-mh-extra-for]').forEach((box) => {
+        const el = form.querySelector('[data-mh-extra="' + box.dataset.mhExtraFor + '"]');
+        box.hidden = !(el && el.checked);
+      });
+      const sum = form.querySelector('[data-mh-extra-sum]');
+      if (!sum) return;
+      const items = list(form), base = Number(form.dataset.mhBase) || 0;
+      sum.hidden = !items.length || !base;
+      if (sum.hidden) return;
+      const rows = [[cfg.keepsake, base], ...items.map((x) => [x.name, x.price]), [cfg.total, base + total(form)]];
+      sum.replaceChildren(...rows.map(([name, price]) => {
+        const p = document.createElement('p'), a = document.createElement('span'), b = document.createElement('span');
+        a.textContent = name; b.textContent = peso(price);
+        p.append(a, b);
+        return p;
+      }));
+    };
+    // Every studio calls this with its own price and shows what comes back.
+    const price = (form, base) => { form.dataset.mhBase = String(base); draw(form); return base + total(form); };
+
+    // Lines already in the cart that belong to this keepsake (used when a buyer edits an order).
+    const linked = (form, items, title) => items.filter((i) => {
+      const p = i.properties || {};
+      return title && (p['For keepsake'] === title || p['For set'] === title);
+    });
+    const restore = (form, lines) => {
+      all(form).forEach((el) => {
+        const sel = variantOf(form, el);
+        const ids = sel ? [...sel.options].map((o) => Number(o.value)) : [Number(el.dataset.id)];
+        const line = lines.find((l) => ids.includes(l.variant_id));
+        if (line && sel) sel.value = String(line.variant_id);
+        if (el.type === 'radio') {
+          const other = form.querySelector('input[name="' + el.name + '"]:not([data-mh-extra])');
+          if (line) el.checked = true; else if (other) other.checked = true;
+        } else el.checked = !!line;
+      });
+      const any = all(form)[0];
+      if (any) any.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    let sent = false;
+    window.addEventListener('pageshow', () => { sent = false; });
+    // Runs after the studio's own checks and before the edit mode's saving, because it is added first.
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      if (!form.matches || !form.matches('[data-ck-form]') || e.defaultPrevented || sent) return;
+      const items = list(form);
+      if (!items.length) return;
+      e.preventDefault();
+      if (form.dataset.mhSending) return;
+      form.dataset.mhSending = '1';
+      const by = e.submitter;
+      const err = form.querySelector('[data-mh-extra-error]');
+      if (err) err.hidden = true;
+      const title = form.querySelector('input[name="properties[Configured Item]"]').value;
+      const quantity = Number(form.dataset.editQty) || 1;
+      fetch(cfg.add, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: items.map((x) => ({ id: x.id, quantity, properties: { [x.link]: title } })) }),
+      }).then((r) => {
+        if (!r.ok) throw new Error('cart');
+        sent = true;
+        form.requestSubmit(by || undefined);
+      }).catch(() => { if (err) { err.hidden = false; err.scrollIntoView({ block: 'center' }); } })
+        .finally(() => { delete form.dataset.mhSending; });
+    });
+    window.mhExtras = { list, total, price, linked, restore };
+  })();
+</script>

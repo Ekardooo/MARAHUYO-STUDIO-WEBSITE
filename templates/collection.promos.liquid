@@ -41,12 +41,12 @@
   assign peso99 = 9900 | money_without_trailing_zeros
 -%}
 
-{%- comment -%} One panel per Silahis edition, then one per other product. Only variants with a real "compare at" price in Admin show. {%- endcomment -%}
+{%- comment -%} One panel for the lamp, then one per other product. Only variants with a real "compare at" price in Admin show. {%- endcomment -%}
 {%- assign pm_max = 0 -%}
 {%- assign pm_first = true -%}
 {%- capture sale_cards -%}
-  {%- assign pm_eds = 'Diwa,Hiraya,Tala' | split: ',' -%}
-  {%- assign pm_photos = 'marahuyo-packaging-diwa-basic-solo.jpg,marahuyo-packaging-hiraya-premium-solo.jpg,marahuyo-packaging-tala-plus-solo.jpg' | split: ',' -%}
+  {%- assign pm_eds = 'Hardwood' | split: ',' -%}
+  {%- assign pm_photos = 'marahuyo-silahis-couple-lamp.png' | split: ',' -%}
   {%- for p in collection.products -%}
     {%- liquid
       assign best = nil
@@ -94,10 +94,8 @@
         endif
         assign s_file = pm_photos[forloop.index0]
         assign s_img = images[s_file] | default: pm_sil.featured_image
-        assign ed_down = ed | downcase
-        assign s_name = 'mh.promos.edition' | t: name: ed
-        assign s_url = pm_sil.url | append: '?view=customize&edition=' | append: ed_down
-        render 'mh-promo-panel', url: s_url, title: pm_sil.title, note: s_name, price: best.price, was: best.compare_at_price, image: s_img, open: pm_first
+        assign s_url = pm_sil.url | append: '?view=customize'
+        render 'mh-promo-panel', url: s_url, title: pm_sil.title, price: best.price, was: best.compare_at_price, image: s_img, open: pm_first
         assign pm_first = false
       endif
     -%}

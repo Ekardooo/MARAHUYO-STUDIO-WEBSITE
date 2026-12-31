@@ -1,6 +1,6 @@
 {% doc %}
   Shows a customized keepsake's configuration under its cart line: the assembled order title
-  (e.g. "Hiraya: Bamboo Collection: Arko: Clear Natural: Soft Amber"), a thumbnail of the shopper's
+  (e.g. "Bamboo Collection: Arko: Clear Natural: Soft Amber"), a thumbnail of the shopper's
   uploaded reference photo, the lamp's shape, layout and base engraving, the words they typed, every uploaded Gunita or
   Pahina photo, and an Edit Choices link that reopens the studio on this same line (see mh-edit-line).
   Renders nothing for lines without a "Configured Item" property.
@@ -18,6 +18,11 @@
     assign edit_url = edit_url | append: '&edit=' | append: edit_key
   endif
 -%}
+{%- comment -%} A box, bag, card or magnet set added from a studio says which keepsake it is for. {%- endcomment -%}
+{%- if config == blank -%}
+  {%- assign goes_with = item.properties['For keepsake'] | default: item.properties['For set'] | default: item.properties['For booklet'] -%}
+  {%- if goes_with != blank -%}<p class="m-0 mt-1 break-words text-xs text-on-surface-secondary">{{ 'mh.gx.for' | t }}: <span class="font-semibold text-on-surface">{{ goes_with | escape }}</span></p>{%- endif -%}
+{%- endif -%}
 {%- if config != blank -%}
   <div class="mt-1.5 flex items-start gap-2">
     {%- if photo != blank and photo contains '/' -%}
@@ -27,24 +32,22 @@
       <img src="{{ lamp_3d | escape }}?width=160" alt="{{ 'mh.cartcfg.lamp_alt' | t | escape }}" width="72" height="80" loading="lazy" class="shrink-0 rounded-md border border-border object-cover" style="width:72px;height:80px">
     {%- endif -%}
     <div class="min-w-0">
+      {%- comment -%} The box is its own cart line; the label shows it is there for this keepsake. {%- endcomment -%}
       {%- liquid
-        assign edition_word = item.properties['Edition'] | default: ''
-        if edition_word == blank
-          assign edition_word = config | split: ':' | first | strip
-        endif
-        assign ed_kind = ''
-        if edition_word contains 'Vintage' or edition_word == 'Diwa'
-          assign ed_kind = 'vintage'
-        elsif edition_word contains 'Premium' or edition_word == 'Hiraya' or edition_word == 'Tala'
-          assign ed_kind = 'premium'
-        endif
+        assign has_box = false
+        for li in cart.items
+          if li.product.handle contains 'premium-box' and li.properties['For keepsake'] == config
+            assign has_box = true
+            break
+          endif
+        endfor
       -%}
-      {%- if ed_kind != blank -%}
-        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style="{% if ed_kind == 'premium' %}background:#2C1E16;color:#C9963B{% else %}background:#E9DCC7;color:#2C1E16{% endif %}">{% if ed_kind == 'premium' %}{{ 'mh.ed2.premium' | t }}{% else %}{{ 'mh.ed2.vintage' | t }}{% endif %}</span>
+      {%- if has_box -%}
+        <span class="mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style="background:#2C1E16;color:#C9963B">{{ 'mh.gx.premium' | t }}</span>
       {%- endif -%}
       <p class="m-0 {% if compact %}text-xs{% else %}text-sm{% endif %} font-semibold leading-snug text-on-surface">{{ config | escape }}</p>
       {%- comment -%} Lamp choices that are not in the title. The engraving type is skipped when its own text is listed below. {%- endcomment -%}
-      {%- assign lamp_choices = 'Base Material,Add-Ons,Acrylic Shape,Acrylic Layout,Base Engraving' | split: ',' -%}
+      {%- assign lamp_choices = 'Base Material,Add-Ons,Acrylic Shape,Acrylic Layout,Base Engraving,Box Color,Bag Color' | split: ',' -%}
       {%- for key in lamp_choices -%}
         {%- assign choice = item.properties[key] -%}
         {%- if key == 'Base Engraving' and item.properties['Base Engraving Text'] != blank -%}{%- continue -%}{%- endif -%}
@@ -84,7 +87,7 @@
   </div>
 {%- endif -%}
 {%- comment -%}
-  Gunita: both editions come as glossy prints. Offer the photo magnet upgrade (one per set) under the line,
+  Gunita comes as glossy prints. Offer the photo magnet upgrade (one per set) under the line,
   until the cart already holds an upgrade for this set.
 {%- endcomment -%}
 {%- if item.product.handle == 'gunita-photo-magnets' -%}

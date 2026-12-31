@@ -73,7 +73,7 @@
           <p class="m-0 mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C9963B]">{{ 'header.mega.quick' | t }}</p>
           <ul role="list" class="m-0 flex list-none flex-col gap-0.5 p-0 text-[13px]">
             <li><a class="mh-mega-link" href="{{ routes.collections_url }}#collections-directory">{{ 'header.mega.directory' | t }}</a></li>
-            <li><a class="mh-mega-link" href="{{ routes.collections_url }}#edition-overview">{{ 'header.mega.tiers' | t }}</a></li>
+            <li><a class="mh-mega-link" href="{% render 'mh-page-url', to: 'gift-sets' %}">{{ 'header.mega.tiers' | t }}</a></li>
             {%- if mg_sil -%}<li><a class="mh-mega-link" href="{{ mg_sil.url }}?view=customize&collection=bamboo">{{ 'header.mega.bamboo' | t }}</a></li>{%- endif -%}
             <li><a class="mh-mega-link" href="{{ routes.all_products_collection_url }}">{{ 'header.mega.catalog' | t }}</a></li>
           </ul>

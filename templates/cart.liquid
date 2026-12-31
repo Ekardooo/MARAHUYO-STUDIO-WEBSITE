@@ -204,7 +204,7 @@
 
   {%- comment -%} Finishing touches: one-tap add-ons not already in the box. Outside the cart form so each add form stands alone. {%- endcomment -%}
   {%- liquid
-    assign touch_handles = 'marahuyo-keepsake-gift-bag,rush-priority-processing-24-48-hr-dispatch,printed-reference-photo-4r-keepsake-print' | split: ','
+    assign touch_handles = 'marahuyo-keepsake-gift-bag,sampaguita-ylang-ylang-scented-card,printed-reference-photo-4r-keepsake-print' | split: ','
     assign touch_count = 0
   -%}
   {% block 'container', padding: 'py-16', class: 'w-full bg-surface-secondary', attributes: 'aria-labelledby="touches-heading"' %}
@@ -238,7 +238,7 @@
                     {%- comment -%} Size & colour picker (Gift Bag): the chosen option is what gets added. {%- endcomment -%}
                     <select name="id" class="mt-1 h-10 w-full rounded-full border border-border bg-surface px-3 text-[13px]" aria-label="{{ 'mh.cart.touch_bag_pick' | t | escape }}">
                       {%- for v in tp.variants -%}
-                        {%- if v.available -%}<option value="{{ v.id }}"{% if v.id == tv.id %} selected{% endif %}>{{ v.title | replace: ' / ', ' · ' }} · {{ v.price | money_without_trailing_zeros }}</option>{%- endif -%}
+                        {%- if v.title contains 'Mini' -%}{%- continue -%}{%- endif -%}{%- if v.available -%}<option value="{{ v.id }}"{% if v.id == tv.id %} selected{% endif %}>{{ v.title | replace: ' / ', ' · ' }} · {{ v.price | money_without_trailing_zeros }}</option>{%- endif -%}
                       {%- endfor -%}
                     </select>
                   {%- else -%}

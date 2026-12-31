@@ -1,0 +1,255 @@
+{%- comment -%}
+  Gift set order page, used by the five gift set products (Shopify > product > Theme template: gift-set).
+  A gift set has one price, so this page only asks for what we need to make it: photos, words, colors and the note.
+  What each set holds comes from snippets/mh-set-facts.liquid. Everything posts to the cart as line item properties,
+  named the same way as in the studios, so orders read the same in Shopify.
+{%- endcomment -%}
+{%- liquid
+  case product.handle
+    when 'silahis-gift-set'
+      assign set_key = 'sil'
+    when 'gunita-gift-set'
+      assign set_key = 'gun'
+    when 'pahina-gift-set'
+      assign set_key = 'pah'
+    when 'silahis-gunita-gift-set'
+      assign set_key = 'sg'
+    else
+      assign set_key = 'all'
+  endcase
+  assign box_p = all_products['premium-box-small']
+  assign bag_size = 'Small'
+  if set_key == 'sil' or set_key == 'sg' or set_key == 'all'
+    assign box_p = all_products['premium-box-silahis']
+    assign bag_size = 'Large'
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign gunita_styles = 'Classic Polaroid|Minimalist Gold-Border|Vintage Filmstrip|Spotify Code|Full-Bleed Custom' | split: '|'
+-%}
+{%- capture facts -%}{% render 'mh-set-facts', set: set_key %}{%- endcapture -%}
+{%- liquid
+  assign f = facts | strip | split: '|'
+  assign one = f[2] | plus: 0
+  assign save = one | minus: product.price
+  assign inside = f[4] | split: ';'
+  assign lamps = f[6] | plus: 0
+  assign photos = f[7] | plus: 0
+  assign slides = f[8] | plus: 0
+  assign pic = f[5]
+  assign step = 0
+-%}
+{% render 'mh-pages-assets' %}
+{% render 'mh-sets-style' %}
+{%- style -%}
+  .mh-so { background: #FCFBF7; color: #2C1E16; padding: 20px 0 56px; }
+  .mh-so__in { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: grid; gap: 28px; }
+  .mh-so__pic { overflow: hidden; border-radius: 20px; background: #EFE6D8; aspect-ratio: 4 / 3; }
+  .mh-so__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mh-so__h { margin: 18px 0 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: clamp(2.1rem, 7vw, 3rem); line-height: 1.05; text-wrap: balance; }
+  .mh-so__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 10px 0 18px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .mh-so__price strong { font-size: 1.9rem; line-height: 1.1; }
+  .mh-so__price span { color: #5C4A3E; }
+  .mh-so__price b { flex-basis: 100%; }
+  .mh-so form { display: grid; gap: 18px; }
+  .mh-so fieldset { min-width: 0; margin: 0; padding: 18px 16px; border: 1px solid #E3D6C2; border-radius: 18px; background: #FFFDF9; }
+  .mh-so legend { float: left; width: 100%; margin: 0 0 12px; padding: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-size: 1.6rem; line-height: 1.1; }
+  .mh-so legend + * { clear: both; }
+  .mh-so__l { display: block; margin: 16px 0 6px; font-size: 15px; font-weight: 600; }
+  .mh-so__n { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #5C4A3E; }
+  .mh-so input[type="text"], .mh-so input[type="url"], .mh-so textarea, .mh-so select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid #8F7A62; border-radius: 12px; background-color: #fff; color: #2C1E16; font-size: 16px; }
+  .mh-so textarea { min-height: 96px; }
+  .mh-so__pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mh-so__pills label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #C9B79C; border-radius: 99px; background: #fff; font-size: 14px; cursor: pointer; }
+  .mh-so__pills label:has(:checked) { background: #2C1E16; border-color: #2C1E16; color: #F5EFE6; }
+  .mh-so__pills label:has(:focus-visible), .mh-so__slot:has(:focus-visible), .mh-so__many:has(:focus-visible) { outline: 3px solid #C9963B; outline-offset: 2px; }
+  .mh-so__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .mh-so__many { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border: 1px solid #2C1E16; border-radius: 99px; background: #2C1E16; color: #F5EFE6; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .mh-so__slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 12px; }
+  .mh-so__slot { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; aspect-ratio: 1; border: 1px dashed #C9963B; border-radius: 12px; background: #F5EFE6; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .mh-so__slot--one { aspect-ratio: auto; min-height: 120px; padding: 12px; text-align: center; }
+  .mh-so__slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mh-so__slot--one img { object-fit: contain; background: #EFE6D8; }
+  .mh-so__slot.is-named { border-style: solid; font-size: 11px; line-height: 1.2; word-break: break-all; padding: 4px; }
+  .mh-so [data-bad] .mh-so__slot:not(.is-full), .mh-so .is-bad { border-color: #A3341F !important; }
+  .mh-so__buy { padding: 18px 16px; border-radius: 18px; background: #2C1E16; color: #F5EFE6; }
+  .mh-so__buy .mhx-btn { width: 100%; }
+  .mh-so__buy .mh-so__price { margin: 0 0 12px; }
+  .mh-so__buy .mh-so__price span { color: #D8CFC2; }
+  .mh-so__buy .mh-so__price strong { color: #C9963B; }
+  .mh-so__err { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #F5EFE6; color: #8A2A18; font-size: 15px; font-weight: 600; }
+  .mh-so [hidden] { display: none !important; }
+  @media (min-width: 900px) {
+    .mh-so__in { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 44px; align-items: start; padding-top: 16px; }
+    .mh-so__side { position: sticky; top: 110px; }
+    .mh-so fieldset, .mh-so__buy { padding: 24px; }
+    .mh-so__two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  }
+{%- endstyle -%}
+<s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
+<section class="mh-so">
+  <div class="mh-so__in">
+    <div class="mh-so__side">
+      <div class="mh-so__pic">{% render 'mh-page-img', file: pic, product: product, loading: 'eager' %}</div>
+      <h1 class="mh-so__h">{{ product.title | escape }}</h1>
+      <p class="mh-so__price"><strong>{{ product.price | money_without_trailing_zeros }}</strong>{% if save > 0 %}{% assign one_m = one | money_without_trailing_zeros %}{% assign save_m = save | money_without_trailing_zeros %}<span>{{ 'mh.sets.one_by_one' | t: price: one_m }}</span><b>{{ 'mh.sets.save' | t: price: save_m }}</b>{% endif %}</p>
+      <ul class="mh-gs__in" role="list">{%- for i in inside -%}<li>{{ i | strip }}</li>{%- endfor -%}</ul>
+    </div>
+
+    <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" novalidate data-set-form>
+      <input type="hidden" name="form_type" value="product">
+      <input type="hidden" name="utf8" value="✓">
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="properties[Configured Item]" value="{{ product.title | escape }}">
+
+      {%- if lamps > 0 -%}
+        <fieldset data-need data-msg="{{ 'mh.sets.need_lamp' | t | escape }}">
+          <legend>{{ 'mh.sets.lamp_title' | t }}</legend>
+          <label class="mh-so__slot mh-so__slot--one" data-slot><span data-slot-t>{{ 'mh.sets.lamp_photo' | t }}</span><input class="mh-so__sr" type="file" name="properties[Reference Photo]" accept="image/jpeg,image/png,image/heic,image/webp" data-file required></label>
+          <p class="mh-so__n">{{ 'mh.sets.lamp_photo_note' | t }}</p>
+          <input type="hidden" name="properties[Base Material]" value="{{ 'mh.studio.col_hardwood_short' | t | escape }}">
+          <label class="mh-so__l" for="so-name">{{ 'mh.sets.lamp_words' | t }}</label>
+          <input id="so-name" type="text" name="properties[Name / Title]" maxlength="40">
+          <p class="mh-so__l" id="so-shape">{{ 'mh.studio.step_shape' | t }}</p>
+          <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-shape">
+            {%- assign opts = 'arch,rrect,circle,silhouette' | split: ',' -%}
+            {%- for o in opts -%}{%- assign k = 'mh.studio.shape_' | append: o -%}{%- assign t = k | t -%}<label><input class="mh-so__sr" type="radio" name="properties[Acrylic Shape]" value="{{ t | escape }}"{% if forloop.first %} checked{% endif %}>{{ t }}</label>{%- endfor -%}
+          </div>
+          <p class="mh-so__l" id="so-base">{{ 'mh.sets.lamp_base' | t }}</p>
+          <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-base">
+            {%- assign opts = 'rect,oval,round' | split: ',' -%}
+            {%- for o in opts -%}{%- assign k = 'mh.studio.base_' | append: o -%}{%- assign t = k | t -%}<label><input class="mh-so__sr" type="radio" name="properties[Base Design]" value="{{ t | escape }}"{% if forloop.first %} checked{% endif %}>{{ t }}</label>{%- endfor -%}
+          </div>
+          <p class="mh-so__l" id="so-stain">{{ 'mh.studio.step_stain' | t }}</p>
+          <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-stain">
+            {%- assign opts = 'natural,narra,espresso' | split: ',' -%}
+            {%- for o in opts -%}{%- assign k = 'mh.studio.stain_' | append: o -%}{%- assign t = k | t -%}<label><input class="mh-so__sr" type="radio" name="properties[Stain Finish]" value="{{ t | escape }}"{% if forloop.first %} checked{% endif %}>{{ t }}</label>{%- endfor -%}
+          </div>
+          <p class="mh-so__l" id="so-light">{{ 'mh.sets.lamp_light' | t }}</p>
+          <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-light">
+            {%- assign opts = 'sinag,tanglaw' | split: ',' -%}
+            {%- for o in opts -%}{%- assign k = 'mh.glow.' | append: o -%}{%- assign t = k | t -%}<label><input class="mh-so__sr" type="radio" name="properties[Light Color]" value="{{ t | escape }}"{% if forloop.first %} checked{% endif %}>{{ t }}</label>{%- endfor -%}
+          </div>
+          <label class="mh-so__l" for="so-engrave">{{ 'mh.sets.lamp_engrave' | t }}</label>
+          <input id="so-engrave" type="text" name="properties[Base Engraving Text]" maxlength="32" placeholder="{{ 'mh.studio.base_placeholder' | t | escape }}">
+          <p class="mh-so__n">{{ 'mh.sets.lamp_engrave_note' | t }}</p>
+        </fieldset>
+      {%- endif -%}
+
+      {%- if photos > 0 -%}
+        <fieldset data-need data-msg="{{ 'mh.sets.need_photos' | t: count: photos | escape }}" data-group>
+          <legend>{{ 'mh.sets.photos_title' | t: count: photos }}</legend>
+          <label class="mh-so__many"><input class="mh-so__sr" type="file" multiple accept="image/jpeg,image/png,image/heic,image/webp" data-many>{{ 'mh.sets.pick_many' | t: count: photos }}</label>
+          <div class="mh-so__slots">
+            {%- for i in (1..photos) -%}<label class="mh-so__slot" data-slot><span data-slot-t aria-hidden="true">{{ i }}</span><span class="mh-so__sr">{{ 'mh.gstudio.slot_label' | t: number: i }}</span><input class="mh-so__sr" type="file" name="properties[Photo {{ i }}]" accept="image/jpeg,image/png,image/heic,image/webp" data-file required></label>{%- endfor -%}
+          </div>
+          <p class="mh-so__n">{{ 'mh.sets.pick_note' | t }}</p>
+          <label class="mh-so__l" for="so-style">{{ 'mh.sets.photo_style' | t }}</label>
+          <select id="so-style" name="properties[Template]">{%- for s in gunita_styles -%}<option>{{ s }}</option>{%- endfor -%}</select>
+          <label class="mh-so__l" for="so-video">{{ 'mh.sets.video' | t }}</label>
+          <input id="so-video" type="url" name="properties[WebAR Videos Link]" placeholder="https://drive.google.com/…">
+          <p class="mh-so__n">{{ 'mh.sets.video_note' | t }}</p>
+        </fieldset>
+      {%- endif -%}
+
+      {%- if slides > 0 -%}
+        <fieldset data-need data-msg="{{ 'mh.sets.need_slides' | t: count: slides | escape }}" data-group>
+          <legend>{{ 'mh.sets.slides_title' | t: count: slides }}</legend>
+          <label class="mh-so__many"><input class="mh-so__sr" type="file" multiple accept="image/jpeg,image/png,image/heic,image/webp" data-many>{{ 'mh.sets.pick_many' | t: count: slides }}</label>
+          <div class="mh-so__slots">
+            {%- for i in (1..slides) -%}<label class="mh-so__slot" data-slot><span data-slot-t aria-hidden="true">{{ i }}</span><span class="mh-so__sr">{{ 'mh.pstudio.slot_label' | t: number: i }}</span><input class="mh-so__sr" type="file" name="properties[Slide 0{{ i }}]" accept="image/jpeg,image/png,image/heic,image/webp" data-file required></label>{%- endfor -%}
+          </div>
+          <p class="mh-so__n">{{ 'mh.sets.pick_note' | t }}</p>
+          <p class="mh-so__l" id="so-cover">{{ 'mh.sets.cover' | t }}</p>
+          <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-cover">
+            {%- assign opts = 'kamagong,abaca,terracotta,sage' | split: ',' -%}
+            {%- for o in opts -%}{%- assign k = 'mh.pstudio.cover_' | append: o -%}{%- assign t = k | t -%}<label><input class="mh-so__sr" type="radio" name="properties[Cover Colour]" value="{{ t | escape }}"{% if forloop.first %} checked{% endif %}>{{ t }}</label>{%- endfor -%}
+          </div>
+          <label class="mh-so__l" for="so-title">{{ 'mh.pstudio.field_title' | t }}</label>
+          <input id="so-title" type="text" name="properties[Cover Title]" maxlength="24" placeholder="{{ 'mh.pstudio.title_placeholder' | t | escape }}">
+        </fieldset>
+      {%- endif -%}
+
+      <fieldset>
+        <legend>{{ 'mh.sets.wrap_title' | t }}</legend>
+        <div class="mh-so__two">
+          {%- if box_p != blank -%}
+            <div>
+              <p class="mh-so__l" id="so-box">{{ 'mh.gx.box_color' | t }}</p>
+              <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-box">{%- for v in box_p.variants -%}<label><input class="mh-so__sr" type="radio" name="properties[Box Color]" value="{{ v.title | escape }}"{% if forloop.first %} checked{% endif %}>{{ v.title | escape }}</label>{%- endfor -%}</div>
+            </div>
+          {%- endif -%}
+          <div>
+            <p class="mh-so__l" id="so-bag">{{ 'mh.gx.bag_color' | t }}</p>
+            {%- assign bag_first = true -%}
+            <div class="mh-so__pills" role="radiogroup" aria-labelledby="so-bag">{%- for v in all_products['marahuyo-keepsake-gift-bag'].variants -%}{%- if v.title contains bag_size -%}<label><input class="mh-so__sr" type="radio" name="properties[Bag Color]" value="{{ v.option2 | default: v.title | escape }}"{% if bag_first %} checked{% endif %}>{{ v.option2 | default: v.title | escape }}</label>{%- assign bag_first = false -%}{%- endif -%}{%- endfor -%}</div>
+          </div>
+        </div>
+        <label class="mh-so__l" for="so-note">{{ 'mh.studio.liham_label' | t }}</label>
+        <textarea id="so-note" name="properties[Liham ng Alaala]" rows="3" maxlength="400" placeholder="{{ 'mh.studio.liham_placeholder' | t | escape }}"></textarea>
+      </fieldset>
+
+      <div class="mh-so__buy">
+        <p class="mh-so__price"><strong>{{ product.price | money_without_trailing_zeros }}</strong>{% if save > 0 %}<b>{{ 'mh.sets.save' | t: price: save_m }}</b>{% endif %}</p>
+        <p class="mh-so__err" role="alert" data-err hidden></p>
+        <button type="submit" class="mhx-btn" data-go {% unless product.available %}disabled{% endunless %}>{%- if product.available -%}{{ 'mh.ck.add' | t }}{%- else -%}{{ 'mh.studio.unavailable' | t }}{%- endif -%}</button>
+      </div>
+    </form>
+  </div>
+</section>
+</s-view-event>
+<script>
+  (() => {
+    const form = document.querySelector('[data-set-form]');
+    if (!form) return;
+    const show = (input) => {
+      const slot = input.closest('[data-slot]'), file = input.files[0], label = slot.querySelector('[data-slot-t]');
+      const old = slot.querySelector('img');
+      if (old) { URL.revokeObjectURL(old.src); old.remove(); }
+      slot.classList.toggle('is-full', !!file);
+      slot.classList.remove('is-named');
+      if (!label.dataset.was) label.dataset.was = label.textContent;
+      label.textContent = label.dataset.was;
+      if (!file) return;
+      const img = new Image();
+      img.alt = '';
+      // Some phones can't show HEIC photos: the file name shows instead, and the photo is still sent.
+      img.onerror = () => { img.remove(); slot.classList.add('is-named'); label.textContent = file.name; };
+      img.src = URL.createObjectURL(file);
+      slot.append(img);
+    };
+    const err = form.querySelector('[data-err]');
+    form.addEventListener('change', (e) => {
+      if (e.target.matches('[data-many]')) {
+        const slots = [...e.target.closest('[data-group]').querySelectorAll('[data-file]')];
+        const files = [...e.target.files];
+        // Empty places are filled first. When all are full, the new photos replace them from the start.
+        const empty = slots.filter((s) => !s.files.length);
+        (empty.length ? empty : slots).forEach((slot, i) => {
+          if (!files[i]) return;
+          const dt = new DataTransfer();
+          dt.items.add(files[i]);
+          slot.files = dt.files;
+          show(slot);
+        });
+        e.target.value = '';
+      } else if (e.target.matches('[data-file]')) show(e.target);
+      const box = e.target.closest('[data-need]');
+      if (box && [...box.querySelectorAll('[data-file]')].every((i) => i.files.length)) { box.removeAttribute('data-bad'); err.hidden = true; }
+    });
+    form.addEventListener('submit', (e) => {
+      const bad = [...form.querySelectorAll('[data-need]')].filter((box) => [...box.querySelectorAll('[data-file]')].some((i) => !i.files.length));
+      form.querySelectorAll('[data-need]').forEach((box) => box.toggleAttribute('data-bad', bad.includes(box)));
+      const url = form.querySelector('input[type="url"]');
+      const link = !bad.length && url && url.value && !url.checkValidity();
+      if (url) url.classList.toggle('is-bad', !!link);
+      if (!bad.length && !link) { form.querySelector('[data-go]').setAttribute('aria-busy', 'true'); return; }
+      e.preventDefault();
+      err.textContent = bad.length ? bad[0].dataset.msg : {{ 'mh.sets.bad_link' | t | json }};
+      err.hidden = false;
+      (bad[0] || url).scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  })();
+</script>
+{% render 'mh-order-by' %}
+{% render 'mh-promises' %}

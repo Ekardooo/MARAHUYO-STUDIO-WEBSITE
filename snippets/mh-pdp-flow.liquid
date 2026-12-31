@@ -91,7 +91,10 @@
       assign rv_kw = ''
       assign add_kw = ''
   endcase
-  assign rush = all_products['rush-priority-processing-24-48-hr-dispatch']
+  comment
+    Rush is off for the launch. To bring it back, assign all_products['rush-priority-processing-24-48-hr-dispatch'] here.
+  endcomment
+  assign rush = nil
 -%}
 <mh-pdp class="mh-pdp block bg-[#F5EFE6] text-[#2C1E16]">
   {%- comment -%} Jump links to each part of the page. {%- endcomment -%}

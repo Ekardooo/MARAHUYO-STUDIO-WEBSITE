@@ -1,0 +1,83 @@
+{%- doc -%}
+  The five gift sets in one place. Prints the facts of one set as text, joined with "|", so any page can capture and split it:
+  0 product address, 1 set price, 2 price when bought one by one, 3 name, 4 what's inside (items joined with ";"),
+  5 picture file, 6 lamps, 7 Gunita photos, 8 Pahina slides, 9 variant id, 10 "1" when it can be ordered.
+  Set prices come from the gift set products in Shopify. The one-by-one price is added up from today's shop prices.
+  To change what a set holds, change it here and in the product's description.
+
+  @param {string} set - 'sil', 'gun', 'pah', 'sg' or 'all'
+{%- enddoc -%}
+{%- liquid
+  assign sil_v = all_products['silahis-memory-lamp'].price_min | default: 124500
+  assign gun_v = all_products['gunita-photo-magnets'].price_min | default: 59500
+  assign pah_v = all_products['pahina-memory-booklet'].price_min | default: 149500
+  assign box_l = all_products['premium-box-silahis'].price | default: 29500
+  assign box_s = all_products['premium-box-small'].price | default: 24500
+  assign card_v = all_products['sampaguita-ylang-ylang-scented-card'].price | default: 5500
+  assign photo_v = all_products['gunita-living-memory-polaroid-print-upgrade'].price | default: 7500
+  assign slide_v = all_products['pahina-photo-slide-regular-photo'].price | default: 11500
+  assign bag_s = 12500
+  assign bag_l = 17500
+  for v in all_products['marahuyo-keepsake-gift-bag'].variants
+    if v.title contains 'Small'
+      assign bag_s = v.price
+    elsif v.title contains 'Large'
+      assign bag_l = v.price
+    endif
+  endfor
+  assign lamps = 0
+  assign photos = 0
+  assign slides = 0
+  assign bag_word = 'mh.sets.bag_large' | t
+  case set
+    when 'sil'
+      assign handle = 'silahis-gift-set'
+      assign name = 'mh.sets.sil_name' | t
+      assign pic = 'marahuyo-silahis-couple-lamp.png'
+      assign lamps = 1
+      assign one = sil_v | plus: box_l | plus: bag_l | plus: card_v
+    when 'gun'
+      assign handle = 'gunita-gift-set'
+      assign name = 'mh.sets.gun_name' | t
+      assign pic = 'marahuyo-shop-gunita-set.png'
+      assign photos = 8
+      assign extra = photo_v | times: 2
+      assign one = gun_v | plus: extra | plus: box_s | plus: bag_s | plus: card_v
+      assign bag_word = 'mh.sets.bag_small' | t
+    when 'pah'
+      assign handle = 'pahina-gift-set'
+      assign name = 'mh.sets.pah_name' | t
+      assign pic = 'marahuyo-pahina-open-fan.png'
+      assign slides = 9
+      assign extra = slide_v | times: 3
+      assign one = pah_v | plus: extra | plus: box_s | plus: bag_s | plus: card_v
+      assign bag_word = 'mh.sets.bag_small' | t
+    when 'sg'
+      assign handle = 'silahis-gunita-gift-set'
+      assign name = 'mh.sets.sg_name' | t
+      assign pic = 'marahuyo-silahis-dark-hero.png'
+      assign lamps = 1
+      assign photos = 6
+      assign one = sil_v | plus: gun_v | plus: box_l | plus: bag_l | plus: card_v
+    else
+      assign handle = 'all-three-gift-set'
+      assign name = 'mh.sets.all_name' | t
+      assign pic = 'marahuyo-addons-hero.png'
+      assign lamps = 1
+      assign photos = 6
+      assign slides = 6
+      assign one = sil_v | plus: gun_v | plus: pah_v | plus: box_l | plus: bag_l | plus: card_v
+  endcase
+  assign p = all_products[handle]
+  assign ok = '0'
+  if p != blank and p.available
+    assign ok = '1'
+  endif
+-%}
+{%- capture inside -%}
+  {%- if lamps > 0 -%}{{ 'mh.sets.in_lamp' | t }};{%- endif -%}
+  {%- if photos > 0 -%}{{ 'mh.sets.in_photos' | t: count: photos }};{%- endif -%}
+  {%- if slides > 0 -%}{{ 'mh.sets.in_slides' | t: count: slides }};{%- endif -%}
+  {{ 'mh.sets.in_box' | t }};{{ bag_word }};{{ 'mh.sets.in_card' | t }}
+{%- endcapture -%}
+{{ p.url }}|{{ p.price | default: 0 }}|{{ one }}|{{ name }}|{{ inside | strip }}|{{ pic }}|{{ lamps }}|{{ photos }}|{{ slides }}|{{ p.selected_or_first_available_variant.id }}|{{ ok }}

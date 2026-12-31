@@ -1,6 +1,6 @@
 {%- comment -%}
   Shop page opener: the three hero keepsakes (Silahis memory lamp, Gunita photo magnets, Pahina memory booklet),
-  each with its Diwa / Hiraya starting prices and a Personalize button. Phones: compact side-by-side cards stacked;
+  each with its starting price and a Personalize button. Phones: compact side-by-side cards stacked;
   tablets and up: three columns. Copy: mh.sc.*
 {%- endcomment -%}
 {%- liquid
@@ -18,25 +18,6 @@
         if p == empty or p == nil
           continue
         endif
-        assign d_min = nil
-        assign t_min = nil
-        assign h_min = nil
-        for v in p.variants
-          assign vt = v.title | downcase
-          if vt contains 'tala'
-            if t_min == nil or v.price < t_min
-              assign t_min = v.price
-            endif
-          elsif vt contains 'diwa' or vt contains 'vintage'
-            if d_min == nil or v.price < d_min
-              assign d_min = v.price
-            endif
-          elsif vt contains 'hiraya' or vt contains 'premium'
-            if h_min == nil or v.price < h_min
-              assign h_min = v.price
-            endif
-          endif
-        endfor
         case h
           when 'silahis-memory-lamp'
             assign k = 'sil'
@@ -73,10 +54,7 @@
           <h2 class="mh-sh-title font-heading"><a href="{{ info }}">{{ p.title | escape }}</a></h2>
           <p class="mh-sh-text">{{ kb | t }}</p>
           <div class="mh-sh-eds">
-            {%- if d_min -%}<span class="mh-sh-ed"><span>{{ 'mh.cat.e_diwa' | t }}</span><b>{{ d_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: d_min, match: 'diwa' %}</span>{%- endif -%}
-            {%- if h_min -%}<span class="mh-sh-ed is-h"><span>{{ 'mh.cat.e_hiraya' | t }}{% if t_min %} · {{ 'mh.tier.best' | t }}{% endif %}</span><b>{{ h_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: h_min, match: 'hiraya' %}</span>{%- endif -%}
-            {%- if t_min -%}<span class="mh-sh-ed is-t"><span>{{ 'mh.cat.e_tala' | t }}</span><b>{{ t_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: t_min, match: 'tala' %}</span>{%- endif -%}
-            {%- unless d_min or h_min -%}<span class="mh-sh-ed"><b>{{ p.price_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: p.price_min %}</span>{%- endunless -%}
+            <span class="mh-sh-ed"><span>{{ 'collections.showcase.from_label' | t }}</span><b>{{ p.price_min | money_without_trailing_zeros }}</b> {% render 'mh-was', product: p, price: p.price_min %}</span>
           </div>
           <div class="mh-sh-acts">
             <a href="{{ go }}" class="mh-sh-btn">{{ kc | t }} <span aria-hidden="true">→</span></a>

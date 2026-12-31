@@ -35,18 +35,17 @@
 {% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
 {% block 'container', padding: 'pt-3 pb-12 lg:pt-4', class: 'w-full' %}
 <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-gstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-gstudio data-scene="hiraya" data-format="{{ start_format }}" data-set="6" data-pieces="12" data-exp="webar" data-style="s0" novalidate>
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-gstudio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-gstudio data-scene="diwa" data-format="{{ start_format }}" data-set="6" data-pieces="12" data-exp="webar" data-style="s0" novalidate>
   <input type="hidden" name="form_type" value="product">
   <input type="hidden" name="utf8" value="✓">
   <input type="hidden" name="id" value="{{ first_variant.id }}" data-g-variant>
   <input type="hidden" name="quantity" value="1">
   <input type="hidden" name="properties[Configured Item]" value="" data-g-prop="title">
-  <input type="hidden" name="properties[Edition]" value="" data-g-prop="edition">
   <input type="hidden" name="properties[Format]" value="" data-g-prop="format">
   <input type="hidden" name="properties[Template]" value="" data-g-prop="style">
   <input type="hidden" name="properties[Experience]" value="" data-g-prop="exp">
   <input type="hidden" name="properties[_Edit URL]" value="" data-g-prop="edit">
-  <script type="application/json" data-g-data>{"ed_vintage":{{ 'mh.ed2.vintage' | t | json }},"ed_premium":{{ 'mh.ed2.premium' | t | json }},"money":{{ shop.money_format | json }},"url":{{ product.url | json }},"product":{{ 'mh.ck.gunita_name' | t | json }},"fmt_magnet":{{ 'mh.gstudio.format_magnet' | t | json }},"fmt_print":{{ 'mh.gstudio.format_print' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"variants":[{%- liquid
+  <script type="application/json" data-g-data>{"money":{{ shop.money_format | json }},"url":{{ product.url | json }},"product":{{ 'mh.ck.gunita_name' | t | json }},"fmt_magnet":{{ 'mh.gstudio.format_magnet' | t | json }},"fmt_print":{{ 'mh.gstudio.format_print' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }},"variants":[{%- liquid
     for v in g_src.variants
       unless forloop.first
         echo ','
@@ -78,7 +77,7 @@
         <span class="mh-scene__bg mh-scene__bg--hiraya" aria-hidden="true"></span>
         <span class="mh-scene__bg mh-scene__bg--tala" aria-hidden="true"></span>
         <span class="mh-scene__shade" aria-hidden="true"></span>
-        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_hiraya' | t }}</span>
+        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_diwa' | t }}</span>
         {%- render 'mh-webar-phone', label: 'mh.ck.webar_scan' -%}
         <div class="mh-g-grid" aria-hidden="true">
           {%- for i in (1..6) -%}
@@ -103,19 +102,6 @@
   <div class="mh-ck-deck">
     {% render 'mh-studio-head' %}
     <div class="mh-ck-panels">
-      <div class="mh-ck-panel" data-ck-panel="edition">
-        <fieldset data-ck-choice>
-          <legend class="sr-only">{{ 'mh.gstudio.step_edition' | t }}</legend>
-          <p class="{{ legend }}" aria-hidden="true">{{ 'mh.gstudio.step_edition' | t }}</p>
-          <div class="grid gap-2 {% if g_has_tala %}sm:grid-cols-3{% else %}sm:grid-cols-2{% endif %}">
-            <label class="{{ card }}"><input type="radio" name="mh_edition" value="diwa" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.diwa_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.diwa_sub' | t }}</span></span></label>
-            <label class="{{ card }}"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.hiraya_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.hiraya_sub' | t }}</span></span></label>
-            {%- if g_has_tala -%}<label class="{{ card }}"><input type="radio" name="mh_edition" value="tala" class="sr-only"><span class="flex flex-col"><span class="font-semibold" data-label>{{ 'mh.gstudio.tala_title' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gstudio.tala_sub' | t }}</span></span></label>{%- endif -%}
-          </div>
-          <p class="mt-2 mb-0 text-xs text-on-surface-secondary">{{ 'mh.gstudio.edition_note' | t }}</p>
-        </fieldset>
-      </div>
-
       <div class="mh-ck-panel" data-ck-panel="format">
         <fieldset data-ck-choice>
           <legend class="sr-only">{{ 'mh.gstudio.step_size' | t }}</legend>
@@ -166,6 +152,7 @@
             <p class="m-0 text-xs text-on-surface-secondary">{{ 'mh.gstudio.video_hint' | t }}</p>
           </div>
         </fieldset>
+        {% render 'mh-gift-extras', keepsake: 'gun' %}
         <div class="mh-ck-group flex flex-col gap-2" data-ck-optional>
           <label for="mh-g-liham" class="text-sm font-semibold">{{ 'mh.studio.liham_label' | t }}</label>
           <textarea id="mh-g-liham" name="properties[Liham ng Alaala]" rows="3" maxlength="400" class="w-full rounded-card" placeholder="{{ 'mh.studio.liham_placeholder' | t | escape }}"></textarea>
@@ -246,8 +233,6 @@
   [data-gstudio][data-style="s2"] .mh-g-tile { padding: 12% 5%; background: repeating-linear-gradient(90deg, #2C1E16 0 6%, #F5EFE6 6% 10%, #2C1E16 10% 14%) top / 100% 8% no-repeat, repeating-linear-gradient(90deg, #2C1E16 0 6%, #F5EFE6 6% 10%, #2C1E16 10% 14%) bottom / 100% 8% no-repeat, #2C1E16; }
   [data-gstudio][data-style="s3"] .mh-g-tile { padding: 6% 6% 30%; background: #F5EFE6 linear-gradient(#2C1E16, #2C1E16) 50% 84% / 70% 3px no-repeat; }
   [data-gstudio][data-style="s4"] .mh-g-tile { padding: 0; }
-  [data-gstudio] .mh-g-bonus { opacity: 0; transition: opacity .3s ease; }
-  [data-gstudio][data-scene="hiraya"] .mh-g-bonus { opacity: 1; }
   [data-gstudio] [data-g-slot].is-filled { border-style: solid; padding: 0; }
   @media (prefers-reduced-motion: reduce) { [data-gstudio] * { transition: none !important; } }
 </style>
@@ -264,7 +249,7 @@
     const checked = (n) => (form.querySelector('input[name="' + n + '"]:checked') || form.querySelector('input[name="' + n + '"][data-ck-default]') || {}).value;
     const label = (n) => { const r = form.querySelector('input[name="' + n + '"]:checked'); const l = r && r.closest('label').querySelector('[data-label]'); return l ? l.textContent.trim() : ''; };
 
-    // Pick the variant whose title best matches the choices. Both editions are glossy prints.
+    // Pick the variant whose title best matches the choices.
     const pickVariant = (edition, set, exp) => {
       let best = data.variants[0], bestScore = -1;
       data.variants.forEach((v) => {
@@ -279,7 +264,7 @@
       });
       return best;
     };
-    // Every edition has 6 photos (decided December 24, 2026). More pieces are sold one by one.
+    // Every set has 6 photos (decided December 24, 2026). More pieces are sold one by one.
     const setCount = () => 6;
     const syncSlots = () => {
       const n = setCount();
@@ -297,20 +282,19 @@
       const pieces = String(setCount());
       const exp = checked('mh_exp') || 'webar';
       const styleR = form.querySelector('input[name="mh_style"]:checked');
-      const edition = checked('mh_edition') || 'hiraya';
-      const format = 'print'; // Both editions are glossy prints; magnets are a +₱145 cart upgrade.
+      const edition = checked('mh_edition') === 'hiraya' ? 'hiraya' : 'diwa'; // which box: diwa = kraft, hiraya = premium
+      const format = window.mhExtras.list(form).some((x) => x.link === 'For set') ? 'magnet' : 'print'; // Glossy prints; magnets are a paid add-on.
       const formatName = format === 'magnet' ? data.fmt_magnet : data.fmt_print;
       const styleName = label('mh_style');
       Object.assign(form.dataset, { scene: edition, format, set, pieces, exp, style: styleR ? styleR.value : 's0' });
       syncSlots();
       $('[data-scene-tag]').textContent = data['scene_' + edition];
 
-      const ed = edition === 'diwa' ? data.ed_vintage : data.ed_premium;
-      const title = [ed, data.product, pieces + ' ' + formatName, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
+      // The set is always prints; the magnets are their own cart line, tied to this title.
+      const title = [data.product, pieces + ' ' + data.fmt_print, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
       $('[data-g-order-title]').textContent = title;
       $('[data-g-format-tag]').textContent = formatName;
       $('[data-g-prop="title"]').value = title;
-      $('[data-g-prop="edition"]').value = label('mh_edition');
       $('[data-g-prop="format"]').value = formatName;
       $('[data-g-prop="style"]').value = styleName;
       $('[data-g-prop="exp"]').value = label('mh_exp');
@@ -320,11 +304,12 @@
       vid.classList.toggle('hidden', exp !== 'webar'); vid.classList.toggle('flex', exp === 'webar');
       $('#mh-g-video').disabled = exp !== 'webar';
 
-      const v = pickVariant(edition, checked('mh_set') || set, exp);
+      const v = pickVariant('diwa', checked('mh_set') || set, exp);
       if (v) {
         $('[data-g-variant]').value = v.id;
-        ['[data-g-price]', '[data-g-bar-price]', '[data-g-btn-price]', '[data-tray-price]'].forEach((s) => { const el = $(s); if (el) el.textContent = money(v.price); });
-        $('[data-g-compare]').textContent = v.compare > v.price ? money(v.compare) : '';
+        const full = window.mhExtras.price(form, v.price);
+        ['[data-g-price]', '[data-g-bar-price]', '[data-g-btn-price]', '[data-tray-price]'].forEach((s) => { const el = $(s); if (el) el.textContent = money(full); });
+        $('[data-g-compare]').textContent = v.compare > v.price ? money(v.compare + full - v.price) : '';
         const btn = $('[data-g-submit]');
         if (btn && btn.dataset.ready) btn.disabled = !v.available;
       }
@@ -350,7 +335,7 @@
     const params = new URLSearchParams(window.location.search);
     const pick = (name, val) => { if (!val) return; const r = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(String(val).toLowerCase()) + '"]'); if (r) { r.checked = true; r.setAttribute('data-ck-picked', ''); } };
     const fmtParam = params.get('format');
-    pick('mh_edition', ({ vintage: 'diwa', premium: 'hiraya' })[params.get('edition')] || params.get('edition'));
+    if (/premium|hiraya|tala/i.test(params.get('edition') || '')) pick('mh_edition', 'hiraya');
     pick('mh_set', params.get('set'));
     pick('mh_exp', params.get('exp'));
     pick('mh_style', params.get('style'));

@@ -332,8 +332,8 @@
       </div>
     {% endblock %}
   </div>
-  {%- comment -%} The full Compare Editions section lives on each keepsake page and on Collections. {%- endcomment -%}
-  <p class="mh-worlds__more">{{ 'home.worlds.editions' | t }} <a href="{{ routes.collections_url }}#edition-overview">{{ 'home.worlds.editions_cta' | t }}</a></p>
+  {%- comment -%} The keepsake or gift set comparison lives on each keepsake page and on Collections. {%- endcomment -%}
+  <p class="mh-worlds__more">{{ 'home.worlds.editions' | t }} <a href="{% render 'mh-page-url', to: 'gift-sets' %}">{{ 'home.worlds.editions_cta' | t }}</a></p>
 {% endblock %}
 
 {%- comment -%} Occasion finder, the craft story with 3 steps that hold for every keepsake, and a compact add-on strip with Quick add. These replace the Silahis-only Made Slowly, Choose Your Glow, Engraved in Light and Finishing Touches (glow and anatomy now live on the Memory Lamp page). {%- endcomment -%}
@@ -392,7 +392,7 @@
             {% block 'text', tag: 'p', class: 'font-heading text-2xl leading-tight' %}{{- 'mh.reviews.prompt_3' | t -}}{% endblock %}
           </div>
           <figure data-tile class="m-0 overflow-hidden rounded-[18px] ring-1 ring-gilt/40">
-            {% block 'image', fallback_src: img_rev_5, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Hiraya gift box opened to reveal the keepsake', class: 'aspect-[4/5] w-full object-cover' %}{% endblock %}
+            {% block 'image', fallback_src: img_rev_5, fallback_width: 1000, fallback_height: 1250, loading: 'lazy', sizes: '(min-width: 1024px) 20vw, 45vw', alt: 'Premium gift box opened to reveal the keepsake', class: 'aspect-[4/5] w-full object-cover' %}{% endblock %}
           </figure>
         {% endblock %}
       </div>

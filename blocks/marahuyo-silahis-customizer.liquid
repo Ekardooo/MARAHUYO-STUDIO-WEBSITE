@@ -60,7 +60,7 @@
   endcomment
   assign base_merged = false
   for v in hardwood_product.variants
-    if v.option2 == 'Bamboo'
+    if v.title contains 'Bamboo'
       assign base_merged = true
       break
     endif
@@ -90,13 +90,12 @@
 {%- endcomment -%}
 {% render 'mh-studio-kit', diwa_scene: scene_diwa, hiraya_scene: scene_hiraya, tala_scene: scene_tala %}
 <s-view-event class="block" view-event-trigger="connect" view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
-<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-studio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="hiraya" data-studio data-glow="sinag" data-shape="arch" data-layout="name" data-collection="{{ start_collection }}" data-base="{% if start_collection == 'bamboo' %}arko{% else %}rect{% endif %}" data-stain="natural" data-room="night" data-engrave="baybayin" novalidate>
+<form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" id="mh-studio" class="mh-ck mx-auto w-full max-w-page px-margin" data-ck-form data-ck-req="{{ 'mh.ck.required' | t | escape }}" data-ck-opt="{{ 'mh.ck.optional' | t | escape }}" data-ck-done="{{ 'mh.ck.chosen' | t | escape }}" data-ck-choose="{{ 'mh.ck.choose_msg' | t: group: '__G__' | escape }}" data-scene="diwa" data-studio data-glow="sinag" data-shape="arch" data-layout="name" data-collection="{{ start_collection }}" data-base="{% if start_collection == 'bamboo' %}arko{% else %}rect{% endif %}" data-stain="natural" data-room="night" data-engrave="baybayin" novalidate>
   <input type="hidden" name="form_type" value="product">
   <input type="hidden" name="utf8" value="✓">
   <input type="hidden" name="id" value="{{ first_variant.id }}" data-studio-variant>
   <input type="hidden" name="quantity" value="1">
   <input type="hidden" name="properties[Configured Item]" value="" data-prop="title">
-  <input type="hidden" name="properties[Edition]" value="" data-prop="edition">
   <input type="hidden" name="properties[Base Material]" value="" data-prop="material">
   <input type="hidden" name="properties[Collection]" value="" data-prop="collection">
   <input type="hidden" name="properties[Base Design]" value="" data-prop="base">
@@ -119,7 +118,7 @@
   <div class="mh-ck-bar" aria-live="polite">
     <div class="min-w-0">
       <span class="mh-ck-bar__kicker">{{ 'mh.studio.order_label' | t }}</span>
-      <h2 class="mh-ck-bar__title" data-order-title>{{ 'mh.studio.ed_hiraya' | t }}</h2>
+      <h2 class="mh-ck-bar__title" data-order-title>{{ product.title }}</h2>
     </div>
     <span class="mh-ck-bar__price" data-bar-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
   </div>
@@ -139,7 +138,7 @@
         <span class="mh-scene__bg mh-scene__bg--hiraya" aria-hidden="true"></span>
         <span class="mh-scene__bg mh-scene__bg--tala" aria-hidden="true"></span>
         <span class="mh-scene__shade" aria-hidden="true"></span>
-        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_hiraya' | t }}</span>
+        <span class="mh-scene__tag" data-scene-tag>{{ 'mh.ck.scene_diwa' | t }}</span>
         {%- comment -%} True-to-size preview: --mm (px per millimetre) is set by script so the plaque and every base share one real scale. {%- endcomment -%}
         <div class="mh-mm" data-mm>
           <div class="mh-panel relative flex w-full items-center justify-center overflow-hidden" data-panel>
@@ -167,12 +166,12 @@
       {%- comment -%} Edition inclusions tray: the list swaps with the edition and each item pops in. Bonus items are highlighted. {%- endcomment -%}
       <div class="rounded-card border border-border bg-surface p-3" data-tray>
         <div class="mb-2 flex items-center justify-between gap-3">
-          <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t: edition: 'Premium' }}</span>
+          <span class="text-sm font-semibold" data-tray-title>{{ 'mh.studio.tray_title' | t }}</span>
           <span class="rounded-full bg-[#C9963B] px-3 py-0.5 text-xs font-semibold text-[#2C1E16] tabular-nums" data-tray-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
         </div>
         <ul role="list" class="m-0 flex list-none flex-wrap gap-1.5 p-0" data-tray-list>
           {%- render 'mh-inclusions', keepsake: 'sil', edition: 'diwa', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="diwa"' -%}
-          {%- render 'mh-inclusions', keepsake: 'sil', edition: 'hiraya', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="hiraya"' -%}
+          {%- render 'mh-inclusions', keepsake: 'sil', edition: 'hiraya', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="hiraya" hidden' -%}
           {%- if has_tala -%}{%- render 'mh-inclusions', keepsake: 'sil', edition: 'tala', item_class: 'mh-inc rounded-full border border-border bg-surface-secondary px-2.5 py-1 text-xs', item_attrs: 'data-inc="tala" hidden' -%}{%- endif -%}
         </ul>
       </div>
@@ -202,17 +201,6 @@
         <button type="button" class="rounded-full border border-border px-3 py-1.5 aria-pressed:border-accent aria-pressed:bg-[rgba(201,150,59,0.12)]" aria-pressed="false" data-sample="{{ art_couple }}">{{ 'mh.studio.sample_couple' | t }}</button>
       </div>
     </div>
-    <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
-      <legend class="sr-only">{{ 'mh.studio.step_edition' | t }}</legend>
-      <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_edition' | t }}</p>
-      <div class="mh-ck-edcards grid gap-2 {% if has_tala %}grid-cols-1 sm:grid-cols-3{% else %}grid-cols-2{% endif %}">
-        <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="diwa" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_simula' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_simula_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="diwa"></b><i data-ed-bamboo="diwa"></i></span></span><img src="{{ pack_diwa }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
-        <label class="{{ card }} relative mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_hiraya' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_hiraya_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="hiraya"></b><i data-ed-bamboo="hiraya"></i></span></span><img src="{{ pack_hiraya }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
-        {%- if has_tala -%}
-        <label class="{{ card }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="tala" class="sr-only" data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold">{{ 'mh.studio.ed_tala' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.studio.ed_tala_sub' | t }}</span><span class="mh-ed-meta"><b data-ed-price="tala"></b><i data-ed-bamboo="tala"></i></span></span><img src="{{ pack_tala }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy"></label>
-        {%- endif -%}
-      </div>
-    </fieldset>
     <fieldset class="m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-choice>
       <legend class="sr-only">{{ 'mh.studio.step_light' | t }}</legend>
       <p class="{{ legend }}" aria-hidden="true">{{ 'mh.studio.step_light' | t }}</p>
@@ -311,6 +299,7 @@
         <p class="m-0 text-xs text-on-surface-secondary" data-baybayin-hint>{{ 'mh.studio.baybayin_hint' | t }}</p>
       </div>
     </fieldset>
+    {% render 'mh-gift-extras', keepsake: 'sil' %}
     <div class="mh-ck-group flex flex-col gap-2" data-ck-optional>
       <label for="mh-liham" class="text-sm font-semibold">{{ 'mh.studio.liham_label' | t }}</label>
       <textarea id="mh-liham" name="properties[Liham ng Alaala]" rows="3" maxlength="400" class="w-full rounded-card" placeholder="{{ 'mh.studio.liham_placeholder' | t | escape }}"></textarea>
@@ -321,7 +310,7 @@
       <p class="mh-ck-sum" aria-live="polite" data-ck-sum data-empty="{{ 'mh.ck.summary_empty' | t | escape }}"></p>
       <div class="mh-ck-cta__extra mb-2 flex flex-wrap items-baseline gap-2 tabular-nums">
         <span class="font-heading text-2xl" data-out-price>{{ first_variant.price | money_without_trailing_zeros }}</span>
-        <s class="text-sm text-on-surface-secondary" data-out-compare>{{ 'mh.sil.compare' | t }}</s>
+        <s class="text-sm text-on-surface-secondary" data-out-compare></s>
         <span class="ms-auto rounded-full border border-border px-3 py-1 text-xs">{{ 'mh.common.free_shipping' | t }}</span>
       </div>
       <p class="mh-ck-hint">{{ 'mh.ck.locked_hint' | t }}</p>
@@ -341,7 +330,7 @@
 </form>
 </s-view-event>
 
-<script type="application/json" data-studio-strings>{"ed_vintage":{{ 'mh.ed2.vintage' | t | json }},"ed_premium":{{ 'mh.ed2.premium' | t | json }},"mat_hardwood":{{ 'mh.ed2.mat_hardwood' | t | json }},"mat_bamboo":{{ 'mh.ed2.mat_bamboo' | t | json }},"scale_note":{{ 'mh.studio.scale_note' | t | json }},"base_names":{"arko":{{ 'mh.studio.base_arko' | t | json }},"duyan":{{ 'mh.studio.base_duyan' | t | json }},"bigkis":{{ 'mh.studio.base_bigkis' | t | json }},"haligi":{{ 'mh.studio.base_haligi' | t | json }},"bakod":{{ 'mh.studio.base_bakod' | t | json }},"rect":{{ 'mh.studio.base_rect' | t | json }},"oval":{{ 'mh.studio.base_oval' | t | json }},"round":{{ 'mh.studio.base_round' | t | json }}},"size_arch":{{ 'mh.studio.size_arch' | t | json }},"size_circle":{{ 'mh.studio.size_circle' | t | json }},"size_landscape":{{ 'mh.studio.size_landscape' | t | json }},"size_silhouette":{{ 'mh.studio.size_silhouette' | t | json }},"baybayin_preset":{{ 'footer.baybayin' | t | json }},"logo":{{ 'footer.brand_name' | t | json }},"silahis":{{ 'mh.studio.engrave_silahis_out' | t | json }},"spotify":{{ 'mh.studio.engrave_spotify_out' | t | json }},"name":{{ 'mh.studio.default_name' | t | json }},"text":{{ 'mh.studio.default_text' | t | json }},"quote":{{ 'mh.studio.quote_placeholder' | t | json }},"upload_required":{{ 'mh.studio.upload_required' | t | json }},"error":{{ 'cart.update_error' | t | json }},"unavailable":{{ 'mh.studio.unavailable' | t | json }},"cmp_simula":{{ 'mh.sil.compare' | t | json }},"cmp_hiraya":{{ 'mh.studio.compare_hiraya' | t | json }},"size_rrect":{{ 'mh.studio.size_rrect' | t | json }},"tray_diwa":{{ 'mh.studio.tray_title' | t: edition: 'Vintage' | json }},"tray_hiraya":{{ 'mh.studio.tray_title' | t: edition: 'Premium' | json }},"tray_tala":{{ 'mh.studio.tray_title' | t: edition: 'Tala' | json }},"cmp_tala":{{ 'mh.studio.compare_tala' | t: price: '%P%' | json }},"bb_plus":{{ 'mh.studio.bamboo_plus' | t: price: '%P%' | json }},"bb_free":{{ 'mh.studio.bamboo_free' | t | json }},"view_day":{{ 'mh.studio.view_day' | t | json }},"view_night":{{ 'mh.studio.view_night' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }}}</script>
+<script type="application/json" data-studio-strings>{"mat_hardwood":{{ 'mh.ed2.mat_hardwood' | t | json }},"mat_bamboo":{{ 'mh.ed2.mat_bamboo' | t | json }},"scale_note":{{ 'mh.studio.scale_note' | t | json }},"base_names":{"arko":{{ 'mh.studio.base_arko' | t | json }},"duyan":{{ 'mh.studio.base_duyan' | t | json }},"bigkis":{{ 'mh.studio.base_bigkis' | t | json }},"haligi":{{ 'mh.studio.base_haligi' | t | json }},"bakod":{{ 'mh.studio.base_bakod' | t | json }},"rect":{{ 'mh.studio.base_rect' | t | json }},"oval":{{ 'mh.studio.base_oval' | t | json }},"round":{{ 'mh.studio.base_round' | t | json }}},"size_arch":{{ 'mh.studio.size_arch' | t | json }},"size_circle":{{ 'mh.studio.size_circle' | t | json }},"size_landscape":{{ 'mh.studio.size_landscape' | t | json }},"size_silhouette":{{ 'mh.studio.size_silhouette' | t | json }},"baybayin_preset":{{ 'footer.baybayin' | t | json }},"logo":{{ 'footer.brand_name' | t | json }},"silahis":{{ 'mh.studio.engrave_silahis_out' | t | json }},"spotify":{{ 'mh.studio.engrave_spotify_out' | t | json }},"name":{{ 'mh.studio.default_name' | t | json }},"text":{{ 'mh.studio.default_text' | t | json }},"quote":{{ 'mh.studio.quote_placeholder' | t | json }},"upload_required":{{ 'mh.studio.upload_required' | t | json }},"error":{{ 'cart.update_error' | t | json }},"unavailable":{{ 'mh.studio.unavailable' | t | json }},"size_rrect":{{ 'mh.studio.size_rrect' | t | json }},"bb_free":{{ 'mh.studio.bamboo_free' | t | json }},"view_day":{{ 'mh.studio.view_day' | t | json }},"view_night":{{ 'mh.studio.view_night' | t | json }},"scene_diwa":{{ 'mh.ck.scene_diwa' | t | json }},"scene_hiraya":{{ 'mh.ck.scene_hiraya' | t | json }},"scene_tala":{{ 'mh.ck.scene_tala' | t | json }}}</script>
 <style>
   [data-studio] .mh-stage { background: radial-gradient(120% 80% at 50% 35%, #3a2a1f 0%, #1F150F 60%, #120c08 100%); color: var(--mh-glow, #FFE2A8); }
   [data-studio][data-glow="sinag"] { --mh-glow: #FFD58A; --mh-glow-soft: rgba(255,200,110,.45); --mh-art: invert(1) sepia(1) saturate(2.6) hue-rotate(-12deg) brightness(1.08); }
@@ -461,6 +450,12 @@
     if (!form) return;
     const $ = (s) => form.querySelector(s);
     const data = JSON.parse(form.querySelector('[data-studio-variants]').textContent);
+    // Options are read by name, so the lamp keeps working when the old Edition option is taken off in Shopify.
+    const isEd = (t) => /edition|vintage|premium|diwa|tala|hiraya|simula/i.test(t);
+    ['hardwood', 'bamboo'].forEach((k) => (data[k] ? data[k].variants : []).forEach((x) => {
+      const opts = [x.o1, x.o2, x.o3].filter(Boolean), rest = opts.filter((t) => !isEd(t));
+      x.o1 = opts.find(isEd) || ''; x.o2 = rest[0] || null; x.o3 = rest[1] || null;
+    }));
     const str = JSON.parse(document.querySelector('[data-studio-strings]').textContent);
     const glowOrder = ['sinag', 'tanglaw'];
     const money = (cents) => {
@@ -492,26 +487,17 @@
     const checked = (n) => (form.querySelector('input[name="' + n + '"]:checked') || form.querySelector('input[name="' + n + '"][data-ck-default]') || {}).value;
     const label = (n) => { const r = form.querySelector('input[name="' + n + '"]:checked'); const l = r && r.closest('label').querySelector('[data-label]'); return l ? l.textContent.trim() : ''; };
 
-    // Editions are matched by name (Diwa / Tala / Hiraya), so the option order in Admin doesn't matter.
-    const edKey = () => { const v = String(checked('mh_edition') || 'hiraya').toLowerCase(); return v === '0' || v === 'simula' ? 'diwa' : (v === '1' ? 'hiraya' : v); };
-    const edOf = (o1) => { const t = String(o1 || '').toLowerCase(); return t.includes('tala') ? 'tala' : (t.includes('hiraya') || t.includes('premium') ? 'hiraya' : (t.includes('diwa') || t.includes('vintage') || t.includes('simula') ? 'diwa' : '')); };
+    // One main edition: the key only says which box was picked (diwa = kraft, hiraya = premium). The lamp's own price never changes with it.
+    const edKey = () => { return checked('mh_edition') === 'hiraya' ? 'hiraya' : 'diwa'; };
+    const edOf = (o1) => { const t = String(o1 || '').toLowerCase(); return t.includes('tala') ? 'tala' : (t.includes('hiraya') || t.includes('premium') ? 'hiraya' : 'diwa'); };
     const priceFor = (ek, col) => { const st = data[col] || data.hardwood; if (!st) return null; const vs = st.variants.filter((x) => edOf(x.o1) === ek && (!/^(bamboo|hardwood)$/i.test(x.o2 || '') || (x.o2 || '').toLowerCase() === col)); return vs.length ? Math.min.apply(null, vs.map((x) => x.price)) : null; };
-    // Edition cards: live price for the chosen base, and what Bamboo costs in that edition (+₱100, or free in Hiraya).
+    // What Bamboo adds to the price of the lamp.
     const edMeta = () => {
-      const col = checked('mh_collection') || 'hardwood';
-      ['diwa', 'tala', 'hiraya'].forEach((ek) => {
-        const pe = $('[data-ed-price="' + ek + '"]'); const be = $('[data-ed-bamboo="' + ek + '"]');
-        const p = priceFor(ek, col); if (pe) pe.textContent = p != null ? money(p) : '';
-        const hw = priceFor(ek, 'hardwood'), bb = priceFor(ek, 'bamboo');
-        let note = '';
-        if (hw != null && bb != null && data.hasBamboo) note = bb > hw ? str.bb_plus.replace('%P%', money(bb - hw)) : str.bb_free;
-        if (be) { be.textContent = note; be.classList.toggle('is-free', !!note && bb <= hw); }
-      });
       const bd = $('[data-bamboo-delta]');
-      if (bd) { const ek = edKey(); const hw = priceFor(ek, 'hardwood'), bb = priceFor(ek, 'bamboo'); bd.textContent = hw != null && bb != null ? (bb > hw ? '+' + money(bb - hw) : str.bb_free) : ''; bd.classList.toggle('is-free', hw != null && bb != null && bb <= hw); }
+      if (bd) { const hw = priceFor('diwa', 'hardwood'), bb = priceFor('diwa', 'bamboo'); bd.textContent = hw != null && bb != null ? (bb > hw ? '+' + money(bb - hw) : str.bb_free) : ''; bd.classList.toggle('is-free', hw != null && bb != null && bb <= hw); }
     };
     const pickVariant = () => {
-      const ek = edKey();
+      const ek = 'diwa';
       const g = glowOrder.indexOf(checked('mh_light'));
       const set = data[checked('mh_collection')] || data.hardwood;
       if (!set) return;
@@ -528,14 +514,10 @@
       edMeta();
       if (!v) return;
       $('[data-studio-variant]').value = v.id;
-      $('[data-out-price]').textContent = money(v.price);
-      $('[data-tray-price]').textContent = money(v.price);
-      const bp = $('[data-bar-price]'); if (bp) bp.textContent = money(v.price);
-      const bt = $('[data-btn-price]'); if (bt) bt.textContent = money(v.price);
+      const full = window.mhExtras.price(form, v.price);
+      ['[data-out-price]', '[data-tray-price]', '[data-bar-price]', '[data-btn-price]'].forEach((s) => { const el = $(s); if (el) el.textContent = money(full); });
       const cmp = $('[data-out-compare]');
-      if (v.compare > v.price) cmp.textContent = money(v.compare);
-      else if (ek === 'tala') { const th = priceFor('hiraya', checked('mh_collection') || 'hardwood'); cmp.textContent = th != null && th > v.price ? str.cmp_tala.replace('%P%', money(th - v.price)) : str.cmp_hiraya; }
-      else cmp.textContent = ek === 'hiraya' ? str.cmp_hiraya : str.cmp_simula;
+      cmp.textContent = v.compare > v.price ? money(v.compare + full - v.price) : '';
       const btn = $('[data-studio-submit]');
       if (btn && !v.available) btn.disabled = true;
       else if (btn && btn.dataset.ready) btn.disabled = false;
@@ -560,9 +542,7 @@
       const colEl = form.querySelector('input[name="mh_collection"]:checked');
       const colName = colEl ? colEl.closest('label').querySelector('[data-label]').dataset.full : '';
       const lightName = label('mh_light').split(' · ')[0];
-      const edName = edition === 'diwa' ? str.ed_vintage : str.ed_premium;
-      const title = [edName, colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
-      const edProp = $('[data-prop="edition"]'); if (edProp) edProp.value = edName;
+      const title = [colName, label('mh_base'), label('mh_stain'), lightName].filter(Boolean).join(': ');
       const matProp = $('[data-prop="material"]'); if (matProp) matProp.value = collection === 'bamboo' ? str.mat_bamboo : str.mat_hardwood;
       $('[data-order-title]').textContent = title;
       $('[data-prop="title"]').value = title;
@@ -579,7 +559,6 @@
       // Inclusions tray: show the chosen edition's items; they pop in when the edition changes.
       if (form.dataset.trayFor !== edition) {
         form.dataset.trayFor = edition;
-        $('[data-tray-title]').textContent = str['tray_' + edition];
         form.querySelectorAll('[data-inc]').forEach((li) => {
           const on = li.dataset.inc === edition;
           li.hidden = !on;
@@ -623,11 +602,10 @@
       let engVal = label('mh_engrave');
       if (eng === 'custombaybayin' && typed) engVal += ': ' + typed + ' (' + toBaybayin(typed) + ')';
       $('[data-prop="engrave"]').value = engVal;
-      $('[data-summary-line]').textContent = [label('mh_edition') || edKey(), label('mh_light'), label('mh_shape'), label('mh_layout'), label('mh_base'), label('mh_stain'), label('mh_engrave')].filter(Boolean).join(' · ');
+      $('[data-summary-line]').textContent = [label('mh_edition'), label('mh_light'), label('mh_shape'), label('mh_layout'), label('mh_base'), label('mh_stain'), label('mh_engrave')].filter(Boolean).join(' · ');
       pickVariant();
       form.dispatchEvent(new Event('mh:gate'));
     };
-    form.querySelectorAll('input[name="mh_edition"]').forEach((r) => { const n = r.closest('label').querySelector('.font-semibold'); if (n) n.setAttribute('data-label', ''); });
 
     form.addEventListener('change', update);
     form.addEventListener('input', (e) => { if (e.target.matches('[data-live]')) update(); });
@@ -718,8 +696,7 @@
       if (r && !r.disabled) { r.checked = true; r.setAttribute('data-ck-picked', ''); }
     };
     const edParam = ({ vintage: 'diwa', premium: 'hiraya' })[(params.get('edition') || '').toLowerCase()] || (params.get('edition') || '').toLowerCase();
-    if (edParam === 'hiraya' || edParam === 'tala' || edParam === 'diwa') pick('mh_edition', edParam);
-    else if (edParam === 'simula') pick('mh_edition', 'diwa');
+    if (edParam === 'hiraya' || edParam === 'tala') pick('mh_edition', 'hiraya');
     pick('mh_collection', params.get('collection'));
     pick('mh_base', params.get('base'));
     pick('mh_stain', params.get('stain'));

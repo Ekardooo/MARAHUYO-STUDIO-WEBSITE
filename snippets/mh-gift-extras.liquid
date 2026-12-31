@@ -1,0 +1,81 @@
+{%- doc -%}
+  The two gift steps every studio shares: the box (kraft included, premium as a paid add-on) and "Add to your gift".
+  Each paid choice is its own cart line, added together with the keepsake by snippets/mh-extras-kit.liquid.
+  A choice hides by itself when its product is a draft or sold out in Shopify. Prices always come from the products.
+
+  @param {string} keepsake - 'sil', 'gun' or 'pah'
+{%- enddoc -%}
+{%- liquid
+  assign gx_box = all_products['premium-box-small']
+  assign gx_size = 'Small'
+  if keepsake == 'sil'
+    assign gx_box = all_products['premium-box-silahis']
+    assign gx_size = 'Large'
+  endif
+  assign gx_bag = all_products['marahuyo-keepsake-gift-bag']
+  assign gx_card = all_products['sampaguita-ylang-ylang-scented-card']
+  assign gx_plug = all_products['5v-usb-wall-adapter-plug']
+  assign gx_mag = all_products['gunita-photo-magnet-upgrade']
+  assign gx_kraft_img = images['marahuyo-pack-diwa-kraft.png']
+  assign gx_prem_img = images['marahuyo-pack-hiraya-box.png']
+  assign gx_card_cls = 'relative flex cursor-pointer items-center gap-3 rounded-card border border-border bg-surface p-3 text-sm hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-[rgba(201,150,59,0.12)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent'
+-%}
+<fieldset class="mh-gx m-0 rounded-card border border-border bg-surface-secondary p-4" data-mh-box>
+  <legend class="sr-only">{{ 'mh.gx.box_title' | t }}</legend>
+  <p class="mb-2 flex items-center gap-2 font-heading text-lg" aria-hidden="true">{{ 'mh.gx.box_title' | t }}</p>
+  <div class="mh-ck-edcards grid grid-cols-2 gap-2">
+    <label class="{{ gx_card_cls }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="diwa" class="sr-only" checked data-opt="edition"><span class="flex min-w-0 flex-col"><span class="font-semibold" data-label>{{ 'mh.gx.kraft' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gx.kraft_sub' | t }}</span><span class="mh-gx__price">{{ 'mh.gx.included' | t }}</span></span>{%- if gx_kraft_img -%}<img src="{{ gx_kraft_img | image_url: width: 520 }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy">{%- endif -%}</label>
+    {%- if gx_box != blank and gx_box.available -%}
+      {%- assign gx_v = gx_box.selected_or_first_available_variant -%}
+      <label class="{{ gx_card_cls }} mh-opt mh-opt--ed"><input type="radio" name="mh_edition" value="hiraya" class="sr-only" data-opt="edition" data-mh-extra="box" data-id="{{ gx_v.id }}" data-price="{{ gx_v.price }}" data-name="{{ 'mh.gx.premium' | t | escape }}"><span class="flex min-w-0 flex-col"><span class="font-semibold" data-label>{{ 'mh.gx.premium' | t }}</span><span class="text-xs text-on-surface-secondary">{{ 'mh.gx.premium_sub' | t }}</span><span class="mh-gx__price">+{{ gx_v.price | money_without_trailing_zeros }}</span></span>{%- if gx_prem_img -%}<img src="{{ gx_prem_img | image_url: width: 520 }}" alt="" width="520" height="347" class="mh-opt-photo" loading="lazy">{%- endif -%}</label>
+    {%- endif -%}
+  </div>
+  {%- if gx_box != blank and gx_box.available and gx_box.variants.size > 1 -%}
+    <div class="mh-gx__color" data-mh-extra-for="box" hidden>
+      <label for="mh-gx-box">{{ 'mh.gx.box_color' | t }}</label>
+      <select id="mh-gx-box" data-mh-extra-variant="box">{%- for v in gx_box.variants -%}{%- if v.available -%}<option value="{{ v.id }}">{{ v.title | escape }}</option>{%- endif -%}{%- endfor -%}</select>
+    </div>
+  {%- endif -%}
+</fieldset>
+{%- capture gx_rows -%}
+  {%- if keepsake == 'gun' and gx_mag != blank and gx_mag.available -%}
+    {%- assign v = gx_mag.selected_or_first_available_variant -%}
+    <label class="mh-gx__row"><input type="checkbox" data-mh-extra="magnets" data-mh-link="For set" data-id="{{ v.id }}" data-price="{{ v.price }}" data-name="{{ 'mh.gx.magnets' | t | escape }}"><span class="mh-gx__txt"><b>{{ 'mh.gx.magnets' | t }}</b><small>{{ 'mh.gx.magnets_sub' | t }}</small></span><span class="mh-gx__price">+{{ v.price | money_without_trailing_zeros }}</span></label>
+  {%- endif -%}
+  {%- if gx_bag != blank and gx_bag.available -%}
+    {%- capture gx_opts -%}{%- for v in gx_bag.variants -%}{%- if v.title contains gx_size and v.available -%}<option value="{{ v.id }}">{{ v.option2 | default: v.title | escape }}</option>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    {%- liquid
+      assign gx_bv = nil
+      for v in gx_bag.variants
+        if v.title contains gx_size and v.available
+          assign gx_bv = v
+          break
+        endif
+      endfor
+    -%}
+    {%- if gx_bv != nil -%}
+      <label class="mh-gx__row"><input type="checkbox" data-mh-extra="bag" data-id="{{ gx_bv.id }}" data-price="{{ gx_bv.price }}" data-name="{{ 'mh.gx.bag' | t | escape }}"><span class="mh-gx__txt"><b>{{ 'mh.gx.bag' | t }}</b><small>{{ 'mh.gx.bag_sub' | t }}</small></span><span class="mh-gx__price">+{{ gx_bv.price | money_without_trailing_zeros }}</span></label>
+      <div class="mh-gx__color" data-mh-extra-for="bag" hidden>
+        <label for="mh-gx-bag">{{ 'mh.gx.bag_color' | t }}</label>
+        <select id="mh-gx-bag" data-mh-extra-variant="bag">{{ gx_opts }}</select>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if gx_card != blank and gx_card.available -%}
+    {%- assign v = gx_card.selected_or_first_available_variant -%}
+    <label class="mh-gx__row"><input type="checkbox" data-mh-extra="card" data-id="{{ v.id }}" data-price="{{ v.price }}" data-name="{{ 'mh.gx.card' | t | escape }}"><span class="mh-gx__txt"><b>{{ 'mh.gx.card' | t }}</b><small>{{ 'mh.gx.card_sub' | t }}</small></span><span class="mh-gx__price">+{{ v.price | money_without_trailing_zeros }}</span></label>
+  {%- endif -%}
+  {%- if keepsake == 'sil' and gx_plug != blank and gx_plug.available -%}
+    {%- assign v = gx_plug.selected_or_first_available_variant -%}
+    <label class="mh-gx__row"><input type="checkbox" data-mh-extra="plug" data-id="{{ v.id }}" data-price="{{ v.price }}" data-name="{{ 'mh.gx.plug' | t | escape }}"><span class="mh-gx__txt"><b>{{ 'mh.gx.plug' | t }}</b><small>{{ 'mh.gx.plug_sub' | t }}</small></span><span class="mh-gx__price">+{{ v.price | money_without_trailing_zeros }}</span></label>
+  {%- endif -%}
+{%- endcapture -%}
+{%- if gx_rows contains 'mh-gx__row' -%}
+  <fieldset class="mh-gx m-0 rounded-card border border-border bg-surface-secondary p-4" data-ck-optional>
+    <legend class="sr-only">{{ 'mh.gx.add_title' | t }}</legend>
+    <p class="mb-2 flex items-center gap-2 font-heading text-lg" aria-hidden="true">{{ 'mh.gx.add_title' | t }}</p>
+    {{ gx_rows }}
+  </fieldset>
+{%- endif -%}
+<div class="mh-gx mh-gx__sum" data-mh-extra-sum aria-live="polite" hidden></div>
+<p class="mt-2 mb-0 text-sm text-sale" role="alert" data-mh-extra-error hidden>{{ 'mh.gx.error' | t }}</p>

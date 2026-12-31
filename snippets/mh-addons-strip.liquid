@@ -27,21 +27,34 @@
       {%- for h in list -%}
         {%- assign a = all_products[h] -%}
         {%- if a == blank or a.available == false -%}{%- continue -%}{%- endif -%}
-        {%- if a.handle == 'marahuyo-keepsake-gift-bag' -%}{%- assign has_bag = true -%}{%- endif -%}
+        {%- liquid
+          assign a_v = a.selected_or_first_available_variant
+          assign a_from = a.price_min
+          if a.handle == 'marahuyo-keepsake-gift-bag'
+            assign has_bag = true
+            for v in a.variants
+              if v.title contains 'Small' and v.available
+                assign a_v = v
+                assign a_from = v.price
+                break
+              endif
+            endfor
+          endif
+        -%}
         <li class="mh-add__card">
           <a href="{{ a.url }}" class="mh-add__img" tabindex="-1" aria-hidden="true">
             {%- if a.featured_image -%}{{ a.featured_image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 768px) 22vw, 46vw', loading: 'lazy', alt: '' }}{%- endif -%}
           </a>
           <div class="mh-add__meta">
             <h3 class="mh-add__t"><a href="{{ a.url }}">{{ a.title | escape }}</a></h3>
-            <span class="mh-add__p">{%- if a.price_varies -%}{%- assign add_from = a.price_min | money_without_trailing_zeros -%}{{ 'mh.addstrip.from' | t: price: add_from }}{%- else -%}{{ a.price | money_without_trailing_zeros }}{%- endif -%}</span>
+            <span class="mh-add__p">{%- if a.price_varies -%}{%- assign add_from = a_from | money_without_trailing_zeros -%}{{ 'mh.addstrip.from' | t: price: add_from }}{%- else -%}{{ a.price | money_without_trailing_zeros }}{%- endif -%}</span>
           </div>
           {%- if a.has_only_default_variant or a.handle == 'marahuyo-keepsake-gift-bag' -%}
           <s-product-form class="mh-add__form" data-product-form data-product-id="{{ a.id }}" data-error-message="{{ 'cart.update_error' | t | escape }}">
             <form action="{{ routes.cart_add_url }}" method="post">
               <input type="hidden" name="form_type" value="product">
               <input type="hidden" name="quantity" value="1">
-              <input type="hidden" name="id" value="{{ a.selected_or_first_available_variant.id }}">
+              <input type="hidden" name="id" value="{{ a_v.id }}">
               <button type="submit" name="add" class="mh-add__btn" aria-label="{{ 'mh.addstrip.quick' | t | escape }}: {{ a.title | escape }}">+ {{ 'mh.addstrip.quick' | t }}</button>
             </form>
             <p data-add-to-cart-error role="alert" hidden class="mh-add__err"></p>

@@ -1,7 +1,7 @@
 {%- comment -%}
   Unified product catalog: Filter, Sort and Grid Density toolbar plus the product grid, shared by the Shop,
   every collection page, Keepsake Add-Ons and search results. Render it inside the caller's paginate tag.
-  Filters (category, edition, price, availability), sorting and the grid density all run in the browser over the
+  Filters (category, price, availability), sorting and the grid density all run in the browser over the
   products on the page; the chosen density per screen size is remembered on the shopper's device.
 
   @param {array} items - Products (or search results) to list
@@ -11,19 +11,6 @@
   @param {string} [heading] - Visually hidden heading for the grid
   @param {string} [exclude] - Comma-separated product handles to leave out (e.g. products featured above the grid)
 {%- endcomment -%}
-{%- liquid
-  comment
-    Tala (Plus) appears in the Edition filter once any listed keepsake has a Tala edition (Silahis today).
-  endcomment
-  assign cat_has_tala = false
-  for v in all_products['silahis-memory-lamp'].variants
-    assign cv = v.option1 | downcase
-    if cv contains 'tala'
-      assign cat_has_tala = true
-      break
-    endif
-  endfor
--%}
 {%- liquid
   assign u = uid | default: 'cat'
   assign nf = 'mh-none-' | append: u
@@ -59,14 +46,6 @@
             {%- for c in cats -%}{%- assign k = 'mh.cat.c_' | append: c -%}
               <label class="{{ opt }}"><span>{{ k | t }}</span><input type="radio" class="sr-only" form="{{ nf }}" name="cat-d-{{ u }}" data-f="cat" value="{{ c }}"{% if c == 'all' %} checked{% endif %}>{{ check }}</label>
             {%- endfor -%}
-          </div>
-        </details>
-        <details class="mh-cat-dd relative">
-          <summary class="{{ trig }}">{{ 'mh.cat.edition' | t }}: <span class="mh-cat-val" data-cat-val="ed">{{ 'mh.cat.all' | t }}</span>{{ chev }}</summary>
-          <div class="{{ pop }}" role="group" aria-label="{{ 'mh.cat.edition' | t | escape }}">
-            <label class="{{ opt }}"><span>{{ 'mh.cat.e_diwa' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="diwa">{{ check }}</label>
-            {%- if cat_has_tala -%}<label class="{{ opt }}"><span>{{ 'mh.cat.e_tala' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="tala">{{ check }}</label>{%- endif -%}
-            <label class="{{ opt }}"><span>{{ 'mh.cat.e_hiraya' | t }}</span><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="hiraya">{{ check }}</label>
           </div>
         </details>
         <details class="mh-cat-dd relative">
@@ -124,13 +103,6 @@
         <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.category' | t }}</legend>
           <div class="flex flex-wrap gap-2">{%- for c in cats -%}{%- assign k = 'mh.cat.c_' | append: c -%}<label class="{{ chip }}"><input type="radio" class="sr-only" form="{{ nf }}" name="cat-m-{{ u }}" data-f="cat" value="{{ c }}"{% if c == 'all' %} checked{% endif %}>{{ k | t }}</label>{%- endfor -%}</div>
         </fieldset>
-        <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.edition' | t }}</legend>
-          <div class="flex flex-wrap gap-2">
-            <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="diwa">{{ 'mh.cat.e_diwa' | t }}</label>
-            {%- if cat_has_tala -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="tala">{{ 'mh.cat.e_tala' | t }}</label>{%- endif -%}
-            <label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="ed" value="hiraya">{{ 'mh.cat.e_hiraya' | t }}</label>
-          </div>
-        </fieldset>
         <fieldset class="m-0 border-0 p-0"><legend class="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9963B]">{{ 'mh.cat.price' | t }}</legend>
           <div class="flex flex-wrap gap-2">{%- for p in prices -%}{%- assign k = 'mh.cat.' | append: p -%}<label class="{{ chip }}"><input type="checkbox" class="sr-only" form="{{ nf }}" data-f="price" value="{{ p }}">{{ k | t }}</label>{%- endfor -%}</div>
         </fieldset>
@@ -174,23 +146,6 @@
           elsif p.handle contains 'pahina'
             assign cat = 'booklets'
           endif
-          assign eds = ''
-          for o in p.options_with_values
-            assign on = o.name | downcase
-            if on == 'edition'
-              assign ov = o.values | join: ' ' | downcase
-              if ov contains 'diwa' or ov contains 'vintage'
-                assign eds = eds | append: 'diwa '
-              endif
-              if ov contains 'tala'
-                assign eds = eds | append: 'tala '
-              endif
-              if ov contains 'hiraya' or ov contains 'premium'
-                assign eds = eds | append: 'hiraya '
-              endif
-            endif
-          endfor
-          assign eds = eds | strip
           assign cat_key = 'mh.cat.one_' | append: cat
           assign cat_one = cat_key | t
           assign card_url = p.url
@@ -228,7 +183,7 @@
           assign created = p.created_at | date: '%s'
           assign t_low = p.title | downcase | escape
         -%}
-        <li class="mh-cat-item" data-cat="{{ cat }}" data-ed="{{ eds }}" data-price="{% if soon %}99999999{% else %}{{ p.price_min }}{% endif %}" data-avail="{% if p.available %}1{% else %}0{% endif %}" data-new="{{ created }}" data-i="{{ forloop.index }}" data-pid="{{ p.id }}" data-title="{{ t_low }}" data-catname="{{ cat_one | downcase | escape }}">
+        <li class="mh-cat-item" data-cat="{{ cat }}" data-price="{% if soon %}99999999{% else %}{{ p.price_min }}{% endif %}" data-avail="{% if p.available %}1{% else %}0{% endif %}" data-new="{{ created }}" data-i="{{ forloop.index }}" data-pid="{{ p.id }}" data-title="{{ t_low }}" data-catname="{{ cat_one | downcase | escape }}">
           <s-view-event class="block h-full" view-event-trigger="intersect" view-event-payload="{{ p | standard_event_data: 'view', context: 'collection' | escape }}">
           <article class="mh-cat-card">
             <a href="{{ card_url }}" class="mh-cat-media" tabindex="-1" aria-hidden="true">
@@ -244,7 +199,6 @@
             <div class="mh-cat-body">
               <h3 class="mh-cat-title font-heading"><a href="{{ card_url }}">{{ p.title | escape }}</a></h3>
               <p class="mh-cat-sub">
-                {%- if eds == 'diwa tala hiraya' -%}{{ 'mh.cat.all_editions' | t }} · {% elsif eds == 'diwa hiraya' %}{{ 'mh.cat.both_editions' | t }} · {% elsif eds == 'hiraya' %}{{ 'mh.cat.e_hiraya' | t }} · {% elsif eds == 'diwa' %}{{ 'mh.cat.e_diwa' | t }} · {% endif -%}
                 {{ cat_one }}
               </p>
               {%- assign desc = p.description | strip_html | strip_newlines | truncatewords: 16 -%}

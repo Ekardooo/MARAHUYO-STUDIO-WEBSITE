@@ -1,0 +1,24 @@
+{%- doc -%} Styles shared by the Gift sets page, the gift set products and the "keepsake or gift set" cards. {%- enddoc -%}
+{%- style -%}
+  .mh-gs { display: grid; gap: 18px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .mh-gs__card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #E3D6C2; border-radius: 20px; background: #FFFDF9; color: #2C1E16; }
+  .mh-gs__pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EFE6D8; }
+  .mh-gs__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mh-gs__body { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 18px 18px 20px; }
+  .mh-gs__name { margin: 0; font-family: var(--font-heading, 'Cormorant Garamond', serif); font-weight: 500; font-size: 1.75rem; line-height: 1.1; }
+  .mh-gs__name a { color: inherit; text-decoration: none; }
+  .mh-gs__in { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+  .mh-gs__in li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  .mh-gs__in li::before { content: ''; width: 7px; height: 7px; margin: 7px 0 0 5px; border-radius: 50%; background: #C9963B; }
+  .mh-gs__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: auto 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .mh-gs__price strong { font-size: 1.6rem; line-height: 1.1; }
+  .mh-gs__price span { color: #5C4A3E; }
+  .mh-gs__price b { flex-basis: 100%; }
+  .mh-gs__card .mhx-btn { width: 100%; }
+  .mh-gs__card.is-all { background: #2C1E16; border-color: #C9963B; color: #F5EFE6; }
+  .mh-gs__card.is-all .mh-gs__price strong, .mh-gs__card.is-all .mh-gs__price b { color: #C9963B; }
+  .mh-gs__card.is-all .mh-gs__price span { color: #D8CFC2; }
+  @media (min-width: 700px) { .mh-gs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .mh-gs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mh-gs__card { grid-column: span 2; } .mh-gs__card:nth-child(n+4) { grid-column: span 3; } }
+  @media (min-width: 700px) and (max-width: 1039px) { .mh-gs__card.is-all { grid-column: 1 / -1; } }
+{%- endstyle -%}
