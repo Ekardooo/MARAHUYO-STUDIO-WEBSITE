@@ -21,6 +21,12 @@
   assign check = '<span class="mh-cat-tick" aria-hidden="true">✓</span>'
   assign chev = '<svg viewBox="0 0 12 12" class="size-3 opacity-70" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   assign cats = 'all,lamps,living,booklets,addons' | split: ','
+  for i in items
+    if i.template_suffix == 'gift-set'
+      assign cats = 'all,lamps,living,booklets,sets,addons' | split: ','
+      break
+    endif
+  endfor
   assign prices = 'p1,p2,p3,p4' | split: ','
   assign sorts = 'featured,best,low,high,new,cat' | split: ','
 -%}
@@ -129,13 +135,17 @@
       {%- if exclude != blank and exclude contains item.handle -%}{%- continue -%}{%- endif -%}
       {%- comment -%} The no-photo booklet is sold inside the Pahina studio only (templates/product.pahina.liquid). {%- endcomment -%}
       {%- if item.handle == 'pahina-booklet-no-photos' -%}{%- continue -%}{%- endif -%}
+      {%- comment -%} One edition, Jan 1, 2027: no rush service, and the frame is its own add-on instead of a bundle. {%- endcomment -%}
+      {%- if item.handle == 'rush-priority-processing-24-48-hr-dispatch' or item.handle == 'gunita-bamboo-photo-frame-bundle' -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}
       {%- if item.object_type == 'product' or item.variants -%}
         {%- liquid
           assign p = item
           assign handles = p.collections | map: 'handle' | join: ','
           assign cat = 'addons'
-          if handles contains 'keepsake-add-ons'
+          if p.template_suffix == 'gift-set'
+            assign cat = 'sets'
+          elsif handles contains 'keepsake-add-ons' or p.handle contains 'premium-box'
             assign cat = 'addons'
           elsif p.handle contains 'silahis'
             assign cat = 'lamps'

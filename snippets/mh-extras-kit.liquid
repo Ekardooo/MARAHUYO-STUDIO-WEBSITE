@@ -6,6 +6,7 @@
 <style>
   .mh-gx__price { flex: none; margin-inline-start: auto; font-weight: 700; font-size: 14px; color: #2C1E16; font-variant-numeric: tabular-nums; }
   .mh-ck-edcards .mh-gx__price { margin: 4px 0 0; }
+  @media (max-width: 639px) { .mh-gx .mh-ck-edcards { grid-template-columns: minmax(0, 1fr); } }
   .mh-gx__row { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 8px; padding: 10px 14px; border: 1px solid #E3D6C2; border-radius: 14px; background: #FFFDF9; cursor: pointer; }
   .mh-gx__row:has(:checked) { border-color: #C9963B; background: rgba(201,150,59,.12); }
   .mh-gx__row:has(:focus-visible) { outline: 2px solid #C9963B; outline-offset: 2px; }

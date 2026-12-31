@@ -483,7 +483,11 @@
       {% block 'text', class: 'text-on-surface-secondary' %}{{- 'collections.editions.addons_sub' | t -}}{% endblock %}
     </div>
     <ul role="list" class="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-5 p-0 md:gap-x-6 md:gap-y-8 lg:grid-cols-4 stagger-fade-in">
-      {% for product in addons.products limit: 8 %}
+      {%- assign ao_ct = 0 -%}
+      {% for product in addons.products %}
+        {%- if product.handle == 'rush-priority-processing-24-48-hr-dispatch' or product.handle == 'gunita-bamboo-photo-frame-bundle' -%}{%- continue -%}{%- endif -%}
+        {%- assign ao_ct = ao_ct | plus: 1 -%}
+        {%- if ao_ct > 8 -%}{%- break -%}{%- endif -%}
         <li>
           {% block 'card', block.name: 't:blocks.product_card', url: product.url, aria_label: product.title, border_radius: 'rounded-[16px]', class: 'group/prod flex h-full flex-col gap-3 border border-gilt/50 bg-surface p-2.5 pb-4' %}
             <a href="{{ product.url | escape }}" class="relative block aspect-square overflow-hidden rounded-[12px]" aria-label="{{ product.title | escape }}">

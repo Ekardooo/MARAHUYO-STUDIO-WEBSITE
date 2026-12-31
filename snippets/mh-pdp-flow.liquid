@@ -374,6 +374,7 @@
         {%- if m.tags contains 'coming-soon' or m.handle == 'silahis-bamboo-desk-edition' -%}{%- continue -%}{%- endif -%}
         {%- comment -%} The no-photo booklet is chosen inside the Pahina studio, so it gets no card of its own. {%- endcomment -%}
         {%- if m.handle == 'pahina-booklet-no-photos' -%}{%- continue -%}{%- endif -%}
+        {%- if m.handle == 'rush-priority-processing-24-48-hr-dispatch' or m.handle == 'gunita-bamboo-photo-frame-bundle' -%}{%- continue -%}{%- endif -%}
         {%- assign mh = m.collections | map: 'handle' | join: ',' -%}
         {%- assign is_add = false -%}
         {%- if mh contains 'keepsake-add-ons' or m.handle contains 'slide' -%}{%- assign is_add = true -%}{%- endif -%}
