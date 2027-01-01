@@ -290,8 +290,8 @@
       syncSlots();
       $('[data-scene-tag]').textContent = data['scene_' + edition];
 
-      // The set is always prints; the magnets are their own cart line, tied to this title.
-      const title = [data.product, pieces + ' ' + data.fmt_print, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
+      // The magnets are their own cart line, tied to this title, which already says prints or magnets.
+      const title = [data.product, pieces + ' ' + formatName, label('mh_set'), label('mh_exp'), styleName].filter(Boolean).join(': ');
       $('[data-g-order-title]').textContent = title;
       $('[data-g-format-tag]').textContent = formatName;
       $('[data-g-prop="title"]').value = title;
