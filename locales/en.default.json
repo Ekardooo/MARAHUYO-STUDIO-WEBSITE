@@ -2735,6 +2735,7 @@
       "plug": "USB wall adapter",
       "plug_sub": "The lamp comes with a USB wire, but no plug",
       "add_title": "Add to your gift",
+      "photo_error": "We couldn’t send your photos. Please check your connection and try again.",
       "error": "We couldn’t add your extras. Please try again, or take them off and add only the keepsake.",
       "keepsake": "Your keepsake",
       "total": "Total",

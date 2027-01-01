@@ -1,0 +1,74 @@
+{%- doc -%}
+  Shopify takes at most 10 files in one "add to cart" and answers with an error page above that (seen on 1 January 2027).
+  When a form holds more photos, this sends the photos after the tenth first, in a helper line that is taken out of the cart
+  right away, and gives the form their addresses instead. The order then reaches the cart with every photo.
+  Render after the page's own submit checks and after mh-extras-kit, before mh-edit-line.
+{%- enddoc -%}
+<script type="application/json" data-mh-many-config>{"add":{{ routes.cart_add_url | append: '.js' | json }},"change":{{ routes.cart_change_url | append: '.js' | json }},"error":{{ 'mh.gx.photo_error' | t | json }}}</script>
+<script>
+  (() => {
+    if (window.mhManyFiles) return;
+    window.mhManyFiles = true;
+    const MAX = 10;
+    const cfg = JSON.parse(document.querySelector('[data-mh-many-config]').textContent);
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const post = async (url, body, headers) => {
+      const r = await fetch(url, { method: 'POST', headers: { Accept: 'application/json', ...headers }, body });
+      if (!r.ok) throw new Error('cart');
+      return r.json();
+    };
+    const full = (form) => [...form.querySelectorAll('input[type="file"][name]')].filter((i) => i.name && !i.disabled && i.files.length);
+    const upload = async (form, inputs) => {
+      const body = new FormData();
+      body.append('id', form.querySelector('input[name="id"]').value);
+      body.append('quantity', '1');
+      inputs.forEach((i) => body.append(i.name, i.files[0]));
+      const line = await post(cfg.add, body);
+      // The photos stay in the shop's storage after the helper line is gone.
+      for (let n = 0; ; n += 1) {
+        try {
+          await post(cfg.change, JSON.stringify({ id: line.key, quantity: 0 }), { 'Content-Type': 'application/json' });
+          break;
+        } catch (err) {
+          if (n === 3) throw err;
+          await wait(800 * (n + 1));
+        }
+      }
+      return inputs.map((i) => {
+        const url = line.properties[i.name.slice(11, -1)];
+        if (!url) throw new Error('photo');
+        const h = document.createElement('input');
+        h.type = 'hidden';
+        h.name = i.name;
+        h.value = url;
+        i.after(h);
+        i.disabled = true;
+        return () => { h.remove(); i.disabled = false; };
+      });
+    };
+    document.addEventListener('submit', async (e) => {
+      const form = e.target;
+      if (e.defaultPrevented || !form.matches || !form.matches('[data-ck-form], [data-set-form]')) return;
+      const extra = full(form).slice(MAX);
+      if (!extra.length) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (form.dataset.mhUploading) return;
+      form.dataset.mhUploading = '1';
+      const by = e.submitter, back = [];
+      const err = form.querySelector('[data-mh-extra-error], [data-err]');
+      if (err) err.hidden = true;
+      if (by) by.setAttribute('aria-busy', 'true');
+      try {
+        for (let n = 0; n < extra.length; n += MAX) back.push(...await upload(form, extra.slice(n, n + MAX)));
+        form.requestSubmit(by || undefined);
+      } catch (_) {
+        if (by) by.removeAttribute('aria-busy');
+        if (err) { err.textContent = cfg.error; err.hidden = false; err.scrollIntoView({ block: 'center' }); }
+      }
+      // The form was read when it was sent, so the photo places can work normally again.
+      back.forEach((undo) => undo());
+      delete form.dataset.mhUploading;
+    });
+  })();
+</script>

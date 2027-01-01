@@ -453,5 +453,7 @@
 </script>
 {%- comment -%} The premium box and gift add-ons. Must come before mh-edit-line. {%- endcomment -%}
 {% render 'mh-extras-kit' %}
+{%- comment -%} Orders with more than 10 photos. {%- endcomment -%}
+{% render 'mh-many-files' %}
 {%- comment -%} Keeps a buyer's words and photos when they edit a cart item. {%- endcomment -%}
 {% render 'mh-edit-line' %}
