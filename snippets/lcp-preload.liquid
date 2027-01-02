@@ -23,7 +23,10 @@
   # only on the first page; subsequent pages have no predictable above-fold image.
   assign lcp_image = nil
   assign lcp_sizes = '100vw'
-  if template == 'index'
+  if template == 'index' and template.suffix == blank
+    # The new Home preloads its own picture below.
+    assign lcp_image = nil
+  elsif template == 'index'
     # Mirrors the hero source in templates/index.liquid.
     assign lcp_image = collections.all.products.first.featured_image
   elsif template == 'article'
@@ -73,4 +76,9 @@
     imagesrcset="{{ lcp_image | image_url: width: 375 }} 375w, {{ lcp_image | image_url: width: 550 }} 550w, {{ lcp_image | image_url: width: 750 }} 750w, {{ lcp_image | image_url: width: 1100 }} 1100w, {{ lcp_image | image_url: width: 1500 }} 1500w"
     imagesizes="{{ lcp_sizes }}"
   >
+{%- endif -%}
+{%- if template == 'index' and template.suffix == blank -%}
+  {%- comment -%} Mirrors the first hero picture in templates/index.liquid. {%- endcomment %}
+  <link rel="preload" as="image" href="{{ 'mh-nq-hero-silahis-m.webp' | asset_url }}" media="(max-width: 699px)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ 'mh-nq-hero-silahis.webp' | asset_url }}" media="(min-width: 700px)" fetchpriority="high">
 {%- endif -%}

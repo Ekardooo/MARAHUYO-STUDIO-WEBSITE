@@ -1,0 +1,61 @@
+{%- doc -%}
+  The Collections panel: six picture tiles and four quick links. Used in the header dropdown and in the phone menu.
+  Pictures are theme files named mh-nq-panel-*.webp and mh-nq-card-*.webp; replace a file under the same name to change it.
+
+  @param {string} [class] - Extra classes for the card.
+  @param {boolean} [plain_title] - Leave out the title row.
+
+  @example
+  {% render 'mh-nq-collections' %}
+{%- enddoc -%}
+{%- liquid
+  assign p_shop = routes.all_products_collection_url
+  assign p_sil = all_products['silahis-memory-lamp'].url | default: p_shop
+  assign p_gun = all_products['gunita-photo-magnets'].url | default: p_shop
+  assign p_pah = pages['pahina-memory-booklet'].url | default: all_products['pahina-memory-booklet'].url | default: p_shop
+  assign p_add = collections['keepsake-add-ons'].url | default: p_shop
+  assign p_keys = 'all,silahis,gunita,diwa,tala,hiraya' | split: ','
+-%}
+{%- capture p_sets %}{% render 'mh-page-url', to: 'gift-sets' %}{% endcapture -%}
+{%- capture p_val %}{% render 'mh-page-url', to: 'valentines' %}{% endcapture -%}
+<div class="nqp {{ class }}">
+  {%- unless plain_title -%}<p class="nqp__title">{{ 'nq.panel.title' | t }}</p>{%- endunless -%}
+  <ul role="list" class="nqp__grid">
+    {%- for k in p_keys -%}
+      {%- liquid
+        case k
+          when 'all'
+            assign u = routes.collections_url
+          when 'silahis'
+            assign u = p_sil
+          when 'gunita'
+            assign u = p_gun
+          when 'diwa'
+            assign u = p_sets
+          else
+            assign u = p_shop | append: '?view=' | append: k
+        endcase
+        assign img = 'mh-nq-panel-' | append: k | append: '.webp'
+        if k == 'silahis'
+          assign img = 'mh-nq-world-silahis.webp'
+        elsif k == 'gunita'
+          assign img = 'mh-nq-panel-silahis.webp'
+        endif
+        assign name_key = 'nq.panel.' | append: k
+        assign sub_key = name_key | append: '_sub'
+      -%}
+      <li><a href="{{ u }}" class="nqp__tile">
+        <span class="nqp__pic"><img src="{{ img | asset_url }}" alt="" width="280" height="232" loading="lazy"></span>
+        <span class="nqp__name">{{ name_key | t }}</span>
+        {%- unless k == 'all' -%}<span class="nqp__sub">{{ sub_key | t }}</span>{%- endunless -%}
+      </a></li>
+    {%- endfor -%}
+  </ul>
+  <ul role="list" class="nqp__links">
+    <li><a href="{{ p_pah }}">{{ 'nq.panel.pahina' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a></li>
+    <li><a href="{{ p_sets }}">{{ 'nq.panel.sets' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a></li>
+    <li><a href="{{ p_add }}">{{ 'nq.panel.addons' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a></li>
+    <li><a href="{{ p_shop }}?view=promos">{{ 'nq.panel.promos' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a></li>
+    <li><a href="{{ p_val }}">{{ 'nq.panel.valentines' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a></li>
+  </ul>
+</div>

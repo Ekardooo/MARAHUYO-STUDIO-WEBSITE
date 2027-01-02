@@ -1,0 +1,17 @@
+{%- doc -%}
+  Header logo of the new look. Theme settings > New look picks between the star wordmark from the picture and the approved sun logo.
+
+  @param {string} [alt] - Alternative text when the link around it has no label.
+
+  @example
+  {% render 'mh-nq-logo' %}
+{%- enddoc -%}
+{%- if settings.nq_logo == 'sun' -%}
+  {% render 'mh-logo', class: 'nqh-sunlogo', alt: alt %}
+{%- else -%}
+  <span class="nqh-logo" aria-hidden="true">
+    <span class="nqh-logo__star">{% render 'mh-nq-icon', name: 'star' %}</span>
+    <span class="nqh-logo__name">{{ 'nq.logo.name' | t }}</span>
+    <span class="nqh-logo__sub">{{ 'nq.logo.sub' | t }}</span>
+  </span>
+{%- endif -%}

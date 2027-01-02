@@ -409,5 +409,26 @@
         "label": "Campaign still (shown if no film is selected)"
       }
     ]
+  },
+  {
+    "name": "New look (Jan 2027)",
+    "settings": [
+      {
+        "type": "select",
+        "id": "nq_logo",
+        "label": "Logo in the header",
+        "default": "star",
+        "options": [
+          { "value": "star", "label": "Gold star and Marahuyo Studio (from the picture)" },
+          { "value": "sun", "label": "Marahuyo sun logo (approved logo)" }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "nq_hero_autoplay",
+        "label": "Home picture changes by itself",
+        "default": true
+      }
+    ]
   }
 ]

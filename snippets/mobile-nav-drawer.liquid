@@ -42,7 +42,7 @@
     </button>
     {%- comment -%} The gold logo shows on the root panel; s-mobile-nav reveals #mobile-nav-title (and hides nothing else) on nested panels, so the logo sits behind it with the title's own background. {%- endcomment -%}
     <a href="{{ routes.root_url }}" class="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 inline-flex" aria-label="{{ shop.name | escape }}">
-      {% render 'mh-logo', class: 'mh-logo-header', loading: 'lazy' %}
+      {% render 'mh-nq-logo' %}
     </a>
     <span class="hidden absolute start-1/2 -translate-x-1/2 rtl:translate-x-1/2 bg-surface px-3 font-heading text-xl text-on-surface pointer-events-none" id="mobile-nav-title" aria-live="polite">{{ 'header.mobile_navigation' | t }}</span>
     {{ close_button }}
@@ -63,8 +63,32 @@
   assign help_row = 'flex min-h-12 items-center justify-between gap-3 rounded-sm text-[15px] text-on-night-secondary no-underline hover:text-gilt-bright motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 -%}
       <nav aria-label="{{ 'header.mobile_navigation' | t }}">
+        {%- comment -%} New look: the Collections panel first, then the page links. Menu links that the panel already shows are left out below. {%- endcomment -%}
+        {% render 'mh-nq-collections', class: 'nqp--drawer' %}
+        {%- liquid
+          assign dr_studio = all_products['silahis-memory-lamp'].url | default: routes.all_products_collection_url | append: '?view=customize'
+          assign dr_shop = routes.all_products_collection_url
+        -%}
+        <ul role="list" class="nqd-links">
+          <li><a href="{{ routes.root_url }}"{% if request.page_type == 'index' and template.suffix == blank %} aria-current="page"{% endif %}>{{ 'nq.nav.home' | t }}</a></li>
+          <li><a href="{{ dr_shop }}"{% if request.path == dr_shop and template.suffix == blank %} aria-current="page"{% endif %}>{{ 'nq.nav.shop' | t }}</a></li>
+          <li><a href="{{ dr_studio }}">{{ 'nq.nav.studio' | t }}</a></li>
+          <li><a href="{{ routes.collections_url }}#edition-overview">{{ 'nq.nav.packaging' | t }}</a></li>
+          <li><a href="{{ dr_shop }}?view=promos"{% if template.suffix == 'promos' %} aria-current="page"{% endif %}>{{ 'nq.nav.campaigns' | t }}</a></li>
+        </ul>
         <ul role="list" class="m-0 flex list-none flex-col p-0">
           {% for link in menu.links %}
+            {%- liquid
+              assign dr_skip = false
+              if link.links.size == 0
+                if link.url == routes.root_url or link.url == routes.collections_url or link.url contains '/collections/all' or link.url contains 'promos' or link.url contains 'silahis' or link.url contains 'memory-lamp' or link.url contains 'gunita' or link.url contains 'living-memories' or link.url contains 'pahina' or link.url contains 'memory-booklet' or link.url contains 'add-ons'
+                  assign dr_skip = true
+                endif
+              endif
+              if dr_skip
+                continue
+              endif
+            -%}
             <li class="m-0">
               {% if link.links.size > 0 %}
                 {%- comment -%} aria-expanded is toggled by s-mobile-nav.js on push/pop. {%- endcomment -%}
