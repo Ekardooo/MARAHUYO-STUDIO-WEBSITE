@@ -39,6 +39,7 @@
 .nqh .nqh-ic svg { display: block; width: 21px; height: 21px; }
 .nqh .nqh-ic:hover { background: none; color: var(--nq-gold); }
 .nqh-ic > span { position: relative; display: inline-flex; }
+.nqh .nqh-ic [slot] { width: auto; height: auto; }
 .nqh-badge { position: absolute; top: -8px; right: -9px; display: flex; min-width: 15px; height: 15px; align-items: center; justify-content: center; padding-inline: 3px; border-radius: 99px; background: var(--nq-pill); color: #2A180E; font-size: 10px; font-weight: 700; line-height: 1; }
 .nqh-home { display: inline-flex; text-decoration: none; color: inherit; border-radius: 4px; }
 .nqh-logo { display: grid; justify-items: center; font-family: var(--nq-serif); color: #F4E2C4; line-height: 1; }
