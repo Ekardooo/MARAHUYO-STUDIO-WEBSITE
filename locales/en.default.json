@@ -8,43 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "nq": {
-    "topbar": { "made": "Made to Order", "personal": "Personalized Keepsakes", "delivery": "Nationwide Delivery", "track": "Track Order", "help": "Help", "label": "Store information" },
-    "logo": { "name": "MARAHUYO", "sub": "STUDIO" },
-    "nav": {
-      "home": "Home", "shop": "Shop", "collections": "Collections", "studio": "Personalization Studio", "packaging": "Packaging", "about": "About", "campaigns": "Campaigns", "open": "Show {{ name }} menu",
-      "all_products": "All Products", "addons": "Add-ons", "silahis": "Silahis Memory Lamp", "gunita": "Gunita Photo Plaque & Magnets", "pahina": "Pahina Memory Booklet",
-      "story": "Our Story", "faq": "Questions & Answers", "help": "Help", "contact": "Contact Us", "track": "Track Order"
-    },
-    "panel": {
-      "title": "Collections", "all": "All Collections", "silahis": "Silahis", "silahis_sub": "Memory Lamp", "gunita": "Gunita", "gunita_sub": "Photo Plaque & Magnets", "pahina": "Pahina", "pahina_sub": "Memory Booklet",
-      "diwa": "Diwa", "diwa_sub": "Signature Edition", "tala": "Tala", "tala_sub": "Limited Edition", "hiraya": "Hiraya", "hiraya_sub": "Special Keepsake",
-      "sets": "Gift Sets", "addons": "Add-ons", "promos": "Promos", "valentines": "Valentine's"
-    },
-    "hero": {
-      "label": "Featured keepsakes", "eyebrow": "Personalized Keepsakes", "slide": "Slide {{ n }} of {{ total }}", "prev": "Previous slide", "next": "Next slide",
-      "silahis_1": "Bawat alaala,", "silahis_2": "may tahanan.", "silahis_body": "Turn your most meaningful moments into timeless keepsakes—thoughtfully crafted and made uniquely yours.",
-      "gunita_1": "Alaalang kay ganda,", "gunita_2": "muling makakasama.", "gunita_body": "Photo magnets and prints that play your video memory the moment a phone scans them. No app needed.",
-      "pahina_1": "Kwentong walang wakas,", "pahina_2": "alaalang walang kupas.", "pahina_body": "A palm-sized booklet of real photo slides: 6, 9 or 12 pages of your favorite life chapter.",
-      "cta": "Personalize My Order", "explore": "Explore Collections",
-      "silahis_alt": "Silahis memory lamp glowing beside a framed family photo", "gunita_alt": "Gunita photo plaque and photo magnets on a dark wooden table", "pahina_alt": "Pahina memory booklet opened on a dark wooden table"
-    },
-    "worlds": { "title": "The Keepsake Worlds", "silahis_sub": "Illuminated Memories", "gunita_sub": "Living Memories", "pahina_sub": "Stories in Pages" },
-    "promise": { "label": "Our promises", "made": "Made to Order", "made_sub": "Crafted specially for you", "personal": "Personalized", "personal_sub": "Your memory, your design", "delivery": "Nationwide Delivery", "delivery_sub": "Across the Philippines", "packed": "Thoughtfully Packaged", "packed_sub": "Ready for gifting" },
-    "collections": { "title": "Explore Our Collections", "all": "View All Collections" },
-    "film": { "eyebrow": "The Marahuyo Film", "title_1": "Every memory", "title_2": "has a home.", "body": "A short cinematic story on what makes a keepsake truly special.", "cta": "Watch the Story", "alt": "Drawing of a couple looking out of a window at dusk", "dialog": "The Marahuyo film", "close": "Close the film" },
-    "studio": { "title": "The Personalization Studio", "body_1": "Create a keepsake that’s uniquely yours.", "body_2": "Upload, design, and preview in real time.", "cta": "Start Personalizing", "alt": "A laptop showing a Silahis lamp being designed" },
-    "packaging": { "title": "The Marahuyo Packaging", "body": "A keepsake experience from the inside out.", "cta": "See Our Packaging", "alt": "A dark gift box tied with a gold ribbon and seal" },
-    "about": { "title": "About Marahuyo Studio", "body": "A Filipino keepsake studio that turns meaningful moments into timeless pieces—crafted with care, inspired by our stories, and made for the people we love.", "cta": "Our Story", "alt": "A hand finishing an engraved wooden piece" },
-    "news": { "title": "Be Part of Our Story", "body": "Get updates on new collections, special releases, and exclusive offers.", "placeholder": "Enter your email", "label": "Email address", "submit": "Join the email list", "ok": "Salamat! You’re on the list.", "alt": "Dried flowers in warm light" },
-    "soon": {
-      "eyebrow": "Coming soon", "tala": "Tala", "tala_sub": "Limited Edition", "tala_body": "A star lamp for the people who light the way. We are still designing and testing it, so there is no price yet.",
-      "hiraya": "Hiraya", "hiraya_sub": "Special Keepsake", "hiraya_body": "Preserved flowers under a softly lit glass dome. We are still designing and testing it, so there is no price yet.",
-      "ask": "Leave your email and we’ll tell you first when it opens.", "cta": "Tell me first", "back": "See the keepsakes you can order now"
-    },
-    "cart": { "title": "Your Cart", "count": "({{ count }})", "shipping_note": "Shipping and taxes calculated at checkout.",
-      "more": "Add-ons, gift note and discount code", "view": "View Cart" }
-  },
   "404": {
     "title": "404",
     "title_accessible": "404 — Page not found",
@@ -52,6 +15,159 @@
     "back_to_shopping": "Explore the collection",
     "suggestions_heading": "A different way forward.",
     "recovery_body": "This page couldn’t be found. There’s still plenty to discover."
+  },
+  "nq": {
+    "topbar": {
+      "made": "Made to Order",
+      "personal": "Personalized Keepsakes",
+      "delivery": "Nationwide Delivery",
+      "track": "Track Order",
+      "help": "Help",
+      "label": "Store information"
+    },
+    "logo": {
+      "name": "MARAHUYO",
+      "sub": "STUDIO"
+    },
+    "nav": {
+      "home": "Home",
+      "shop": "Shop",
+      "collections": "Collections",
+      "studio": "Personalization Studio",
+      "packaging": "Packaging",
+      "about": "About",
+      "campaigns": "Campaigns",
+      "open": "Show {{ name }} menu",
+      "all_products": "All Products",
+      "addons": "Add-ons",
+      "silahis": "Silahis Memory Lamp",
+      "gunita": "Gunita Photo Plaque & Magnets",
+      "pahina": "Pahina Memory Booklet",
+      "story": "Our Story",
+      "faq": "Questions & Answers",
+      "help": "Help",
+      "contact": "Contact Us",
+      "track": "Track Order"
+    },
+    "panel": {
+      "title": "Collections",
+      "all": "All Collections",
+      "silahis": "Silahis",
+      "silahis_sub": "Memory Lamp",
+      "gunita": "Gunita",
+      "gunita_sub": "Photo Plaque & Magnets",
+      "pahina": "Pahina",
+      "pahina_sub": "Memory Booklet",
+      "diwa": "Diwa",
+      "diwa_sub": "Signature Edition",
+      "tala": "Tala",
+      "tala_sub": "Limited Edition",
+      "hiraya": "Hiraya",
+      "hiraya_sub": "Special Keepsake",
+      "sets": "Gift Sets",
+      "addons": "Add-ons",
+      "promos": "Promos",
+      "valentines": "Valentine's"
+    },
+    "hero": {
+      "label": "Featured keepsakes",
+      "eyebrow": "Personalized Keepsakes",
+      "slide": "Slide {{ n }} of {{ total }}",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "silahis_1": "Bawat alaala,",
+      "silahis_2": "may tahanan.",
+      "silahis_body": "Turn your most meaningful moments into timeless keepsakes—thoughtfully crafted and made uniquely yours.",
+      "gunita_1": "Alaalang kay ganda,",
+      "gunita_2": "muling makakasama.",
+      "gunita_body": "Photo magnets and prints that play your video memory the moment a phone scans them. No app needed.",
+      "pahina_1": "Kwentong walang wakas,",
+      "pahina_2": "alaalang walang kupas.",
+      "pahina_body": "A palm-sized booklet of real photo slides: 6, 9 or 12 pages of your favorite life chapter.",
+      "cta": "Personalize My Order",
+      "explore": "Explore Collections",
+      "silahis_alt": "Silahis memory lamp glowing beside a framed family photo",
+      "gunita_alt": "Gunita photo plaque and photo magnets on a dark wooden table",
+      "pahina_alt": "Pahina memory booklet opened on a dark wooden table"
+    },
+    "worlds": {
+      "title": "The Keepsake Worlds",
+      "silahis_sub": "Illuminated Memories",
+      "gunita_sub": "Living Memories",
+      "pahina_sub": "Stories in Pages"
+    },
+    "promise": {
+      "label": "Our promises",
+      "made": "Made to Order",
+      "made_sub": "Crafted specially for you",
+      "personal": "Personalized",
+      "personal_sub": "Your memory, your design",
+      "delivery": "Nationwide Delivery",
+      "delivery_sub": "Across the Philippines",
+      "packed": "Thoughtfully Packaged",
+      "packed_sub": "Ready for gifting"
+    },
+    "collections": {
+      "title": "Explore Our Collections",
+      "all": "View All Collections"
+    },
+    "film": {
+      "eyebrow": "The Marahuyo Film",
+      "title_1": "Every memory",
+      "title_2": "has a home.",
+      "body": "A short cinematic story on what makes a keepsake truly special.",
+      "cta": "Watch the Story",
+      "alt": "Drawing of a couple looking out of a window at dusk",
+      "dialog": "The Marahuyo film",
+      "close": "Close the film"
+    },
+    "studio": {
+      "title": "The Personalization Studio",
+      "body_1": "Create a keepsake that’s uniquely yours.",
+      "body_2": "Upload, design, and preview in real time.",
+      "cta": "Start Personalizing",
+      "alt": "A laptop showing a Silahis lamp being designed"
+    },
+    "packaging": {
+      "title": "The Marahuyo Packaging",
+      "body": "A keepsake experience from the inside out.",
+      "cta": "See Our Packaging",
+      "alt": "A dark gift box tied with a gold ribbon and seal"
+    },
+    "about": {
+      "title": "About Marahuyo Studio",
+      "body": "A Filipino keepsake studio that turns meaningful moments into timeless pieces—crafted with care, inspired by our stories, and made for the people we love.",
+      "cta": "Our Story",
+      "alt": "A hand finishing an engraved wooden piece"
+    },
+    "news": {
+      "title": "Be Part of Our Story",
+      "body": "Get updates on new collections, special releases, and exclusive offers.",
+      "placeholder": "Enter your email",
+      "label": "Email address",
+      "submit": "Join the email list",
+      "ok": "Salamat! You’re on the list.",
+      "alt": "Dried flowers in warm light"
+    },
+    "soon": {
+      "eyebrow": "Coming soon",
+      "tala": "Tala",
+      "tala_sub": "Limited Edition",
+      "tala_body": "A star lamp for the people who light the way. We are still designing and testing it, so there is no price yet.",
+      "hiraya": "Hiraya",
+      "hiraya_sub": "Special Keepsake",
+      "hiraya_body": "Preserved flowers under a softly lit glass dome. We are still designing and testing it, so there is no price yet.",
+      "ask": "Leave your email and we’ll tell you first when it opens.",
+      "cta": "Tell me first",
+      "back": "See the keepsakes you can order now"
+    },
+    "cart": {
+      "title": "Your Cart",
+      "count": "({{ count }})",
+      "shipping_note": "Shipping and taxes calculated at checkout.",
+      "more": "Add-ons, gift note and discount code",
+      "view": "View Cart"
+    }
   },
   "general": {
     "views": {
