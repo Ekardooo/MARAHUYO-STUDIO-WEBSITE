@@ -42,7 +42,8 @@
       "hiraya": "Hiraya", "hiraya_sub": "Special Keepsake", "hiraya_body": "Preserved flowers under a softly lit glass dome. We are still designing and testing it, so there is no price yet.",
       "ask": "Leave your email and we’ll tell you first when it opens.", "cta": "Tell me first", "back": "See the keepsakes you can order now"
     },
-    "cart": { "title": "Your Cart", "count": "({{ count }})", "shipping_note": "Shipping and taxes calculated at checkout.", "view": "View Cart" }
+    "cart": { "title": "Your Cart", "count": "({{ count }})", "shipping_note": "Shipping and taxes calculated at checkout.",
+      "more": "Add-ons, gift note and discount code", "view": "View Cart" }
   },
   "404": {
     "title": "404",

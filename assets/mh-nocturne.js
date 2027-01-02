@@ -80,3 +80,17 @@ if (film) {
   film.addEventListener('click', (e) => { if (e.target === film || e.target.closest('.nq-filmbox__x')) film.close(); });
   film.addEventListener('close', () => video?.pause());
 }
+
+// The cart's extra row is redrawn with every cart change: keep it open if the buyer opened it.
+const cartBody = document.getElementById('cart-drawer-items');
+if (cartBody) {
+  let open = false;
+  cartBody.addEventListener('click', (e) => {
+    const row = e.target.closest?.('[data-nq-more] > summary');
+    if (row) open = !row.parentElement.open;
+  });
+  new MutationObserver(() => {
+    const row = cartBody.querySelector('[data-nq-more]');
+    if (row && open && !row.open) row.open = true;
+  }).observe(cartBody, { childList: true, subtree: true });
+}

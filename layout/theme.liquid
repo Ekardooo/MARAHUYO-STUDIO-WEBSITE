@@ -434,6 +434,9 @@
                 {% render 'cart-line-item', item: item, cart_id: 'cart-drawer-items', compact: true, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button %}
               {% endfor %}
             </div>
+            {%- comment -%} Extra offers, note, code and express buttons open from one quiet row, so the cart reads like the picture. mh-nocturne.js keeps it open while the cart refreshes. {%- endcomment -%}
+            <details class="nqc-more" data-nq-more>
+              <summary><span>{{ 'nq.cart.more' | t }}</span>{% render 'mh-nq-icon', name: 'chevron' %}</summary>
             {%- liquid
               comment
                 Booklets with and without photos both get the extra slide offers.
@@ -587,6 +590,7 @@
               {% endif %}
               <p class="m-0 mt-3 flex items-start gap-2 text-[11px] leading-snug text-on-surface-secondary"><svg class="mt-0.5 size-3 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
             </div>
+            </details>
           {% else %}
             <p class="text-on-surface-secondary text-sm py-8 text-center">{{ 'cart.empty' | t }}</p>
           {% endif %}
