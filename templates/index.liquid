@@ -127,6 +127,7 @@
             <div class="mh-kh__cta-row flex flex-wrap items-center gap-x-4 gap-y-2 pt-0.5">
               {% block 'button', url: k_url, variant: 'button-primary', class: kh_cta %}{{- kh_cta_key | strip | t -}}<span class="{{ kh_arrow }}" aria-hidden="true">{{- 'icon-arrow-right.svg' | inline_asset_content -}}</span>{% endblock %}
               <p class="m-0 text-sm tabular-nums text-[#EDE4D6]">{{ 'home.cards01b.from' | t: price: k_price }} {% render 'mh-was', product: k_prod, price: k_cents, save: true %}</p>
+              {% block 'button', url: routes.collections_url, variant: 'button-outline', class: 'mh-kh__explore rounded-full text-sm' %}{{- 'header.mega.all' | t -}}{% endblock %}
             </div>
           </div>
 
@@ -278,15 +279,15 @@
 {%- capture w_sil_was -%}{% render 'mh-was', product: w_sil, save: true %}{%- endcapture -%}
 {%- capture w_gun_was -%}{% render 'mh-was', product: w_gun, save: true %}{%- endcapture -%}
 {%- capture w_pah_was -%}{% render 'mh-was', product: w_pah, save: true %}{%- endcapture -%}
-{% block 'container', padding: '', class: 'mh-worlds bg-surface text-on-surface', attributes: 'id="two-worlds" aria-labelledby="home-worlds-heading"' %}
+{% block 'container', padding: '', class: 'mh-worlds scheme-night', attributes: 'id="two-worlds" aria-labelledby="home-worlds-heading"' %}
   <div class="mx-auto flex max-w-2xl flex-col items-center gap-3 px-margin pt-16 pb-10 text-center md:pt-24 md:pb-14">
-    {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.overline' | t -}}{% endblock %}
+    {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'home.worlds.overline' | t -}}{% endblock %}
     {% block 'heading', tag: 'h2', variant: '2xl', class: 'text-4xl leading-tight text-balance md:text-6xl', attributes: 'id="home-worlds-heading"' %}{{- 'home.worlds.heading' | t -}}{% endblock %}
     {% block 'text', class: 'max-w-xl text-on-surface-secondary' %}{{- 'home.worlds.body' | t -}}{% endblock %}
   </div>
 
   <div class="mh-worlds__row">
-    {% block 'container', padding: '', class: 'mh-world mh-world--sil scheme-night', attributes: 'data-world="silahis"' %}
+    {% block 'container', padding: '', class: 'mh-world mh-world--sil', attributes: 'data-world="silahis"' %}
       <div class="mh-world__in">
         <div class="mh-world__arch">
           {% block 'image', fallback_src: img_card_silahis, fallback_width: 1600, fallback_height: 2000, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Silahis memory lamp glowing with a husband and wife line-art acrylic portrait', class: 'size-full object-cover' %}{% endblock %}
@@ -301,30 +302,30 @@
         {% block 'button', url: w_sil_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.sil_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
     {% endblock %}
-    {% block 'container', padding: '', class: 'mh-world mh-world--gun bg-surface-secondary text-on-surface', attributes: 'data-world="gunita"' %}
+    {% block 'container', padding: '', class: 'mh-world mh-world--gun', attributes: 'data-world="gunita"' %}
       <div class="mh-world__in">
         <div class="mh-world__arch">
           {% block 'image', fallback_src: w_gun_img, fallback_width: 1400, fallback_height: 1050, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Gunita living memory photo magnets on a fridge', class: 'size-full object-cover' %}{% endblock %}
         </div>
         <div class="mh-world__copy">
-          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.gun_label' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'home.worlds.gun_label' | t -}}{% endblock %}
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.gun_title' | t -}}{% endblock %}
-          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.gun_tagline' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-gilt' %}{{- 'home.worlds.gun_tagline' | t -}}{% endblock %}
           {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.gun_body' | t -}}{% endblock %}
           <p class="m-0 text-base font-semibold tabular-nums" data-price>{% if w_gun_was != blank %}{{ 'home.cards01b.from' | t: price: w_gun_min }} {{ w_gun_was }}{% else %}{{ w_gun_price }}{% endif %}</p>
         </div>
         {% block 'button', url: w_gun_url, variant: 'button-primary', class: w_cta %}{{- 'home.worlds.gun_cta' | t }} <span aria-hidden="true">→</span>{% endblock %}
       </div>
     {% endblock %}
-    {% block 'container', padding: '', class: 'mh-world mh-world--pah text-on-surface', attributes: 'data-world="pahina"' %}
+    {% block 'container', padding: '', class: 'mh-world mh-world--pah', attributes: 'data-world="pahina"' %}
       <div class="mh-world__in">
         <div class="mh-world__arch">
           {% block 'image', fallback_src: w_pah_img, fallback_width: 1536, fallback_height: 1024, loading: 'lazy', sizes: '(min-width: 768px) 22rem, 80vw', alt: 'Pahina memory booklet with its photo slides pulled out', class: 'size-full object-cover' %}{% endblock %}
         </div>
         <div class="mh-world__copy">
-          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-accent' %}{{- 'home.worlds.pah_label' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', variant: 'sm', class: 'text-xs font-semibold uppercase tracking-[0.24em] text-gilt' %}{{- 'home.worlds.pah_label' | t -}}{% endblock %}
           {% block 'heading', tag: 'h3', variant: 'xl', class: 'text-3xl md:text-4xl' %}{{- 'home.worlds.pah_title' | t -}}{% endblock %}
-          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-accent' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
+          {% block 'text', tag: 'p', class: 'font-heading text-xl italic text-gilt' %}{{- 'home.worlds.pah_tagline' | t -}}{% endblock %}
           {% block 'text', class: 'max-w-sm text-on-surface-secondary' %}{{- 'home.worlds.pah_body' | t -}}{% endblock %}
           <p class="m-0 text-base font-semibold tabular-nums" data-price>{% if w_pah_was != blank %}{{ 'home.cards01b.from' | t: price: w_pah_min }} {{ w_pah_was }}{% else %}{{ w_pah_price }}{% endif %}</p>
         </div>
@@ -337,6 +338,7 @@
 {% endblock %}
 
 {%- comment -%} Occasion finder, the craft story with 3 steps that hold for every keepsake, and a compact add-on strip with Quick add. These replace the Silahis-only Made Slowly, Choose Your Glow, Engraved in Light and Finishing Touches (glow and anatomy now live on the Memory Lamp page). {%- endcomment -%}
+{% render 'mh-signature-film' %}
 {% render 'mh-home-occasions' %}
 {% render 'mh-home-story' %}
 {% render 'mh-addons-strip', handles: 'marahuyo-keepsake-gift-bag,5v-usb-wall-adapter-plug,printed-reference-photo-4r-keepsake-print', id: 'home-addons' %}

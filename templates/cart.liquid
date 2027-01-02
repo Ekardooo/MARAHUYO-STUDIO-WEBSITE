@@ -147,7 +147,7 @@
             </div>
 
             {%- comment -%} Gift note card: lined paper in the heading serif. Saves live as the cart note. {%- endcomment -%}
-            <div class="relative rounded-card border border-border bg-[#FBF8F3] p-5 shadow-[0_14px_30px_-22px_rgba(44,30,22,0.6)] sm:p-7 motion-safe:-rotate-[0.4deg]">
+            <div class="relative rounded-card border border-border bg-[#FBF8F3] p-5 shadow-[0_14px_30px_-22px_rgba(44,30,22,0.6)] sm:p-7">
               <span class="absolute -top-3 left-8 h-6 w-16 rotate-[-4deg] bg-[rgba(201,150,59,0.35)]" aria-hidden="true"></span>
               {% block 'heading', tag: 'h2', variant: 'md' %}{{ 'mh.box.note_heading' | t }}{% endblock %}
               {% block 'text', variant: 'sm', class: 'mt-1 text-on-surface-secondary' %}{{ 'mh.box.note_sub' | t }}{% endblock %}

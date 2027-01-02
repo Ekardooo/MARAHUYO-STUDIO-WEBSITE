@@ -350,10 +350,63 @@
         "label": "Speed",
         "default": "1",
         "options": [
-          { "value": "0.75", "label": "Quick" },
-          { "value": "1", "label": "Normal" },
-          { "value": "1.35", "label": "Slow" }
+          {
+            "value": "0.75",
+            "label": "Quick"
+          },
+          {
+            "value": "1",
+            "label": "Normal"
+          },
+          {
+            "value": "1.35",
+            "label": "Slow"
+          }
         ]
+      }
+    ]
+  },
+  {
+    "name": "Marahuyo film",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "ks_campaign_enabled",
+        "label": "Show the optional homepage film",
+        "default": false
+      },
+      {
+        "type": "video",
+        "id": "ks_campaign_video",
+        "label": "Approved marketing film"
+      },
+      {
+        "type": "text",
+        "id": "ks_campaign_title",
+        "label": "Film heading",
+        "default": "Every memory has a home."
+      },
+      {
+        "type": "textarea",
+        "id": "ks_campaign_body",
+        "label": "Film description",
+        "default": "A short story about the moments we keep."
+      },
+      {
+        "type": "text",
+        "id": "ks_campaign_cta",
+        "label": "Collection link label",
+        "default": "Explore keepsakes"
+      },
+      {
+        "type": "url",
+        "id": "ks_campaign_url",
+        "label": "Collection link"
+      },
+      {
+        "type": "image_picker",
+        "id": "ks_campaign_poster",
+        "label": "Campaign still (shown if no film is selected)"
       }
     ]
   }

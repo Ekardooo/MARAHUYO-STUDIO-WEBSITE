@@ -42,7 +42,7 @@
     </button>
     {%- comment -%} The gold logo shows on the root panel; s-mobile-nav reveals #mobile-nav-title (and hides nothing else) on nested panels, so the logo sits behind it with the title's own background. {%- endcomment -%}
     <a href="{{ routes.root_url }}" class="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 inline-flex" aria-label="{{ shop.name | escape }}">
-      {% render 'mh-logo', on_light: true, class: 'mh-logo-header', loading: 'lazy' %}
+      {% render 'mh-logo', class: 'mh-logo-header', loading: 'lazy' %}
     </a>
     <span class="hidden absolute start-1/2 -translate-x-1/2 rtl:translate-x-1/2 bg-surface px-3 font-heading text-xl text-on-surface pointer-events-none" id="mobile-nav-title" aria-live="polite">{{ 'header.mobile_navigation' | t }}</span>
     {{ close_button }}
@@ -203,11 +203,11 @@
                 -%}
                 <li class="m-0">
                   <a href="{{ sub.url }}" class="group/tile flex flex-col gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"{% if sub.current %} aria-current="page"{% endif %}>
-                    <span class="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-t-full border border-gilt/50 bg-surface-secondary">
+                    <span class="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[10px] border border-gilt/50 bg-surface-secondary">
                       {%- if tile_image != blank -%}
-                        {{ tile_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '45vw', class: 'size-full object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover/tile:scale-[1.05]', alt: '' }}
+                        {{ tile_image | image_url: width: 400 | image_tag: loading: 'lazy', sizes: '45vw', class: 'size-full object-cover ', alt: '' }}
                       {%- else -%}
-                        {% render 'mh-logo', on_light: true, class: 'w-2/3 h-auto opacity-80', loading: 'lazy' %}
+                        {% render 'mh-logo', class: 'w-2/3 h-auto opacity-80', loading: 'lazy' %}
                       {%- endif -%}
                     </span>
                     <span class="font-heading text-lg leading-tight text-on-surface group-hover/tile:text-gilt">{{ sub.title | escape }}</span>

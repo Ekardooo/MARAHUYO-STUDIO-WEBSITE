@@ -1,0 +1,20 @@
+{%- if settings.ks_campaign_enabled -%}
+  {%- if settings.ks_campaign_video != blank or settings.ks_campaign_poster != blank -%}
+    <section class="mh-signature-film scheme-night" aria-labelledby="mh-signature-film-title">
+      <div class="mh-signature-film__inner">
+        <div class="mh-signature-film__media">
+          {%- if settings.ks_campaign_video != blank -%}
+            {{ settings.ks_campaign_video | video_tag: controls: true, autoplay: false, loop: false, muted: true, playsinline: true, preload: 'none' }}
+          {%- elsif settings.ks_campaign_poster != blank -%}
+            {{ settings.ks_campaign_poster | image_url: width: 1600 | image_tag: widths: '480,720,960,1280,1600', sizes: '(min-width: 768px) 55vw, 100vw', loading: 'lazy', alt: 'Illustrated Marahuyo campaign still' }}
+          {%- endif -%}
+        </div>
+        <div class="mh-signature-film__copy">
+          <h2 id="mh-signature-film-title">{{ settings.ks_campaign_title | escape }}</h2>
+          <p>{{ settings.ks_campaign_body | escape | newline_to_br }}</p>
+          <a href="{{ settings.ks_campaign_url | default: routes.collections_url }}" class="mh-signature-film__link">{{ settings.ks_campaign_cta | escape }}</a>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}

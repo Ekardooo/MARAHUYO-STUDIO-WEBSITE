@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "color_palette": {
@@ -27,6 +36,8 @@
     "glow_tanglaw": "#F5F9FF",
     "show_filigree": true,
     "filigree_size": "md",
-    "filigree_opacity": 0.8
+    "filigree_opacity": 0.8,
+    "ks_campaign_poster": "shopify://shop_images/9c022badf1aa_a_warm_cinematic_hand_drawn_studio_ghibli_like.png",
+    "ks_campaign_enabled": true
   }
 }

@@ -121,7 +121,7 @@
     "consent_modal_yes": "Yes, you may feature it",
     "consent_modal_no": "No, keep it private",
     "consent_modal_back": "Go back",
-    "free_shipping": "First order with a Silahis, Gunita or Pahina ships free"
+    "free_shipping": "Free shipping on orders of ₱1,250 or more"
   },
   "contact": {
     "name": "Name",
@@ -135,7 +135,7 @@
     "panel_body": "Planning a keepsake for someone special? Ask us about photos, engraving, light colors, or a custom idea. The studio reads every message.",
     "panel_custom": "Custom requests welcome",
     "panel_made": "Made to order by Filipino artisans",
-    "panel_ship": "First order with a Silahis, Gunita or Pahina ships free",
+    "panel_ship": "Free shipping on orders of ₱1,250 or more",
     "panel_email": "Or email us directly"
   },
   "collections": {
@@ -341,7 +341,7 @@
       "diwa_inc_4": "Twine & kraft seal sticker",
       "diwa_inc_5": "Liham ng Alaala & keepsake cards",
       "diwa_inc_6": "MARAHUYO99 QR voucher tag",
-      "diwa_inc_7": "Free shipping on your first order",
+      "diwa_inc_7": "Free shipping on orders of ₱1,250 or more",
       "hiraya_title": "Premium Edition",
       "hiraya_tier": "Premium",
       "hiraya_body": "The full heirloom experience, presented in a rigid hard box with partitioned trays.",
@@ -558,7 +558,7 @@
       "value_1_body": "Laser-engraved acrylic on a wooden lamp base for Silahis, WebAR photos that play your video for Gunita, and 3D-printed photo slots for Pahina.",
       "value_2": "Thoughtfully packed",
       "value_2_body": "Protective cushioning, a personal note, a product manual, and a Marahuyo QR voucher code for your next order.",
-      "value_3": "First order with a Silahis, Gunita or Pahina ships free",
+      "value_3": "Free shipping on orders of ₱1,250 or more",
       "value_3_body": "Built into every price. Extra fees apply only to rush air or bus cargo, or remote island forwarding.",
       "value_4": "Made to order, only for you",
       "value_4_body": "Each keepsake is made to order around the photo, names, and words you choose.",
@@ -576,7 +576,7 @@
       "faq_6_q": "Which light colors can I choose?",
       "faq_6_a": "Every Silahis lamp comes in Soft Amber or White.",
       "faq_7_q": "How much is shipping?",
-      "faq_7_a": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
+      "faq_7_a": "Shipping is free on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
       "faq_8_q": "What is the MARAHUYO99 QR voucher?",
       "faq_8_a": "Every edition includes a Marahuyo QR voucher code tucked inside your package, ready for your next keepsake order.",
       "closing": "Ready to give a memory a home?",
@@ -615,7 +615,7 @@
     "image_zoom": "Expanded product image",
     "sample": {
       "title": "Silahis: Memory Lamp",
-      "description": "Your photo, name, quote, or Spotify link engraved on a 3.0 mm clear cast acrylic panel and set on an engraved wooden LED base. Every package includes a personal note, a product manual, and free shipping on your first order."
+      "description": "Your photo, name, quote, or Spotify link engraved on a 3.0 mm clear cast acrylic panel and set on an engraved wooden LED base. Every package includes a personal note and a product manual, and orders of ₱1,250 or more ship free."
     },
     "silahis": {
       "title": "Silahis: Memory Lamp",
@@ -643,7 +643,7 @@
       "title": "Gunita: Living Memory",
       "tagline": "Alaalang kay ganda, muling makakasama.",
       "price_range": "₱599 – ₱1,499",
-      "description": "Scannable photos that play your memory video. Vintage come as glossy prints, Premium as rigid magnets, with free shipping on your first order.",
+      "description": "Scannable photos that play your memory video. Vintage come as glossy prints, Premium as rigid magnets, with free shipping on orders of ₱1,250 or more.",
       "styles_heading": "Six standard print styles",
       "style_1": "Classic Polaroid",
       "style_2": "Mini Polaroid",
@@ -669,7 +669,7 @@
       "tab_proof": "Engraving Options",
       "tab_proof_body": "Acrylic layouts: vector image only, vector image with a name or title, a quote, or a Spotify link, or custom text only. Wooden base: Marahuyo logo, Silahis name, pre-set Baybayin, custom Baybayin text, or a Spotify scan code.",
       "tab_shipping": "Shipping & Delivery",
-      "tab_shipping_body": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first."
+      "tab_shipping_body": "Shipping is free on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first."
     }
   },
   "products": {
@@ -856,7 +856,7 @@
       "pahina_title": "Pahina: Memory Booklet",
       "pahina_body": "A palm-sized 3D-printed miniature keepsake book storing physical photo slides that unlock living WebAR video memories.",
       "pahina_price": "From {{ price }}",
-      "pahina_shipping": "Free shipping on your first order",
+      "pahina_shipping": "Free shipping on orders of ₱1,250 or more",
       "pahina_cta": "Explore Pahina"
     },
     "craft": {
@@ -869,7 +869,7 @@
       "step_2_body": "Vector image, name or title, quote, Spotify link, or custom text on the acrylic, plus a logo, Baybayin, or Spotify code on the wooden base.",
       "step_3_number": "03",
       "step_3_title": "Packed & Shipped",
-      "step_3_body": "Packed in our layered unboxing sequence and shipped nationwide. Your first order with a Silahis, Gunita or Pahina ships free.",
+      "step_3_body": "Packed in our layered unboxing sequence and shipped nationwide. Orders of ₱1,250 or more ship free.",
       "heading_lead": "Made Slowly.",
       "heading_accent": "Treasured Plainly.",
       "step_1_short": "Choose",
@@ -922,7 +922,7 @@
     },
     "begin": {
       "heading": "Begin Your Keepsake",
-      "subtitle": "Silahis, Gunita and Pahina, each made to order. Your first order ships free.",
+      "subtitle": "Silahis, Gunita and Pahina, each made to order. Orders of ₱1,250 or more ship free.",
       "card_1_title": "Silahis: Vintage (Basic Edition)",
       "card_1_cta": "Choose Vintage",
       "card_2_title": "Silahis: Premium Edition",
@@ -1168,7 +1168,7 @@
       "s2_t": "Handcrafted Locally",
       "s2_b": "7–10 business days to make, by hand, just for you.",
       "s3_t": "Shipped nationwide",
-      "s3_b": "3–7 days to your door, and shipping is free on your first order with a Silahis, Gunita or Pahina.",
+      "s3_b": "3–7 days to your door, and shipping is free on orders of ₱1,250 or more.",
       "pay": "Payment first, no cash on delivery",
       "methods": "GCash · Maya · QR Ph · Visa · Mastercard"
     },
@@ -1188,7 +1188,7 @@
     "item_3": "Custom Made",
     "item_4": "Exclusive Premium Experience",
     "item_5": "Quality Products",
-    "promo": "First order with a Silahis, Gunita or Pahina ships free  •  Personalized Keepsakes  •  Made to Order"
+    "promo": "Free shipping on orders of ₱1,250 or more  •  Personalized Keepsakes  •  Made to Order"
   },
   "mh": {
     "ed2": {
@@ -1533,7 +1533,7 @@
       "step4_b": "Open it, light it, scan it, remember.",
       "fact_made": "Made to order",
       "fact_local": "Handcrafted by Philippine local artists",
-      "fact_ship": "First order with a Silahis, Gunita or Pahina ships free",
+      "fact_ship": "Free shipping on orders of ₱1,250 or more",
       "fact_pay": "Payment first (no COD)",
       "eds_eyebrow": "Choose your package",
       "eds_heading": "Compare editions",
@@ -1552,7 +1552,7 @@
       "acc_details": "Product details",
       "acc_personal": "Personalization",
       "acc_ship": "Production & shipping",
-      "acc_ship_body": "Every piece is made to order: 7–10 business days to handcraft, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on. Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
+      "acc_ship_body": "Every piece is made to order: 7–10 business days to handcraft, then 3–7 days delivery nationwide. Rush Priority Processing (24–48 hour dispatch) is available as an add-on. Shipping is free on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay. Rush air or bus cargo and remote island forwarding can cost extra, and we tell you the exact amount first.",
       "acc_pay": "Payment & orders",
       "acc_pay_body": "Payment first, no cash on delivery. Because each keepsake is personalized and made just for you, please review your photos and text carefully before you check out.",
       "sil_f1_t": "Your photo, drawn in light",
@@ -1671,7 +1671,7 @@
       "read": "View"
     },
     "common": {
-      "free_shipping": "Free shipping on your first order"
+      "free_shipping": "Free shipping on orders of ₱1,250 or more"
     },
     "glow": {
       "sinag": "Soft Amber · Warm Glow",
@@ -1698,7 +1698,7 @@
       "glow_note": "Every lamp sits on a wooden LED base with an integrated USB cable and switch.",
       "strip_1": "Laser-Engraved Acrylic & Wooden Base",
       "strip_2": "2 Lighting Options",
-      "strip_3": "Free shipping on your first order"
+      "strip_3": "Free shipping on orders of ₱1,250 or more"
     },
     "studio": {
       "eyebrow": "Personalization Studio",
@@ -1779,7 +1779,7 @@
       "base_placeholder": "e.g. Ria Joy · 06.14.2019",
       "baybayin_hint": "Type in Filipino to preview it in Baybayin.",
       "compare_hiraya": "₱1,899",
-      "includes": "Free shipping on your first order. Made to order.",
+      "includes": "Free shipping on orders of ₱1,250 or more. Made to order.",
       "submit": "Add to Keepsake Tray",
       "unavailable": "Available soon",
       "order_label": "Your custom order:",
@@ -1819,7 +1819,7 @@
       "inc_d_4": "Twine & kraft seal sticker",
       "inc_d_5": "Liham ng Alaala & keepsake cards",
       "inc_d_6": "MARAHUYO99 QR voucher tag",
-      "inc_d_7": "Free shipping on your first order",
+      "inc_d_7": "Free shipping on orders of ₱1,250 or more",
       "inc_h_1": "2-piece Kamagong/Pearl rigid keepsake box (zero brown kraft)",
       "inc_h_2": "Pure white shred + glassine",
       "inc_h_3": "Rigid hard box with gold-foil stamping",
@@ -1827,14 +1827,14 @@
       "inc_h_5": "USB power wire",
       "inc_h_6": "Thick GSM matte inserts",
       "inc_h_7": "Unified A6 card & ivory/Kamagong unique QR tag",
-      "inc_h_8": "Free shipping on your first order",
+      "inc_h_8": "Free shipping on orders of ₱1,250 or more",
       "inc_t_1": "Same keepsake, premium packaging",
       "inc_t_2": "Reference photo Polaroid",
       "inc_t_3": "Personal note card",
       "inc_t_4": "Kraft-printed inserts",
       "inc_t_5": "Liham ng Alaala & keepsake cards",
       "inc_t_6": "MARAHUYO99 QR voucher tag",
-      "inc_t_7": "Free shipping on your first order"
+      "inc_t_7": "Free shipping on orders of ₱1,250 or more"
     },
     "gun": {
       "title": "Gunita: Living Memory",
@@ -1854,7 +1854,7 @@
       "large_note": "Large Format set: Large Polaroid, Large Square Gallery, Panoramic Cinema Strip.",
       "webar_title": "WebAR Playback",
       "webar_body": "Point your phone camera at the photo to watch your memory come alive with full sound.",
-      "ship_body": "Shipping is free on your first order with a Silahis, Gunita or Pahina, and on every order of ₱1,250 or more.",
+      "ship_body": "Shipping is free on every order of ₱1,250 or more.",
       "sets_heading": "Choose your set",
       "std_title": "Standard Set · 6 magnets",
       "std_price": "₱699",
@@ -1908,15 +1908,15 @@
       "line_1": "Where memories",
       "line_2": "find forever.",
       "p1": "Marahuyo is a Filipino keepsake brand built on memory and love, made to turn your most meaningful photos and videos into keepsakes you can hold.",
-      "p2": "We believe memories shouldn't fade into digital archives. Every Silahis lamp, Gunita living memory photo, and Pahina memory booklet is personalized and made to order, with free shipping on your first order.",
+      "p2": "We believe memories shouldn't fade into digital archives. Every Silahis lamp, Gunita living memory photo, and Pahina memory booklet is personalized and made to order, with free shipping on orders of ₱1,250 or more.",
       "cta": "Learn More",
       "promise_1": "Filipino Keepsake Craft",
       "promise_2": "Made to Order",
-      "promise_3": "First order with a Silahis, Gunita or Pahina ships free"
+      "promise_3": "Free shipping on orders of ₱1,250 or more"
     },
     "cart": {
       "qualified": "This order is ₱1,250 or more, so it ships free.",
-      "ship_note": "First order with a Silahis, Gunita or Pahina? Shipping is free. After that, orders of ₱1,250 or more ship free.",
+      "ship_note": "Orders of ₱1,250 or more ship free.",
       "upsell": "Add an extra Polaroid reference photo? (+{{ price }})",
       "upsell_add": "Add",
       "touches_heading": "Finishing touches",
@@ -1988,7 +1988,7 @@
       "hir_detail_2": "Inside the lid",
       "hir_detail_3": "Fitted tray",
       "hir_cta": "Choose Premium",
-      "hir_note": "Free shipping on your first order, made to order",
+      "hir_note": "Free shipping on orders of ₱1,250 or more, made to order",
       "flip_turn": "Turn the card",
       "flip_show": "Show {{ name }}",
       "light_switch_label": "Switch between {{ a }} and {{ b }}",
@@ -2037,7 +2037,7 @@
       "p_ed_large": "Large",
       "p_from": "From {{ price }}",
       "p_editions": "Editions",
-      "p_note": "Free shipping on your first order, made to order"
+      "p_note": "Free shipping on orders of ₱1,250 or more, made to order"
     },
     "pahina": {
       "slide_n": "Slide {{ number }}",
@@ -2095,7 +2095,7 @@
       "hiraya_inc_7": "Liham ng Alaala and keepsake cards",
       "hiraya_inc_8": "MARAHUYO99 QR voucher tag",
       "closing_heading": "Kwentong walang wakas, alaalang walang kupas.",
-      "closing_body": "Choose your slides, your cover, and your dedication. We make your Pahina to order and ship it anywhere in the Philippines. Your first order ships free.",
+      "closing_body": "Choose your slides, your cover, and your dedication. We make your Pahina to order and ship it anywhere in the Philippines. Orders of ₱1,250 or more ship free.",
       "sticky_name": "Pahina: Memory Booklet",
       "cover_line": "Pahina: Memory Booklet"
     },
@@ -2215,7 +2215,7 @@
       "ribbon_hint_addons": "Pick a keepsake below to go with this, or check out with just your add-ons.",
       "slot_label": "Slot",
       "tag_heading": "Gift tag",
-      "tag_shipping": "First order with a Silahis, Gunita or Pahina ships free",
+      "tag_shipping": "Free shipping on orders of ₱1,250 or more",
       "tag_made": "Made to order, just for you",
       "note_heading": "A note to tuck inside",
       "note_sub": "Names, dates, a line you want them to read first. The studio reads every word.",
@@ -2339,8 +2339,8 @@
       "save_word": "Save",
       "tags_label": "Current offers",
       "ship_big": "Free",
-      "ship_title": "shipping on your first order with a Silahis, Gunita or Pahina",
-      "ship_body": "Anywhere in the Philippines. Every order of ₱1,250 or more ships free too.",
+      "ship_title": "shipping on orders of ₱1,250 or more",
+      "ship_body": "Anywhere in the Philippines, for any mix of keepsakes and add-ons.",
       "ship_cta": "Shop keepsakes",
       "hiraya_big": "+{{ amount }}",
       "hiraya_title": "from Vintage to Premium",
@@ -2472,7 +2472,7 @@
         "7": "Thank-you/socials card & MARAHUYO99 QR voucher tag",
         "8": "Logo vinyl sticker",
         "9": "Kraft string",
-        "10": "Free shipping on your first order"
+        "10": "Free shipping on orders of ₱1,250 or more"
       },
       "inc_h": {
         "1": "Gunita rigid photo magnets",
@@ -2485,7 +2485,7 @@
         "8": "Logo vinyl sticker",
         "9": "Twine & kraft seal sticker",
         "10": "Marahuyo next-purchase QR voucher code",
-        "11": "Free shipping on your first order"
+        "11": "Free shipping on orders of ₱1,250 or more"
       }
     },
     "gshow": {
@@ -2498,7 +2498,7 @@
       "cta": "Personalize My Order",
       "check_1": "Scan with any phone camera, no app",
       "check_2": "Made to order, custom made for you",
-      "check_3": "Free shipping on your first order",
+      "check_3": "Free shipping on orders of ₱1,250 or more",
       "format_label": "Prints or Premium magnets",
       "magnets": "Photo Magnets",
       "prints": "Photo Prints",
@@ -2556,7 +2556,7 @@
         "7": "Thank-you/socials card & MARAHUYO99 QR voucher tag",
         "8": "Logo vinyl sticker",
         "9": "Kraft string",
-        "10": "Free shipping on your first order"
+        "10": "Free shipping on orders of ₱1,250 or more"
       },
       "inc_h": {
         "1": "Gunita rigid photo magnets",
@@ -2569,7 +2569,7 @@
         "8": "Logo vinyl sticker",
         "9": "Twine & kraft seal sticker",
         "10": "Marahuyo next-purchase QR voucher code",
-        "11": "Free shipping on your first order"
+        "11": "Free shipping on orders of ₱1,250 or more"
       },
       "extras_body": "Need just one more? Add single pieces any time: a photo magnet, with or without video, or a printed photo with video.",
       "meaning_label": "Gunita",

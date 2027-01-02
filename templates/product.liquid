@@ -47,7 +47,14 @@
                 <img src="https://cdn.shopify.com/s/files/1/0926/5994/1398/files/438abf155eb9a9c8ba8e3cd07288df35.png?v=14163511" alt="{{ 'product.sample.title' | t | escape }}" width="1024" height="1792" loading="eager" fetchpriority="high" class="size-full object-cover">
               </div>
             {%- else -%}
+              {%- if product.handle == "gunita-photo-magnet-upgrade" and images["marahuyo-gunita-living-magnets.png"] != blank -%}
+                <figure class="mh-asset-example shrink-0 snap-center w-full">
+                  {{ images["marahuyo-gunita-living-magnets.png"] | image_url: width: 1000 | image_tag: widths: "480,720,1000", sizes: gallery_sizes, loading: "eager", alt: "Example of Gunita photo magnets", class: "w-full h-auto" }}
+                  <figcaption>Gunita photo magnet example</figcaption>
+                </figure>
+              {%- else -%}
               {% render 'placeholder-texture', kind: 'product', seed: 1, class: 'shrink-0 snap-center w-full aspect-square contain-paint md:aspect-4/5', aria_label: product_title %}
+              {%- endif -%}
             {%- endif -%}
           {% endif %}
           {% for media in product.media %}

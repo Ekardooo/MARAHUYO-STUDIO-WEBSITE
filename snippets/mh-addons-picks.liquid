@@ -37,6 +37,8 @@
       <a href="{{ url }}" class="mh-pick__pic" tabindex="-1" aria-hidden="true">
         {%- if h == 'marahuyo-keepsake-gift-bag' -%}
           <img src="{{ 'marahuyo-gift-bag-small-espresso.jpg' | asset_url }}" width="600" height="600" alt="" {% if n > 6 %}loading="lazy"{% endif %}>
+        {%- elsif h == "gunita-photo-magnet-upgrade" and p.featured_image == blank and images["marahuyo-gunita-living-magnets.png"] != blank -%}
+          {{ images["marahuyo-gunita-living-magnets.png"] | image_url: width: 600 | image_tag: widths: "240,360,480,600", sizes: "(min-width: 1024px) 16vw, 46vw", loading: "lazy", alt: "" }}
         {%- elsif p.featured_image != blank -%}
           {%- liquid
             assign ld = 'lazy'

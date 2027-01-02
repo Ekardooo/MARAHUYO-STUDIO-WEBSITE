@@ -889,3 +889,131 @@
   .mh-kh .mh-kh__card-sub { display: none !important; }
   .mh-kh .mh-kh__card-name { font-size: 12px; letter-spacing: .1em; }
 }
+
+/* Kamagong Signature: the existing three interactive slides remain intact.
+   Wide screens gain a photographic keepsake rail; smaller screens retain a
+   horizontal selector. No product imagery or preview logic is replaced. */
+.mh-kh-wrap {
+  background: var(--color-deep) !important;
+}
+.mh-kh .mh-kh__dust { display: none; }
+.mh-kh .mh-kh__aura, .mh-kh .mh-kh__sun { animation: none; }
+.mh-kh .mh-kh__title,
+.mh-kh .mh-kh__title span {
+  background: none;
+  color: var(--color-ivory);
+  -webkit-text-fill-color: currentColor;
+}
+.mh-kh .mh-kh__cta-row > p { flex-basis: 100%; }
+.mh-kh .mh-kh__cta-row > a {
+  min-height: 46px;
+  max-width: 100%;
+  height: auto !important;
+  padding-block: .65rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+.mh-kh .mh-kh__cta-row > .mh-kh__explore {
+  border-color: var(--color-gilt);
+  color: var(--color-ivory);
+}
+.mh-kh .mh-kh__ctrls { flex-wrap: wrap; }
+.mh-kh .mh-kh__scene .mh-kp-pill { min-height: 44px; }
+.mh-kh .mh-kh__card:focus-visible {
+  outline: 2px solid var(--color-gilt);
+  outline-offset: -3px;
+}
+@media (min-width: 80rem) {
+  .mh-kh .mh-kh__inner {
+    --ks-rail-width: clamp(14rem, 20vw, 19rem);
+    height: clamp(32rem, 65svh, 42rem);
+  }
+  .mh-kh .mh-kh__slides { inset-inline-end: var(--ks-rail-width); }
+  .mh-kh .mh-kh__copy {
+    max-width: 53%;
+    padding-inline: clamp(1.75rem, 4vw, 4.5rem) 1.25rem;
+    padding-block: 1.5rem;
+    gap: .8rem;
+  }
+  .mh-kh .mh-kh__title { font-size: clamp(2.5rem, 3.7vw, 4.1rem); }
+  .mh-kh .mh-kh__visual { width: 65%; }
+  .mh-kh .mh-kh__slide::before {
+    background: linear-gradient(to right, var(--color-deep) 0%, color-mix(in srgb, var(--color-deep) 90%, transparent) 28%, transparent 68%);
+  }
+  .mh-kh .mh-kh-pah3d .mh-pahina-book-3d { --book-w: clamp(300px, 27vw, 470px); }
+  .mh-kh .mh-kh__nav {
+    inset: 0 0 0 auto !important;
+    margin: 0;
+    width: var(--ks-rail-width) !important;
+    max-width: none;
+    flex-direction: column;
+    padding: 1.25rem;
+    gap: .75rem;
+    border-inline-start: 1px solid color-mix(in srgb, var(--color-gilt) 30%, transparent);
+    background: color-mix(in srgb, var(--color-deep) 88%, black);
+  }
+  .mh-kh .mh-kh__rail {
+    flex: 0 1 auto;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 0;
+    gap: .65rem;
+  }
+  .mh-kh .mh-kh__card {
+    min-height: 88px;
+    width: 100%;
+    justify-content: flex-start;
+    padding: .65rem;
+    gap: .75rem;
+    border: 1px solid color-mix(in srgb, var(--color-gilt) 28%, transparent);
+    border-radius: var(--radius-card, 10px);
+    background: color-mix(in srgb, var(--color-deep) 90%, var(--color-ivory));
+    color: var(--color-ivory);
+  }
+  .mh-kh .mh-kh__card[aria-selected="true"] {
+    border: 1px solid var(--color-gilt);
+    background: color-mix(in srgb, var(--color-deep) 88%, var(--color-gilt));
+  }
+  .mh-kh .mh-kh__thumb {
+    display: block !important;
+    width: clamp(3rem, 4.8vw, 4.5rem);
+    height: clamp(3rem, 4.8vw, 4.5rem);
+    border-radius: 6px;
+    transition: none;
+    transform: none !important;
+  }
+  .mh-kh .mh-kh__card-txt {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: normal;
+    gap: .3rem;
+    line-height: 1.3;
+  }
+  .mh-kh .mh-kh__card-num { display: none !important; }
+  .mh-kh .mh-kh__card-name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    white-space: normal;
+  }
+  .mh-kh .mh-kh__card-sub {
+    display: block !important;
+    white-space: normal;
+    font-size: .7rem;
+    color: var(--color-on-night-secondary);
+  }
+  .mh-kh .mh-kh__prog-track { top: auto; bottom: 0; height: 2px; inset-inline: .65rem; }
+  .mh-kh .mh-kh__stepbtn { min-width: 44px; min-height: 44px; }
+}
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .mh-kh .mh-kh__inner { min-height: 33rem; }
+}
+@media (max-width: 47.99rem) {
+  .mh-kh .mh-kh__card { min-height: 48px; }
+  .mh-kh .mh-kh__cta-row > .mh-kh__explore { width: 100%; }
+}
