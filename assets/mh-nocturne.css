@@ -20,7 +20,7 @@
   --nq-card: radial-gradient(120% 90% at 78% 0%, #37201400 0, #37201466 45%, transparent 75%), linear-gradient(160deg, #2A180F 0%, #1D110B 55%, #24150D 100%);
 }
 @media (min-width: 700px) { :root { --nu: calc(100vw / 989); } }
-@media (min-width: 1000px) { :root { --nu: calc(min(100vw, 1800px) / 1250); } }
+@media (min-width: 1000px) { :root { --nu: calc(min(100vw, 2560px) / 1250); } }
 
 /* ---------- Header ---------- */
 .nqh.nqh { --scheme-night-bg: #21130C; --scheme-night-fg: #F6E7CF; top: -28px; border: 0; color: var(--nq-cream); font-family: var(--nq-sans);
@@ -63,7 +63,7 @@
   .nqh-cur { display: inline-flex; align-items: center; gap: .6em; }
   .nqh-cur img { width: 1.55em; height: 1.05em; object-fit: cover; }
 
-  .nqh-row { width: min(100%, 1800px); height: calc(69 * var(--nu)); margin-inline: auto; grid-template-columns: calc(504 * var(--nu)) calc(149 * var(--nu)) minmax(0, 1fr) auto; padding-inline: calc(65 * var(--nu)) calc(46 * var(--nu)); }
+  .nqh-row { width: min(100%, 2560px); height: calc(69 * var(--nu)); margin-inline: auto; grid-template-columns: calc(504 * var(--nu)) calc(149 * var(--nu)) minmax(0, 1fr) auto; padding-inline: calc(65 * var(--nu)) calc(46 * var(--nu)); }
   .nqh-menu { display: none; }
   .nqh-nav { display: block; height: 100%; }
   .nqh-nav > ul { display: flex; height: 100%; align-items: center; margin: 0; padding: 0; list-style: none; }
@@ -222,7 +222,7 @@ main:has(> .nq), .nq { background: var(--nq-bg); }
   .nq-worlds ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 }
 @media (min-width: 1000px) {
-  .nq-open { display: grid; width: min(100%, 1800px); grid-template-columns: calc(989 * var(--nu)) 1fr; margin-inline: auto; }
+  .nq-open { display: grid; width: min(100%, 2560px); grid-template-columns: calc(989 * var(--nu)) 1fr; margin-inline: auto; }
   .nq-worlds { border-left: 1px solid var(--nq-hair); padding: calc(21 * var(--nu)) calc(24 * var(--nu)) 0 calc(31 * var(--nu)); }
   .nq-worlds .nq-eyebrow { width: calc(140 * var(--nu)); font-size: max(10.5px, 11 * var(--nu)); letter-spacing: .23em; line-height: calc(15 * var(--nu)); }
   .nq-worlds ul { margin-top: calc(12 * var(--nu)) !important; }
@@ -234,7 +234,7 @@ main:has(> .nq), .nq { background: var(--nq-bg); }
 
 /* Promises */
 .nq-promise { border-block: 1px solid var(--nq-hair-soft); background: linear-gradient(90deg, #2B1A12, #43281D 28%, #3A221A 55%, #422A1F 80%, #2C1A13); }
-.nq-promise ul { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 1800px); margin-inline: auto; padding: 14px 16px; gap: 16px 12px; }
+.nq-promise ul { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 2560px); margin-inline: auto; padding: 14px 16px; gap: 16px 12px; }
 .nq-promise li { display: flex; align-items: center; gap: 11px; }
 .nq-promise svg { width: 26px; height: 26px; flex: none; color: #DDAA5C; }
 .nq-promise b { font-family: var(--nq-serif); font-size: 14px; font-weight: 600; line-height: 1.15; }
@@ -269,7 +269,7 @@ main:has(> .nq), .nq { background: var(--nq-bg); }
 .nq-card:hover img { scale: 1.06; }
 @media (min-width: 700px) { .nq-cols { padding-inline: 24px; } .nq-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
 @media (min-width: 1000px) {
-  .nq-cols { position: relative; width: min(100%, 1800px); margin-inline: auto; padding: calc(8 * var(--nu)) calc(39 * var(--nu)) calc(13 * var(--nu)); }
+  .nq-cols { position: relative; width: min(100%, 2560px); margin-inline: auto; padding: calc(8 * var(--nu)) calc(39 * var(--nu)) calc(13 * var(--nu)); }
   .nq-cols::after { content: ""; position: absolute; bottom: 0; inset-inline: calc(39 * var(--nu)); height: 1px; background: linear-gradient(90deg, rgb(222 190 150 / .1), rgb(222 190 150 / .5) 45%, rgb(222 190 150 / .35)); }
   .nq-cols__head { align-items: center; padding-right: 0; }
   .nq-cols h2 { margin-left: calc(2 * var(--nu)); font-size: calc(26.5 * var(--nu)); letter-spacing: .035em; line-height: calc(31 * var(--nu)); }
@@ -338,7 +338,7 @@ main:has(> .nq), .nq { background: var(--nq-bg); }
   .nq-band--about .nq-band__pic::after { background: linear-gradient(90deg, rgb(43 26 18 / .9) 35%, transparent 75%); }
 }
 @media (min-width: 1000px) {
-  .nq-two, .nq-three { width: min(100%, 1800px); margin-inline: auto; gap: calc(9 * var(--nu)); }
+  .nq-two, .nq-three { width: min(100%, 2560px); margin-inline: auto; gap: calc(9 * var(--nu)); }
   .nq-two { grid-template-columns: calc(700 * var(--nu)) 1fr; gap: 0; padding: calc(13 * var(--nu)) calc(22 * var(--nu)) calc(9 * var(--nu)) calc(39 * var(--nu)); }
   .nq-film { grid-template-columns: calc(365 * var(--nu)) 1fr; align-items: start; gap: calc(27 * var(--nu)); }
   .nq-film__pic { height: calc(146 * var(--nu)); aspect-ratio: auto; }
