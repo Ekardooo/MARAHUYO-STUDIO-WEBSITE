@@ -30,7 +30,7 @@
         {%- if a.handle == 'marahuyo-keepsake-gift-bag' -%}{%- assign has_bag = true -%}{%- endif -%}
         <li class="mh-add__card">
           <a href="{{ a.url }}" class="mh-add__img" tabindex="-1" aria-hidden="true">
-            {%- if a.featured_image -%}{{ a.featured_image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 768px) 22vw, 46vw', loading: 'lazy', alt: '' }}{%- endif -%}
+            {%- if a.featured_image -%}{{ a.featured_image | image_url: width: 480 | image_tag: widths: '240,360,480', sizes: '(min-width: 768px) 22vw, 46vw', loading: 'lazy', alt: '' }}{%- elsif h == "gunita-photo-magnet-upgrade" and images["marahuyo-gunita-living-magnets.png"] != blank -%}{{ images["marahuyo-gunita-living-magnets.png"] | image_url: width: 480 | image_tag: widths: "240,360,480", sizes: "46vw", loading: "lazy", alt: "" }}{%- endif -%}
           </a>
           <div class="mh-add__meta">
             <h3 class="mh-add__t"><a href="{{ a.url }}">{{ a.title | escape }}</a></h3>

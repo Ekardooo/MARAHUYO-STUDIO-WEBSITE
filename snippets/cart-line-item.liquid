@@ -37,7 +37,7 @@
   {%- comment -%} Compact layout: two-row stacked for cart drawer {%- endcomment -%}
   {%- comment -%} commandfor/command attributes on buttons target the parent <s-cart> element via the command pattern —
     do not replace with onclick handlers or the quantity controls will stop working. See assets/s-cart.js class JSDoc. {%- endcomment -%}
-  <div class="flex min-w-0 items-start gap-3 py-4{% if class != blank %} {{ class }}{% endif %}"{% if attributes != blank %} {{ attributes }}{% endif %} style="view-transition-name: {{ line_transition_name }}">
+  <div class="nqc-line flex min-w-0 items-start gap-3 py-4{% if class != blank %} {{ class }}{% endif %}"{% if attributes != blank %} {{ attributes }}{% endif %} style="view-transition-name: {{ line_transition_name }}">
     {% if item.image %}
       <a href="{{ item.url }}" class="block shrink-0 size-20 overflow-hidden rounded-lg border border-border bg-surface-secondary" aria-hidden="true" tabindex="-1">
         {{ media }}
@@ -55,14 +55,14 @@
           {% endif %}
           {% render 'mh-line-config', item: item, compact: true %}
         </div>
-        <p class="m-0 shrink-0 text-sm font-semibold tabular-nums"><bdi>{{ item.line_price | money }}</bdi></p>
+        <div class="nqc-trash">{{ remove_button }}</div>
       </div>
 
       {%- comment -%} Each price shows only when there is more than one, so a single item doesn't repeat the same price twice. {%- endcomment -%}
       {%- if item.quantity > 1 -%}<div class="mt-0.5">{{ unit_price }}</div>{%- endif -%}
 
-      <div class="flex items-center gap-2 mt-2">
-        <div class="inline-flex items-center border border-border rounded-input">
+      <div class="flex items-center justify-between gap-2 mt-2">
+        <div class="nqc-qty inline-flex items-center border border-border rounded-input">
           <button type="button" commandfor="{{ cart_id }}" command="--update-quantity" data-delta="-{{ qty_step }}" data-variant-id="{{ item.variant_id }}" data-line-key="{{ item.key }}" data-qty-min="{{ qty_min }}"{% if qty_max != blank %} data-qty-max="{{ qty_max }}"{% endif %} data-qty-step="{{ qty_step }}" class="inline-flex items-center justify-center size-9 text-on-surface-secondary hover:text-on-surface cursor-pointer motion-safe:transition-[color,transform] motion-safe:active:scale-[0.90] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" aria-label="{{ 'product.quantity_decrease' | t: title: safe_title }}">
             <span class="inline-flex items-center justify-center shrink-0 size-3.5" aria-hidden="true">{{- 'icon-minus.svg' | inline_asset_content -}}</span>
           </button>
@@ -71,7 +71,7 @@
             <span class="inline-flex items-center justify-center shrink-0 size-3.5" aria-hidden="true">{{- 'icon-plus.svg' | inline_asset_content -}}</span>
           </button>
         </div>
-        {{ remove_button }}
+        <p class="nqc-price"><bdi>{{ item.line_price | money }}</bdi></p>
       </div>
       {% if item.line_level_discount_allocations.size > 0 %}
         <ul class="mt-1" aria-label="{{ 'cart.discount_list' | t }}">

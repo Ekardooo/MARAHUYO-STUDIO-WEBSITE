@@ -49,11 +49,6 @@ null]
       <h2>2. Sino at magkano?</h2>
       <label for="mhm-name">First name ng buyer</label>
       <input id="mhm-name" data-name autocomplete="off" maxlength="40">
-      <fieldset{% if settings.free_shipping_all %} hidden{% endif %}>
-        <legend>Unang order niya ba ito?</legend>
-        <label class="mhm-radio"><input type="radio" name="first" value="yes" checked> Oo, first order</label>
-        <label class="mhm-radio"><input type="radio" name="first" value="no"> Hindi, nakabili na siya dati</label>
-      </fieldset>
       <label for="mhm-agreed">Napag-usapang presyo ng items, kung mas mababa sa shop <small>(puwedeng iwanang blangko)</small></label>
       <input id="mhm-agreed" data-agreed inputmode="numeric" placeholder="Halimbawa: 1655 para sa set">
       <dl class="mhm-sum" data-sum></dl>

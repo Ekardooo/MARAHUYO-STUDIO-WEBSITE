@@ -10,6 +10,7 @@
     {{ 'mh-refresh.css' | asset_url | stylesheet_tag }}
     {% render 'mh-holidays' %}
     {% render 'theme-styles' %}
+    {{ 'mh-nocturne.css' | asset_url | stylesheet_tag }}
 
     {% render 'lcp-preload' %}
 
@@ -31,33 +32,114 @@
 
   <body class="flex flex-col min-h-svh bg-surface text-on-surface font-body antialiased">
     {% render 'skip-link' %}
-    {% block 'header', class: '[view-transition-name:mh-site-header] sticky top-0 z-40 scheme-night [--scheme-night-bg:var(--color-header)] !bg-header/90 backdrop-blur-md backdrop-saturate-150 border-b border-gilt/25 [--icon-stroke-width:1.5]' %}
-      {% render 'marahuyo-filigree', size: 'sm', inset: 'edge' %}
-      {%- comment -%} Two-tier gallery header: utility icons, centred logo and account/cart on top; the navigation rail sits on its own row below on desktop. {%- endcomment -%}
-      <div class="mx-auto w-full max-w-page" data-header-nav-group>
-      <div class="grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-1 px-3 md:h-[52px] md:gap-2 md:px-6 lg:h-[52px] lg:px-8 min-[1400px]:px-10">
-        <div class="flex shrink-0 items-center gap-0 justify-self-start">
-          {%- comment -%} Sheet 01B: phones show the Menu button left (the drawer carries the shop tabs plus help links); from tablet up the left side stays clear and Search, Cart and Account sit right. {%- endcomment -%}
-          {%- comment -%} Menu button on every screen size: hamburger icon plus the word "Menu", opening the slide-in menu drawer. {%- endcomment -%}
-          <div class="ms-[min(0px,calc(var(--safe-area-inset-inline)-0.5rem))]">
-            {%- capture menu_button_attrs -%}aria-haspopup="dialog"{%- endcapture -%}
-            {% block 'button',
-              commandfor: 'mobile-nav-drawer',
-              command: 'show-modal',
-              variant: 'button-ghost',
-              class: 'inline-flex min-h-touch-target items-center gap-2 rounded px-2 text-on-surface hover:bg-transparent hover:text-gilt',
-              attributes: menu_button_attrs -%}
-              <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
-                {{- 'icon-menu.svg' | inline_asset_content -}}
-              </span>
-              <span class="text-[11px] font-medium uppercase tracking-[0.14em] md:text-xs md:tracking-[0.16em]">{{ 'header.menu' | t }}</span>
-            {%- endblock %}
-          </div>
+    {%- comment -%}
+      New look (Jan 2027), built from the owner's picture: a slim line of store promises, then one row with the links, the logo in
+      the middle, and search, account and cart. Styles: assets/mh-nocturne.css (nqh-). Words: nq.* in locales/en.default.json.
+      The older two-row header is in the theme's history.
+    {%- endcomment -%}
+    {%- liquid
+      assign nq_studio_url = all_products['silahis-memory-lamp'].url | default: routes.all_products_collection_url | append: '?view=customize'
+      assign nq_shop = routes.all_products_collection_url
+      assign nq_sil = all_products['silahis-memory-lamp'].url | default: nq_shop
+      assign nq_gun = all_products['gunita-photo-magnets'].url | default: nq_shop
+      assign nq_pah = pages['pahina-memory-booklet'].url | default: all_products['pahina-memory-booklet'].url | default: nq_shop
+      assign nq_add = collections['keepsake-add-ons'].url | default: nq_shop
+      assign nq_story = pages['our-story-faq'].url | default: '/pages/our-story-faq'
+      assign nq_contact = pages['contact'].url | default: '/pages/contact'
+      assign nq_packaging = routes.collections_url | append: '#edition-overview'
+      assign nq_on = ''
+      case request.page_type
+        when 'index'
+          if template.suffix == blank or template.suffix == 'classic'
+            assign nq_on = 'home'
+          endif
+        when 'product'
+          assign nq_on = 'shop'
+          if template.suffix contains 'studio' or template.suffix contains 'customize' or template == 'product.pahina'
+            assign nq_on = 'studio'
+          endif
+        when 'list-collections'
+          assign nq_on = 'collections'
+        when 'collection'
+          assign nq_on = 'shop'
+          if template.suffix == 'promos' or template.suffix == 'valentines'
+            assign nq_on = 'campaigns'
+          elsif template.suffix == 'help' or template.suffix == 'track-order' or template.suffix == 'my-code'
+            assign nq_on = 'about'
+          elsif collection.handle != 'all' or template.suffix != blank
+            assign nq_on = 'collections'
+          endif
+        when 'page'
+          assign nq_on = 'about'
+          if page.handle contains 'pahina'
+            assign nq_on = 'shop'
+          endif
+      endcase
+    -%}
+    {%- capture nq_help_url -%}{% render 'mh-page-url', to: 'help' %}{%- endcapture -%}
+    {%- capture nq_track_url -%}{% render 'mh-page-url', to: 'track-order' %}{%- endcapture -%}
+    {% block 'header', class: 'nqh [view-transition-name:mh-site-header] sticky top-0 z-40 scheme-night [--icon-stroke-width:1.5]' %}
+      <div class="nqh-top" role="region" aria-label="{{ 'nq.topbar.label' | t | escape }}">
+        <p class="nqh-top__mid"><span class="nqh-top__spark">{% render 'mh-nq-icon', name: 'spark' %}</span><span>{{ 'nq.topbar.made' | t }}</span><i aria-hidden="true"></i><span>{{ 'nq.topbar.personal' | t }}</span><i aria-hidden="true"></i><span>{{ 'nq.topbar.delivery' | t }}</span></p>
+        <div class="nqh-top__end">
+          <a href="{{ nq_track_url }}">{{ 'nq.topbar.track' | t }}</a>
+          <a href="{{ nq_help_url }}">{{ 'nq.topbar.help' | t }}</a>
+          {%- capture header_localization_submit -%}
+            {% block 'button', type: 'submit', variant: 'button-secondary', class: 'h-11 rounded-button px-3 text-xs' %}{{ 'localization.update_language' | t }}{% endblock %}
+          {%- endcapture -%}
+          {%- capture nq_localization -%}{% render 'localization-form', show_country: true, id: 'header-localization', class: 'nqh-loc', submit_button: header_localization_submit %}{%- endcapture -%}
+          {%- if nq_localization contains '<form' -%}
+            {{ nq_localization }}
+          {%- else -%}
+            <span class="nqh-cur"><img src="{{ localization.country | image_url: width: 48 }}" alt="{{ localization.country.name | escape }}" width="18" height="12">{{ cart.currency.iso_code }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="nqh-row" data-header-nav-group>
+        <div class="nqh-menu">
+          {%- capture menu_button_attrs -%}aria-haspopup="dialog" aria-label="{{ 'header.menu' | t | escape }}"{%- endcapture -%}
+          {% block 'button', commandfor: 'mobile-nav-drawer', command: 'show-modal', variant: 'button-ghost', class: 'nqh-ic', attributes: menu_button_attrs %}<span aria-hidden="true">{{- 'icon-menu.svg' | inline_asset_content -}}</span>{% endblock %}
         </div>
 
-        <div class="flex items-center justify-center">
-          <a href="{{ routes.root_url }}" class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{% render 'mh-logo', class: 'mh-logo-header', alt: 'Marahuyo' %}</a>
-        </div>
+        <nav class="nqh-nav nqh-nav--a" aria-label="{{ 'header.tabs_label' | t | escape }}">
+          <ul role="list">
+            <li><a class="nqh-link" href="{{ routes.root_url }}"{% if nq_on == 'home' %} aria-current="page"{% endif %}>{{ 'nq.nav.home' | t }}</a></li>
+            <li class="nqh-has" data-nq-pop>
+              <a class="nqh-link" href="{{ nq_shop }}" aria-haspopup="true" aria-expanded="false"{% if nq_on == 'shop' %} aria-current="page"{% endif %}>{{ 'nq.nav.shop' | t }} {% render 'mh-nq-icon', name: 'down' %}</a>
+              <div class="nqh-pop"><ul role="list" class="nqh-list">
+                <li><a href="{{ nq_sil }}">{{ 'nq.nav.silahis' | t }}</a></li>
+                <li><a href="{{ nq_gun }}">{{ 'nq.nav.gunita' | t }}</a></li>
+                <li><a href="{{ nq_pah }}">{{ 'nq.nav.pahina' | t }}</a></li>
+                <li><a href="{{ nq_add }}">{{ 'nq.nav.addons' | t }}</a></li>
+                <li><a href="{{ nq_shop }}">{{ 'nq.nav.all_products' | t }}</a></li>
+              </ul></div>
+            </li>
+            <li class="nqh-has" data-nq-pop>
+              <a class="nqh-link" href="{{ routes.collections_url }}" aria-haspopup="true" aria-expanded="false"{% if nq_on == 'collections' %} aria-current="page"{% endif %}>{{ 'nq.nav.collections' | t }} {% render 'mh-nq-icon', name: 'down' %}</a>
+              <div class="nqh-pop nqh-pop--panel">{% render 'mh-nq-collections' %}</div>
+            </li>
+            <li><a class="nqh-link" href="{{ nq_studio_url }}"{% if nq_on == 'studio' %} aria-current="page"{% endif %}>{{ 'nq.nav.studio' | t }}</a></li>
+          </ul>
+        </nav>
+
+        <a href="{{ routes.root_url }}" class="nqh-home" aria-label="{{ shop.name | escape }}">{% render 'mh-nq-logo' %}</a>
+
+        <nav class="nqh-nav nqh-nav--b" aria-label="{{ 'nq.nav.about' | t | escape }}">
+          <ul role="list">
+            <li><a class="nqh-link" href="{{ nq_packaging }}">{{ 'nq.nav.packaging' | t }}</a></li>
+            <li class="nqh-has" data-nq-pop>
+              <a class="nqh-link" href="{{ nq_story }}" aria-haspopup="true" aria-expanded="false"{% if nq_on == 'about' %} aria-current="page"{% endif %}>{{ 'nq.nav.about' | t }} {% render 'mh-nq-icon', name: 'down' %}</a>
+              <div class="nqh-pop"><ul role="list" class="nqh-list">
+                <li><a href="{{ nq_story }}">{{ 'nq.nav.story' | t }}</a></li>
+                <li><a href="{{ nq_story }}#faq">{{ 'nq.nav.faq' | t }}</a></li>
+                <li><a href="{{ nq_help_url }}">{{ 'nq.nav.help' | t }}</a></li>
+                <li><a href="{{ nq_track_url }}">{{ 'nq.nav.track' | t }}</a></li>
+                <li><a href="{{ nq_contact }}">{{ 'nq.nav.contact' | t }}</a></li>
+              </ul></div>
+            </li>
+            <li><a class="nqh-link" href="{{ nq_shop }}?view=promos"{% if nq_on == 'campaigns' %} aria-current="page"{% endif %}>{{ 'nq.nav.campaigns' | t }}</a></li>
+          </ul>
+        </nav>
 
         {%- capture mobile_nav_close_button -%}
           {%- capture nav_close_button_attrs -%}aria-label="{{ 'general.close' | t | escape }}"{%- endcapture -%}
@@ -66,24 +148,10 @@
         {%- capture mobile_nav_localization_submit -%}
           {% block 'button', type: 'submit', variant: 'button-secondary', class: 'h-11 rounded-button px-3 text-xs' %}{{ 'localization.update_language' | t }}{% endblock %}
         {%- endcapture -%}
-        <div class="flex shrink-0 items-center gap-0 justify-self-end">
-          {%- capture header_localization_submit -%}
-            {% block 'button', type: 'submit', variant: 'button-secondary', class: 'h-11 rounded-button px-3 text-xs' %}{{ 'localization.update_language' | t }}{% endblock %}
-          {%- endcapture -%}
-          {% render 'localization-form', show_country: true, id: 'header-localization', class: 'hidden lg:block me-2', submit_button: header_localization_submit %}
 
+        <div class="nqh-tools">
           {%- capture search_button_attrs -%}aria-label="{{ 'general.search' | t | escape }}"{%- endcapture -%}
-          {% block 'button',
-            commandfor: 'predictive-search',
-            command: 'show-modal',
-            variant: 'button-ghost',
-            class: 'mh-hdr-opt size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt',
-            attributes: search_button_attrs -%}
-            <span class="inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
-              {{- 'icon-search.svg' | inline_asset_content -}}
-            </span>
-          {%- endblock %}
-
+          {% block 'button', commandfor: 'predictive-search', command: 'show-modal', variant: 'button-ghost', class: 'nqh-ic', attributes: search_button_attrs %}<span aria-hidden="true">{% render 'mh-nq-icon', name: 'search' %}</span>{% endblock %}
           {%- capture header_account -%}
           {% if shop.customer_accounts_enabled %}
             {%- comment -%} The storefront account menu links Orders and Profile to the theme's own account pages (/?view=orders and /?view=profile); until that menu exists it falls back to Shopify's default customer-account menu. {%- endcomment -%}
@@ -91,7 +159,7 @@
             {% if customer %}<span class="mry-av-hdr">{% endif %}<shopify-account
               menu="{{ account_menu_handle }}"
               title="{{ 'general.account' | t | escape }}"
-              class="mh-hdr-opt inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
+              class="nqh-ic mh-hdr-opt inline-flex h-11 min-w-11 items-center justify-center rounded text-on-surface hover:text-gilt motion-safe:transition motion-safe:active:scale-[0.97] [--shopify-account-avatar-size:2.75rem] [--shopify-account-signed-in-avatar-size:1.75rem] [--shopify-account-signed-in-avatar-color-background:var(--color-gilt)] [--shopify-account-signed-in-avatar-color-text:var(--color-deep)] [--shopify-account-font-heading:var(--font-heading)] [--shopify-account-font-heading-weight:300] [--shopify-account-font-body:var(--font-body)] [--shopify-account-font-body-weight:400] [--shopify-account-radius-base:8px] [--shopify-account-radius-button:var(--radius-button)] [--shopify-account-radius-button-small:var(--radius-button)] [--shopify-account-radius-input:var(--radius-input)] [--shopify-account-color-background:var(--color-surface)] [--shopify-account-color-text:var(--color-on-night)] [--shopify-account-color-accent:var(--color-gilt)] [--shopify-account-color-accent-text:var(--color-deep)] [--shopify-account-dialog-position-top:6.5rem] not-[&:defined]:flex not-[&:defined]:h-11 not-[&:defined]:min-w-11 not-[&:defined]:items-center not-[&:defined]:justify-center"
             >
               {% if customer %}
                 <div class="size-7 rounded-full bg-interactive" aria-hidden="true"></div>
@@ -101,13 +169,13 @@
                   class="inline-flex size-5 items-center justify-center [&_svg]:size-full"
                   aria-hidden="true"
                 >
-                  {{- 'icon-account.svg' | inline_asset_content -}}
+                  {%- render 'mh-nq-icon', name: 'account' -%}
                 </span>
               {% endif %}
             </shopify-account>{% if customer %}<span class="mry-av-slot mry-av-slot--hdr" aria-hidden="true"><img data-mry-avatar-img alt="" width="32" height="32"></span></span>{% endif %}
           {% endif %}
           {%- endcapture -%}
-
+          {{ header_account }}
           {%- comment -%}
             The cart-count partial is swapped by s-cart.js after every cart mutation
             to keep the header badge count in sync — do not remove or rename this partial.
@@ -119,12 +187,12 @@
               commandfor: 'cart-drawer',
               command: 'show-modal',
               variant: 'button-ghost',
-              class: 'size-touch-target rounded text-on-surface hover:bg-transparent hover:text-gilt',
+              class: 'nqh-ic',
               attributes: cart_button_attrs -%}
-              <span class="relative inline-flex items-center justify-center shrink-0 size-5" aria-hidden="true">
-                {{- 'icon-cart.svg' | inline_asset_content -}}
+              <span class="relative" aria-hidden="true">
+                {%- render 'mh-nq-icon', name: 'cart' -%}
                 {% if cart.item_count > 0 -%}
-                  <span class="absolute top-0 inset-e-0 translate-x-1/2 rtl:-translate-x-1/2 -translate-y-1/2 flex items-center justify-center size-[18px] text-[10px] font-bold tabular-nums bg-gilt text-interactive-text rounded-full">
+                  <span class="nqh-badge">
                     {{- cart.item_count -}}
                   </span>
                 {%- endif -%}
@@ -134,176 +202,10 @@
               {{ 'cart.item_count' | t: count: cart.item_count }}
             </span>
           {% endpartial %}
-          {%- comment -%} Sheet 01B order on every screen size: Search, Cart, then Account. The menu drawer also links to the account. {%- endcomment -%}
-          {{ header_account }}
         </div>
       </div>
-      {%- comment -%}
-        Sheet 01B sub-nav strip: the Main menu's top-level tabs (Home first) on every screen size, with a gold underline on the active tab.
-        On phones the row scrolls sideways with a hidden scrollbar and never wraps or clips a word; from tablet up it sits centred.
-        Edit the tabs in Content > Menus > Main menu.
-      {%- endcomment -%}
-      {%- liquid
-        assign rail_menu = linklists['main-menu']
-        assign rail_has_home = false
-        assign rail_has_collections = false
-        assign rail_has_shop = false
-        for l in rail_menu.links
-          if l.url == routes.root_url
-            assign rail_has_home = true
-          endif
-          if l.url == routes.collections_url
-            assign rail_has_collections = true
-          endif
-          if l.url == routes.all_products_collection_url
-            assign rail_has_shop = true
-          endif
-        endfor
-        assign rail_has_promos = false
-        for l in rail_menu.links
-          if l.url contains 'promos'
-            assign rail_has_promos = true
-          endif
-        endfor
-        assign rail_promos_url = routes.all_products_collection_url | append: '?view=promos'
-        assign rail_promos_done = rail_has_promos
-        assign rail_slim = false
-        if template.suffix contains 'studio' or template.suffix contains 'customize' or template == 'product.pahina'
-          assign rail_slim = true
-        endif
-      -%}
-      <nav class="mh-rail relative border-t border-gilt/15"{% if rail_slim %} data-slim{% endif %} aria-label="{{ 'header.tabs_label' | t | escape }}">
-        <ul role="list" class="m-0 flex list-none snap-x scroll-px-4 items-center gap-x-6 overflow-x-auto overscroll-x-contain p-0 ps-4 pe-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center md:gap-x-10 md:px-6">
-          {%- comment -%} Collections and Shop always follow Home: when the Main menu doesn't carry them, these two tabs are added here. {%- endcomment -%}
-          {%- capture rail_core_tabs -%}
-            {%- unless rail_has_collections -%}
-              <li class="shrink-0" data-mega-trigger><a href="{{ routes.collections_url }}" class="mh-tab-link" data-tab="collections" aria-haspopup="true"{% if request.page_type == 'list-collections' %} aria-current="page"{% endif %}>{{ 'header.nav_collections' | t }}</a></li>
-            {%- endunless -%}
-            {%- unless rail_has_shop -%}
-              <li class="shrink-0"><a href="{{ routes.all_products_collection_url }}" class="mh-tab-link" data-tab="shop"{% if request.path == routes.all_products_collection_url and template.suffix == blank %} aria-current="page"{% endif %}>{{ 'header.nav_shop' | t }}</a></li>
-            {%- endunless -%}
-          {%- endcapture -%}
-          {%- unless rail_has_home -%}
-            <li class="shrink-0"><a href="{{ routes.root_url }}" class="mh-tab-link" data-tab="home"{% if request.page_type == 'index' and template.suffix == blank %} aria-current="page"{% endif %}>{{ 'header.nav_home' | t }}</a></li>
-            {{- rail_core_tabs -}}
-          {%- endunless -%}
-          {%- liquid
-            comment
-              Keepsake tabs point at collections that forward to showcase pages, so map the page the shopper is
-              on back to its tab (Memory Lamp, Living Memory, Memory Booklet, Add-Ons) to light it up.
-            endcomment
-            assign rail_key = ''
-            case request.page_type
-              when 'product'
-                if product.handle contains 'silahis'
-                  assign rail_key = 'memory-lamp'
-                elsif product.handle contains 'gunita'
-                  assign rail_key = 'living-memories'
-                elsif product.handle == 'pahina-memory-booklet'
-                  assign rail_key = 'memory-booklet'
-                else
-                  for pc in product.collections
-                    if pc.handle == 'keepsake-add-ons'
-                      assign rail_key = 'keepsake-add-ons'
-                    endif
-                  endfor
-                endif
-              when 'page'
-                if page.handle contains 'pahina'
-                  assign rail_key = 'memory-booklet'
-                endif
-              when 'collection'
-                case collection.handle
-                  when 'silahis-memory-lamps'
-                    assign rail_key = 'memory-lamp'
-                  when 'gunita-living-memory'
-                    assign rail_key = 'living-memories'
-                  when 'pahina-memory-booklet'
-                    assign rail_key = 'memory-booklet'
-                endcase
-            endcase
-            assign rail_key_url = '/collections/' | append: rail_key
-          -%}
-          {%- capture rail_promos_tab -%}
-            <li class="shrink-0"><a href="{{ rail_promos_url }}" class="mh-tab-link" data-tab="promos"{% if template.suffix == 'promos' %} aria-current="page"{% endif %}>{{ 'header.nav_promos' | t }}</a></li>
-          {%- endcapture -%}
-          {%- for link in rail_menu.links -%}
-            {%- liquid
-              assign rail_current = link.current
-              if rail_key != blank and link.url == rail_key_url
-                assign rail_current = true
-              endif
-              if link.url == routes.collections_url and request.page_type == 'list-collections'
-                assign rail_current = true
-              endif
-              if link.url == routes.root_url
-                assign rail_current = false
-                if request.page_type == 'index' and template.suffix == blank
-                  assign rail_current = true
-                endif
-              endif
-            -%}
-            {%- liquid
-              assign rail_kind = 'other'
-              if link.url == routes.root_url
-                assign rail_kind = 'home'
-              elsif link.url == routes.collections_url
-                assign rail_kind = 'collections'
-              elsif link.url contains 'promos'
-                assign rail_kind = 'promos'
-              elsif link.url == routes.all_products_collection_url
-                assign rail_kind = 'shop'
-              elsif link.url contains 'silahis' or link.url contains 'memory-lamp'
-                assign rail_kind = 'silahis'
-              elsif link.url contains 'gunita' or link.url contains 'living-memories'
-                assign rail_kind = 'gunita'
-              elsif link.url contains 'pahina' or link.url contains 'memory-booklet'
-                assign rail_kind = 'pahina'
-              elsif link.url contains 'add-ons'
-                assign rail_kind = 'addons'
-              elsif link.url contains 'story' or link.url contains 'faq'
-                assign rail_kind = 'story'
-              endif
-              if template.suffix != blank and rail_kind == 'shop'
-                assign rail_current = false
-              endif
-              assign rail_title = link.title
-              if rail_kind == 'silahis'
-                assign rail_title = 'header.nav_lamp' | t
-              endif
-            -%}
-            {%- comment -%} Promos sits right before Our Story, or last when the menu has no story page. {%- endcomment -%}
-            {%- if rail_kind == 'story' and rail_promos_done == false -%}{{- rail_promos_tab -}}{%- assign rail_promos_done = true -%}{%- endif -%}
-            {%- comment -%} Our Story & FAQ lives in the Menu pop-up only, not in this tab row. {%- endcomment -%}
-            {%- unless rail_kind == 'story' -%}<li class="shrink-0"{% if rail_kind == 'collections' %} data-mega-trigger{% endif %}><a href="{{ link.url }}" class="mh-tab-link" data-tab="{{ rail_kind }}"{% if rail_kind == 'collections' %} aria-haspopup="true"{% endif %}{% if rail_current %} aria-current="page"{% endif %}>{{ rail_title | escape }}</a></li>{%- endunless -%}
-            {%- if link.url == routes.root_url -%}{{- rail_core_tabs -}}{%- endif -%}
-          {%- endfor -%}
-          {%- unless rail_promos_done -%}{{- rail_promos_tab -}}{%- endunless -%}
-          <li class="mh-rail-lamp" role="presentation" aria-hidden="true"></li>
-        </ul>
-        <script>
-          (() => {
-            const nav = document.currentScript.closest('.mh-rail');
-            const ul = nav?.querySelector('ul');
-            const on = ul?.querySelector('a[aria-current="page"]');
-            const flag = () => ul && ul.toggleAttribute('data-overflow', ul.scrollWidth > ul.clientWidth + 2);
-            flag();
-            if (ul && window.ResizeObserver) new ResizeObserver(flag).observe(ul);
-            if (!ul || !on || ul.scrollWidth <= ul.clientWidth) return;
-            const li = on.parentElement;
-            ul.scrollLeft = Math.max(0, li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2);
-          })();
-        </script>
-        {%- capture tab_menus -%}{% render 'mh-collections-mega' %}{% render 'mh-tab-peek' %}{%- endcapture -%}
-        {% render 'mh-final-pictures', html: tab_menus %}
-        <script src="{{ 'mh-tabs.js' | asset_url }}" type="module"></script>
-        <span class="pointer-events-none absolute inset-y-0 end-0 flex w-10 items-center justify-end bg-linear-to-l from-surface via-surface/80 to-transparent pe-2 text-on-surface md:hidden" aria-hidden="true">
-          <span class="inline-flex size-3.5 rtl:-scale-x-100">{{- 'icon-chevron-right.svg' | inline_asset_content -}}</span>
-        </span>
-      </nav>
-      {%- comment -%} The main-menu block now only supplies the slide-in drawer; its desktop link row is replaced by the strip above. {%- endcomment -%}
+      {%- comment -%} The main-menu block only supplies the slide-in phone menu. {%- endcomment -%}
       {% block 'main-menu', class: 'hidden', mobile_nav_close_button: mobile_nav_close_button, mobile_nav_localization_submit: mobile_nav_localization_submit %}{% endblock %}
-      </div>
       {% block 'predictive-search', class: 'scheme-night' %}
         {%- comment -%} These two partials are fetched together by s-live-form; keep their producers in the layout body so child usages and search data remain caller-owned. {%- endcomment -%}
         {%- comment -%} The action is both the native GET target and the partial fetch URL. Action-scoped requests never modify a search page's URL. {%- endcomment -%}
@@ -510,7 +412,7 @@
             line-item properties) cannot terminate this <script> early. {%- endcomment -%}
           <script type="application/json" data-view-event-payload>{{ cart | standard_event_data: 'view', context: 'dialog' }}</script>
           {% if cart.item_count > 0 %}
-            {%- comment -%} First orders with a main product and orders of ₱1,250 or more ship free. Shopify's shipping settings and discount do the charging. {%- endcomment -%}
+            {%- comment -%} Orders of ₱1,250 or more ship free. The Shopify discount "Free shipping on orders ₱1,250+" does the charging. {%- endcomment -%}
             <div class="mb-1 rounded-card border border-border bg-surface-secondary px-3 py-2">
               <p class="m-0 flex items-start gap-2 text-[13px] leading-snug"><span class="text-accent" aria-hidden="true">✓</span>{%- capture ship_line -%}{% if cart.total_price >= 125000 %}{{ 'mh.cart.qualified' | t }}{% else %}{{ 'mh.cart.ship_note' | t }}{% endif %}{%- endcapture -%}{% render 'mh-free-ship-words', html: ship_line %}</p>
               <span class="mt-2 block h-1.5 w-full rounded-full bg-[linear-gradient(90deg,#C9963B,#C9963B)]" aria-hidden="true"></span>
@@ -532,6 +434,9 @@
                 {% render 'cart-line-item', item: item, cart_id: 'cart-drawer-items', compact: true, media: line_media, unit_price: line_unit_price, remove_button: line_remove_button %}
               {% endfor %}
             </div>
+            {%- comment -%} Extra offers, note, code and express buttons open from one quiet row, so the cart reads like the picture. mh-nocturne.js keeps it open while the cart refreshes. {%- endcomment -%}
+            <details class="nqc-more" data-nq-more>
+              <summary><span>{{ 'nq.cart.more' | t }}</span>{% render 'mh-nq-icon', name: 'chevron' %}</summary>
             {%- liquid
               comment
                 Booklets with and without photos both get the extra slide offers.
@@ -685,6 +590,7 @@
               {% endif %}
               <p class="m-0 mt-3 flex items-start gap-2 text-[11px] leading-snug text-on-surface-secondary"><svg class="mt-0.5 size-3 shrink-0 text-gilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ 'cart.privacy_note' | t }}</span></p>
             </div>
+            </details>
           {% else %}
             <p class="text-on-surface-secondary text-sm py-8 text-center">{{ 'cart.empty' | t }}</p>
           {% endif %}
@@ -699,7 +605,7 @@
         {% if cart.item_count > 0 %}
           {%- comment -%} The footer has its own s-cart so discount input events and disclosure state stay locally owned while this pinned region refreshes. {%- endcomment -%}
           {%- comment -%} Pinned and kept to about a quarter of the drawer: consent choice, subtotal, checkout. Note, discount code, express buttons and privacy line sit in the scrolling area under the items. {%- endcomment -%}
-          <s-cart class="block max-h-[34dvh] overflow-y-auto overscroll-contain" id="cart-drawer-summary" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
+          <s-cart class="block nqc-foot overflow-y-auto overscroll-contain" id="cart-drawer-summary" data-partials="cart-drawer,cart-count,cart-drawer-count,cart-drawer-footer">
             {% form 'cart', cart, id: 'cart-drawer-form', class: 'flex flex-col gap-2' %}
               {% render 'cart-discount-list', cart: cart %}
               {% render 'mh-consent-choice', id: 'drawer' %}
@@ -708,7 +614,9 @@
                 <span class="text-base font-semibold text-on-surface [view-transition-name:cart-total]" data-cart-total><bdi>{{ cart.total_price | money }}</bdi></span>
               </div>
               {% render 'mh-cart-paid' %}
-              {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'h-11 px-4 text-sm rounded-full w-full' %}{{- 'cart.checkout' | t -}} <span aria-hidden="true">→</span>{% endblock %}
+              <p class="nqc-note">{{ 'nq.cart.shipping_note' | t }}</p>
+              {% block 'button', type: 'submit', name: 'checkout', variant: 'button-primary', class: 'nq-gold nq-gold--wide' %}<span>{{ 'cart.checkout' | t }}</span>{% render 'mh-nq-icon', name: 'chevron' %}{% endblock %}
+              <a class="nqc-view" href="{{ routes.cart_url }}">{{ 'nq.cart.view' | t }}</a>
               {% render 'mh-referral-field', input_id: 'cart-drawer-referral' %}
             {% endform %}
           </s-cart>
@@ -719,12 +627,12 @@
       {%- capture cart_drawer_header -%}
         <div class="flex items-center shrink-0 ps-4 py-2">
           <div class="flex items-center gap-2 flex-1">
-            <h2 id="cart-drawer-title" class="text-lg font-medium text-on-surface">{{ 'cart.title' | t }}</h2>
+            <h2 id="cart-drawer-title" class="nqc-title">{{ 'nq.cart.title' | t }}</h2>
             {%- comment -%} {% partial 'cart-drawer-count' %} is swapped with the drawer cart partials so the title badge stays in sync after cart mutations. {%- endcomment -%}
             {% partial 'cart-drawer-count' %}
               {% if cart.item_count > 0 %}
                 {%- comment -%} size-5.5 = 22px (5.5 * 4px base) {%- endcomment -%}
-                <span class="flex items-center justify-center text-xs font-medium bg-surface-secondary text-on-surface rounded-full size-5.5">{{ cart.item_count }}</span>
+                <span class="nqc-count">{{ 'nq.cart.count' | t: count: cart.item_count }}</span>
               {% endif %}
             {% endpartial %}
           </div>
@@ -972,6 +880,7 @@
     {% render 'mh-press' %}
     {% render 'mh-consent-guard' %}
     {% render 'mry-avatar-slots' %}
+    <script src="{{ 'mh-nocturne.js' | asset_url }}" type="module"></script>
     {% section 'marahuyo-avatar-builder' %}
   </body>
 </html>

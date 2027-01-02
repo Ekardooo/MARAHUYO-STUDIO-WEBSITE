@@ -2,7 +2,8 @@
 // Answer lives on the cart attribute "Promotional use consent" (shows on the order).
 // Inline choices: [data-mh-consent] (cart drawer, cart page). Elsewhere (studio "Checkout now", links) a dialog asks first.
 const KEY = 'Promotional use consent';
-let answer = window.mhConsent || '';
+// Only Yes or No counts. The page itself also carries data-mh-consent, so the choices are always looked up as fieldset[data-mh-consent].
+let answer = ['Yes', 'No'].includes(window.mhConsent) ? window.mhConsent : '';
 let pending = null;
 
 const root = document.documentElement;
@@ -11,7 +12,7 @@ const dialog = () => document.getElementById('mh-consent-dialog');
 function sync() {
   root.dataset.mhConsent = answer ? 'done' : 'open';
   if (!answer) return;
-  document.querySelectorAll('[data-mh-consent] input[type="radio"]').forEach((r) => {
+  document.querySelectorAll('fieldset[data-mh-consent] input[type="radio"]').forEach((r) => {
     if (r.checked !== (r.value === answer)) r.checked = r.value === answer;
   });
   document.querySelectorAll('[data-mh-consent-error]').forEach((e) => { e.hidden = true; });
@@ -57,7 +58,7 @@ function block(form, resume) {
 }
 
 document.addEventListener('change', (event) => {
-  const radio = event.target.closest?.('[data-mh-consent] input[type="radio"]');
+  const radio = event.target.closest?.('fieldset[data-mh-consent] input[type="radio"]');
   if (radio && radio.checked) save(radio.value);
 });
 

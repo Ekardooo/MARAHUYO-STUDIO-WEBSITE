@@ -234,6 +234,8 @@
             <a href="{{ card_url }}" class="mh-cat-media" tabindex="-1" aria-hidden="true">
               {%- if p.featured_image -%}
                 {{ p.featured_image | image_url: width: 900 | image_tag: widths: '240,360,480,640,900', sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw', loading: ld, alt: '', class: 'size-full object-cover' }}
+              {%- elsif p.handle == "gunita-photo-magnet-upgrade" and images["marahuyo-gunita-living-magnets.png"] != blank -%}
+                {{ images["marahuyo-gunita-living-magnets.png"] | image_url: width: 900 | image_tag: widths: "240,360,480,640,900", sizes: "(min-width: 1024px) 25vw, 50vw", loading: ld, alt: "", class: "size-full object-cover" }}
               {%- elsif soon -%}
                 {% render 'mh-soon-art', title: p.title %}
               {%- else -%}

@@ -202,3 +202,421 @@
   .mh-sh .mh-sh-more { display: inline-flex; align-items: center; min-height: 44px; font-size: 11.5px; }
   .mh-sh .mh-sh-card:hover, .mh-sh .mh-sh-card:focus-within { transform: none; }
 }
+
+/* Kamagong Signature: homepage keepsake gallery. Existing photos, prices, links and
+   product interactions are retained; the presentation becomes a compact dark gallery. */
+.mh-worlds.scheme-night {
+  background: var(--color-deep);
+  color: var(--color-ivory);
+}
+.mh-worlds.scheme-night > div:first-child {
+  max-width: 48rem;
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2vw, 2rem);
+}
+.mh-worlds.scheme-night .mh-worlds__row {
+  max-width: var(--spacing-page, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--spacing-margin, 1rem);
+  gap: clamp(.75rem, 1.5vw, 1.5rem);
+}
+.mh-worlds.scheme-night .mh-world {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--color-gilt) 36%, transparent);
+  border-radius: var(--radius-card, 12px);
+  background: color-mix(in srgb, var(--color-deep) 94%, var(--color-ivory));
+  color: var(--color-ivory);
+  overflow: hidden;
+}
+.mh-worlds.scheme-night .mh-world__in {
+  padding: 0 0 1.25rem;
+  gap: 1rem;
+}
+.mh-worlds.scheme-night .mh-world__arch {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gilt) 30%, transparent);
+  border-radius: 0;
+  padding: 0;
+}
+.mh-worlds.scheme-night .mh-world__arch img {
+  border-radius: 0;
+  filter: none;
+  transform: none;
+  object-position: center;
+  transition: none;
+}
+.mh-worlds.scheme-night .mh-world__arch::after { content: none; }
+.mh-worlds.scheme-night .mh-world__copy {
+  width: 100%;
+  padding-inline: clamp(.75rem, 2vw, 1.5rem);
+  gap: .5rem;
+}
+.mh-worlds.scheme-night .mh-world__copy h3 { font-size: clamp(1.65rem, 2.4vw, 2.35rem) !important; }
+.mh-worlds.scheme-night .mh-world__in > a { min-height: 44px; max-width: calc(100% - 1.5rem); }
+.mh-worlds.scheme-night .mh-worlds__more { padding-block: 1.25rem 2rem; }
+.mh-worlds.scheme-night .mh-worlds__more a { color: var(--color-gilt); min-height: 44px; }
+@media (max-width: 47.99rem) {
+  .mh-worlds.scheme-night .mh-worlds__row {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    scroll-snap-type: none;
+    max-width: 36rem;
+  }
+  .mh-worlds.scheme-night .mh-world__copy { padding-inline: 1rem; }
+}
+
+/* Kamagong Signature — shared commerce and supporting screens.
+   Presentation only: existing data attributes, product media, forms,
+   eligibility rules, variants and checkout commands are unchanged. */
+.mh-cat .mh-cat-card {
+  background: var(--color-deep);
+  color: var(--color-ivory);
+  border: 1px solid color-mix(in srgb, var(--color-gilt) 45%, transparent);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.mh-cat .mh-cat-card:hover, .mh-cat .mh-cat-card:focus-within {
+  transform: none;
+  border-color: var(--color-gilt);
+  box-shadow: none;
+}
+.mh-cat .mh-cat-media {
+  background: var(--color-surface-secondary);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gilt) 35%, transparent);
+}
+.mh-cat .mh-cat-media img { transition: none; transform: none; }
+.mh-cat .mh-cat-title, .mh-cat .mh-cat-title a:hover, .mh-cat .mh-cat-price { color: var(--color-ivory); }
+.mh-cat .mh-cat-sub, .mh-cat .mh-cat-desc, .mh-cat .mh-cat-from, .mh-cat .mh-cat-was { color: var(--color-on-night-secondary); }
+.mh-cat .mh-cat-title { font-size: clamp(1.15rem, 1.6vw, 1.55rem); }
+.mh-cat .mh-cat-price { white-space: normal; overflow-wrap: anywhere; }
+.mh-cat .mh-cat-body { min-width: 0; gap: .35rem; padding: .85rem; }
+.mh-cat .mh-cat-foot { flex-wrap: wrap; }
+.mh-cat .mh-cat-btn {
+  min-height: 44px;
+  height: auto;
+  border-radius: 999px;
+  border-color: var(--color-gilt);
+  background: var(--color-gilt);
+  color: var(--color-deep);
+  white-space: normal;
+  text-align: center;
+  padding-block: .45rem;
+}
+.mh-cat .mh-cat-btn:hover { background: var(--color-ivory); color: var(--color-deep); }
+.mh-cat .mh-cat-btn.is-off { background: transparent; color: var(--color-ivory); }
+.mh-cat .mh-cat-trig, .mh-cat .mh-cat-dd > summary { min-height: 44px; }
+.mh-cat .mh-cat-grid > li { min-width: 0; }
+@media (max-width: 47.99rem) {
+  .mh-cat[data-dm="2"] .mh-cat-body { padding: .6rem; gap: .25rem; }
+  .mh-cat[data-dm="2"] .mh-cat-title { font-size: 1.12rem; }
+  .mh-cat[data-dm="2"] .mh-cat-big .mh-cat-btn { white-space: normal; line-height: 1.25; height: auto; }
+}
+.mh-dir .mh-dir-card:hover, .mh-dir .mh-dir-card:focus-within,
+.mh-dir .mh-dir-base:hover, .mh-dir .mh-dir-tier:hover {
+  transform: none;
+  box-shadow: none;
+}
+.mh-dir .mh-dir-card:hover .mh-dir-img { transform: none; }
+.mh-dir .mh-dir-card { border-radius: 12px; }
+.mh-dir .mh-dir-pill, .mh-dir .mh-dir-cta { min-height: 44px; }
+.mh-pdp .mh-pdp-jump, .mh-pdp .mh-pdp-edt, .mh-pdp .mh-pdp-ed-btn,
+.mh-pdp .mh-pdp-qa, .mh-pdp .mh-pdp-arrow {
+  min-height: 44px;
+}
+.mh-pdp .mh-pdp-ed, .mh-pdp .mh-pdp-card { border-radius: 12px; }
+.mh-pdp .mh-pdp-card:hover, .mh-pdp .mh-pdp-card:focus-within { transform: none; box-shadow: none; }
+.mh-pdp .mh-pdp-card-img img { transition: none; transform: none; }
+.mh-pdp .mh-pdp-ed.is-h, .mh-cmp .mh-cmp-card.is-hiraya {
+  animation: none;
+  transform: none;
+  box-shadow: none;
+  border-color: var(--color-gilt);
+}
+.mh-cmp .mh-cmp-card { border-radius: 12px; }
+.mh-cmp .mh-cmp-media { border-radius: 8px; }
+.mh-cmp .mh-cmp-cta { min-height: 44px; }
+.mh-pdp :is(.mh-pdp-jump, .mh-pdp-ed-btn, .mh-pdp-qa, .mh-pdp-arrow):focus-visible,
+.mh-cmp .mh-cmp-cta:focus-visible {
+  outline: 2px solid var(--color-gilt);
+  outline-offset: 2px;
+}
+
+/* Cart: retain the existing dark gift tray and native checkout controls. */
+#cart #cart-note { outline-offset: 3px; }
+#cart #cart-note:focus-visible { outline: 2px solid var(--color-deep) !important; }
+#cart-drawer #cart-drawer-title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+#cart-drawer #cart-drawer-summary [data-cart-total] {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+#cart-drawer #cart-drawer-form [name="checkout"],
+#cart [name="checkout"] { min-height: 48px; }
+#cart-drawer { max-width: 100vw; }
+#cart-drawer #cart-drawer-note:focus-visible { outline: 2px solid var(--color-deep); outline-offset: 2px; }
+
+/* Consistent treatment for support, policy, gifting and search interfaces. */
+#main-content :is(.mhx-h, .mh-band__title) { text-wrap: balance; }
+#main-content :is(.mhx-t, .mhx-small, .mh-band__sub) { line-height: 1.6; }
+#main-content .mhx-hero img { border-radius: 12px; }
+#main-content .mhx-k img { opacity: 1; transition: none; }
+#main-content .mhx-k { border-radius: 12px; }
+#main-content .mhx-picks a { border: 1px solid color-mix(in srgb, var(--color-deep) 18%, transparent); border-radius: 12px; }
+#main-content :is(.mhx-btn, .mhx-chips button, .mhx-seg button) { min-height: 44px; }
+#main-content .mhx-in { max-width: 100%; }
+#main-content .mhx-in:focus-visible { outline-color: var(--color-deep); }
+#main-content .mhx-dark .mhx-in:focus-visible { outline-color: var(--color-gilt); }
+#main-content .mh-band--dark { background: var(--color-deep); }
+#main-content .mh-band--dark .mh-band__more { color: var(--color-ivory); }
+#main-content .mh-acct-side a:focus-visible { outline: 2px solid var(--color-deep); outline-offset: 2px; }
+#mobile-nav-drawer #mobile-nav a.text-on-night-secondary:hover { color: var(--color-gilt) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mh-cat .mh-cat-card, .mh-dir .mh-dir-card, .mh-pdp .mh-pdp-card,
+  .mh-cmp .mh-cmp-cta { transition: none; }
+}
+
+/* Studio presentation only: keep the preview geometry, form controls,
+   required-choice validation and locked submit state as implemented. */
+.mh-ck .mh-ck-bar {
+  background: var(--color-deep);
+  border: 1px solid color-mix(in srgb, var(--color-gilt) 40%, transparent);
+}
+.mh-ck .mh-ck-deck {
+  background: var(--color-ivory);
+  border-color: color-mix(in srgb, var(--color-deep) 20%, transparent);
+}
+.mh-ck .mh-ck-head__title { letter-spacing: .06em; }
+.mh-ck .mh-ck-bar__price { font-variant-numeric: tabular-nums; }
+.mh-ck .mh-ck-actions .mh-ck-submit { min-height: 48px; white-space: normal; line-height: 1.25; }
+.mh-ck .mh-ck-head__step { min-height: 44px; }
+.mh-ck .mh-ck-panels :is(input[type="text"], input[type="url"], textarea):focus-visible {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 2px;
+}
+.mh-ck .mh-ck-panels label:has(input:focus-visible) {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 2px;
+}
+
+/* The live edition comparison uses mh-c2 (Vintage and Premium). */
+.mh-c2 .mh-c2__card, .mh-c2 .mh-c2__same { border-radius: 12px; }
+.mh-c2 .mh-c2__media { border-radius: 8px; }
+.mh-c2 .mh-c2__card--p { box-shadow: none; }
+.mh-c2 .mh-c2__cta:focus-visible { outline: 2px solid var(--color-gilt); outline-offset: 3px; }
+.mh-ft__go, .mh-ft__email { min-height: 44px; }
+.mh-ft__soc:focus-visible { outline: 2px solid var(--color-gilt); outline-offset: 3px; }
+
+/* Separate, opt-in marketing film. Hidden unless an approved video is selected. */
+.mh-signature-film {
+  background: var(--color-deep);
+  color: var(--color-ivory);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--spacing-margin, 1rem);
+}
+.mh-signature-film__inner {
+  max-width: var(--spacing-page, 90rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.mh-signature-film__media {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-gilt) 40%, transparent);
+  border-radius: 12px;
+  background: var(--color-deep);
+}
+.mh-signature-film__media video { display: block; width: 100%; height: auto; max-height: 65svh; }
+.mh-signature-film__copy h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.mh-signature-film__copy p { max-width: 48ch; color: var(--color-on-night-secondary); margin: .75rem 0 1.25rem; line-height: 1.6; }
+.mh-signature-film__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1.25rem;
+  border: 1px solid var(--color-gilt);
+  border-radius: 999px;
+  color: var(--color-ivory);
+  text-decoration: none;
+}
+.mh-signature-film__link:hover { color: var(--color-deep); background: var(--color-gilt); }
+.mh-signature-film__link:focus-visible { outline: 2px solid var(--color-gilt); outline-offset: 3px; }
+@media (min-width: 48rem) {
+  .mh-signature-film__inner { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+}
+
+/* Supporting views — refine their existing components, not their workflows. */
+#main-content .mh-occ__card,
+#main-content .mh-add__card,
+#main-content .mh-story__img,
+#main-content .mh-pm__card a { border-radius: 12px; }
+#main-content .mh-occ__card:hover { transform: none; box-shadow: none; }
+#main-content .mh-add__img img,
+#main-content .mh-pm__photo img,
+#main-content .mh-pm__card a:hover img { transition: none; transform: none; }
+#main-content .mh-add__btn { min-height: 44px; white-space: normal; text-align: center; }
+#main-content .mh-occ__link { display: inline-flex; align-items: center; min-height: 44px; }
+#main-content .mh-pm__card a:focus-visible,
+#main-content .mh-add__btn:focus-visible,
+#main-content .mh-occ__link:focus-visible {
+  outline: 2px solid var(--color-deep);
+  outline-offset: 2px;
+}
+#main-content .mh-story__body { line-height: 1.65; }
+#main-content mh-search-glow #q { min-height: 56px; }
+#main-content mh-search-glow #q::placeholder { color: var(--color-on-night-secondary); opacity: 1; }
+#main-content mh-search-glow [data-clear-search] { min-width: 44px; min-height: 44px; }
+#main-content mh-search-glow nav a { min-height: 44px; }
+#main-content .mh-acct-side > div,
+#main-content .mhav-profile-card { border-radius: 12px; }
+#main-content .mh-acct-side a,
+#main-content .mhav-profile-btn { min-height: 44px; }
+#main-content :is(section[aria-labelledby="profile-hero-heading"], section[aria-labelledby="orders-hero-heading"]) nav a { min-height: 44px; }
+#main-content .mh-room__title { text-wrap: balance; }
+#main-content .mh-room__go { min-height: 48px; }
+@media (max-width: 47.99rem) {
+  #main-content .mhav-profile-card { min-width: 0; }
+  #main-content .mhav-profile-copy { min-width: 0; overflow-wrap: anywhere; }
+  #main-content .mh-pm__info { padding-inline: .8rem; }
+}
+
+/* Kamagong Signature — Phase 04 showcase and collection refinement.
+   All existing Liquid product sources, price computations, controls and URLs remain unchanged. */
+.mh-sh .mh-sh-card {
+  background: var(--color-deep);
+  color: var(--color-ivory);
+  border-color: color-mix(in srgb, var(--color-gilt) 42%, transparent);
+  border-radius: 12px;
+  box-shadow: none;
+  min-width: 0;
+}
+.mh-sh .mh-sh-card:is(:hover,:focus-within) {
+  border-color: var(--color-gilt);
+  box-shadow: none;
+  transform: none;
+}
+.mh-sh .mh-sh-media {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gilt) 28%, transparent);
+  background: var(--color-deep);
+}
+.mh-sh .mh-sh-media img { transition: none; transform: none; }
+.mh-sh .mh-sh-title, .mh-sh .mh-sh-title a:hover { color: var(--color-ivory); }
+.mh-sh .mh-sh-tag { color: var(--color-gilt); }
+.mh-sh .mh-sh-text, .mh-sh .mh-sh-more { color: var(--color-on-night-secondary); }
+.mh-sh .mh-sh-body { padding: clamp(.85rem,1.5vw,1.25rem); gap: .5rem; }
+.mh-sh .mh-sh-eds { gap: .4rem; }
+.mh-sh .mh-sh-ed {
+  background: color-mix(in srgb, var(--color-deep) 88%, var(--color-ivory));
+  border-color: color-mix(in srgb, var(--color-gilt) 42%, transparent);
+  color: var(--color-on-night-secondary);
+  border-radius: 9px;
+  min-width: 0;
+  animation: none;
+  box-shadow: none;
+}
+.mh-sh .mh-sh-ed b { color: var(--color-ivory); }
+.mh-sh .mh-sh-ed.is-h { color: var(--color-gilt); border-color: var(--color-gilt); }
+.mh-sh .mh-sh-ed .mh-was { color: var(--color-on-night-secondary); }
+.mh-sh .mh-sh-acts { gap: .75rem; flex-wrap: wrap; }
+.mh-sh .mh-sh-btn {
+  min-height: 44px;
+  height: auto;
+  padding-block: .55rem;
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+}
+.mh-sh .mh-sh-btn:hover { background: var(--color-ivory); color: var(--color-deep); }
+.mh-sh .mh-sh-more { display: inline-flex; min-height: 44px; align-items: center; }
+.mh-sh .mh-sh-more:hover { color: var(--color-ivory); }
+@media (max-width: 47.99rem) {
+  .mh-sh .mh-sh-card { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .mh-sh .mh-sh-media { aspect-ratio: 4 / 3; min-height: 0; }
+  .mh-sh .mh-sh-title { font-size: 1.5rem; white-space: normal; overflow: visible; text-overflow: clip; }
+  .mh-sh .mh-sh-tag { font-size: 12px; white-space: normal; }
+  .mh-sh .mh-sh-eds { display: flex; flex-wrap: wrap; }
+  .mh-sh .mh-sh-ed { flex: 1 1 6rem; font-size: 12px; padding: .45rem; }
+  .mh-sh .mh-sh-ed > span:first-child { white-space: normal; overflow: visible; text-overflow: clip; }
+  .mh-sh .mh-sh-ed b { font-size: 14px; }
+  .mh-sh .mh-sh-acts { flex-wrap: wrap; }
+  .mh-sh .mh-sh-btn { flex: 1 1 9rem; }
+}
+
+/* Keep the directory's bento layout, filter state and real collection photographs. */
+#collections-directory .mh-dir-card {
+  background: var(--color-deep);
+  color: var(--color-ivory);
+  border-color: color-mix(in srgb, var(--color-gilt) 45%, transparent);
+  box-shadow: none;
+}
+#collections-directory .mh-dir-card p,
+#collections-directory .mh-dir-card li { color: var(--color-on-night-secondary); }
+#collections-directory .mh-dir-card .mh-was { color: var(--color-on-night-secondary); }
+#collections-directory .mh-dir-card .mh-dir-link { color: var(--color-gilt); min-height: 44px; }
+#collections-directory .mh-dir-card .mh-dir-link:hover { color: var(--color-ivory); }
+#collections-directory .mh-dir-card .mh-dir-cta { text-align: center; line-height: 1.2; height: auto; padding-block: .55rem; }
+#collections-directory .mh-dir-card > div:last-child { min-width: 0; }
+@media (max-width: 47.99rem) {
+  #collections-directory .mh-dir-card > div:last-child > div { flex-wrap: wrap; }
+  #collections-directory .mh-dir-card .mh-dir-link { margin-inline-start: auto; }
+}
+
+/* Shared product showcase: no changes to the image crop geometry or active preview effects. */
+.mh-kp-grid .mh-kp-stage { border-radius: 14px; }
+.mh-kp-grid .mh-kp-stage:hover img { transform: none; }
+.mh-kp-grid .mh-kp-watermark { opacity: .035; }
+.mh-kp-grid .mh-kp-ctas { gap: .65rem; max-width: 100%; }
+.mh-kp-grid .mh-kp-cta {
+  height: auto;
+  min-height: 48px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  padding-block: .65rem;
+  line-height: 1.25;
+}
+.mh-kp-grid .mh-kp-pill,
+.mh-kp-grid[data-gshow] .mh-gs-pill { min-height: 44px; }
+.mh-kp-grid :is(.mh-kp-cta,.mh-gs-pill,.mh-gs-scan,.mh-kp-pill):focus-visible {
+  outline: 2px solid var(--color-gilt);
+  outline-offset: 2px;
+}
+.mh-kp-grid .mh-kp-price { row-gap: .35rem; }
+@media (max-width: 47.99rem) {
+  .mh-kp-grid .mh-kp-cta { flex: 1 1 9rem; }
+  .mh-kp-grid[data-gshow] .mh-gs-stage > div:last-child,
+  .mh-kp-grid[data-pk-stage] .mh-kp-stage > div:last-child { gap: .5rem; flex-wrap: wrap; }
+  .mh-kp-grid[data-gshow] [data-gs-status] { max-width: 100%; }
+}
+@media (min-width: 64rem) {
+  .mh-kp-grid { gap: clamp(1.5rem,3vw,3rem); }
+}
+
+/* The actual current comparison uses Vintage and Premium. Retain both price and option mappings. */
+.mh-c2 .mh-c2__card--v { border-style: solid; }
+.mh-c2 .mh-c2__card { gap: .85rem; }
+.mh-c2 .mh-c2__cta { text-align: center; padding-block: .65rem; line-height: 1.3; }
+.mh-c2 .mh-c2__price { font-variant-numeric: tabular-nums; }
+.mh-c2 .mh-c2__list { line-height: 1.55; }
+@media (max-width: 47.99rem) {
+  .mh-c2 .mh-c2__pills { gap: .4rem; }
+  .mh-c2 .mh-c2__pill { padding-inline: .85rem; }
+}
+
+/* Campaign artwork and truthful media fallback; never replace selected product photos. */
+.mh-signature-film__media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.mh-asset-example { margin: 0; background: var(--color-surface-secondary); }
+.mh-asset-example figcaption { padding: .65rem 1rem; font-size: .85rem; text-align: center; color: var(--color-deep); }

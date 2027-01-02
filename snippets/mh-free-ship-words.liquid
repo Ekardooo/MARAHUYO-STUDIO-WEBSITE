@@ -1,6 +1,6 @@
 {%- doc -%}
   While "Free shipping on every order" is ticked in Theme settings > Shop details, this turns the usual shipping lines
-  (first order, or ₱1,250 and up) into "every order ships free". Untick it and the usual lines come back by themselves.
+  (orders of ₱1,250 or more) into "every order ships free". Untick it and the usual lines come back by themselves.
   It only changes words. The fee itself is set by the discount "Free shipping on all orders" in Shopify.
 
   Longer lines come first, so a short one never cuts a long one.
@@ -13,32 +13,17 @@
 {%- liquid
   assign out = html
   if settings.free_shipping_all
-    assign hero = 'first order with a Silahis, Gunita or Pahina'
     assign now = 'Shipping is free on every order right now, any amount.'
 
-    assign from = 'is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, unless a promo or voucher says shipping is free. Checkout always shows the exact amount before you pay'
-    assign out = out | replace: from, 'is free on every order right now, any amount. This may change later'
-    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay.'
-    assign out = out | replace: from, now
-    assign from = 'Shipping is free on your ' | append: hero | append: ', and on every order of ₱1,250 or more.'
-    assign out = out | replace: from, now
-    assign out = out | replace: 'Shipping is free on your first order, and on every order of ₱1,250 or more.', now
+    assign out = out | replace: 'is free on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, unless a promo or voucher says shipping is free. Checkout always shows the exact amount before you pay', 'is free on every order right now, any amount. This may change later'
+    assign out = out | replace: 'Shipping is free on every order of ₱1,250 or more. For other orders, the fee depends on your location and LBC rates, and checkout shows it before you pay.', now
+    assign out = out | replace: 'Shipping is free on every order of ₱1,250 or more.', now
 
-    assign out = out | replace: 'First order with a Silahis, Gunita or Pahina? Shipping is free. After that, orders of ₱1,250 or more ship free.', 'This order ships free.'
     assign out = out | replace: 'This order is ₱1,250 or more, so it ships free.', 'This order ships free.'
-    assign out = out | replace: 'Every order of ₱1,250 or more ships free too.', 'Any amount, for now.'
     assign out = out | replace: 'Orders of ₱1,250 or more ship free.', 'Every order ships free right now.'
-
-    assign from = 'Your ' | append: hero | append: ' ships free'
-    assign out = out | replace: from, 'Every order ships free right now'
-    assign out = out | replace: 'First order with a Silahis, Gunita or Pahina ships free', 'Free shipping on every order'
-    assign from = 'free on your ' | append: hero
-    assign out = out | replace: from, 'free on every order right now'
-    assign from = 'shipping on your ' | append: hero
-    assign out = out | replace: from, 'shipping on every order'
-    assign out = out | replace: 'Your first order ships free', 'Every order ships free right now'
-    assign out = out | replace: 'your first order ships free', 'every order ships free right now'
-    assign out = out | replace: 'ree shipping on your first order', 'ree shipping on every order'
+    assign out = out | replace: 'orders of ₱1,250 or more ship free', 'every order ships free right now'
+    assign out = out | replace: 'shipping is free on orders of ₱1,250 or more', 'shipping is free on every order right now'
+    assign out = out | replace: 'shipping on orders of ₱1,250 or more', 'shipping on every order'
   endif
 -%}
 {{- out -}}

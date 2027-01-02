@@ -5,11 +5,11 @@
  */
 // Letters only: Shopify puts dashes around numbers in an entry's handle, and then the exact lookup would miss it. No O, I or L.
 const MHM_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
-// The shop's shipping rule: first order with a main product is free, and so is ₱1,250 or more. Same as Shopify's settings.
+// The shop's shipping rule: ₱1,250 or more ships free, everything else pays the Standard rate. Same as Shopify's settings.
 // While Theme settings > free_shipping_all is on, every order ships free (data-free-shipping).
-const MHM_SHIPPING = 15000;
+const MHM_SHIPPING = 16500;
 const MHM_FREE_FROM = 125000;
-// Main products come first in the list, and count for free shipping on a first order.
+// Main products come first in the list.
 const MHM_MAIN = ['silahis-memory-lamp', 'gunita-photo-magnets', 'pahina-memory-booklet', 'pahina-booklet-no-photos'];
 const MHM_DETAILS = {
   'silahis-memory-lamp': ['Name / Title', 'Quote', 'Base Design', 'Stain Finish', 'Light Color', 'Notes'],
@@ -90,8 +90,7 @@ class MhCodeMaker extends HTMLElement {
     const typed = Math.round(Number(this.$('[data-agreed]').value.replace(/[₱,\s]/g, '')) * 100);
     const badPrice = Number.isNaN(typed) || typed < 0 || typed > shop;
     const items = typed && !badPrice ? typed : shop;
-    const first = this.$('[name="first"]:checked').value === 'yes' && lines.some((line) => MHM_MAIN.includes(line.h));
-    const shipping = 'freeShipping' in this.dataset || first || items >= MHM_FREE_FROM ? 0 : MHM_SHIPPING;
+    const shipping = 'freeShipping' in this.dataset || items >= MHM_FREE_FROM ? 0 : MHM_SHIPPING;
     return { lines, shop, less: shop - items, shipping, total: items + shipping, badPrice };
   }
 

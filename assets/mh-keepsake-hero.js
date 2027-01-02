@@ -10,7 +10,7 @@ if (!customElements.get('mh-keepsake-hero')) {
       this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.i = 0;
       this.page = 0;
-      const fit = () => this.style.setProperty('--mh-hero-top', Math.max(0, Math.round(this.getBoundingClientRect().top + scrollY)) + 'px');
+      const fit = () => { this.style.setProperty('--mh-hero-top', Math.max(0, Math.round(this.getBoundingClientRect().top + scrollY)) + 'px'); this.querySelector('[role="tablist"]')?.setAttribute('aria-orientation', matchMedia('(min-width: 80rem)').matches ? 'vertical' : 'horizontal'); };
       fit();
       addEventListener('resize', fit, { passive: true });
 
@@ -45,11 +45,12 @@ if (!customElements.get('mh-keepsake-hero')) {
 
       this.addEventListener('click', (e) => this.onClick(e));
       this.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
-        const d = { ArrowRight: 1, ArrowLeft: -1, Home: 'home', End: 'end' }[e.key];
+        const vertical = e.currentTarget.getAttribute('aria-orientation') === 'vertical';
+        const d = (vertical ? { ArrowDown: 1, ArrowUp: -1, Home: 'home', End: 'end' } : { ArrowRight: 1, ArrowLeft: -1, Home: 'home', End: 'end' })[e.key];
         if (d === undefined) return;
         e.preventDefault();
         const rtl = getComputedStyle(this).direction === 'rtl';
-        const n = d === 'home' ? 0 : d === 'end' ? this.slides.length - 1 : this.i + (rtl ? -d : d);
+        const n = d === 'home' ? 0 : d === 'end' ? this.slides.length - 1 : this.i + (rtl && !vertical ? -d : d);
         this.go(n);
         this.tabs[this.i]?.focus();
       });

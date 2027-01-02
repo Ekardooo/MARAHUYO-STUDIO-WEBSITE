@@ -475,7 +475,7 @@
           {{ 'mh-pages.css' | asset_url | stylesheet_tag }}
           {% render 'mh-promise-list' %}
         {%- endif -%}
-        <a href="{{ routes.root_url }}#mh-review-form" class="mh-u6__ghost">{{ 'mh.pdp.reviews_write' | t }}</a>
+        <a href="{{ routes.root_url }}?view=classic#mh-review-form" class="mh-u6__ghost">{{ 'mh.pdp.reviews_write' | t }}</a>
       </div>
     </div>
 

@@ -1,0 +1,38 @@
+{%- doc -%}
+  Coming-soon page for a keepsake that is not for sale yet: picture, short text, email sign-up. No price and no Add to cart.
+
+  @param {string} key - tala or hiraya. @required
+
+  @example
+  {% render 'mh-nq-soon', key: 'tala' %}
+{%- enddoc -%}
+{%- liquid
+  assign s_name = 'nq.soon.' | append: key
+  assign s_sub = s_name | append: '_sub'
+  assign s_body = s_name | append: '_body'
+  assign s_img = 'mh-nq-card-' | append: key | append: '.webp'
+  assign s_tag = 'newsletter,coming-soon-' | append: key
+-%}
+<section class="nq nq-soon" aria-labelledby="nq-soon-h">
+  <div class="nq-soon__pic"><img src="{{ s_img | asset_url }}" alt="" width="712" height="484" fetchpriority="high"></div>
+  <div class="nq-soon__copy">
+    <p class="nq-eyebrow">{{ 'nq.soon.eyebrow' | t }}</p>
+    <h1 id="nq-soon-h">{{ s_name | t }} <span>{{ s_sub | t }}</span></h1>
+    <p>{{ s_body | t }}</p>
+    {%- form 'customer', id: 'nq-soon-form', class: 'nq-news__form' -%}
+      <input type="hidden" name="contact[tags]" value="{{ s_tag }}">
+      {%- if form.posted_successfully? -%}
+        <p class="nq-news__ok" role="status">{{ 'nq.news.ok' | t }}</p>
+      {%- else -%}
+        <p>{{ 'nq.soon.ask' | t }}</p>
+        <label for="nq-soon-email" class="sr-only">{{ 'nq.news.label' | t }}</label>
+        <span class="nq-news__field">
+          <input id="nq-soon-email" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'nq.news.placeholder' | t | escape }}">
+          <button type="submit" aria-label="{{ 'nq.soon.cta' | t | escape }}">{% render 'mh-nq-icon', name: 'arrow' %}</button>
+        </span>
+        {%- if form.errors -%}<p class="nq-news__err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+    <a class="nq-more" href="{{ routes.collections_url }}">{{ 'nq.soon.back' | t }} {% render 'mh-nq-icon', name: 'chevron' %}</a>
+  </div>
+</section>
